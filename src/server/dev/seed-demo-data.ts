@@ -56,6 +56,9 @@ export const DEMO_USERS: SeedUser[] = [
   { email: "operator@mavunopackaging.test", fullName: "Kudakwashe Sibanda", role: "PRODUCTION_OPERATOR", title: "Machine Operator" },
   { email: "quality@mavunopackaging.test", fullName: "Nomsa Dube", role: "PRODUCTION_OPERATOR", title: "Quality Inspector" },
   { email: "sales@mavunopackaging.test", fullName: "Rutendo Chikwava", role: "OPERATIONS_MANAGER", title: "Sales and Dispatch Officer" },
+  // Added for the extended demo: the only FINANCE_MANAGER (cost adjustments, costing reports) and a depot user limited to the Bulawayo branch (branch isolation).
+  { email: "finance@mavunopackaging.test", fullName: "Anesu Chirwa", role: "FINANCE_MANAGER", title: "Finance Manager" },
+  { email: "depot@mavunopackaging.test", fullName: "Sipho Ncube", role: "INVENTORY_MANAGER", title: "Bulawayo Depot Storekeeper" },
 ];
 
 // ---------------------------------------------------------------------------
@@ -117,6 +120,12 @@ export const RAW_MATERIALS: SeedRawMaterial[] = [
   { sku: "CS-STRETCHWRAP", name: "Pallet Stretch Wrap", uom: "kg", cost: 2.40, currency: "USD", reorder: 80 },
   { sku: "SP-EJECTOR-PIN", name: "Injection Mould Ejector Pin Set", uom: "ea", cost: 45, currency: "USD", reorder: 10 },
   { sku: "SP-SCREW-BARREL", name: "Extruder Screw and Barrel Set", uom: "ea", cost: 380, currency: "USD", reorder: 2 },
+  // --- extended range ---
+  { sku: "RM-MB-GREEN", name: "Green Colour Masterbatch", uom: "kg", cost: 3.40, currency: "USD", reorder: 40, plastics: { colourMasterbatch: "Agro-green, 50% letdown ratio" } },
+  { sku: "CS-CARTON-BOTTLE", name: "Corrugated Carton (Bottle, 12-pack)", uom: "ea", cost: 0.85, currency: "USD", reorder: 400 },
+  { sku: "CS-LABEL-ROLL", name: "Pallet Identification Label Roll", uom: "ea", cost: 6.50, currency: "USD", reorder: 15 },
+  { sku: "SP-HEATER-BAND", name: "Barrel Heater Band Set", uom: "ea", cost: 28, currency: "USD", reorder: 6 },
+  { sku: "SP-BLOW-PIN", name: "Blow Pin and Calibration Insert", uom: "ea", cost: 60, currency: "USD", reorder: 4 },
 ];
 
 // ---------------------------------------------------------------------------
@@ -154,7 +163,20 @@ export const PRODUCTS: SeedProduct[] = [
     bomV2: [["RM-PET-VIRGIN", 0.0301, "kg", 3.0], ["RM-RPET-APPROVED", 0.0129, "kg", 3.0]], // 70/30 virgin/rPET blend
     plastics: { productType: "pet_preform", resinType: "PET / rPET blend", nominalWeightGrams: 43, neckFinish: "28mm PCO" } },
 
+  { sku: "WIP-PET-PFM-250", name: "PET Preform 250ml (28mm neck)", uom: "ea", itemType: "wip",
+    bom: [["RM-PET-VIRGIN", 0.0095, "kg", 2.5]],
+    plastics: { productType: "pet_preform", resinType: "PET", nominalWeightGrams: 9.5, neckFinish: "28mm PCO" } },
+  { sku: "WIP-PET-PFM-750", name: "PET Preform 750ml (28mm neck)", uom: "ea", itemType: "wip",
+    bom: [["RM-PET-VIRGIN", 0.0190, "kg", 2.5]],
+    plastics: { productType: "pet_preform", resinType: "PET", nominalWeightGrams: 19, neckFinish: "28mm PCO" } },
+
   // --- PET bottles (finished goods, each consumes 1 preform) ---------------
+  { sku: "FG-PET-BTL-250", name: "PET Bottle 250ml", uom: "ea", itemType: "finished_good", price: 0.075,
+    bom: [["WIP-PET-PFM-250", 1, "ea", 1.5]],
+    plastics: { productType: "pet_bottle", resinType: "PET", colour: "Clear", nominalWeightGrams: 9.4, capacityMl: 250, heightMm: 165, diameterMm: 55, neckFinish: "28mm PCO", closureCompatibilityNotes: "Compatible closure: FG-PP-CAP-28 (28mm PCO)" } },
+  { sku: "FG-PET-BTL-750", name: "PET Bottle 750ml", uom: "ea", itemType: "finished_good", price: 0.135,
+    bom: [["WIP-PET-PFM-750", 1, "ea", 1.5]],
+    plastics: { productType: "pet_bottle", resinType: "PET", colour: "Clear", nominalWeightGrams: 18.8, capacityMl: 750, heightMm: 255, diameterMm: 68, neckFinish: "28mm PCO", closureCompatibilityNotes: "Compatible closure: FG-PP-CAP-28 (28mm PCO)" } },
   { sku: "FG-PET-BTL-500", name: "PET Bottle 500ml", uom: "ea", itemType: "finished_good", price: 0.095,
     bom: [["WIP-PET-PFM-500", 1, "ea", 1.5]],
     plastics: { productType: "pet_bottle", resinType: "PET", colour: "Clear", nominalWeightGrams: 12.3, capacityMl: 500, heightMm: 210, diameterMm: 62, neckFinish: "28mm PCO", closureCompatibilityNotes: "Compatible closure: FG-PP-CAP-28 (28mm PCO)" } },
@@ -178,6 +200,10 @@ export const PRODUCTS: SeedProduct[] = [
   { sku: "FG-HDPE-JC-5000", name: "HDPE Jerrycan 5L", uom: "ea", itemType: "finished_good", price: 0.780,
     bom: [["RM-HDPE-VIRGIN", 0.1900, "kg", 2.5], ["RM-MB-WHITE", 0.0025, "kg", 2.5]],
     plastics: { productType: "hdpe_jerrycan", resinType: "HDPE", colour: "White", nominalWeightGrams: 190, capacityMl: 5000, heightMm: 330, diameterMm: 220, neckFinish: "63mm screw with handle", closureCompatibilityNotes: "Compatible closure: FG-PP-CAP-GEN (63mm tamper-evident)" } },
+
+  { sku: "FG-HDPE-CHEM-2L", name: "HDPE Agro-Chemical Container 2L", uom: "ea", itemType: "finished_good", price: 0.320,
+    bom: [["RM-HDPE-VIRGIN", 0.0820, "kg", 2.5], ["RM-MB-GREEN", 0.0017, "kg", 2.5]],
+    plastics: { productType: "hdpe_container", resinType: "HDPE", colour: "Green", nominalWeightGrams: 82, capacityMl: 2000, heightMm: 270, diameterMm: 110, neckFinish: "63mm screw", closureCompatibilityNotes: "Compatible closure: FG-PP-CAP-GEN (63mm tamper-evident)" } },
 
   // --- PP closures ----------------------------------------------------------
   { sku: "FG-PP-CAP-28", name: "PP Closure 28mm (Beverage)", uom: "ea", itemType: "finished_good", price: 0.018,
@@ -216,6 +242,11 @@ export const MOULDS: SeedMould[] = [
   { code: "MLD-HDPE-500D", name: "HDPE Blow Mould 500ml Detergent", cavityCount: 2, productSku: "FG-HDPE-BTL-500D", machineCodes: ["EBM-01"] },
   { code: "MLD-HDPE-1LC", name: "HDPE Blow Mould 1L Chemical", cavityCount: 2, productSku: "FG-HDPE-BTL-1000C", machineCodes: ["EBM-01"] },
   { code: "MLD-HDPE-JC5L", name: "HDPE Blow Mould 5L Jerrycan", cavityCount: 1, productSku: "FG-HDPE-JC-5000", machineCodes: ["EBM-01"] },
+  { code: "MLD-PFM-250", name: "Preform Mould 250ml", cavityCount: 8, productSku: "WIP-PET-PFM-250", machineCodes: ["INJ-01", "INJ-02"] },
+  { code: "MLD-PFM-750", name: "Preform Mould 750ml", cavityCount: 6, productSku: "WIP-PET-PFM-750", machineCodes: ["INJ-01", "INJ-02"] },
+  { code: "MLD-BTL-250", name: "Bottle Blow Mould 250ml", cavityCount: 2, productSku: "FG-PET-BTL-250", machineCodes: ["ISBM-01"] },
+  { code: "MLD-BTL-750", name: "Bottle Blow Mould 750ml", cavityCount: 2, productSku: "FG-PET-BTL-750", machineCodes: ["ISBM-01"] },
+  { code: "MLD-HDPE-2LC", name: "HDPE Blow Mould 2L Agro-Chemical", cavityCount: 1, productSku: "FG-HDPE-CHEM-2L", machineCodes: ["EBM-01"] },
 ];
 
 // ---------------------------------------------------------------------------
@@ -300,6 +331,43 @@ export const INSPECTION_PLANS: SeedInspectionPlan[] = [
       { name: "Removal Torque", uom: "N.cm", minValue: 8, maxValue: 18, targetValue: 13 },
     ],
   },
+  // --- extended plans: more finished-good and in-process plans, plus incoming-material specifications ---
+  { itemSku: "FG-PET-BTL-500", name: "PET Bottle 500ml Finished-Good Inspection", characteristics: [
+      { name: "Bottle Weight", uom: "g", minValue: 11.8, maxValue: 12.8, targetValue: 12.3 },
+      { name: "Wall Thickness (Base)", uom: "mm", minValue: 0.22, maxValue: 0.36, targetValue: 0.29 },
+      { name: "Top-Load Strength", uom: "N", minValue: 70, maxValue: 130, targetValue: 100 } ] },
+  { itemSku: "FG-PET-BTL-1500", name: "PET Bottle 1.5L Finished-Good Inspection", characteristics: [
+      { name: "Bottle Weight", uom: "g", minValue: 30.5, maxValue: 33.3, targetValue: 31.9 },
+      { name: "Wall Thickness (Base)", uom: "mm", minValue: 0.26, maxValue: 0.40, targetValue: 0.33 },
+      { name: "Top-Load Strength", uom: "N", minValue: 100, maxValue: 170, targetValue: 135 } ] },
+  { itemSku: "FG-HDPE-BTL-1000C", name: "HDPE Chemical Bottle 1L Finished-Good Inspection", characteristics: [
+      { name: "Bottle Weight", uom: "g", minValue: 43.0, maxValue: 47.0, targetValue: 45.0 },
+      { name: "Wall Thickness (Mid-Body)", uom: "mm", minValue: 0.55, maxValue: 0.95, targetValue: 0.75 },
+      { name: "Leak Test Pressure Held", uom: "kPa", minValue: 35, targetValue: 40 } ] },
+  { itemSku: "FG-HDPE-BTL-500D", name: "HDPE Detergent Bottle 500ml Finished-Good Inspection", characteristics: [
+      { name: "Bottle Weight", uom: "g", minValue: 26.5, maxValue: 29.5, targetValue: 28.0 },
+      { name: "Neck Inner Diameter", uom: "mm", minValue: 21.4, maxValue: 22.0, targetValue: 21.7 } ] },
+  { itemSku: "FG-HDPE-JC-5000", name: "HDPE Jerrycan 5L Finished-Good Inspection", characteristics: [
+      { name: "Jerrycan Weight", uom: "g", minValue: 180, maxValue: 200, targetValue: 190 },
+      { name: "Top-Load Strength", uom: "N", minValue: 350, targetValue: 420 } ] },
+  { itemSku: "FG-PP-CAP-38", name: "PP Closure 38mm Finished-Good Inspection", characteristics: [
+      { name: "Closure Weight", uom: "g", minValue: 2.45, maxValue: 2.75, targetValue: 2.6 },
+      { name: "Removal Torque", uom: "N.cm", minValue: 10, maxValue: 22, targetValue: 16 } ] },
+  { itemSku: "WIP-PET-PFM-1.5L", name: "PET Preform 1.5L In-Process Inspection", characteristics: [
+      { name: "Preform Weight", uom: "g", minValue: 32.0, maxValue: 33.0, targetValue: 32.5 },
+      { name: "Acetaldehyde Content", uom: "ppm", minValue: 0, maxValue: 8, targetValue: 4 } ] },
+  { itemSku: "WIP-PET-PFM-500", name: "PET Preform 500ml In-Process Inspection", characteristics: [
+      { name: "Preform Weight", uom: "g", minValue: 12.2, maxValue: 12.8, targetValue: 12.5 },
+      { name: "Neck Finish Height", uom: "mm", minValue: 16.9, maxValue: 17.3, targetValue: 17.1 } ] },
+  { itemSku: "RM-HDPE-VIRGIN", name: "Incoming Virgin HDPE Resin Inspection", characteristics: [
+      { name: "Melt Flow Index", uom: "g/10min", minValue: 0.2, maxValue: 0.4, targetValue: 0.3 },
+      { name: "Density", uom: "g/cm3", minValue: 0.952, maxValue: 0.956, targetValue: 0.954 } ] },
+  { itemSku: "RM-PP-VIRGIN", name: "Incoming Virgin PP Resin Inspection", characteristics: [
+      { name: "Melt Flow Index", uom: "g/10min", minValue: 10, maxValue: 14, targetValue: 12 },
+      { name: "Moisture Content", uom: "%", minValue: 0, maxValue: 0.05, targetValue: 0.02 } ] },
+  { itemSku: "RM-RPET-APPROVED", name: "Incoming Approved rPET Resin Inspection", characteristics: [
+      { name: "Intrinsic Viscosity", uom: "dl/g", minValue: 0.74, maxValue: 0.78, targetValue: 0.76 },
+      { name: "PVC Contaminant", uom: "ppm", minValue: 0, maxValue: 50, targetValue: 10 } ] },
 ];
 
 export const REQUIRED_CURRENCIES = ["USD", "ZIG", "ZAR"] as const;

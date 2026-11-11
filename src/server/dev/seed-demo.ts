@@ -25,8 +25,11 @@
 // through SEPARATE per-persona AuthenticatedSession objects (one real login
 // per demo user) rather than a single OWNER_ADMIN session, so the data shows
 // believable attribution (the Machine Operator records output, not the Owner).
-import { createHash } from "node:crypto";
 import { prisma } from "../shared/db";
+import { demoUuid, newReport, bump, day, at, type SeedReport } from "./seed-demo-support";
+
+export { demoUuid };
+export type { SeedReport };
 import type { AuthenticatedSession } from "../modules/iam/session-service";
 import { login } from "../modules/iam/session-service";
 import { bootstrapOrganization } from "../modules/iam/org-service";
@@ -43,7 +46,7 @@ import { createInspectionPlan } from "../modules/production/quality-plan-service
 import { createSupplier } from "../modules/suppliers/supplier-service";
 import { createCustomer } from "../modules/customers/customer-service";
 import { recordExchangeRate } from "../modules/costing/exchange-rate-service";
-import { createPurchaseOrder, confirmPurchaseOrder, closePurchaseOrder } from "../modules/purchasing/purchase-order-service";
+import { createPurchaseOrder, confirmPurchaseOrder, closePurchaseOrder, cancelPurchaseOrder } from "../modules/purchasing/purchase-order-service";
 import { receiveGoodsForPurchaseOrder } from "../modules/purchasing/goods-receipt-service";
 import { createSalesOrder, confirmSalesOrder, cancelSalesOrder } from "../modules/sales/sales-order-service";
 import { createJob, transitionJob, completeJob } from "../modules/production/job-service";
@@ -54,6 +57,7 @@ import { recordOutput } from "../modules/production/output-service";
 import { setPlasticsProcessDetail } from "../modules/production/plastics-process-service";
 import { recordInspection, recordDisposition } from "../modules/production/quality-service";
 import { createRegrindLot } from "../modules/inventory/regrind-service";
+import { setLotStatus } from "../modules/inventory/lot-service";
 import { receiveFinishedGoods, transferBatch } from "../modules/inventory/finished-goods-service";
 import { createDispatch, confirmDelivery } from "../modules/inventory/dispatch-service";
 import {
@@ -75,28 +79,6 @@ import {
   REQUIRED_CURRENCIES,
   type SeedUser,
 } from "./seed-demo-data";
-
-/** Deterministic, RFC-4122-shaped id so a re-run replays instead of duplicating. Own namespace, distinct from seed-dev.ts's seedUuid, so the two seeds' clientRequestIds never collide. */
-export function demoUuid(key: string): string {
-  const h = createHash("sha1").update(`operis-mavuno-demo-seed:${key}`).digest("hex");
-  return `${h.slice(0, 8)}-${h.slice(8, 12)}-5${h.slice(13, 16)}-a${h.slice(17, 20)}-${h.slice(20, 32)}`;
-}
-
-export interface SeedReport {
-  created: Record<string, number>;
-  existing: Record<string, number>;
-  warnings: string[];
-}
-const newReport = (): SeedReport => ({ created: {}, existing: {}, warnings: [] });
-const bump = (r: SeedReport, kind: string, wasCreated: boolean) => {
-  const bucket = wasCreated ? r.created : r.existing;
-  bucket[kind] = (bucket[kind] ?? 0) + 1;
-};
-
-/** Day offset from today, YYYY-MM-DD -- for date-only fields (requestedDeliveryDate, expiryDate). */
-const day = (n: number) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
-/** Day offset from today, full ISO timestamp -- for occurredAt-style fields (receivedAt, dispatchedAt, deliveredAt). */
-const at = (n: number) => new Date(Date.now() + n * 864e5).toISOString();
 
 async function assertCurrencies() {
   const have = new Set((await prisma.currency.findMany({ select: { code: true } })).map((c) => c.code.trim()));
@@ -194,7 +176,7 @@ async function ensureUsersAndSessions(
 
   for (const u of DEMO_USERS) {
     if (u.role === "OWNER_ADMIN") continue; // created by bootstrapOrganization
-    const branchIds = u.email.startsWith("warehouse@") || u.email.startsWith("sales@") ? [hareBranchId, bulawayoBranchId] : [hareBranchId];
+    const branchIds = u.email.startsWith("depot@") ? [bulawayoBranchId] : u.email.startsWith("warehouse@") || u.email.startsWith("sales@") || u.email.startsWith("finance@") ? [hareBranchId, bulawayoBranchId] : [hareBranchId];
     const found = await prisma.user.findFirst({ where: { orgId: owner.orgId, email: u.email } });
     if (found) {
       bump(report, "users", false);
@@ -284,7 +266,10 @@ async function ensureCatalog(owner: AuthenticatedSession, report: SeedReport, lo
       bump(report, "items", true);
       log(`item ${m.sku}`);
     }
-    if (m.plastics) {
+    // Create-only: setPlasticsMaterialAttributes UPDATEs an existing row, and under the runtime database role that UPDATE is
+    // refused (the migration's column-level GRANT omits updated_at, which Prisma's @updatedAt always writes). See DEMO_KNOWN_ISSUES.md.
+    const hasMaterialAttrs = m.plastics ? await prisma.plasticsMaterialAttributes.findFirst({ where: { orgId: owner.orgId, itemId: itemIds.get(m.sku)! }, select: { id: true } }) : null;
+    if (m.plastics && !hasMaterialAttrs) {
       await setPlasticsMaterialAttributes(owner, itemIds.get(m.sku)!, {
         polymerGrade: m.plastics.polymerGrade ?? null,
         resinSpec: m.plastics.resinSpec ?? null,
@@ -314,7 +299,8 @@ async function ensureCatalog(owner: AuthenticatedSession, report: SeedReport, lo
       bump(report, "items", true);
       log(`item ${p.sku}`);
     }
-    if (p.plastics) {
+    const hasProductSpec = p.plastics ? await prisma.plasticsProductSpec.findFirst({ where: { orgId: owner.orgId, itemId: itemIds.get(p.sku)! }, select: { id: true } }) : null;
+    if (p.plastics && !hasProductSpec) {
       await setPlasticsProductSpec(owner, itemIds.get(p.sku)!, {
         productType: p.plastics.productType,
         resinType: p.plastics.resinType ?? null,
@@ -469,15 +455,30 @@ async function ensureExchangeRates(owner: AuthenticatedSession, report: SeedRepo
 // by the server and not knowable in advance).
 // ---------------------------------------------------------------------------
 interface PoLineSpec { sku: string; quantity: number; unitPrice: number }
+/** Per-line detail of one goods receipt. Anything not stated defaults to "accept the full ordered quantity, no lot reference, into Raw Materials". */
+interface ReceiptLineSpec {
+  accepted?: number;
+  rejected?: number;
+  rejectReason?: "damaged" | "wrong_dimensions" | "other";
+  supplierLotRef?: string;
+  /** Lot shelf-life, days from today (date-only). */
+  expiryInDays?: number;
+  /** Receive straight into the Quality Quarantine warehouse and place the resulting lot on quarantine hold. */
+  hold?: string;
+  notes?: string;
+}
+interface ReceiptSpec { id: string; daysAgo: number; delivery: string; lines?: Record<string, ReceiptLineSpec> }
 interface PoSpec {
   key: string;
   supplierName: string;
   lines: PoLineSpec[];
   requestedDeliveryDaysAgo: number;
-  /** "draft" | "confirmed" | "received" | "partially_received" | "closed" */
-  target: "draft" | "confirmed" | "received" | "partially_received" | "closed";
-  /** For "partially_received": sku -> fraction of ordered qty actually accepted (rest stays outstanding). */
+  target: "draft" | "confirmed" | "received" | "partially_received" | "closed" | "cancelled";
+  /** For "partially_received" built the original way: sku -> fraction of ordered qty actually accepted (rest stays outstanding). */
   partialFractions?: Record<string, number>;
+  /** Explicit receipts. When omitted, one receipt is made as before (full quantity, or partialFractions). */
+  receipts?: ReceiptSpec[];
+  cancelReason?: string;
 }
 
 async function ensurePurchaseOrders(
@@ -487,10 +488,12 @@ async function ensurePurchaseOrders(
   branchId: string,
   supplierIds: Map<string, string>,
   itemIds: Map<string, string>,
-  rawMaterialWarehouseId: string,
+  warehouseIds: Map<string, string>,
   report: SeedReport,
   log: (m: string) => void,
 ): Promise<void> {
+  const rawWh = warehouseIds.get("Raw Materials Warehouse")!;
+  const quarantineWh = warehouseIds.get("Quality Quarantine")!;
   const specs: PoSpec[] = [
     { key: "po1-resin-pet", supplierName: "Harare Polymers (Pvt) Ltd", requestedDeliveryDaysAgo: 35, target: "received",
       lines: [{ sku: "RM-PET-VIRGIN", quantity: 5000, unitPrice: 1.15 }, { sku: "RM-RPET-APPROVED", quantity: 1500, unitPrice: 0.78 }] },
@@ -509,6 +512,36 @@ async function ensurePurchaseOrders(
       lines: [{ sku: "RM-PP-VIRGIN", quantity: 1000, unitPrice: 1.12 }] },
     { key: "po8-spares-bulawayo", supplierName: "Bulawayo Engineering Spares", requestedDeliveryDaysAgo: 22, target: "closed",
       lines: [{ sku: "SP-EJECTOR-PIN", quantity: 10, unitPrice: 48 }] },
+
+    // ---- Extended procurement history (seed-demo-extended): every status, rejections, lot refs, shelf-life, a quarantine hold ----
+    { key: "po9-hdpe-resin-2", supplierName: "ZimPlast Resins (Pvt) Ltd", requestedDeliveryDaysAgo: 24, target: "received",
+      lines: [{ sku: "RM-HDPE-VIRGIN", quantity: 4000, unitPrice: 1.07 }],
+      receipts: [{ id: "r1", daysAgo: 22, delivery: "DN-ZP-20417", lines: { "RM-HDPE-VIRGIN": { accepted: 3880, rejected: 120, rejectReason: "other", supplierLotRef: "ZP-HDPE-24-0911", notes: "120 kg of the load rejected on arrival: contaminated bags (grey specks), returned to supplier. Balance accepted." } } },
+        { id: "r2", daysAgo: 17, delivery: "DN-ZP-20466", lines: { "RM-HDPE-VIRGIN": { accepted: 120, supplierLotRef: "ZP-HDPE-24-0934", notes: "Replacement bags for the rejected 120 kg." } } }] },
+    { key: "po10-rpet-hold", supplierName: "Harare Polymers (Pvt) Ltd", requestedDeliveryDaysAgo: 14, target: "received",
+      lines: [{ sku: "RM-RPET-APPROVED", quantity: 1000, unitPrice: 0.80 }],
+      receipts: [{ id: "r1", daysAgo: 12, delivery: "DN-HP-30871", lines: { "RM-RPET-APPROVED": { supplierLotRef: "HP-RPET-0412", hold: "Food-contact certificate for this batch is outstanding from the supplier; held in quarantine until QA clears it." } } }] },
+    { key: "po11-masterbatch-2", supplierName: "ColorTech Zimbabwe", requestedDeliveryDaysAgo: 16, target: "partially_received",
+      lines: [{ sku: "RM-MB-WHITE", quantity: 100, unitPrice: 3.30 }, { sku: "RM-MB-GREEN", quantity: 60, unitPrice: 3.40 }, { sku: "RM-ADD-UV", quantity: 25, unitPrice: 6.90 }],
+      receipts: [{ id: "r1", daysAgo: 13, delivery: "DN-CT-7781", lines: {
+        "RM-MB-WHITE": { supplierLotRef: "CT-WH-8841", expiryInDays: 320 },
+        "RM-MB-GREEN": { accepted: 40, supplierLotRef: "CT-GR-3317", expiryInDays: 300, notes: "Supplier short-shipped green masterbatch: 40 of 60 kg delivered, balance on back-order." },
+        "RM-ADD-UV": { supplierLotRef: "CT-UV-0572", expiryInDays: 26, notes: "Short remaining shelf life on this UV additive lot; use first (FEFO)." } } }] },
+    { key: "po12-pp-resin-3", supplierName: "ZimPlast Resins (Pvt) Ltd", requestedDeliveryDaysAgo: 6, target: "confirmed",
+      lines: [{ sku: "RM-PP-VIRGIN", quantity: 2500, unitPrice: 1.12 }] },
+    { key: "po13-cartons", supplierName: "Mutare Industrial Consumables", requestedDeliveryDaysAgo: 18, target: "received",
+      lines: [{ sku: "CS-CARTON-BOTTLE", quantity: 2000, unitPrice: 0.85 }, { sku: "CS-LABEL-ROLL", quantity: 30, unitPrice: 6.50 }],
+      receipts: [{ id: "r1", daysAgo: 16, delivery: "DN-MIC-5520", lines: { "CS-CARTON-BOTTLE": { accepted: 1950, rejected: 50, rejectReason: "damaged", notes: "50 cartons crushed in transit; credit note requested." }, "CS-LABEL-ROLL": {} } },
+        { id: "r2", daysAgo: 11, delivery: "DN-MIC-5561", lines: { "CS-CARTON-BOTTLE": { accepted: 50, notes: "Replacement cartons for the 50 damaged in the first delivery." } } }] },
+    { key: "po14-tooling-spares", supplierName: "Precision Tooling & Moulds Africa", requestedDeliveryDaysAgo: 8, target: "partially_received",
+      lines: [{ sku: "SP-HEATER-BAND", quantity: 12, unitPrice: 28 }, { sku: "SP-BLOW-PIN", quantity: 6, unitPrice: 60 }],
+      receipts: [{ id: "r1", daysAgo: 6, delivery: "DN-PTM-2201", lines: { "SP-HEATER-BAND": { accepted: 2, notes: "Only 2 of 12 band sets delivered; supplier awaiting stock." }, "SP-BLOW-PIN": { accepted: 4 } } }] },
+    { key: "po15-pet-resin-3", supplierName: "Harare Polymers (Pvt) Ltd", requestedDeliveryDaysAgo: 9, target: "received",
+      lines: [{ sku: "RM-PET-VIRGIN", quantity: 3000, unitPrice: 1.16 }],
+      receipts: [{ id: "r1", daysAgo: 8, delivery: "DN-HP-30902", lines: { "RM-PET-VIRGIN": { supplierLotRef: "HP-PET-0733" } } }] },
+    { key: "po16-additive-cancelled", supplierName: "Africa Additives & Compounds", requestedDeliveryDaysAgo: 10, target: "cancelled",
+      lines: [{ sku: "RM-ADD-UV", quantity: 50, unitPrice: 7.40 }],
+      cancelReason: "Cross-border lead time exceeded the production window; requirement covered by ColorTech Zimbabwe (PO11) instead." },
   ];
 
   for (const spec of specs) {
@@ -527,7 +560,9 @@ async function ensurePurchaseOrders(
         requestedDeliveryDate: day(-spec.requestedDeliveryDaysAgo),
         supplierReference: clientKey,
         notes: `Mavuno Packaging demo data (synthetic).`,
-        lines: spec.lines.map((l) => ({ itemId: itemIds.get(l.sku)!, quantity: l.quantity, uom: "kg", unitPrice: l.unitPrice })),
+        lines: spec.lines.map((l) => ({
+          itemId: itemIds.get(l.sku)!, quantity: l.quantity, uom: RAW_MATERIALS.find((m) => m.sku === l.sku)?.uom ?? "kg", unitPrice: l.unitPrice,
+        })),
       })) as { id: string; status: string; lines: { id: string; itemId: string; quantity: unknown }[] };
       po = created;
       bump(report, "purchase orders", true);
@@ -541,26 +576,56 @@ async function ensurePurchaseOrders(
     }
     if (spec.target === "confirmed") continue;
 
-    // Receive: full unless partialFractions says otherwise.
-    const alreadyReceived = await prisma.goodsReceipt.findFirst({ where: { orgId: purchasing.orgId, poId: po.id } });
-    if (!alreadyReceived) {
-      const lines = spec.lines.map((l) => {
-        const poLine = po.lines.find((pl) => pl.itemId === itemIds.get(l.sku))!;
-        const fraction = spec.partialFractions?.[l.sku] ?? 1;
-        const acceptedQty = Math.round(l.quantity * fraction * 10000) / 10000;
-        return { poLineId: poLine.id, warehouseId: rawMaterialWarehouseId, receivedQty: acceptedQty, acceptedQty, rejectedQty: 0 };
+    if (spec.target === "cancelled") {
+      if (po.status !== "cancelled") await cancelPurchaseOrder(purchasing, po.id, { reason: spec.cancelReason ?? "Order withdrawn before delivery." });
+      continue;
+    }
+
+    // Receive. Default: one receipt, full quantity unless partialFractions says otherwise (the original behaviour).
+    const receipts: ReceiptSpec[] = spec.receipts ?? [{ id: "receipt", daysAgo: spec.requestedDeliveryDaysAgo - 3, delivery: `DN-${spec.key.toUpperCase()}` }];
+    for (const rc of receipts) {
+      const requestId = demoUuid(rc.id === "receipt" ? clientKey + ":receipt" : `${clientKey}:receipt:${rc.id}`);
+      const done = await prisma.goodsReceipt.findFirst({ where: { orgId: purchasing.orgId, clientRequestId: requestId } });
+      if (done) { bump(report, "goods receipts", false); continue; }
+
+      const heldRefs: string[] = [];
+      const lines = (rc.lines ? Object.keys(rc.lines) : spec.lines.map((l) => l.sku)).map((sku) => {
+        const specLine = spec.lines.find((l) => l.sku === sku)!;
+        const o = rc.lines?.[sku] ?? {};
+        const poLine = po.lines.find((pl) => pl.itemId === itemIds.get(sku))!;
+        const fraction = rc.lines ? 1 : spec.partialFractions?.[sku] ?? 1;
+        const accepted = o.accepted ?? Math.round(specLine.quantity * fraction * 10000) / 10000;
+        const rejected = o.rejected ?? 0;
+        if (o.hold && o.supplierLotRef) heldRefs.push(o.supplierLotRef);
+        return {
+          poLineId: poLine.id,
+          warehouseId: o.hold ? quarantineWh : rawWh,
+          receivedQty: Math.round((accepted + rejected) * 10000) / 10000, acceptedQty: accepted, rejectedQty: rejected,
+          ...(rejected > 0 ? { rejectReason: o.rejectReason ?? "other" } : {}),
+          ...(o.supplierLotRef ? { supplierLotRef: o.supplierLotRef } : {}),
+          ...(o.expiryInDays !== undefined ? { expiryDate: day(o.expiryInDays) } : {}),
+          ...(o.notes ? { notes: o.notes } : {}),
+        };
       });
       await receiveGoodsForPurchaseOrder(warehouse, po.id, {
-        clientRequestId: demoUuid(clientKey + ":receipt"),
-        deliveryReference: `DN-${spec.key.toUpperCase()}`,
-        receivedAt: at(-(spec.requestedDeliveryDaysAgo - 3)),
+        clientRequestId: requestId,
+        deliveryReference: rc.delivery,
+        receivedAt: at(-rc.daysAgo),
         notes: "Mavuno Packaging demo data (synthetic).",
         lines,
       });
       bump(report, "goods receipts", true);
-      log(`goods receipt ${spec.key}`);
-    } else {
-      bump(report, "goods receipts", false);
+      log(`goods receipt ${spec.key} (${rc.delivery})`);
+
+      for (const ref of heldRefs) {
+        const lot = await prisma.materialLot.findFirst({ where: { orgId: purchasing.orgId, supplierLotRef: ref } });
+        const reason = Object.values(rc.lines ?? {}).find((l) => l.supplierLotRef === ref)?.hold ?? "Held pending QA release.";
+        if (lot && lot.status !== "quarantined") {
+          await setLotStatus(warehouse, lot.id, { status: "quarantined", reason });
+          bump(report, "lots on quarantine hold", true);
+          log(`lot ${lot.lotNumber} placed on quarantine hold`);
+        }
+      }
     }
     if (spec.target === "partially_received" || spec.target === "received") continue;
 
@@ -982,53 +1047,93 @@ async function seedJobC1(c: JobsCtx): Promise<string> {
   return job.id;
 }
 
-/** SO1 fulfilment (Scenario E): dispatch 1000 units from Harare, transfer the remaining 730 to the Bulawayo depot, dispatch the rest from there, confirm both deliveries. */
+/**
+ * Creates one dispatch (replay-safe through its clientRequestId) and, unless
+ * `deliver` is false, confirms its delivery. Used for every shipment in the
+ * demo so a re-run -- or a resume after an interrupted run -- never duplicates
+ * a dispatch and never tries to confirm a delivery twice.
+ */
+export async function dispatchAndDeliver(
+  sales: AuthenticatedSession,
+  report: SeedReport,
+  log: (m: string) => void,
+  o: {
+    key: string; orderId: string; lineId: string; warehouseId: string; quantity: number;
+    dispatchedDaysAgo: number; deliveredDaysAgo?: number; carrier: string; tracking: string; notes: string;
+    receivedBy?: string; deliveryNotes?: string; label: string;
+  },
+): Promise<void> {
+  const result = (await createDispatch(sales, o.orderId, {
+    clientRequestId: demoUuid(o.key), warehouseId: o.warehouseId, dispatchedAt: at(-o.dispatchedDaysAgo),
+    carrier: o.carrier, trackingReference: o.tracking, notes: o.notes,
+    lines: [{ salesOrderLineId: o.lineId, quantity: o.quantity }],
+  })) as unknown as { replayed: boolean; dispatch: { id: string } };
+  bump(report, "dispatches", !result.replayed);
+  if (!result.replayed) log(`dispatch ${o.label}`);
+  if (o.deliveredDaysAgo === undefined) return;
+  const row = await prisma.dispatch.findFirst({ where: { orgId: sales.orgId, id: result.dispatch.id }, select: { status: true } });
+  if (row?.status === "delivered") { bump(report, "deliveries confirmed", false); return; }
+  await confirmDelivery(sales, result.dispatch.id, { deliveredAt: at(-o.deliveredDaysAgo), receivedBy: o.receivedBy, deliveryNotes: o.deliveryNotes });
+  bump(report, "deliveries confirmed", true);
+  log(`delivery confirmed ${o.label}`);
+}
+
+/**
+ * SO1 fulfilment (Scenario E): two partial shipments from the Harare Finished
+ * Goods Warehouse, both delivered.
+ *
+ * Why not "dispatch 730 from Bulawayo", as an earlier version of this seed
+ * tried: the application only lets an order be dispatched from a warehouse in
+ * the SAME BRANCH as the order (dispatch-service.ts: "The dispatch warehouse
+ * must be in the same branch as the order"), and SO1 is a Harare order. The
+ * cross-branch transfer story is therefore told with a genuine Bulawayo-branch
+ * order instead -- see seed-demo-extended.ts.
+ *
+ * Resume path: a database seeded by that earlier version may already hold the
+ * 730-unit transfer to Bulawayo. If so, those units are transferred BACK to
+ * Harare (through the application's own transferBatch) so SO1 can be
+ * completed; the transfer history stays visible on the batch.
+ */
 async function fulfilSo1(c: JobsCtx, jobA2Id: string): Promise<void> {
   const sales = c.sessions.sales!, warehouse = c.sessions.warehouse!;
   const so1 = c.soLines.get("so1-bottler-2l")!;
-  const alreadyDispatched = await prisma.dispatchLine.findFirst({ where: { orgId: sales.orgId, salesOrderLineId: so1.lineId } });
-  if (alreadyDispatched) { bump(c.report, "dispatches", false); bump(c.report, "dispatches", false); return; }
+  const orgId = sales.orgId;
+  const hareFg = c.warehouseIds.get("Finished Goods Warehouse")!;
+  const bulFg = c.warehouseIds.get("Bulawayo Finished Goods Store")!;
 
-  const batch = await prisma.finishedGoodsBatch.findFirst({ where: { orgId: sales.orgId, jobId: jobA2Id } });
-  if (!batch) throw new Error("Expected a finished-goods batch for Job A2 before fulfilling SO1");
+  const stranded = await prisma.stockMovement.findFirst({ where: { orgId, clientRequestId: demoUuid("transfer:so1") } });
+  if (stranded) {
+    const child = await prisma.finishedGoodsBatch.findFirst({ where: { orgId, transferredFromMovementId: stranded.id } });
+    if (child && child.warehouseId === bulFg) {
+      const back = (await transferBatch(warehouse, child.id, { clientRequestId: demoUuid("transfer:so1:return"), destinationWarehouseId: hareFg, quantity: Number(child.goodQty), notes: "Returning the SO1 balance to Harare: an order can only ship from a warehouse in its own branch." })) as unknown as { replayed: boolean };
+      if (!back.replayed) c.log("moved stranded SO1 balance back from Bulawayo to Harare (resume of an earlier interrupted seed)");
+    }
+  }
 
-  const { dispatch: d1 } = (await createDispatch(sales, so1.orderId, {
-    clientRequestId: demoUuid("dispatch:so1:1"), warehouseId: c.warehouseIds.get("Finished Goods Warehouse"), dispatchedAt: at(-9),
-    carrier: "Mavuno own fleet", trackingReference: "MVN-TRK-0001", notes: "First partial shipment to Delta Beverages Bottling.",
-    lines: [{ salesOrderLineId: so1.lineId, quantity: 1000 }],
-  })) as unknown as { dispatch: { id: string } };
-  await confirmDelivery(sales, d1.id, { deliveredAt: at(-8), receivedBy: "D. Beverages Warehouse (Southerton)", deliveryNotes: "Received in good order." });
-  bump(c.report, "dispatches", true);
-  c.log("dispatch 1/2 for SO1 (1000 units, Harare -> Delta Beverages)");
-
-  await transferBatch(warehouse, batch.id, { clientRequestId: demoUuid("transfer:so1"), destinationWarehouseId: c.warehouseIds.get("Bulawayo Finished Goods Store"), quantity: 730, notes: "Forwarding remaining SO1 balance via the Bulawayo depot." });
-  c.log("transferred remaining 730 PET 2L bottles to Bulawayo Finished Goods Store");
-
-  const { dispatch: d2 } = (await createDispatch(sales, so1.orderId, {
-    clientRequestId: demoUuid("dispatch:so1:2"), warehouseId: c.warehouseIds.get("Bulawayo Finished Goods Store"), dispatchedAt: at(-6),
-    carrier: "Mavuno own fleet", trackingReference: "MVN-TRK-0002", notes: "Second and final shipment to Delta Beverages Bottling, via Bulawayo.",
-    lines: [{ salesOrderLineId: so1.lineId, quantity: 730 }],
-  })) as unknown as { dispatch: { id: string } };
-  await confirmDelivery(sales, d2.id, { deliveredAt: at(-5), receivedBy: "D. Beverages Warehouse (Southerton)", deliveryNotes: "Received in good order; order complete." });
-  bump(c.report, "dispatches", true);
-  c.log("dispatch 2/2 for SO1 (730 units, Bulawayo -> Delta Beverages; order now fully delivered)");
+  await dispatchAndDeliver(sales, c.report, c.log, {
+    key: "dispatch:so1:1", orderId: so1.orderId, lineId: so1.lineId, warehouseId: hareFg, quantity: 1000,
+    dispatchedDaysAgo: 9, deliveredDaysAgo: 8, carrier: "Mavuno own fleet", tracking: "MVN-TRK-0001",
+    notes: "First partial shipment to Delta Beverages Bottling.", receivedBy: "D. Beverages Warehouse (Southerton)", deliveryNotes: "Received in good order.",
+    label: "SO1 1/2 (1000 units, Harare -> Delta Beverages)",
+  });
+  await dispatchAndDeliver(sales, c.report, c.log, {
+    key: "dispatch:so1:2", orderId: so1.orderId, lineId: so1.lineId, warehouseId: hareFg, quantity: 730,
+    dispatchedDaysAgo: 6, deliveredDaysAgo: 5, carrier: "Mavuno own fleet", tracking: "MVN-TRK-0002",
+    notes: "Second and final shipment to Delta Beverages Bottling.", receivedBy: "D. Beverages Warehouse (Southerton)", deliveryNotes: "Received in good order; order complete.",
+    label: "SO1 2/2 (730 units, Harare -> Delta Beverages; order fully delivered)",
+  });
+  void jobA2Id;
 }
 
 /** SO3 fulfilment: one full dispatch straight from Harare. */
 async function fulfilSo3(c: JobsCtx): Promise<void> {
-  const sales = c.sessions.sales!;
   const so3 = c.soLines.get("so3-detergent-500")!;
-  const alreadyDispatched = await prisma.dispatchLine.findFirst({ where: { orgId: sales.orgId, salesOrderLineId: so3.lineId } });
-  if (alreadyDispatched) { bump(c.report, "dispatches", false); return; }
-
-  const { dispatch: d } = (await createDispatch(sales, so3.orderId, {
-    clientRequestId: demoUuid("dispatch:so3"), warehouseId: c.warehouseIds.get("Finished Goods Warehouse"), dispatchedAt: at(-3),
-    carrier: "Third-party courier (Swift Logistics)", trackingReference: "SWIFT-88213", notes: "Full shipment to Sunshine Home Care Products.",
-    lines: [{ salesOrderLineId: so3.lineId, quantity: 19700 }],
-  })) as unknown as { dispatch: { id: string } };
-  await confirmDelivery(sales, d.id, { deliveredAt: at(-2), receivedBy: "Sunshine Home Care Receiving Bay", deliveryNotes: "Full quantity received, order complete." });
-  bump(c.report, "dispatches", true);
-  c.log("dispatch for SO3 (19700 units, Harare -> Sunshine Home Care; order now fully delivered)");
+  await dispatchAndDeliver(c.sessions.sales!, c.report, c.log, {
+    key: "dispatch:so3", orderId: so3.orderId, lineId: so3.lineId, warehouseId: c.warehouseIds.get("Finished Goods Warehouse")!, quantity: 19700,
+    dispatchedDaysAgo: 3, deliveredDaysAgo: 2, carrier: "Third-party courier (Swift Logistics)", tracking: "SWIFT-88213",
+    notes: "Full shipment to Sunshine Home Care Products.", receivedBy: "Sunshine Home Care Receiving Bay", deliveryNotes: "Full quantity received, order complete.",
+    label: "SO3 (19700 units, Harare -> Sunshine Home Care; order fully delivered)",
+  });
 }
 
 // ---------------------------------------------------------------------------
@@ -1100,7 +1205,7 @@ export async function seedMavunoDemo(opts: SeedDemoOptions): Promise<SeedDemoRes
   const inspectionPlans = await ensureInspectionPlans(owner, itemIds, report, log);
   const { supplierIds, customerIds } = await ensureSuppliersAndCustomers(sessions.purchasing!, sessions.sales!, report, log);
   await ensureExchangeRates(owner, report, log);
-  await ensurePurchaseOrders(sessions.purchasing!, owner, sessions.warehouse!, hareBranchId, supplierIds, itemIds, warehouseIds.get("Raw Materials Warehouse")!, report, log);
+  await ensurePurchaseOrders(sessions.purchasing!, owner, sessions.warehouse!, hareBranchId, supplierIds, itemIds, warehouseIds, report, log);
   const soLines = await ensureSalesOrders(sessions.sales!, hareBranchId, customerIds, itemIds, report, log);
 
   const jobsCtx: JobsCtx = { sessions, branchId: hareBranchId, itemIds, warehouseIds, workCentreIds, machineIds, mouldIds, inspectionPlans, soLines, report, log };
