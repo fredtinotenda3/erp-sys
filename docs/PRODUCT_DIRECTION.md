@@ -1,0 +1,37 @@
+# Operis — product direction (read before planning or writing code)
+
+Set by the product owner, 2026-12-09. Binding for every change to this repository.
+
+## What Operis is
+Operis (repo `erp-sys`) is a **general manufacturing operations platform for small and medium
+manufacturers**. It is **not** a plastics-only or Zimbabwe-only product. Plastics is the first, and
+currently the only fully implemented, industry vertical. Other verticals stay optional and thin.
+
+## Core principles to protect
+- The core stays **industry-agnostic**: stock ledger, production jobs, BOM, costing, quality,
+  multi-currency, branch isolation, immutable ledgers, invoicing/AR.
+- **No vertical logic in general services.** Plastics (or any future vertical) code lives in its own
+  profile-gated services and 1:1 extension tables; the core never imports it.
+- **Never fabricate data.** Unknown cost = `null` / "unavailable", never `0`. No implicit currency
+  conversion. Derived states (balances, payment state, WIP) are computed, never stored as a second truth.
+- **Layering.** Thin API routes → services that own authz, scoping, validation, transactions and audit.
+- **Ledgers are append-only.** All stock movements go through `src/server/modules/inventory/stock-core.ts`.
+  Corrections are new rows (offsets, voids, adjustments), never edits.
+
+## Priority order
+1. **Highest — what every manufacturer needs**
+   1. Invoicing + basic Accounts Receivable — **done 2026-12-09** (`src/server/modules/receivables/`, `docs/RECEIVABLES.md`)
+   2. Tax and discounts
+   3. Stocktakes / cycle counts
+   4. Stock reservations (against sales orders and jobs)
+2. **Next:** attachments / document storage; simple notifications and approval workflows; basic
+   overhead allocation; material requirements planning (MRP).
+3. **Lower:** finite scheduling; full general ledger / accounts payable; additional industry verticals
+   (only on clear demand).
+
+## Industry profiles
+- Keep the existing compile-time registry (`src/server/modules/industry/profile-registry.ts`).
+- A new vertical = thin 1:1 extension tables + profile-gated services + terminology overrides.
+- **Do not implement new verticals before the core gaps above are closed.**
+- When suggesting features, writing code or planning work, prefer strengthening the general core over
+  expanding verticals.

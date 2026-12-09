@@ -26,7 +26,7 @@ import { recordAudit } from "../iam/audit-service";
 import type { AuthenticatedSession } from "../iam/session-service";
 import { findWarehouseInScope } from "./warehouse-service";
 import { findJobInScope } from "../production/job-service";
-import { isAvailable, listLotsWithRemaining } from "./lot-availability";
+import { isAvailable, isExpired, listLotsWithRemaining } from "./lot-availability";
 
 const D = (v: unknown) => new Prisma.Decimal(String(v));
 
@@ -331,7 +331,7 @@ export async function setLotStatus(session: AuthenticatedSession, id: string, in
     include: { warehouse: { select: { branchId: true } } },
   });
   if (!lot) throw new NotFoundError("Material lot");
-  if (lot.status === "expired") throw new ConflictError("An expired lot's status cannot be changed");
+  if (isExpired(lot)) throw new ConflictError("An expired lot's status cannot be changed");
   if (lot.status === d.status) throw new ConflictError(`Lot is already ${d.status}`);
 
   const updated = await prisma.$transaction(async (tx) => {

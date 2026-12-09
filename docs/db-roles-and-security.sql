@@ -157,6 +157,16 @@ GRANT SELECT ON stock_balance TO mops_runtime;
 GRANT SELECT ON job_material_cost_live, job_labour_cost_live TO mops_runtime;
 GRANT SELECT ON currency TO mops_runtime; -- reference data; org admins don't edit currency rows directly in V1
 
+-- Invoicing and Accounts Receivable (migration 20261209110000_invoicing_and_receivables,
+-- which also grants these itself, guarded). Repeated here so re-running Stage 3 repairs
+-- them. Column-scoped UPDATE that INCLUDES updated_at (Prisma's @updatedAt writes it);
+-- no UPDATE/DELETE on payment_allocation (append-only), and the guard triggers in that
+-- migration refuse any other change regardless of role.
+GRANT SELECT, INSERT ON invoice, customer_payment, payment_allocation TO mops_runtime;
+GRANT UPDATE (status, issue_date, due_date, invoice_number, customer_reference, notes, issued_at, issued_by, voided_at, voided_by, void_reason, updated_at) ON invoice TO mops_runtime;
+GRANT SELECT, INSERT, DELETE ON invoice_line TO mops_runtime; -- draft line replacement only (trigger-guarded)
+GRANT UPDATE (status, voided_at, voided_by, void_reason) ON customer_payment TO mops_runtime;
+
 -- ----------------------------------------------------------------------------
 -- The append-only immutability triggers (prevent_mutation() and its four
 -- attachments on stock_movement, audit_log, exchange_rate, job_cost_actual)

@@ -20,6 +20,7 @@ import { recordAudit } from "../iam/audit-service";
 import type { AuthenticatedSession } from "../iam/session-service";
 import { findJobInScope } from "./job-service";
 import { acceptsWork, type JobStatus } from "./job-state";
+import { startJobIfReleased } from "./shopfloor-data";
 import { findMachineInScope } from "./machine-service";
 
 const recordSchema = z
@@ -83,6 +84,9 @@ export async function recordMachineTime(session: AuthenticatedSession, jobId: st
           clientRequestId: d.clientRequestId,
         },
       });
+      // Recorded machine time is real work on the job: same first-activity rule as
+      // labour and material issue (released -> in_progress, actualStart stamped, once).
+      await startJobIfReleased(tx, session, job, "first machine-time record");
       await recordAudit(tx, {
         orgId: session.orgId,
         branchId: job.branchId,

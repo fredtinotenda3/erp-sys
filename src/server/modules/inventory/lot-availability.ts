@@ -72,8 +72,18 @@ export async function listLotsWithRemaining(db: Db, orgId: string, itemId: strin
 /** status=active, not expired (as of `asOf`), and something left to draw. */
 export function isAvailable(lot: Pick<LotRow, "status" | "expiryDate" | "remaining">, asOf: Date = new Date()): boolean {
   if (lot.status !== "active") return false;
-  if (lot.expiryDate && lot.expiryDate.getTime() < startOfDay(asOf).getTime()) return false;
+  if (isExpired(lot, asOf)) return false;
   return lot.remaining.greaterThan(0);
+}
+
+/**
+ * Expiry is DERIVED (expiry date before today, or the stored status says so) --
+ * the single definition used by availability and by manual status changes, so
+ * the two can never disagree about whether a lot is expired.
+ */
+export function isExpired(lot: { status: string; expiryDate: Date | null }, asOf: Date = new Date()): boolean {
+  if (lot.status === "expired") return true;
+  return !!lot.expiryDate && lot.expiryDate.getTime() < startOfDay(asOf).getTime();
 }
 
 function startOfDay(d: Date): Date {

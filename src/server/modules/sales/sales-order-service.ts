@@ -5,9 +5,11 @@
 //  - Creating or confirming an order NEVER creates production work. Work is released
 //    separately, one job per order line, through createJob({ salesOrderLineId }) in the
 //    production module (which requires a confirmed order).
-//  - The schema also lists in_production / partially_delivered / delivered / closed, but no
-//    fulfilment, delivery or invoicing model exists, so nothing here moves an order into
-//    those states. That needs a business decision.
+//  - partially_delivered / delivered are set by dispatch-service.ts from cumulative dispatched
+//    vs ordered quantity (Milestone 3). in_production and closed are still not driven by
+//    anything. Invoicing (receivables/invoice-service.ts) bills dispatched quantity per line
+//    and never changes the order's status.
+//  - Lines keep their entry order (line_no, migration 20261209100000).
 //  - One currency per order: every line carries the order's currency. Totals are a plain
 //    quantity x unit price sum -- no tax, discount or rounding rule is invented.
 //  - Orders are branch-scoped. An order in a branch the caller cannot access is reported as
@@ -130,7 +132,7 @@ async function toView(o: OrderRow, canSeeJobs: boolean) {
 const INCLUDE = {
   customer: { select: { id: true, name: true } },
   lines: {
-    orderBy: { id: "asc" as const },
+    orderBy: { lineNo: "asc" as const },
     include: { item: { select: { sku: true, name: true, uom: true } }, productionJob: { select: { id: true, jobNumber: true, status: true } } },
   },
 } as const;
@@ -207,7 +209,7 @@ export async function createSalesOrder(session: AuthenticatedSession, input: unk
       },
     });
     await tx.salesOrderLine.createMany({
-      data: d.lines.map((l) => ({ orgId: session.orgId, salesOrderId: order.id, itemId: l.itemId, quantity: D(l.quantity), unitPrice: D(l.unitPrice), currency: d.currency })),
+      data: d.lines.map((l, i) => ({ orgId: session.orgId, salesOrderId: order.id, lineNo: i + 1, itemId: l.itemId, quantity: D(l.quantity), unitPrice: D(l.unitPrice), currency: d.currency })),
     });
     await recordAudit(tx, {
       orgId: session.orgId,
@@ -292,7 +294,7 @@ export async function updateSalesOrder(session: AuthenticatedSession, id: string
       // A draft order cannot have jobs (jobs need a confirmed order), so replacing lines is safe.
       await tx.salesOrderLine.deleteMany({ where: { orgId: session.orgId, salesOrderId: existing.id } });
       await tx.salesOrderLine.createMany({
-        data: d.lines.map((l) => ({ orgId: session.orgId, salesOrderId: existing.id, itemId: l.itemId, quantity: D(l.quantity), unitPrice: D(l.unitPrice), currency: existing.currency })),
+        data: d.lines.map((l, i) => ({ orgId: session.orgId, salesOrderId: existing.id, lineNo: i + 1, itemId: l.itemId, quantity: D(l.quantity), unitPrice: D(l.unitPrice), currency: existing.currency })),
       });
     }
     await recordAudit(tx, {

@@ -123,6 +123,8 @@ model Branch {
   productionJobs ProductionJob[]
   salesOrders    SalesOrder[]
   auditLogs      AuditLog[]
+  invoices         Invoice[]
+  customerPayments CustomerPayment[]
   purchaseOrders PurchaseOrder[]
   goodsReceipts  GoodsReceipt[]
   finishedGoodsBatches FinishedGoodsBatch[]
@@ -264,6 +266,8 @@ model Currency {
   organizations        Organization[]
   exchangeRatesAsBase  ExchangeRate[] @relation("baseCurrency")
   exchangeRatesAsQuote ExchangeRate[] @relation("quoteCurrency")
+  invoices             Invoice[]
+  customerPayments     CustomerPayment[]
 
   @@map("currency")
 }
@@ -323,6 +327,7 @@ model Item {
   bomsAsProduct        BillOfMaterial[]          @relation("productItem")
   bomLinesAsMaterial   BomLine[]                 @relation("materialItem")
   salesOrderLines      SalesOrderLine[]
+  invoiceLines         InvoiceLine[]
   productionJobs       ProductionJob[]
   materialRequirements MaterialRequirement[]
   stockMovements       StockMovement[]
@@ -434,6 +439,8 @@ model Customer {
 
   salesOrders    SalesOrder[]
   productionJobs ProductionJob[]
+  invoices       Invoice[]
+  payments       CustomerPayment[]
 
   @@unique([orgId, id])
   @@map("customer")
@@ -579,10 +586,13 @@ model PurchaseOrderLine {
   uom       String
   unitPrice Decimal       @map("unit_price") @db.Decimal(14, 4)
   currency  String        @db.Char(3)
+  // 1-based position as entered; documents list lines in this order (migration 20261209100000).
+  lineNo    Int           @map("line_no")
 
   goodsReceiptLines GoodsReceiptLine[]
 
   @@unique([orgId, id])
+  @@unique([poId, lineNo])
   @@index([poId])
   @@map("purchase_order_line")
 }
@@ -1050,6 +1060,7 @@ model SalesOrder {
 
   lines      SalesOrderLine[]
   dispatches Dispatch[]
+  invoices   Invoice[]
 
   @@unique([orgId, orderNumber])
   @@unique([orgId, id])
@@ -1066,11 +1077,15 @@ model SalesOrderLine {
   quantity     Decimal    @db.Decimal(14, 4)
   unitPrice    Decimal    @map("unit_price") @db.Decimal(14, 4)
   currency     String     @db.Char(3)
+  // 1-based position as entered; documents list lines in this order (migration 20261209100000).
+  lineNo       Int        @map("line_no")
 
   productionJob ProductionJob?
   dispatchLines DispatchLine[]
+  invoiceLines  InvoiceLine[]
 
   @@unique([orgId, id])
+  @@unique([salesOrderId, lineNo])
   @@map("sales_order_line")
 }
 
@@ -2220,4 +2235,156 @@ model PlasticsProcessDetail {
   @@unique([orgId, jobStageId])
   @@index([mouldId])
   @@map("plastics_process_detail")
+}
+
+// ---------------------------------------------------------------------------
+// INVOICING AND ACCOUNTS RECEIVABLE (migration 20261209110000_invoicing_and_receivables)
+//
+// Industry-agnostic core. Rules (full rationale in src/server/modules/receivables/):
+//  - An invoice bills what was SHIPPED: each line references a sales-order line,
+//    and the quantity invoiced on non-void invoices never exceeds the quantity
+//    dispatched on that line (service + DB trigger, under a row lock).
+//  - draft -> issued -> void. The gap-free INV- number is assigned at ISSUE. An
+//    issued invoice and its lines are immutable (triggers); a correction is a
+//    reasoned void. A draft is never deleted, only voided.
+//  - One currency per invoice (the order's). line_total is frozen at creation,
+//    rounded to the currency's minor units, and verified by a trigger.
+//  - Payment state (unpaid / partially paid / paid / overdue) is DERIVED from
+//    allocations, never stored. Tax and discounts are not modelled yet.
+//  - A customer payment is a receipt (RCPT- number) in one currency. Its
+//    allocations to issued invoices are append-only; the DB refuses
+//    over-allocating either the payment or the invoice. Voiding a payment
+//    releases its allocations (they stop counting); nothing is edited.
+// ---------------------------------------------------------------------------
+
+enum InvoiceStatus {
+  draft
+  issued
+  void
+}
+
+enum CustomerPaymentStatus {
+  recorded
+  void
+}
+
+enum PaymentMethod {
+  cash
+  bank_transfer
+  mobile_money
+  card
+  cheque
+  other
+}
+
+model Invoice {
+  id                String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orgId             String        @map("org_id") @db.Uuid
+  branchId          String        @map("branch_id") @db.Uuid
+  branch            Branch        @relation(fields: [orgId, branchId], references: [orgId, id])
+  invoiceNumber     String?       @map("invoice_number") // INV-000001, assigned at issue
+  customerId        String        @map("customer_id") @db.Uuid
+  customer          Customer      @relation(fields: [orgId, customerId], references: [orgId, id])
+  salesOrderId      String        @map("sales_order_id") @db.Uuid
+  salesOrder        SalesOrder    @relation(fields: [orgId, salesOrderId], references: [orgId, id])
+  status            InvoiceStatus @default(draft)
+  currency          String        @db.Char(3)
+  currencyRef       Currency      @relation(fields: [currency], references: [code])
+  issueDate         DateTime?     @map("issue_date") @db.Date
+  dueDate           DateTime?     @map("due_date") @db.Date
+  customerReference String?       @map("customer_reference") // e.g. the customer's own PO number
+  notes             String?
+  clientRequestId   String        @map("client_request_id") @db.Uuid
+  createdById       String?       @map("created_by") @db.Uuid
+  issuedAt          DateTime?     @map("issued_at")
+  issuedById        String?       @map("issued_by") @db.Uuid
+  voidedAt          DateTime?     @map("voided_at")
+  voidedById        String?       @map("voided_by") @db.Uuid
+  voidReason        String?       @map("void_reason")
+  createdAt         DateTime      @default(now()) @map("created_at")
+  updatedAt         DateTime      @updatedAt @map("updated_at")
+
+  lines       InvoiceLine[]
+  allocations PaymentAllocation[]
+
+  @@unique([orgId, invoiceNumber])
+  @@unique([orgId, id])
+  @@unique([orgId, clientRequestId])
+  @@index([orgId, customerId])
+  @@index([orgId, salesOrderId])
+  @@map("invoice")
+}
+
+model InvoiceLine {
+  id               String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orgId            String         @map("org_id") @db.Uuid
+  invoiceId        String         @map("invoice_id") @db.Uuid
+  invoice          Invoice        @relation(fields: [orgId, invoiceId], references: [orgId, id], onDelete: Cascade)
+  lineNo           Int            @map("line_no")
+  salesOrderLineId String         @map("sales_order_line_id") @db.Uuid
+  salesOrderLine   SalesOrderLine @relation(fields: [orgId, salesOrderLineId], references: [orgId, id])
+  itemId           String         @map("item_id") @db.Uuid
+  item             Item           @relation(fields: [orgId, itemId], references: [orgId, id])
+  description      String // item name, frozen at creation
+  quantity         Decimal        @db.Decimal(14, 4)
+  uom              String
+  unitPrice        Decimal        @map("unit_price") @db.Decimal(14, 4)
+  lineTotal        Decimal        @map("line_total") @db.Decimal(14, 4) // round(quantity x unit_price, currency decimals) -- trigger-verified
+  currency         String         @db.Char(3)
+
+  @@unique([orgId, id])
+  @@unique([invoiceId, lineNo])
+  @@index([salesOrderLineId])
+  @@map("invoice_line")
+}
+
+model CustomerPayment {
+  id              String                @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orgId           String                @map("org_id") @db.Uuid
+  branchId        String                @map("branch_id") @db.Uuid
+  branch          Branch                @relation(fields: [orgId, branchId], references: [orgId, id])
+  paymentNumber   String                @map("payment_number") // RCPT-000001
+  customerId      String                @map("customer_id") @db.Uuid
+  customer        Customer              @relation(fields: [orgId, customerId], references: [orgId, id])
+  status          CustomerPaymentStatus @default(recorded)
+  receivedOn      DateTime              @map("received_on") @db.Date
+  amount          Decimal               @db.Decimal(14, 4)
+  currency        String                @db.Char(3)
+  currencyRef     Currency              @relation(fields: [currency], references: [code])
+  method          PaymentMethod
+  reference       String? // bank / mobile-money transaction reference
+  notes           String?
+  clientRequestId String                @map("client_request_id") @db.Uuid
+  createdById     String?               @map("created_by") @db.Uuid
+  createdAt       DateTime              @default(now()) @map("created_at")
+  voidedAt        DateTime?             @map("voided_at")
+  voidedById      String?               @map("voided_by") @db.Uuid
+  voidReason      String?               @map("void_reason")
+
+  allocations PaymentAllocation[]
+
+  @@unique([orgId, paymentNumber])
+  @@unique([orgId, id])
+  @@unique([orgId, clientRequestId])
+  @@index([orgId, customerId])
+  @@map("customer_payment")
+}
+
+model PaymentAllocation {
+  id              String          @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orgId           String          @map("org_id") @db.Uuid
+  paymentId       String          @map("payment_id") @db.Uuid
+  payment         CustomerPayment @relation(fields: [orgId, paymentId], references: [orgId, id])
+  invoiceId       String          @map("invoice_id") @db.Uuid
+  invoice         Invoice         @relation(fields: [orgId, invoiceId], references: [orgId, id])
+  amount          Decimal         @db.Decimal(14, 4)
+  clientRequestId String?         @map("client_request_id") @db.Uuid // set when allocated by its own request
+  createdById     String?         @map("created_by") @db.Uuid
+  createdAt       DateTime        @default(now()) @map("created_at")
+
+  @@unique([orgId, id])
+  @@unique([orgId, clientRequestId])
+  @@index([paymentId])
+  @@index([invoiceId])
+  @@map("payment_allocation")
 }

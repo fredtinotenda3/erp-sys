@@ -99,9 +99,9 @@ export async function setPlasticsProcessDetail(session: AuthenticatedSession, jo
     throw new ValidationError("goodCavities cannot exceed totalCavities", [{ code: "custom", message: "Out of range", path: ["goodCavities"] }]);
   }
 
+  // Identity columns (orgId, jobStageId) are set on CREATE only -- the runtime role's
+  // column-scoped UPDATE grant excludes them (migration 20261110080000).
   const data = {
-    orgId: session.orgId,
-    jobStageId,
     processType: d.processType ?? existing?.processType,
     mouldId: d.mouldId !== undefined ? d.mouldId : existing?.mouldId ?? null,
     targetCycleTimeSeconds: d.targetCycleTimeSeconds !== undefined ? d.targetCycleTimeSeconds : existing?.targetCycleTimeSeconds ?? null,
@@ -120,7 +120,7 @@ export async function setPlasticsProcessDetail(session: AuthenticatedSession, jo
       if (!stillOpen) throw new ConflictError("This stage was completed concurrently -- its plastics process detail can no longer be changed");
       row = await tx.plasticsProcessDetail.update({ where: { id: existing.id }, data });
     } else {
-      row = await tx.plasticsProcessDetail.create({ data: data as Parameters<typeof tx.plasticsProcessDetail.create>[0]["data"] });
+      row = await tx.plasticsProcessDetail.create({ data: { ...data, orgId: session.orgId, jobStageId } as Parameters<typeof tx.plasticsProcessDetail.create>[0]["data"] });
     }
     await recordAudit(tx, {
       orgId: session.orgId,

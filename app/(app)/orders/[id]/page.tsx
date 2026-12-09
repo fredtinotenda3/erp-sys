@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Pencil, Truck } from "lucide-react";
+import { Pencil, ReceiptText, Truck } from "lucide-react";
 
 import { OrderActions, ReleaseLineButton } from "../../../../components/features/orders/order-actions";
 import { buttonVariants } from "../../../../components/ui/button";
@@ -8,13 +8,15 @@ import { Notice } from "../../../../components/ui/notice";
 import { PageHeader } from "../../../../components/ui/page-header";
 import { Money, Quantity } from "../../../../components/ui/provenance";
 import { AccessDenied, ErrorState, LoadFailure } from "../../../../components/ui/states";
-import { DispatchStatusBadge, JobStatusBadge, OrderStatusBadge } from "../../../../components/ui/status-badge";
+import { DispatchStatusBadge, InvoiceOverdueBadge, InvoiceStatusBadge, JobStatusBadge, OrderStatusBadge, PaymentStateBadge } from "../../../../components/ui/status-badge";
 import { Table, TBody, TD, TH, THead, TR } from "../../../../components/ui/table";
 import { getSalesOrder } from "../../../../src/server/modules/sales/sales-order-service";
 import { listDispatchesForOrder } from "../../../../src/server/modules/inventory/dispatch-service";
+import { getInvoiceableLines, listInvoicesForOrder } from "../../../../src/server/modules/receivables/invoice-service";
 import { formatDate, formatDateTimeLocal } from "../../../../lib/format";
 import { getPageContext, load } from "../../../../lib/server/page-context";
 import type { Dispatch } from "../../../../lib/api-types";
+import type { Invoiceable, InvoicePage } from "../../../../lib/receivables-types";
 
 export const metadata = { title: "Sales order · Operis" };
 
@@ -41,6 +43,13 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
   const canDispatch = (o.status === "confirmed" || o.status === "in_production" || o.status === "partially_delivered") && ctx.can("dispatch:create");
   const hasOutstandingToDispatch = o.lines.some((l) => Number(l.remainingToDispatchQty) > 0);
 
+  // Invoicing: bill what has shipped. Only finance/management roles see invoices.
+  const canSeeInvoices = ctx.can("invoice:read");
+  const [invoices, billing] = canSeeInvoices
+    ? await Promise.all([load<InvoicePage>(() => listInvoicesForOrder(ctx.session, id)), load<Invoiceable>(() => getInvoiceableLines(ctx.session, id))])
+    : [null, null];
+  const canInvoice = ctx.can("invoice:create") && !!billing?.ok && billing.data.billable;
+
   return (
     <>
       <PageHeader
@@ -55,6 +64,7 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
         actions={<>
           {o.status === "draft" && ctx.can("sales_order:update") ? <Link href={`/orders/${o.id}/edit`} className={buttonVariants({ variant: "outline" })}><Pencil /> Edit draft</Link> : null}
           {canDispatch && hasOutstandingToDispatch ? <Link href={`/orders/${o.id}/dispatch`} className={buttonVariants()}><Truck /> Create dispatch</Link> : null}
+          {canInvoice ? <Link href={`/orders/${o.id}/invoice`} className={buttonVariants({ variant: "outline" })}><ReceiptText /> Create invoice</Link> : null}
           <OrderActions orderId={o.id} orderNumber={o.orderNumber} status={o.status} canConfirm={ctx.can("sales_order:confirm")} canCancel={ctx.can("sales_order:update")} />
         </>}
       />
@@ -127,6 +137,34 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
                 </Card>
               ))}
             </div>
+          )}
+        </section>
+      ) : null}
+
+      {invoices ? (
+        <section aria-labelledby="invoices-h" className="mt-5">
+          <h2 id="invoices-h" className="mb-2 text-sm font-semibold">Invoices</h2>
+          {!invoices.ok ? (
+            <ErrorState title="Invoices couldn't be loaded" message={invoices.message} />
+          ) : invoices.data.rows.length === 0 ? (
+            <Card className="p-4 text-sm text-muted-foreground">{canInvoice ? "Nothing has been invoiced yet. Shipped goods are ready to bill." : "Nothing has been invoiced against this order yet. Goods must be dispatched before they can be invoiced."}</Card>
+          ) : (
+            <Card>
+              <Table>
+                <THead><tr><TH>Invoice</TH><TH>Status</TH><TH>Due</TH><TH className="text-right">Total</TH><TH className="text-right">Outstanding</TH></tr></THead>
+                <TBody>
+                  {invoices.data.rows.map((i) => (
+                    <TR key={i.id}>
+                      <TD><Link href={`/invoices/${i.id}`} className="font-medium text-primary hover:underline">{i.invoiceNumber ?? "Draft"}</Link></TD>
+                      <TD><span className="flex flex-wrap items-center gap-1"><InvoiceStatusBadge status={i.status} />{i.paymentState ? <PaymentStateBadge state={i.paymentState} /> : null}{i.overdue ? <InvoiceOverdueBadge days={i.daysOverdue} /> : null}</span></TD>
+                      <TD>{formatDate(i.dueDate)}</TD>
+                      <TD className="text-right"><Money amount={i.total} currency={i.currency} /></TD>
+                      <TD className="text-right">{i.outstanding === null ? <span className="text-muted-foreground">—</span> : <Money amount={i.outstanding} currency={i.currency} />}</TD>
+                    </TR>
+                  ))}
+                </TBody>
+              </Table>
+            </Card>
           )}
         </section>
       ) : null}

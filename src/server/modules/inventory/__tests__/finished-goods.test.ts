@@ -141,7 +141,7 @@ describe("receiveFinishedGoods", () => {
 
   it("rejects when the job is no longer in a receivable status", async () => {
     const j = await jobReadyToReceive(2);
-    await transitionJob(ownerA, j, { status: "on_hold" }); // allowed from "released"; no longer in FG_RECEIVABLE_STATUSES
+    await transitionJob(ownerA, j, { status: "on_hold", reason: "awaiting customer approval" }); // allowed from "released"; no longer in FG_RECEIVABLE_STATUSES
     await expect(
       receiveFinishedGoods(ownerA, j, { clientRequestId: randomUUID(), warehouseId: wh1, quantity: 1 }),
     ).rejects.toBeInstanceOf(ConflictError);

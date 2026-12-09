@@ -223,7 +223,31 @@ export type Capability =
   //   machine_time:record's exact role set: the same shop-floor act of
   //   recording what actually happened on a specific stage, just for
   //   plastics-specific fields instead of generic setup/run minutes.
-  | "plastics_process:record";
+  | "plastics_process:record"
+  // Invoicing and Accounts Receivable (core, industry-agnostic -- migration
+  // 20261209110000_invoicing_and_receivables). Same segregation-of-duties
+  // shape as purchasing and exchange rates:
+  // invoice:read   -- invoices, customer payments' application to them, AR
+  //   aging and customer balances. Finance-and-management only: OWNER_ADMIN,
+  //   OPERATIONS_MANAGER, FINANCE_MANAGER. Not VIEWER (AR balances are
+  //   finance data, same reasoning VIEWER lacks cost:read).
+  // invoice:create -- drafting an invoice from shipped quantities and editing
+  //   the draft. Also OPERATIONS_MANAGER, who already runs orders/dispatch.
+  // invoice:issue / invoice:void -- the two financially binding acts (assigning
+  //   the legal number; reversing it). OWNER_ADMIN + FINANCE_MANAGER only --
+  //   the same narrower reading exchange_rate:create and cost:adjust already
+  //   use for financial-integrity writes, so the person who drafts is not
+  //   automatically the person who commits.
+  // payment:read   -- receipts. Same role set as invoice:read.
+  // payment:record / payment:void -- money received (and allocating it to
+  //   invoices) and reversing a receipt. OWNER_ADMIN + FINANCE_MANAGER only.
+  | "invoice:read"
+  | "invoice:create"
+  | "invoice:issue"
+  | "invoice:void"
+  | "payment:read"
+  | "payment:record"
+  | "payment:void";
 
 // Deliberately NOT granting user:update_role to anyone but OWNER_ADMIN.
 // Role changes are the one IAM action with privilege-escalation potential
@@ -327,6 +351,13 @@ const CAPABILITIES_BY_ROLE: Readonly<Record<Role, ReadonlySet<Capability>>> = {
     "plastics_spec:manage",
     "regrind:create",
     "plastics_process:record",
+    "invoice:read",
+    "invoice:create",
+    "invoice:issue",
+    "invoice:void",
+    "payment:read",
+    "payment:record",
+    "payment:void",
   ]),
   OPERATIONS_MANAGER: new Set<Capability>([
     "branch:create",
@@ -397,6 +428,11 @@ const CAPABILITIES_BY_ROLE: Readonly<Record<Role, ReadonlySet<Capability>>> = {
     "plastics_spec:manage",
     "regrind:create",
     "plastics_process:record",
+    // invoice:issue / invoice:void / payment:record / payment:void intentionally
+    // omitted -- OWNER_ADMIN + FINANCE_MANAGER only, see the capability comment.
+    "invoice:read",
+    "invoice:create",
+    "payment:read",
   ]),
   PRODUCTION_MANAGER: new Set<Capability>([
     "branch:read",
@@ -563,6 +599,14 @@ const CAPABILITIES_BY_ROLE: Readonly<Record<Role, ReadonlySet<Capability>>> = {
     "exchange_rate:read",
     "machine:read",
     "mould:read",
+    // Invoicing and AR: Finance owns the whole receivables cycle.
+    "invoice:read",
+    "invoice:create",
+    "invoice:issue",
+    "invoice:void",
+    "payment:read",
+    "payment:record",
+    "payment:void",
   ]),
   VIEWER: new Set<Capability>([
     "branch:read",

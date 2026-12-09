@@ -62,10 +62,13 @@ beforeAll(async () => {
 }, 180_000);
 
 describe("plastics material attributes", () => {
-  it("returns null for an item with none recorded yet, readable by every role", async () => {
-    for (const session of [owner, inv, operator, viewer]) {
+  it("returns null for an item with none recorded yet, readable by every role holding item:read", async () => {
+    for (const session of [owner, inv, viewer]) {
       await expect(getPlasticsMaterialAttributes(session, resinItemId)).resolves.toBeNull();
     }
+    // Reading reuses item:read, which PRODUCTION_OPERATOR deliberately lacks
+    // (approved role table; item-service.test.ts "cannot read the catalog at all").
+    await expect(getPlasticsMaterialAttributes(operator, resinItemId)).rejects.toThrow(ForbiddenError);
   });
 
   it("sets and reads back material attributes for a raw_material item", async () => {
@@ -116,7 +119,7 @@ describe("plastics material attributes", () => {
   it("requires plastics_spec:manage to write, but not to read", async () => {
     await expect(setPlasticsMaterialAttributes(operator, resinItemId, { polymerGrade: "x" })).rejects.toThrow(ForbiddenError);
     await expect(setPlasticsMaterialAttributes(viewer, resinItemId, { polymerGrade: "x" })).rejects.toThrow(ForbiddenError);
-    await expect(getPlasticsMaterialAttributes(operator, resinItemId)).resolves.toBeTruthy();
+    await expect(getPlasticsMaterialAttributes(viewer, resinItemId)).resolves.toBeTruthy();
   });
 
   it("requires the plastics profile to be active to write, but reads remain available after switching away", async () => {

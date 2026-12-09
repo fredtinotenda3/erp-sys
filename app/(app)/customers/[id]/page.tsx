@@ -4,6 +4,7 @@ import { Pencil } from "lucide-react";
 import { getCustomerById } from "../../../../src/server/modules/customers/customer-service";
 import { listSalesOrders } from "../../../../src/server/modules/sales/sales-order-service";
 import { listJobs } from "../../../../src/server/modules/production/job-service";
+import { getCustomerAccount } from "../../../../src/server/modules/receivables/ar-service";
 import { buttonVariants } from "../../../../components/ui/button";
 import { Card } from "../../../../components/ui/card";
 import { PageHeader } from "../../../../components/ui/page-header";
@@ -13,6 +14,7 @@ import { ActiveBadge, JobStatusBadge, OrderStatusBadge } from "../../../../compo
 import { Table, TBody, TD, TH, THead, TR } from "../../../../components/ui/table";
 import { formatDate } from "../../../../lib/format";
 import { getPageContext, load } from "../../../../lib/server/page-context";
+import type { CustomerAccount } from "../../../../lib/receivables-types";
 
 export const metadata = { title: "Customer · Operis" };
 
@@ -29,9 +31,10 @@ export default async function CustomerPage({ params }: { params: Promise<{ id: s
 
   // Related records are optional extras: each is shown only if the role may read it, and a
   // failure to load one is reported without hiding the customer.
-  const [orders, jobs] = await Promise.all([
+  const [orders, jobs, account] = await Promise.all([
     ctx.can("sales_order:read") ? load<OrderList>(() => listSalesOrders(ctx.session, { customerId: id, limit: 10 })) : Promise.resolve(null),
     ctx.can("production_job:read") ? load<JobRow[]>(() => listJobs(ctx.session, { customerId: id, limit: 10 })) : Promise.resolve(null),
+    ctx.can("invoice:read") ? load<CustomerAccount>(() => getCustomerAccount(ctx.session, id)) : Promise.resolve(null),
   ]);
   const cu = c.data;
 
@@ -50,6 +53,38 @@ export default async function CustomerPage({ params }: { params: Promise<{ id: s
           <div><dt className="text-xs text-muted-foreground">Notes</dt><dd className="whitespace-pre-line">{cu.notes || "—"}</dd></div>
         </dl>
       </Card>
+
+      {account ? (
+        <section className="mb-5" aria-labelledby="account-h">
+          <div className="mb-2 flex items-center justify-between">
+            <h2 id="account-h" className="text-sm font-semibold">Account balance</h2>
+            <Link href={`/invoices?customerId=${cu.id}&show=open`} className="text-sm text-primary hover:underline">Open invoices</Link>
+          </div>
+          {!account.ok ? (
+            <ErrorState title="The account balance couldn't be loaded" message={account.message} />
+          ) : account.data.balances.length === 0 ? (
+            <Card className="p-4 text-sm text-muted-foreground">Nothing is owed, and no payment is waiting to be applied.</Card>
+          ) : (
+            <Card>
+              <Table>
+                <THead><tr><TH>Currency</TH><TH className="text-right">Outstanding</TH><TH className="text-right">Of which overdue</TH><TH className="text-right">Unapplied payments</TH><TH className="text-right">Net balance</TH></tr></THead>
+                <TBody>
+                  {account.data.balances.map((b) => (
+                    <TR key={b.currency}>
+                      <TD className="font-medium">{b.currency}</TD>
+                      <TD className="text-right"><Money amount={b.outstanding} currency={b.currency} /></TD>
+                      <TD className={`text-right ${Number(b.overdue) > 0 ? "text-destructive" : ""}`}><Money amount={b.overdue} currency={b.currency} /></TD>
+                      <TD className="text-right"><Money amount={b.unapplied} currency={b.currency} /></TD>
+                      <TD className="text-right font-semibold"><Money amount={b.netBalance} currency={b.currency} /></TD>
+                    </TR>
+                  ))}
+                </TBody>
+              </Table>
+              <p className="border-t border-border px-4 py-2 text-xs text-muted-foreground">Each currency is shown separately and never added together.</p>
+            </Card>
+          )}
+        </section>
+      ) : null}
 
       {orders ? (
         <section className="mb-5" aria-labelledby="orders-h">

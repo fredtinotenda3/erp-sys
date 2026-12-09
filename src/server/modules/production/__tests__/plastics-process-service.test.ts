@@ -26,7 +26,7 @@ import { randomUUID } from "node:crypto";
 import { createTestOrg, ownerSession, type TestOrg } from "../../iam/__tests__/test-helpers";
 import { createBranch } from "../../iam/branch-service";
 import { sessionWithRole, productWithActiveBom } from "./production-helpers";
-import { createJob } from "../job-service";
+import { createJob, transitionJob } from "../job-service";
 import { defineStages, transitionStage } from "../stage-service";
 import { recordOutput } from "../output-service";
 import { createMould } from "../mould-service";
@@ -63,6 +63,8 @@ async function newJobWithStage() {
  * output entry recorded). Uses `owner` throughout -- this is setup for the
  * test under scrutiny, not the thing being tested. */
 async function completeStage(jobId: string, stageId: string) {
+  // A stage can only start on a job that accepts work (released/in_progress).
+  await transitionJob(owner, jobId, { status: "released" });
   await transitionStage(owner, jobId, stageId, { action: "start" });
   await recordOutput(owner, jobId, { clientRequestId: randomUUID(), jobStageId: stageId, goodQty: 5 });
   await transitionStage(owner, jobId, stageId, { action: "complete" });

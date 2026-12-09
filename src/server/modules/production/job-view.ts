@@ -42,6 +42,7 @@ export interface JobRow {
   actualStart: Date | null;
   actualEnd: Date | null;
   status: string;
+  priority: string;
   quotedAmount: unknown;
   quotedCurrency: string | null;
   createdById: string | null;
@@ -68,6 +69,7 @@ export function toJobView(role: Role, job: JobRow) {
     actualStart: job.actualStart,
     actualEnd: job.actualEnd,
     status: job.status,
+    priority: job.priority,
     createdAt: job.createdAt,
     updatedAt: job.updatedAt,
   };

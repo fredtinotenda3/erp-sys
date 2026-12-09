@@ -60,8 +60,8 @@ describe("ProductionJob.priority", () => {
 
 describe("ProductionJobStage workCentreId/machineId (defineStages)", () => {
   it("accepts a stage with a workCentreId and a machineId that belongs to it", async () => {
-    const wc: any = await createWorkCentre(mgr, { branchId: org.branchId, code: `EXT-WC-${randomUUID()}`, name: "Extrusion" });
-    const m: any = await createMachine(mgr, { workCentreId: wc.id, code: `EXT-M-${randomUUID()}`, name: "Line 1" });
+    const wc: any = await createWorkCentre(mgr, { branchId: org.branchId, code: `EXT-WC-${randomUUID().slice(0, 8)}`, name: "Extrusion" });
+    const m: any = await createMachine(mgr, { workCentreId: wc.id, code: `EXT-M-${randomUUID().slice(0, 8)}`, name: "Line 1" });
     const job = (await createJob(owner, { branchId: org.branchId, productItemId: productId, plannedQty: 1 })) as any;
     const { stages } = await defineStages(mgr, job.id, {
       stages: [{ name: "Extrude", workCentreId: wc.id, machineId: m.id, expectedSetupMinutes: 15, expectedRunMinutes: 45 }],
@@ -73,9 +73,9 @@ describe("ProductionJobStage workCentreId/machineId (defineStages)", () => {
   });
 
   it("rejects a machineId that does not belong to the named workCentreId", async () => {
-    const wc1: any = await createWorkCentre(mgr, { branchId: org.branchId, code: `EXT-WC1-${randomUUID()}`, name: "WC1" });
-    const wc2: any = await createWorkCentre(mgr, { branchId: org.branchId, code: `EXT-WC2-${randomUUID()}`, name: "WC2" });
-    const mOther: any = await createMachine(mgr, { workCentreId: wc2.id, code: `EXT-M2-${randomUUID()}`, name: "Line in WC2" });
+    const wc1: any = await createWorkCentre(mgr, { branchId: org.branchId, code: `EXT-WC1-${randomUUID().slice(0, 8)}`, name: "WC1" });
+    const wc2: any = await createWorkCentre(mgr, { branchId: org.branchId, code: `EXT-WC2-${randomUUID().slice(0, 8)}`, name: "WC2" });
+    const mOther: any = await createMachine(mgr, { workCentreId: wc2.id, code: `EXT-M2-${randomUUID().slice(0, 8)}`, name: "Line in WC2" });
     const job = (await createJob(owner, { branchId: org.branchId, productItemId: productId, plannedQty: 1 })) as any;
     await expect(defineStages(mgr, job.id, { stages: [{ name: "Mismatch", workCentreId: wc1.id, machineId: mOther.id }] })).rejects.toBeInstanceOf(ValidationError);
   });
@@ -86,7 +86,7 @@ describe("ProductionJobStage workCentreId/machineId (defineStages)", () => {
     // "can't see that work centre at all" (findWorkCentreInScope) rather
     // than isolating the branch-mismatch check this test is about.
     const branch2 = (await createBranch(owner, { name: "M4Ext Second" })).id;
-    const wc: any = await createWorkCentre(owner, { branchId: branch2, code: `EXT-WCB2-${randomUUID()}`, name: "Other branch" });
+    const wc: any = await createWorkCentre(owner, { branchId: branch2, code: `EXT-WCB2-${randomUUID().slice(0, 8)}`, name: "Other branch" });
     const job = (await createJob(owner, { branchId: org.branchId, productItemId: productId, plannedQty: 1 })) as any;
     await expect(defineStages(owner, job.id, { stages: [{ name: "Cross branch", workCentreId: wc.id }] })).rejects.toBeInstanceOf(ValidationError);
   });

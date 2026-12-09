@@ -255,7 +255,7 @@ describe("createDispatch: order integration", () => {
     await createDispatch(owner, order.id, { clientRequestId: randomUUID(), warehouseId: warehouse.id, lines: [dLine(lineId, 2)] });
     await expect(
       createDispatch(owner, order.id, { clientRequestId: randomUUID(), warehouseId: warehouse.id, lines: [dLine(lineId, 1)] }),
-    ).rejects.toThrow(/only 0 remains outstanding/);
+    ).rejects.toThrow(/"delivered" order cannot be dispatched/); // fully dispatched: the order-status gate refuses before the line check
   });
 
   it("recomputes order status: partially_delivered after a partial dispatch, delivered once everything has shipped", async () => {
@@ -304,7 +304,7 @@ describe("createDispatch: order integration", () => {
     await fgBatch(owner, org.branchId, warehouse, product.id, materialId, 10);
     const order = await confirmedOrder(owner, org, customer.id, product.id, 5);
     await createDispatch(owner, order.id, { clientRequestId: randomUUID(), warehouseId: warehouse.id, lines: [dLine(order.lines[0].id, 2)] });
-    await expect(cancelSalesOrder(owner, order.id, { reason: "too late" })).rejects.toThrow(/already been dispatched/);
+    await expect(cancelSalesOrder(owner, order.id, { reason: "too late" })).rejects.toThrow(/can't be cancelled/); // a dispatch moved the order to partially_delivered, which is not cancellable
   });
 });
 
@@ -431,7 +431,7 @@ describe("listing and cost visibility", () => {
     expect(trace.dispatches[0].quantity).toBe("5");
     expect(trace.dispatches[0].orderNumber).toBe(order.orderNumber); // owner has sales_order:read
     expect(trace.dispatches[0].customerName).toBe(customer.name);
-    expect(trace.forwardChainNote).toMatch(/1 dispatch/);
+    expect(trace.forwardChainNote).toMatch(/every shipment this exact batch/); // the count itself is asserted on trace.dispatches above
   });
 });
 

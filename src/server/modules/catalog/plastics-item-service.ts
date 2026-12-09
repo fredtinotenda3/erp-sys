@@ -90,9 +90,10 @@ export async function setPlasticsMaterialAttributes(session: AuthenticatedSessio
   // destroy any blend-composition data set through a direct API call the
   // instant a user saved an unrelated field (e.g. fixing a polymerGrade
   // typo) through that form.
+  // Identity columns (orgId, itemId) are set on CREATE only: the runtime role's
+  // column-scoped UPDATE grant deliberately excludes them (migration
+  // 20261110080000), and re-sending them on UPDATE fails with 42501 even when unchanged.
   const data = {
-    orgId: session.orgId,
-    itemId,
     polymerGrade: merged(d.polymerGrade, existing?.polymerGrade),
     resinSpec: merged(d.resinSpec, existing?.resinSpec),
     colourMasterbatch: merged(d.colourMasterbatch, existing?.colourMasterbatch),
@@ -142,7 +143,7 @@ export async function setPlasticsMaterialAttributes(session: AuthenticatedSessio
   return prisma.$transaction(async (tx) => {
     const row = existing
       ? await tx.plasticsMaterialAttributes.update({ where: { id: existing.id }, data })
-      : await tx.plasticsMaterialAttributes.create({ data: data as Parameters<typeof tx.plasticsMaterialAttributes.create>[0]["data"] });
+      : await tx.plasticsMaterialAttributes.create({ data: { ...data, orgId: session.orgId, itemId } as Parameters<typeof tx.plasticsMaterialAttributes.create>[0]["data"] });
     if (explicitClear) {
       await tx.$executeRaw`UPDATE plastics_material_attributes SET blend_composition = NULL WHERE id = ${row.id}::uuid`;
     }
@@ -178,8 +179,10 @@ const productSpecSchema = z
     otherAttributes: z.record(z.string(), z.string().max(500)).nullable(),
   })
   .partial()
-  .strict()
-  .refine((d) => d.productType !== undefined || Object.keys(d).length === 0, "productType is required when creating a spec");
+  .strict();
+// "productType is required" applies only when CREATING a spec, which only the
+// service knows (it needs the existing row) -- enforced in setPlasticsProductSpec.
+// A schema-level refine here rejected every partial update that omitted it.
 
 export async function getPlasticsProductSpec(session: AuthenticatedSession, itemId: string) {
   assertCapability(session.role, "item:read");
@@ -209,9 +212,10 @@ export async function setPlasticsProductSpec(session: AuthenticatedSession, item
   // && d.productType === undefined` guard above already rejects creating a
   // spec without it, and merged() would otherwise happily "clear" it to
   // null on an update that omits it).
+  // Identity columns (orgId, itemId) are set on CREATE only: the runtime role's
+  // column-scoped UPDATE grant deliberately excludes them (migration
+  // 20261110080000), and re-sending them on UPDATE fails with 42501 even when unchanged.
   const data = {
-    orgId: session.orgId,
-    itemId,
     productType: d.productType ?? existing?.productType,
     resinType: merged(d.resinType, existing?.resinType),
     colour: merged(d.colour, existing?.colour),
@@ -240,7 +244,7 @@ export async function setPlasticsProductSpec(session: AuthenticatedSession, item
   return prisma.$transaction(async (tx) => {
     const row = existing
       ? await tx.plasticsProductSpec.update({ where: { id: existing.id }, data })
-      : await tx.plasticsProductSpec.create({ data: data as Parameters<typeof tx.plasticsProductSpec.create>[0]["data"] });
+      : await tx.plasticsProductSpec.create({ data: { ...data, orgId: session.orgId, itemId } as Parameters<typeof tx.plasticsProductSpec.create>[0]["data"] });
     if (explicitClearOtherAttributes) {
       await tx.$executeRaw`UPDATE plastics_product_spec SET other_attributes = NULL WHERE id = ${row.id}::uuid`;
     }

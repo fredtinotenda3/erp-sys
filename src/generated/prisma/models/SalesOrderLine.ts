@@ -29,11 +29,13 @@ export type AggregateSalesOrderLine = {
 export type SalesOrderLineAvgAggregateOutputType = {
   quantity: runtime.Decimal | null
   unitPrice: runtime.Decimal | null
+  lineNo: number | null
 }
 
 export type SalesOrderLineSumAggregateOutputType = {
   quantity: runtime.Decimal | null
   unitPrice: runtime.Decimal | null
+  lineNo: number | null
 }
 
 export type SalesOrderLineMinAggregateOutputType = {
@@ -44,6 +46,7 @@ export type SalesOrderLineMinAggregateOutputType = {
   quantity: runtime.Decimal | null
   unitPrice: runtime.Decimal | null
   currency: string | null
+  lineNo: number | null
 }
 
 export type SalesOrderLineMaxAggregateOutputType = {
@@ -54,6 +57,7 @@ export type SalesOrderLineMaxAggregateOutputType = {
   quantity: runtime.Decimal | null
   unitPrice: runtime.Decimal | null
   currency: string | null
+  lineNo: number | null
 }
 
 export type SalesOrderLineCountAggregateOutputType = {
@@ -64,6 +68,7 @@ export type SalesOrderLineCountAggregateOutputType = {
   quantity: number
   unitPrice: number
   currency: number
+  lineNo: number
   _all: number
 }
 
@@ -71,11 +76,13 @@ export type SalesOrderLineCountAggregateOutputType = {
 export type SalesOrderLineAvgAggregateInputType = {
   quantity?: true
   unitPrice?: true
+  lineNo?: true
 }
 
 export type SalesOrderLineSumAggregateInputType = {
   quantity?: true
   unitPrice?: true
+  lineNo?: true
 }
 
 export type SalesOrderLineMinAggregateInputType = {
@@ -86,6 +93,7 @@ export type SalesOrderLineMinAggregateInputType = {
   quantity?: true
   unitPrice?: true
   currency?: true
+  lineNo?: true
 }
 
 export type SalesOrderLineMaxAggregateInputType = {
@@ -96,6 +104,7 @@ export type SalesOrderLineMaxAggregateInputType = {
   quantity?: true
   unitPrice?: true
   currency?: true
+  lineNo?: true
 }
 
 export type SalesOrderLineCountAggregateInputType = {
@@ -106,6 +115,7 @@ export type SalesOrderLineCountAggregateInputType = {
   quantity?: true
   unitPrice?: true
   currency?: true
+  lineNo?: true
   _all?: true
 }
 
@@ -203,6 +213,7 @@ export type SalesOrderLineGroupByOutputType = {
   quantity: runtime.Decimal
   unitPrice: runtime.Decimal
   currency: string
+  lineNo: number
   _count: SalesOrderLineCountAggregateOutputType | null
   _avg: SalesOrderLineAvgAggregateOutputType | null
   _sum: SalesOrderLineSumAggregateOutputType | null
@@ -236,10 +247,12 @@ export type SalesOrderLineWhereInput = {
   quantity?: Prisma.DecimalFilter<"SalesOrderLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalFilter<"SalesOrderLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFilter<"SalesOrderLine"> | string
+  lineNo?: Prisma.IntFilter<"SalesOrderLine"> | number
   salesOrder?: Prisma.XOR<Prisma.SalesOrderScalarRelationFilter, Prisma.SalesOrderWhereInput>
   item?: Prisma.XOR<Prisma.ItemScalarRelationFilter, Prisma.ItemWhereInput>
   productionJob?: Prisma.XOR<Prisma.ProductionJobNullableScalarRelationFilter, Prisma.ProductionJobWhereInput> | null
   dispatchLines?: Prisma.DispatchLineListRelationFilter
+  invoiceLines?: Prisma.InvoiceLineListRelationFilter
 }
 
 export type SalesOrderLineOrderByWithRelationInput = {
@@ -250,15 +263,18 @@ export type SalesOrderLineOrderByWithRelationInput = {
   quantity?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
   currency?: Prisma.SortOrder
+  lineNo?: Prisma.SortOrder
   salesOrder?: Prisma.SalesOrderOrderByWithRelationInput
   item?: Prisma.ItemOrderByWithRelationInput
   productionJob?: Prisma.ProductionJobOrderByWithRelationInput
   dispatchLines?: Prisma.DispatchLineOrderByRelationAggregateInput
+  invoiceLines?: Prisma.InvoiceLineOrderByRelationAggregateInput
 }
 
 export type SalesOrderLineWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   orgId_id?: Prisma.SalesOrderLineOrgIdIdCompoundUniqueInput
+  salesOrderId_lineNo?: Prisma.SalesOrderLineSalesOrderIdLineNoCompoundUniqueInput
   AND?: Prisma.SalesOrderLineWhereInput | Prisma.SalesOrderLineWhereInput[]
   OR?: Prisma.SalesOrderLineWhereInput[]
   NOT?: Prisma.SalesOrderLineWhereInput | Prisma.SalesOrderLineWhereInput[]
@@ -268,11 +284,13 @@ export type SalesOrderLineWhereUniqueInput = Prisma.AtLeast<{
   quantity?: Prisma.DecimalFilter<"SalesOrderLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalFilter<"SalesOrderLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFilter<"SalesOrderLine"> | string
+  lineNo?: Prisma.IntFilter<"SalesOrderLine"> | number
   salesOrder?: Prisma.XOR<Prisma.SalesOrderScalarRelationFilter, Prisma.SalesOrderWhereInput>
   item?: Prisma.XOR<Prisma.ItemScalarRelationFilter, Prisma.ItemWhereInput>
   productionJob?: Prisma.XOR<Prisma.ProductionJobNullableScalarRelationFilter, Prisma.ProductionJobWhereInput> | null
   dispatchLines?: Prisma.DispatchLineListRelationFilter
-}, "id" | "orgId_id">
+  invoiceLines?: Prisma.InvoiceLineListRelationFilter
+}, "id" | "orgId_id" | "salesOrderId_lineNo">
 
 export type SalesOrderLineOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -282,6 +300,7 @@ export type SalesOrderLineOrderByWithAggregationInput = {
   quantity?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
   currency?: Prisma.SortOrder
+  lineNo?: Prisma.SortOrder
   _count?: Prisma.SalesOrderLineCountOrderByAggregateInput
   _avg?: Prisma.SalesOrderLineAvgOrderByAggregateInput
   _max?: Prisma.SalesOrderLineMaxOrderByAggregateInput
@@ -300,6 +319,7 @@ export type SalesOrderLineScalarWhereWithAggregatesInput = {
   quantity?: Prisma.DecimalWithAggregatesFilter<"SalesOrderLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalWithAggregatesFilter<"SalesOrderLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringWithAggregatesFilter<"SalesOrderLine"> | string
+  lineNo?: Prisma.IntWithAggregatesFilter<"SalesOrderLine"> | number
 }
 
 export type SalesOrderLineCreateInput = {
@@ -307,10 +327,12 @@ export type SalesOrderLineCreateInput = {
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   currency: string
+  lineNo: number
   salesOrder: Prisma.SalesOrderCreateNestedOneWithoutLinesInput
   item: Prisma.ItemCreateNestedOneWithoutSalesOrderLinesInput
   productionJob?: Prisma.ProductionJobCreateNestedOneWithoutSalesOrderLineInput
   dispatchLines?: Prisma.DispatchLineCreateNestedManyWithoutSalesOrderLineInput
+  invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutSalesOrderLineInput
 }
 
 export type SalesOrderLineUncheckedCreateInput = {
@@ -321,8 +343,10 @@ export type SalesOrderLineUncheckedCreateInput = {
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   currency: string
+  lineNo: number
   productionJob?: Prisma.ProductionJobUncheckedCreateNestedOneWithoutSalesOrderLineInput
   dispatchLines?: Prisma.DispatchLineUncheckedCreateNestedManyWithoutSalesOrderLineInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutSalesOrderLineInput
 }
 
 export type SalesOrderLineUpdateInput = {
@@ -330,10 +354,12 @@ export type SalesOrderLineUpdateInput = {
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
+  lineNo?: Prisma.IntFieldUpdateOperationsInput | number
   salesOrder?: Prisma.SalesOrderUpdateOneRequiredWithoutLinesNestedInput
   item?: Prisma.ItemUpdateOneRequiredWithoutSalesOrderLinesNestedInput
   productionJob?: Prisma.ProductionJobUpdateOneWithoutSalesOrderLineNestedInput
   dispatchLines?: Prisma.DispatchLineUpdateManyWithoutSalesOrderLineNestedInput
+  invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutSalesOrderLineNestedInput
 }
 
 export type SalesOrderLineUncheckedUpdateInput = {
@@ -344,8 +370,10 @@ export type SalesOrderLineUncheckedUpdateInput = {
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
+  lineNo?: Prisma.IntFieldUpdateOperationsInput | number
   productionJob?: Prisma.ProductionJobUncheckedUpdateOneWithoutSalesOrderLineNestedInput
   dispatchLines?: Prisma.DispatchLineUncheckedUpdateManyWithoutSalesOrderLineNestedInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutSalesOrderLineNestedInput
 }
 
 export type SalesOrderLineCreateManyInput = {
@@ -356,6 +384,7 @@ export type SalesOrderLineCreateManyInput = {
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   currency: string
+  lineNo: number
 }
 
 export type SalesOrderLineUpdateManyMutationInput = {
@@ -363,6 +392,7 @@ export type SalesOrderLineUpdateManyMutationInput = {
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
+  lineNo?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type SalesOrderLineUncheckedUpdateManyInput = {
@@ -373,6 +403,7 @@ export type SalesOrderLineUncheckedUpdateManyInput = {
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
+  lineNo?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type SalesOrderLineListRelationFilter = {
@@ -390,6 +421,11 @@ export type SalesOrderLineOrgIdIdCompoundUniqueInput = {
   id: string
 }
 
+export type SalesOrderLineSalesOrderIdLineNoCompoundUniqueInput = {
+  salesOrderId: string
+  lineNo: number
+}
+
 export type SalesOrderLineCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   orgId?: Prisma.SortOrder
@@ -398,11 +434,13 @@ export type SalesOrderLineCountOrderByAggregateInput = {
   quantity?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
   currency?: Prisma.SortOrder
+  lineNo?: Prisma.SortOrder
 }
 
 export type SalesOrderLineAvgOrderByAggregateInput = {
   quantity?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
+  lineNo?: Prisma.SortOrder
 }
 
 export type SalesOrderLineMaxOrderByAggregateInput = {
@@ -413,6 +451,7 @@ export type SalesOrderLineMaxOrderByAggregateInput = {
   quantity?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
   currency?: Prisma.SortOrder
+  lineNo?: Prisma.SortOrder
 }
 
 export type SalesOrderLineMinOrderByAggregateInput = {
@@ -423,11 +462,13 @@ export type SalesOrderLineMinOrderByAggregateInput = {
   quantity?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
   currency?: Prisma.SortOrder
+  lineNo?: Prisma.SortOrder
 }
 
 export type SalesOrderLineSumOrderByAggregateInput = {
   quantity?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
+  lineNo?: Prisma.SortOrder
 }
 
 export type SalesOrderLineScalarRelationFilter = {
@@ -554,14 +595,30 @@ export type SalesOrderLineUpdateOneWithoutProductionJobNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.SalesOrderLineUpdateToOneWithWhereWithoutProductionJobInput, Prisma.SalesOrderLineUpdateWithoutProductionJobInput>, Prisma.SalesOrderLineUncheckedUpdateWithoutProductionJobInput>
 }
 
+export type SalesOrderLineCreateNestedOneWithoutInvoiceLinesInput = {
+  create?: Prisma.XOR<Prisma.SalesOrderLineCreateWithoutInvoiceLinesInput, Prisma.SalesOrderLineUncheckedCreateWithoutInvoiceLinesInput>
+  connectOrCreate?: Prisma.SalesOrderLineCreateOrConnectWithoutInvoiceLinesInput
+  connect?: Prisma.SalesOrderLineWhereUniqueInput
+}
+
+export type SalesOrderLineUpdateOneRequiredWithoutInvoiceLinesNestedInput = {
+  create?: Prisma.XOR<Prisma.SalesOrderLineCreateWithoutInvoiceLinesInput, Prisma.SalesOrderLineUncheckedCreateWithoutInvoiceLinesInput>
+  connectOrCreate?: Prisma.SalesOrderLineCreateOrConnectWithoutInvoiceLinesInput
+  upsert?: Prisma.SalesOrderLineUpsertWithoutInvoiceLinesInput
+  connect?: Prisma.SalesOrderLineWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SalesOrderLineUpdateToOneWithWhereWithoutInvoiceLinesInput, Prisma.SalesOrderLineUpdateWithoutInvoiceLinesInput>, Prisma.SalesOrderLineUncheckedUpdateWithoutInvoiceLinesInput>
+}
+
 export type SalesOrderLineCreateWithoutItemInput = {
   id?: string
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   currency: string
+  lineNo: number
   salesOrder: Prisma.SalesOrderCreateNestedOneWithoutLinesInput
   productionJob?: Prisma.ProductionJobCreateNestedOneWithoutSalesOrderLineInput
   dispatchLines?: Prisma.DispatchLineCreateNestedManyWithoutSalesOrderLineInput
+  invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutSalesOrderLineInput
 }
 
 export type SalesOrderLineUncheckedCreateWithoutItemInput = {
@@ -570,8 +627,10 @@ export type SalesOrderLineUncheckedCreateWithoutItemInput = {
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   currency: string
+  lineNo: number
   productionJob?: Prisma.ProductionJobUncheckedCreateNestedOneWithoutSalesOrderLineInput
   dispatchLines?: Prisma.DispatchLineUncheckedCreateNestedManyWithoutSalesOrderLineInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutSalesOrderLineInput
 }
 
 export type SalesOrderLineCreateOrConnectWithoutItemInput = {
@@ -611,6 +670,7 @@ export type SalesOrderLineScalarWhereInput = {
   quantity?: Prisma.DecimalFilter<"SalesOrderLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalFilter<"SalesOrderLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFilter<"SalesOrderLine"> | string
+  lineNo?: Prisma.IntFilter<"SalesOrderLine"> | number
 }
 
 export type SalesOrderLineCreateWithoutSalesOrderInput = {
@@ -618,9 +678,11 @@ export type SalesOrderLineCreateWithoutSalesOrderInput = {
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   currency: string
+  lineNo: number
   item: Prisma.ItemCreateNestedOneWithoutSalesOrderLinesInput
   productionJob?: Prisma.ProductionJobCreateNestedOneWithoutSalesOrderLineInput
   dispatchLines?: Prisma.DispatchLineCreateNestedManyWithoutSalesOrderLineInput
+  invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutSalesOrderLineInput
 }
 
 export type SalesOrderLineUncheckedCreateWithoutSalesOrderInput = {
@@ -629,8 +691,10 @@ export type SalesOrderLineUncheckedCreateWithoutSalesOrderInput = {
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   currency: string
+  lineNo: number
   productionJob?: Prisma.ProductionJobUncheckedCreateNestedOneWithoutSalesOrderLineInput
   dispatchLines?: Prisma.DispatchLineUncheckedCreateNestedManyWithoutSalesOrderLineInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutSalesOrderLineInput
 }
 
 export type SalesOrderLineCreateOrConnectWithoutSalesOrderInput = {
@@ -664,9 +728,11 @@ export type SalesOrderLineCreateWithoutDispatchLinesInput = {
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   currency: string
+  lineNo: number
   salesOrder: Prisma.SalesOrderCreateNestedOneWithoutLinesInput
   item: Prisma.ItemCreateNestedOneWithoutSalesOrderLinesInput
   productionJob?: Prisma.ProductionJobCreateNestedOneWithoutSalesOrderLineInput
+  invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutSalesOrderLineInput
 }
 
 export type SalesOrderLineUncheckedCreateWithoutDispatchLinesInput = {
@@ -677,7 +743,9 @@ export type SalesOrderLineUncheckedCreateWithoutDispatchLinesInput = {
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   currency: string
+  lineNo: number
   productionJob?: Prisma.ProductionJobUncheckedCreateNestedOneWithoutSalesOrderLineInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutSalesOrderLineInput
 }
 
 export type SalesOrderLineCreateOrConnectWithoutDispatchLinesInput = {
@@ -701,9 +769,11 @@ export type SalesOrderLineUpdateWithoutDispatchLinesInput = {
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
+  lineNo?: Prisma.IntFieldUpdateOperationsInput | number
   salesOrder?: Prisma.SalesOrderUpdateOneRequiredWithoutLinesNestedInput
   item?: Prisma.ItemUpdateOneRequiredWithoutSalesOrderLinesNestedInput
   productionJob?: Prisma.ProductionJobUpdateOneWithoutSalesOrderLineNestedInput
+  invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutSalesOrderLineNestedInput
 }
 
 export type SalesOrderLineUncheckedUpdateWithoutDispatchLinesInput = {
@@ -714,7 +784,9 @@ export type SalesOrderLineUncheckedUpdateWithoutDispatchLinesInput = {
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
+  lineNo?: Prisma.IntFieldUpdateOperationsInput | number
   productionJob?: Prisma.ProductionJobUncheckedUpdateOneWithoutSalesOrderLineNestedInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutSalesOrderLineNestedInput
 }
 
 export type SalesOrderLineCreateWithoutProductionJobInput = {
@@ -722,9 +794,11 @@ export type SalesOrderLineCreateWithoutProductionJobInput = {
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   currency: string
+  lineNo: number
   salesOrder: Prisma.SalesOrderCreateNestedOneWithoutLinesInput
   item: Prisma.ItemCreateNestedOneWithoutSalesOrderLinesInput
   dispatchLines?: Prisma.DispatchLineCreateNestedManyWithoutSalesOrderLineInput
+  invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutSalesOrderLineInput
 }
 
 export type SalesOrderLineUncheckedCreateWithoutProductionJobInput = {
@@ -735,7 +809,9 @@ export type SalesOrderLineUncheckedCreateWithoutProductionJobInput = {
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   currency: string
+  lineNo: number
   dispatchLines?: Prisma.DispatchLineUncheckedCreateNestedManyWithoutSalesOrderLineInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutSalesOrderLineInput
 }
 
 export type SalesOrderLineCreateOrConnectWithoutProductionJobInput = {
@@ -759,9 +835,11 @@ export type SalesOrderLineUpdateWithoutProductionJobInput = {
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
+  lineNo?: Prisma.IntFieldUpdateOperationsInput | number
   salesOrder?: Prisma.SalesOrderUpdateOneRequiredWithoutLinesNestedInput
   item?: Prisma.ItemUpdateOneRequiredWithoutSalesOrderLinesNestedInput
   dispatchLines?: Prisma.DispatchLineUpdateManyWithoutSalesOrderLineNestedInput
+  invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutSalesOrderLineNestedInput
 }
 
 export type SalesOrderLineUncheckedUpdateWithoutProductionJobInput = {
@@ -772,6 +850,74 @@ export type SalesOrderLineUncheckedUpdateWithoutProductionJobInput = {
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
+  lineNo?: Prisma.IntFieldUpdateOperationsInput | number
+  dispatchLines?: Prisma.DispatchLineUncheckedUpdateManyWithoutSalesOrderLineNestedInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutSalesOrderLineNestedInput
+}
+
+export type SalesOrderLineCreateWithoutInvoiceLinesInput = {
+  id?: string
+  quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency: string
+  lineNo: number
+  salesOrder: Prisma.SalesOrderCreateNestedOneWithoutLinesInput
+  item: Prisma.ItemCreateNestedOneWithoutSalesOrderLinesInput
+  productionJob?: Prisma.ProductionJobCreateNestedOneWithoutSalesOrderLineInput
+  dispatchLines?: Prisma.DispatchLineCreateNestedManyWithoutSalesOrderLineInput
+}
+
+export type SalesOrderLineUncheckedCreateWithoutInvoiceLinesInput = {
+  id?: string
+  orgId: string
+  salesOrderId: string
+  itemId: string
+  quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency: string
+  lineNo: number
+  productionJob?: Prisma.ProductionJobUncheckedCreateNestedOneWithoutSalesOrderLineInput
+  dispatchLines?: Prisma.DispatchLineUncheckedCreateNestedManyWithoutSalesOrderLineInput
+}
+
+export type SalesOrderLineCreateOrConnectWithoutInvoiceLinesInput = {
+  where: Prisma.SalesOrderLineWhereUniqueInput
+  create: Prisma.XOR<Prisma.SalesOrderLineCreateWithoutInvoiceLinesInput, Prisma.SalesOrderLineUncheckedCreateWithoutInvoiceLinesInput>
+}
+
+export type SalesOrderLineUpsertWithoutInvoiceLinesInput = {
+  update: Prisma.XOR<Prisma.SalesOrderLineUpdateWithoutInvoiceLinesInput, Prisma.SalesOrderLineUncheckedUpdateWithoutInvoiceLinesInput>
+  create: Prisma.XOR<Prisma.SalesOrderLineCreateWithoutInvoiceLinesInput, Prisma.SalesOrderLineUncheckedCreateWithoutInvoiceLinesInput>
+  where?: Prisma.SalesOrderLineWhereInput
+}
+
+export type SalesOrderLineUpdateToOneWithWhereWithoutInvoiceLinesInput = {
+  where?: Prisma.SalesOrderLineWhereInput
+  data: Prisma.XOR<Prisma.SalesOrderLineUpdateWithoutInvoiceLinesInput, Prisma.SalesOrderLineUncheckedUpdateWithoutInvoiceLinesInput>
+}
+
+export type SalesOrderLineUpdateWithoutInvoiceLinesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  lineNo?: Prisma.IntFieldUpdateOperationsInput | number
+  salesOrder?: Prisma.SalesOrderUpdateOneRequiredWithoutLinesNestedInput
+  item?: Prisma.ItemUpdateOneRequiredWithoutSalesOrderLinesNestedInput
+  productionJob?: Prisma.ProductionJobUpdateOneWithoutSalesOrderLineNestedInput
+  dispatchLines?: Prisma.DispatchLineUpdateManyWithoutSalesOrderLineNestedInput
+}
+
+export type SalesOrderLineUncheckedUpdateWithoutInvoiceLinesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orgId?: Prisma.StringFieldUpdateOperationsInput | string
+  salesOrderId?: Prisma.StringFieldUpdateOperationsInput | string
+  itemId?: Prisma.StringFieldUpdateOperationsInput | string
+  quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  lineNo?: Prisma.IntFieldUpdateOperationsInput | number
+  productionJob?: Prisma.ProductionJobUncheckedUpdateOneWithoutSalesOrderLineNestedInput
   dispatchLines?: Prisma.DispatchLineUncheckedUpdateManyWithoutSalesOrderLineNestedInput
 }
 
@@ -781,6 +927,7 @@ export type SalesOrderLineCreateManyItemInput = {
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   currency: string
+  lineNo: number
 }
 
 export type SalesOrderLineUpdateWithoutItemInput = {
@@ -788,9 +935,11 @@ export type SalesOrderLineUpdateWithoutItemInput = {
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
+  lineNo?: Prisma.IntFieldUpdateOperationsInput | number
   salesOrder?: Prisma.SalesOrderUpdateOneRequiredWithoutLinesNestedInput
   productionJob?: Prisma.ProductionJobUpdateOneWithoutSalesOrderLineNestedInput
   dispatchLines?: Prisma.DispatchLineUpdateManyWithoutSalesOrderLineNestedInput
+  invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutSalesOrderLineNestedInput
 }
 
 export type SalesOrderLineUncheckedUpdateWithoutItemInput = {
@@ -799,8 +948,10 @@ export type SalesOrderLineUncheckedUpdateWithoutItemInput = {
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
+  lineNo?: Prisma.IntFieldUpdateOperationsInput | number
   productionJob?: Prisma.ProductionJobUncheckedUpdateOneWithoutSalesOrderLineNestedInput
   dispatchLines?: Prisma.DispatchLineUncheckedUpdateManyWithoutSalesOrderLineNestedInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutSalesOrderLineNestedInput
 }
 
 export type SalesOrderLineUncheckedUpdateManyWithoutItemInput = {
@@ -809,6 +960,7 @@ export type SalesOrderLineUncheckedUpdateManyWithoutItemInput = {
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
+  lineNo?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type SalesOrderLineCreateManySalesOrderInput = {
@@ -817,6 +969,7 @@ export type SalesOrderLineCreateManySalesOrderInput = {
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   currency: string
+  lineNo: number
 }
 
 export type SalesOrderLineUpdateWithoutSalesOrderInput = {
@@ -824,9 +977,11 @@ export type SalesOrderLineUpdateWithoutSalesOrderInput = {
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
+  lineNo?: Prisma.IntFieldUpdateOperationsInput | number
   item?: Prisma.ItemUpdateOneRequiredWithoutSalesOrderLinesNestedInput
   productionJob?: Prisma.ProductionJobUpdateOneWithoutSalesOrderLineNestedInput
   dispatchLines?: Prisma.DispatchLineUpdateManyWithoutSalesOrderLineNestedInput
+  invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutSalesOrderLineNestedInput
 }
 
 export type SalesOrderLineUncheckedUpdateWithoutSalesOrderInput = {
@@ -835,8 +990,10 @@ export type SalesOrderLineUncheckedUpdateWithoutSalesOrderInput = {
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
+  lineNo?: Prisma.IntFieldUpdateOperationsInput | number
   productionJob?: Prisma.ProductionJobUncheckedUpdateOneWithoutSalesOrderLineNestedInput
   dispatchLines?: Prisma.DispatchLineUncheckedUpdateManyWithoutSalesOrderLineNestedInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutSalesOrderLineNestedInput
 }
 
 export type SalesOrderLineUncheckedUpdateManyWithoutSalesOrderInput = {
@@ -845,6 +1002,7 @@ export type SalesOrderLineUncheckedUpdateManyWithoutSalesOrderInput = {
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
+  lineNo?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 
@@ -854,10 +1012,12 @@ export type SalesOrderLineUncheckedUpdateManyWithoutSalesOrderInput = {
 
 export type SalesOrderLineCountOutputType = {
   dispatchLines: number
+  invoiceLines: number
 }
 
 export type SalesOrderLineCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   dispatchLines?: boolean | SalesOrderLineCountOutputTypeCountDispatchLinesArgs
+  invoiceLines?: boolean | SalesOrderLineCountOutputTypeCountInvoiceLinesArgs
 }
 
 /**
@@ -877,6 +1037,13 @@ export type SalesOrderLineCountOutputTypeCountDispatchLinesArgs<ExtArgs extends 
   where?: Prisma.DispatchLineWhereInput
 }
 
+/**
+ * SalesOrderLineCountOutputType without action
+ */
+export type SalesOrderLineCountOutputTypeCountInvoiceLinesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InvoiceLineWhereInput
+}
+
 
 export type SalesOrderLineSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -886,10 +1053,12 @@ export type SalesOrderLineSelect<ExtArgs extends runtime.Types.Extensions.Intern
   quantity?: boolean
   unitPrice?: boolean
   currency?: boolean
+  lineNo?: boolean
   salesOrder?: boolean | Prisma.SalesOrderDefaultArgs<ExtArgs>
   item?: boolean | Prisma.ItemDefaultArgs<ExtArgs>
   productionJob?: boolean | Prisma.SalesOrderLine$productionJobArgs<ExtArgs>
   dispatchLines?: boolean | Prisma.SalesOrderLine$dispatchLinesArgs<ExtArgs>
+  invoiceLines?: boolean | Prisma.SalesOrderLine$invoiceLinesArgs<ExtArgs>
   _count?: boolean | Prisma.SalesOrderLineCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["salesOrderLine"]>
 
@@ -901,6 +1070,7 @@ export type SalesOrderLineSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   quantity?: boolean
   unitPrice?: boolean
   currency?: boolean
+  lineNo?: boolean
   salesOrder?: boolean | Prisma.SalesOrderDefaultArgs<ExtArgs>
   item?: boolean | Prisma.ItemDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["salesOrderLine"]>
@@ -913,6 +1083,7 @@ export type SalesOrderLineSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   quantity?: boolean
   unitPrice?: boolean
   currency?: boolean
+  lineNo?: boolean
   salesOrder?: boolean | Prisma.SalesOrderDefaultArgs<ExtArgs>
   item?: boolean | Prisma.ItemDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["salesOrderLine"]>
@@ -925,14 +1096,16 @@ export type SalesOrderLineSelectScalar = {
   quantity?: boolean
   unitPrice?: boolean
   currency?: boolean
+  lineNo?: boolean
 }
 
-export type SalesOrderLineOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "orgId" | "salesOrderId" | "itemId" | "quantity" | "unitPrice" | "currency", ExtArgs["result"]["salesOrderLine"]>
+export type SalesOrderLineOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "orgId" | "salesOrderId" | "itemId" | "quantity" | "unitPrice" | "currency" | "lineNo", ExtArgs["result"]["salesOrderLine"]>
 export type SalesOrderLineInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   salesOrder?: boolean | Prisma.SalesOrderDefaultArgs<ExtArgs>
   item?: boolean | Prisma.ItemDefaultArgs<ExtArgs>
   productionJob?: boolean | Prisma.SalesOrderLine$productionJobArgs<ExtArgs>
   dispatchLines?: boolean | Prisma.SalesOrderLine$dispatchLinesArgs<ExtArgs>
+  invoiceLines?: boolean | Prisma.SalesOrderLine$invoiceLinesArgs<ExtArgs>
   _count?: boolean | Prisma.SalesOrderLineCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type SalesOrderLineIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -951,6 +1124,7 @@ export type $SalesOrderLinePayload<ExtArgs extends runtime.Types.Extensions.Inte
     item: Prisma.$ItemPayload<ExtArgs>
     productionJob: Prisma.$ProductionJobPayload<ExtArgs> | null
     dispatchLines: Prisma.$DispatchLinePayload<ExtArgs>[]
+    invoiceLines: Prisma.$InvoiceLinePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -960,6 +1134,7 @@ export type $SalesOrderLinePayload<ExtArgs extends runtime.Types.Extensions.Inte
     quantity: runtime.Decimal
     unitPrice: runtime.Decimal
     currency: string
+    lineNo: number
   }, ExtArgs["result"]["salesOrderLine"]>
   composites: {}
 }
@@ -1358,6 +1533,7 @@ export interface Prisma__SalesOrderLineClient<T, Null = never, ExtArgs extends r
   item<T extends Prisma.ItemDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ItemDefaultArgs<ExtArgs>>): Prisma.Prisma__ItemClient<runtime.Types.Result.GetResult<Prisma.$ItemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   productionJob<T extends Prisma.SalesOrderLine$productionJobArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SalesOrderLine$productionJobArgs<ExtArgs>>): Prisma.Prisma__ProductionJobClient<runtime.Types.Result.GetResult<Prisma.$ProductionJobPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   dispatchLines<T extends Prisma.SalesOrderLine$dispatchLinesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SalesOrderLine$dispatchLinesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DispatchLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  invoiceLines<T extends Prisma.SalesOrderLine$invoiceLinesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SalesOrderLine$invoiceLinesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoiceLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1394,6 +1570,7 @@ export interface SalesOrderLineFieldRefs {
   readonly quantity: Prisma.FieldRef<"SalesOrderLine", 'Decimal'>
   readonly unitPrice: Prisma.FieldRef<"SalesOrderLine", 'Decimal'>
   readonly currency: Prisma.FieldRef<"SalesOrderLine", 'String'>
+  readonly lineNo: Prisma.FieldRef<"SalesOrderLine", 'Int'>
 }
     
 
@@ -1835,6 +2012,30 @@ export type SalesOrderLine$dispatchLinesArgs<ExtArgs extends runtime.Types.Exten
   take?: number
   skip?: number
   distinct?: Prisma.DispatchLineScalarFieldEnum | Prisma.DispatchLineScalarFieldEnum[]
+}
+
+/**
+ * SalesOrderLine.invoiceLines
+ */
+export type SalesOrderLine$invoiceLinesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the InvoiceLine
+   */
+  select?: Prisma.InvoiceLineSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the InvoiceLine
+   */
+  omit?: Prisma.InvoiceLineOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InvoiceLineInclude<ExtArgs> | null
+  where?: Prisma.InvoiceLineWhereInput
+  orderBy?: Prisma.InvoiceLineOrderByWithRelationInput | Prisma.InvoiceLineOrderByWithRelationInput[]
+  cursor?: Prisma.InvoiceLineWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InvoiceLineScalarFieldEnum | Prisma.InvoiceLineScalarFieldEnum[]
 }
 
 /**

@@ -249,23 +249,30 @@ async function chooseReceiptCurrency(
   productItemId: string,
   warehouseId: string,
   costLines: { currency: string; materialCost: Prisma.Decimal; labourCost: Prisma.Decimal | null }[],
+  quantity: Prisma.Decimal,
 ): Promise<{ currency: string; unitCost: Prisma.Decimal } | null> {
   if (costLines.length === 0) return null;
   const totalOf = (c: (typeof costLines)[number]) => c.materialCost.add(c.labourCost ?? D(0));
+  // costLines are the BATCH's share of the job's cost (all `quantity` units), but
+  // stock_movement.unit_cost is PER UNIT -- the ledger trigger multiplies it by the
+  // movement quantity when it re-averages the balance. Posting the batch total here
+  // overstated finished-goods value by a factor of `quantity`. Rounded to the
+  // column's scale (numeric(14,4)), same as cost-service's cost-per-good-unit.
+  const perUnit = (c: (typeof costLines)[number]) => totalOf(c).div(quantity).toDecimalPlaces(4);
 
   const existingBalance = await db.stockBalance.findUnique({ where: { itemId_warehouseId: { itemId: productItemId, warehouseId } } });
   if (existingBalance && existingBalance.averageUnitCostCurrency) {
     const match = costLines.find((c) => c.currency === existingBalance.averageUnitCostCurrency!.trim());
     if (!match) return null; // caller turns this into a clear ConflictError
-    return { currency: match.currency, unitCost: totalOf(match) };
+    return { currency: match.currency, unitCost: perUnit(match) };
   }
 
   const org = await db.organization.findUnique({ where: { id: session.orgId }, select: { baseCurrency: true } });
   const base = org ? costLines.find((c) => c.currency === org.baseCurrency.trim()) : undefined;
-  if (base) return { currency: base.currency, unitCost: totalOf(base) };
-  if (costLines.length === 1) return { currency: costLines[0]!.currency, unitCost: totalOf(costLines[0]!) };
+  if (base) return { currency: base.currency, unitCost: perUnit(base) };
+  if (costLines.length === 1) return { currency: costLines[0]!.currency, unitCost: perUnit(costLines[0]!) };
   const dominant = [...costLines].sort((a, b) => totalOf(b).sub(totalOf(a)).toNumber())[0]!;
-  return { currency: dominant.currency, unitCost: totalOf(dominant) };
+  return { currency: dominant.currency, unitCost: perUnit(dominant) };
 }
 
 /** "How much good output has this job produced, that hasn't yet been received into a finished-goods batch?" Also used by the frontend to bound the receive form. */
@@ -366,7 +373,7 @@ export async function receiveFinishedGoods(session: AuthenticatedSession, jobId:
       if (costLines.length === 0) {
         throw new ValidationError("No costed material or labour has been recorded for this job yet -- a cost basis is required before finished goods can be received");
       }
-      const chosen = await chooseReceiptCurrency(tx, session, job.productItemId, warehouse.id, costLines);
+      const chosen = await chooseReceiptCurrency(tx, session, job.productItemId, warehouse.id, costLines, quantity);
       if (!chosen) {
         throw new ConflictError(
           "This item's finished-goods stock in this warehouse already has a cost basis in a currency this job has no cost recorded in -- post an exchange-rate-based cost adjustment, or receive into a different warehouse",

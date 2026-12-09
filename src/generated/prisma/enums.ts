@@ -278,3 +278,32 @@ export const MouldStatus = {
 } as const
 
 export type MouldStatus = (typeof MouldStatus)[keyof typeof MouldStatus]
+
+
+export const InvoiceStatus = {
+  draft: 'draft',
+  issued: 'issued',
+  void: 'void'
+} as const
+
+export type InvoiceStatus = (typeof InvoiceStatus)[keyof typeof InvoiceStatus]
+
+
+export const CustomerPaymentStatus = {
+  recorded: 'recorded',
+  void: 'void'
+} as const
+
+export type CustomerPaymentStatus = (typeof CustomerPaymentStatus)[keyof typeof CustomerPaymentStatus]
+
+
+export const PaymentMethod = {
+  cash: 'cash',
+  bank_transfer: 'bank_transfer',
+  mobile_money: 'mobile_money',
+  card: 'card',
+  cheque: 'cheque',
+  other: 'other'
+} as const
+
+export type PaymentMethod = (typeof PaymentMethod)[keyof typeof PaymentMethod]

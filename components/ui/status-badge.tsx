@@ -245,3 +245,65 @@ export function MouldStatusBadge({ status }: { status: string }) {
     </Badge>
   );
 }
+
+// Invoicing and AR. "issued" is the normal, expected state of a bill (info);
+// "void" is a reversal (danger). Payment state is derived, never stored, and
+// only shown for issued invoices.
+const INVOICE: Record<string, { variant: Variant; icon: LucideIcon; label: string }> = {
+  draft: { variant: "status-neutral", icon: CircleDashed, label: "Draft" },
+  issued: { variant: "status-info", icon: Send, label: "Issued" },
+  void: { variant: "status-danger", icon: Ban, label: "Void" },
+};
+
+export function InvoiceStatusBadge({ status }: { status: string }) {
+  const s = INVOICE[status] ?? { variant: "status-neutral" as Variant, icon: CircleDashed, label: humanize(status) };
+  const Icon = s.icon;
+  return (
+    <Badge variant={s.variant}>
+      <Icon aria-hidden="true" />
+      {s.label}
+    </Badge>
+  );
+}
+
+const PAYMENT_STATE: Record<string, { variant: Variant; icon: LucideIcon; label: string }> = {
+  unpaid: { variant: "status-neutral", icon: CircleDashed, label: "Unpaid" },
+  partially_paid: { variant: "status-info", icon: CirclePlay, label: "Partially paid" },
+  paid: { variant: "status-success", icon: CircleCheck, label: "Paid" },
+};
+
+export function PaymentStateBadge({ state }: { state: string }) {
+  const s = PAYMENT_STATE[state] ?? { variant: "status-neutral" as Variant, icon: CircleDashed, label: humanize(state) };
+  const Icon = s.icon;
+  return (
+    <Badge variant={s.variant}>
+      <Icon aria-hidden="true" />
+      {s.label}
+    </Badge>
+  );
+}
+
+export function InvoiceOverdueBadge({ days }: { days: number }) {
+  return (
+    <Badge variant="status-danger" title="The due date has passed and the invoice is not fully paid">
+      <TriangleAlert aria-hidden="true" />
+      {days} day{days === 1 ? "" : "s"} overdue
+    </Badge>
+  );
+}
+
+const PAYMENT: Record<string, { variant: Variant; icon: LucideIcon; label: string }> = {
+  recorded: { variant: "status-success", icon: CircleCheck, label: "Recorded" },
+  void: { variant: "status-danger", icon: Ban, label: "Void" },
+};
+
+export function PaymentStatusBadge({ status }: { status: string }) {
+  const s = PAYMENT[status] ?? { variant: "status-neutral" as Variant, icon: CircleDashed, label: humanize(status) };
+  const Icon = s.icon;
+  return (
+    <Badge variant={s.variant}>
+      <Icon aria-hidden="true" />
+      {s.label}
+    </Badge>
+  );
+}

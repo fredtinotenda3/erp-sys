@@ -186,7 +186,9 @@ describe("login throttling", () => {
 
   it("throttles guesses against accounts that do not exist exactly like real ones", async () => {
     const ip = uniqueIp();
-    const ghost = { organizationSlug: "no-such-org-xyz", email: "ghost@test.mops.invalid", password: "whatever-password" };
+    // Unique per run: the per-ACCOUNT counter (20 / 15 min) is keyed on what was typed, so a fixed
+    // ghost address accumulates across suite runs inside the window and flips the first attempts to 429.
+    const ghost = { organizationSlug: "no-such-org-xyz", email: `ghost-${randomUUID()}@test.mops.invalid`, password: "whatever-password" };
     for (let i = 0; i < 5; i++) await expect(login(ghost, { ipAddress: ip })).rejects.toBeInstanceOf(UnauthorizedError);
     await expect(login(ghost, { ipAddress: ip })).rejects.toBeInstanceOf(RateLimitError);
   });

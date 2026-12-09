@@ -29,11 +29,13 @@ export type AggregatePurchaseOrderLine = {
 export type PurchaseOrderLineAvgAggregateOutputType = {
   quantity: runtime.Decimal | null
   unitPrice: runtime.Decimal | null
+  lineNo: number | null
 }
 
 export type PurchaseOrderLineSumAggregateOutputType = {
   quantity: runtime.Decimal | null
   unitPrice: runtime.Decimal | null
+  lineNo: number | null
 }
 
 export type PurchaseOrderLineMinAggregateOutputType = {
@@ -45,6 +47,7 @@ export type PurchaseOrderLineMinAggregateOutputType = {
   uom: string | null
   unitPrice: runtime.Decimal | null
   currency: string | null
+  lineNo: number | null
 }
 
 export type PurchaseOrderLineMaxAggregateOutputType = {
@@ -56,6 +59,7 @@ export type PurchaseOrderLineMaxAggregateOutputType = {
   uom: string | null
   unitPrice: runtime.Decimal | null
   currency: string | null
+  lineNo: number | null
 }
 
 export type PurchaseOrderLineCountAggregateOutputType = {
@@ -67,6 +71,7 @@ export type PurchaseOrderLineCountAggregateOutputType = {
   uom: number
   unitPrice: number
   currency: number
+  lineNo: number
   _all: number
 }
 
@@ -74,11 +79,13 @@ export type PurchaseOrderLineCountAggregateOutputType = {
 export type PurchaseOrderLineAvgAggregateInputType = {
   quantity?: true
   unitPrice?: true
+  lineNo?: true
 }
 
 export type PurchaseOrderLineSumAggregateInputType = {
   quantity?: true
   unitPrice?: true
+  lineNo?: true
 }
 
 export type PurchaseOrderLineMinAggregateInputType = {
@@ -90,6 +97,7 @@ export type PurchaseOrderLineMinAggregateInputType = {
   uom?: true
   unitPrice?: true
   currency?: true
+  lineNo?: true
 }
 
 export type PurchaseOrderLineMaxAggregateInputType = {
@@ -101,6 +109,7 @@ export type PurchaseOrderLineMaxAggregateInputType = {
   uom?: true
   unitPrice?: true
   currency?: true
+  lineNo?: true
 }
 
 export type PurchaseOrderLineCountAggregateInputType = {
@@ -112,6 +121,7 @@ export type PurchaseOrderLineCountAggregateInputType = {
   uom?: true
   unitPrice?: true
   currency?: true
+  lineNo?: true
   _all?: true
 }
 
@@ -210,6 +220,7 @@ export type PurchaseOrderLineGroupByOutputType = {
   uom: string
   unitPrice: runtime.Decimal
   currency: string
+  lineNo: number
   _count: PurchaseOrderLineCountAggregateOutputType | null
   _avg: PurchaseOrderLineAvgAggregateOutputType | null
   _sum: PurchaseOrderLineSumAggregateOutputType | null
@@ -244,6 +255,7 @@ export type PurchaseOrderLineWhereInput = {
   uom?: Prisma.StringFilter<"PurchaseOrderLine"> | string
   unitPrice?: Prisma.DecimalFilter<"PurchaseOrderLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFilter<"PurchaseOrderLine"> | string
+  lineNo?: Prisma.IntFilter<"PurchaseOrderLine"> | number
   po?: Prisma.XOR<Prisma.PurchaseOrderScalarRelationFilter, Prisma.PurchaseOrderWhereInput>
   item?: Prisma.XOR<Prisma.ItemScalarRelationFilter, Prisma.ItemWhereInput>
   goodsReceiptLines?: Prisma.GoodsReceiptLineListRelationFilter
@@ -258,6 +270,7 @@ export type PurchaseOrderLineOrderByWithRelationInput = {
   uom?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
   currency?: Prisma.SortOrder
+  lineNo?: Prisma.SortOrder
   po?: Prisma.PurchaseOrderOrderByWithRelationInput
   item?: Prisma.ItemOrderByWithRelationInput
   goodsReceiptLines?: Prisma.GoodsReceiptLineOrderByRelationAggregateInput
@@ -266,6 +279,7 @@ export type PurchaseOrderLineOrderByWithRelationInput = {
 export type PurchaseOrderLineWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   orgId_id?: Prisma.PurchaseOrderLineOrgIdIdCompoundUniqueInput
+  poId_lineNo?: Prisma.PurchaseOrderLinePoIdLineNoCompoundUniqueInput
   AND?: Prisma.PurchaseOrderLineWhereInput | Prisma.PurchaseOrderLineWhereInput[]
   OR?: Prisma.PurchaseOrderLineWhereInput[]
   NOT?: Prisma.PurchaseOrderLineWhereInput | Prisma.PurchaseOrderLineWhereInput[]
@@ -276,10 +290,11 @@ export type PurchaseOrderLineWhereUniqueInput = Prisma.AtLeast<{
   uom?: Prisma.StringFilter<"PurchaseOrderLine"> | string
   unitPrice?: Prisma.DecimalFilter<"PurchaseOrderLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFilter<"PurchaseOrderLine"> | string
+  lineNo?: Prisma.IntFilter<"PurchaseOrderLine"> | number
   po?: Prisma.XOR<Prisma.PurchaseOrderScalarRelationFilter, Prisma.PurchaseOrderWhereInput>
   item?: Prisma.XOR<Prisma.ItemScalarRelationFilter, Prisma.ItemWhereInput>
   goodsReceiptLines?: Prisma.GoodsReceiptLineListRelationFilter
-}, "id" | "orgId_id">
+}, "id" | "orgId_id" | "poId_lineNo">
 
 export type PurchaseOrderLineOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -290,6 +305,7 @@ export type PurchaseOrderLineOrderByWithAggregationInput = {
   uom?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
   currency?: Prisma.SortOrder
+  lineNo?: Prisma.SortOrder
   _count?: Prisma.PurchaseOrderLineCountOrderByAggregateInput
   _avg?: Prisma.PurchaseOrderLineAvgOrderByAggregateInput
   _max?: Prisma.PurchaseOrderLineMaxOrderByAggregateInput
@@ -309,6 +325,7 @@ export type PurchaseOrderLineScalarWhereWithAggregatesInput = {
   uom?: Prisma.StringWithAggregatesFilter<"PurchaseOrderLine"> | string
   unitPrice?: Prisma.DecimalWithAggregatesFilter<"PurchaseOrderLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringWithAggregatesFilter<"PurchaseOrderLine"> | string
+  lineNo?: Prisma.IntWithAggregatesFilter<"PurchaseOrderLine"> | number
 }
 
 export type PurchaseOrderLineCreateInput = {
@@ -317,6 +334,7 @@ export type PurchaseOrderLineCreateInput = {
   uom: string
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   currency: string
+  lineNo: number
   po: Prisma.PurchaseOrderCreateNestedOneWithoutLinesInput
   item: Prisma.ItemCreateNestedOneWithoutPurchaseOrderLinesInput
   goodsReceiptLines?: Prisma.GoodsReceiptLineCreateNestedManyWithoutPoLineInput
@@ -331,6 +349,7 @@ export type PurchaseOrderLineUncheckedCreateInput = {
   uom: string
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   currency: string
+  lineNo: number
   goodsReceiptLines?: Prisma.GoodsReceiptLineUncheckedCreateNestedManyWithoutPoLineInput
 }
 
@@ -340,6 +359,7 @@ export type PurchaseOrderLineUpdateInput = {
   uom?: Prisma.StringFieldUpdateOperationsInput | string
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
+  lineNo?: Prisma.IntFieldUpdateOperationsInput | number
   po?: Prisma.PurchaseOrderUpdateOneRequiredWithoutLinesNestedInput
   item?: Prisma.ItemUpdateOneRequiredWithoutPurchaseOrderLinesNestedInput
   goodsReceiptLines?: Prisma.GoodsReceiptLineUpdateManyWithoutPoLineNestedInput
@@ -354,6 +374,7 @@ export type PurchaseOrderLineUncheckedUpdateInput = {
   uom?: Prisma.StringFieldUpdateOperationsInput | string
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
+  lineNo?: Prisma.IntFieldUpdateOperationsInput | number
   goodsReceiptLines?: Prisma.GoodsReceiptLineUncheckedUpdateManyWithoutPoLineNestedInput
 }
 
@@ -366,6 +387,7 @@ export type PurchaseOrderLineCreateManyInput = {
   uom: string
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   currency: string
+  lineNo: number
 }
 
 export type PurchaseOrderLineUpdateManyMutationInput = {
@@ -374,6 +396,7 @@ export type PurchaseOrderLineUpdateManyMutationInput = {
   uom?: Prisma.StringFieldUpdateOperationsInput | string
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
+  lineNo?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type PurchaseOrderLineUncheckedUpdateManyInput = {
@@ -385,6 +408,7 @@ export type PurchaseOrderLineUncheckedUpdateManyInput = {
   uom?: Prisma.StringFieldUpdateOperationsInput | string
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
+  lineNo?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type PurchaseOrderLineListRelationFilter = {
@@ -402,6 +426,11 @@ export type PurchaseOrderLineOrgIdIdCompoundUniqueInput = {
   id: string
 }
 
+export type PurchaseOrderLinePoIdLineNoCompoundUniqueInput = {
+  poId: string
+  lineNo: number
+}
+
 export type PurchaseOrderLineCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   orgId?: Prisma.SortOrder
@@ -411,11 +440,13 @@ export type PurchaseOrderLineCountOrderByAggregateInput = {
   uom?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
   currency?: Prisma.SortOrder
+  lineNo?: Prisma.SortOrder
 }
 
 export type PurchaseOrderLineAvgOrderByAggregateInput = {
   quantity?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
+  lineNo?: Prisma.SortOrder
 }
 
 export type PurchaseOrderLineMaxOrderByAggregateInput = {
@@ -427,6 +458,7 @@ export type PurchaseOrderLineMaxOrderByAggregateInput = {
   uom?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
   currency?: Prisma.SortOrder
+  lineNo?: Prisma.SortOrder
 }
 
 export type PurchaseOrderLineMinOrderByAggregateInput = {
@@ -438,11 +470,13 @@ export type PurchaseOrderLineMinOrderByAggregateInput = {
   uom?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
   currency?: Prisma.SortOrder
+  lineNo?: Prisma.SortOrder
 }
 
 export type PurchaseOrderLineSumOrderByAggregateInput = {
   quantity?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
+  lineNo?: Prisma.SortOrder
 }
 
 export type PurchaseOrderLineScalarRelationFilter = {
@@ -554,6 +588,7 @@ export type PurchaseOrderLineCreateWithoutItemInput = {
   uom: string
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   currency: string
+  lineNo: number
   po: Prisma.PurchaseOrderCreateNestedOneWithoutLinesInput
   goodsReceiptLines?: Prisma.GoodsReceiptLineCreateNestedManyWithoutPoLineInput
 }
@@ -565,6 +600,7 @@ export type PurchaseOrderLineUncheckedCreateWithoutItemInput = {
   uom: string
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   currency: string
+  lineNo: number
   goodsReceiptLines?: Prisma.GoodsReceiptLineUncheckedCreateNestedManyWithoutPoLineInput
 }
 
@@ -606,6 +642,7 @@ export type PurchaseOrderLineScalarWhereInput = {
   uom?: Prisma.StringFilter<"PurchaseOrderLine"> | string
   unitPrice?: Prisma.DecimalFilter<"PurchaseOrderLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFilter<"PurchaseOrderLine"> | string
+  lineNo?: Prisma.IntFilter<"PurchaseOrderLine"> | number
 }
 
 export type PurchaseOrderLineCreateWithoutPoInput = {
@@ -614,6 +651,7 @@ export type PurchaseOrderLineCreateWithoutPoInput = {
   uom: string
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   currency: string
+  lineNo: number
   item: Prisma.ItemCreateNestedOneWithoutPurchaseOrderLinesInput
   goodsReceiptLines?: Prisma.GoodsReceiptLineCreateNestedManyWithoutPoLineInput
 }
@@ -625,6 +663,7 @@ export type PurchaseOrderLineUncheckedCreateWithoutPoInput = {
   uom: string
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   currency: string
+  lineNo: number
   goodsReceiptLines?: Prisma.GoodsReceiptLineUncheckedCreateNestedManyWithoutPoLineInput
 }
 
@@ -660,6 +699,7 @@ export type PurchaseOrderLineCreateWithoutGoodsReceiptLinesInput = {
   uom: string
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   currency: string
+  lineNo: number
   po: Prisma.PurchaseOrderCreateNestedOneWithoutLinesInput
   item: Prisma.ItemCreateNestedOneWithoutPurchaseOrderLinesInput
 }
@@ -673,6 +713,7 @@ export type PurchaseOrderLineUncheckedCreateWithoutGoodsReceiptLinesInput = {
   uom: string
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   currency: string
+  lineNo: number
 }
 
 export type PurchaseOrderLineCreateOrConnectWithoutGoodsReceiptLinesInput = {
@@ -697,6 +738,7 @@ export type PurchaseOrderLineUpdateWithoutGoodsReceiptLinesInput = {
   uom?: Prisma.StringFieldUpdateOperationsInput | string
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
+  lineNo?: Prisma.IntFieldUpdateOperationsInput | number
   po?: Prisma.PurchaseOrderUpdateOneRequiredWithoutLinesNestedInput
   item?: Prisma.ItemUpdateOneRequiredWithoutPurchaseOrderLinesNestedInput
 }
@@ -710,6 +752,7 @@ export type PurchaseOrderLineUncheckedUpdateWithoutGoodsReceiptLinesInput = {
   uom?: Prisma.StringFieldUpdateOperationsInput | string
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
+  lineNo?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type PurchaseOrderLineCreateManyItemInput = {
@@ -719,6 +762,7 @@ export type PurchaseOrderLineCreateManyItemInput = {
   uom: string
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   currency: string
+  lineNo: number
 }
 
 export type PurchaseOrderLineUpdateWithoutItemInput = {
@@ -727,6 +771,7 @@ export type PurchaseOrderLineUpdateWithoutItemInput = {
   uom?: Prisma.StringFieldUpdateOperationsInput | string
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
+  lineNo?: Prisma.IntFieldUpdateOperationsInput | number
   po?: Prisma.PurchaseOrderUpdateOneRequiredWithoutLinesNestedInput
   goodsReceiptLines?: Prisma.GoodsReceiptLineUpdateManyWithoutPoLineNestedInput
 }
@@ -738,6 +783,7 @@ export type PurchaseOrderLineUncheckedUpdateWithoutItemInput = {
   uom?: Prisma.StringFieldUpdateOperationsInput | string
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
+  lineNo?: Prisma.IntFieldUpdateOperationsInput | number
   goodsReceiptLines?: Prisma.GoodsReceiptLineUncheckedUpdateManyWithoutPoLineNestedInput
 }
 
@@ -748,6 +794,7 @@ export type PurchaseOrderLineUncheckedUpdateManyWithoutItemInput = {
   uom?: Prisma.StringFieldUpdateOperationsInput | string
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
+  lineNo?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type PurchaseOrderLineCreateManyPoInput = {
@@ -757,6 +804,7 @@ export type PurchaseOrderLineCreateManyPoInput = {
   uom: string
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   currency: string
+  lineNo: number
 }
 
 export type PurchaseOrderLineUpdateWithoutPoInput = {
@@ -765,6 +813,7 @@ export type PurchaseOrderLineUpdateWithoutPoInput = {
   uom?: Prisma.StringFieldUpdateOperationsInput | string
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
+  lineNo?: Prisma.IntFieldUpdateOperationsInput | number
   item?: Prisma.ItemUpdateOneRequiredWithoutPurchaseOrderLinesNestedInput
   goodsReceiptLines?: Prisma.GoodsReceiptLineUpdateManyWithoutPoLineNestedInput
 }
@@ -776,6 +825,7 @@ export type PurchaseOrderLineUncheckedUpdateWithoutPoInput = {
   uom?: Prisma.StringFieldUpdateOperationsInput | string
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
+  lineNo?: Prisma.IntFieldUpdateOperationsInput | number
   goodsReceiptLines?: Prisma.GoodsReceiptLineUncheckedUpdateManyWithoutPoLineNestedInput
 }
 
@@ -786,6 +836,7 @@ export type PurchaseOrderLineUncheckedUpdateManyWithoutPoInput = {
   uom?: Prisma.StringFieldUpdateOperationsInput | string
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
+  lineNo?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 
@@ -828,6 +879,7 @@ export type PurchaseOrderLineSelect<ExtArgs extends runtime.Types.Extensions.Int
   uom?: boolean
   unitPrice?: boolean
   currency?: boolean
+  lineNo?: boolean
   po?: boolean | Prisma.PurchaseOrderDefaultArgs<ExtArgs>
   item?: boolean | Prisma.ItemDefaultArgs<ExtArgs>
   goodsReceiptLines?: boolean | Prisma.PurchaseOrderLine$goodsReceiptLinesArgs<ExtArgs>
@@ -843,6 +895,7 @@ export type PurchaseOrderLineSelectCreateManyAndReturn<ExtArgs extends runtime.T
   uom?: boolean
   unitPrice?: boolean
   currency?: boolean
+  lineNo?: boolean
   po?: boolean | Prisma.PurchaseOrderDefaultArgs<ExtArgs>
   item?: boolean | Prisma.ItemDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["purchaseOrderLine"]>
@@ -856,6 +909,7 @@ export type PurchaseOrderLineSelectUpdateManyAndReturn<ExtArgs extends runtime.T
   uom?: boolean
   unitPrice?: boolean
   currency?: boolean
+  lineNo?: boolean
   po?: boolean | Prisma.PurchaseOrderDefaultArgs<ExtArgs>
   item?: boolean | Prisma.ItemDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["purchaseOrderLine"]>
@@ -869,9 +923,10 @@ export type PurchaseOrderLineSelectScalar = {
   uom?: boolean
   unitPrice?: boolean
   currency?: boolean
+  lineNo?: boolean
 }
 
-export type PurchaseOrderLineOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "orgId" | "poId" | "itemId" | "quantity" | "uom" | "unitPrice" | "currency", ExtArgs["result"]["purchaseOrderLine"]>
+export type PurchaseOrderLineOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "orgId" | "poId" | "itemId" | "quantity" | "uom" | "unitPrice" | "currency" | "lineNo", ExtArgs["result"]["purchaseOrderLine"]>
 export type PurchaseOrderLineInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   po?: boolean | Prisma.PurchaseOrderDefaultArgs<ExtArgs>
   item?: boolean | Prisma.ItemDefaultArgs<ExtArgs>
@@ -903,6 +958,7 @@ export type $PurchaseOrderLinePayload<ExtArgs extends runtime.Types.Extensions.I
     uom: string
     unitPrice: runtime.Decimal
     currency: string
+    lineNo: number
   }, ExtArgs["result"]["purchaseOrderLine"]>
   composites: {}
 }
@@ -1337,6 +1393,7 @@ export interface PurchaseOrderLineFieldRefs {
   readonly uom: Prisma.FieldRef<"PurchaseOrderLine", 'String'>
   readonly unitPrice: Prisma.FieldRef<"PurchaseOrderLine", 'Decimal'>
   readonly currency: Prisma.FieldRef<"PurchaseOrderLine", 'String'>
+  readonly lineNo: Prisma.FieldRef<"PurchaseOrderLine", 'Int'>
 }
     
 

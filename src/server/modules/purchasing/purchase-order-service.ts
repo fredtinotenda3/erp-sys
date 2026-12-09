@@ -88,7 +88,7 @@ type PoRow = Prisma.PurchaseOrderGetPayload<{
 
 const INCLUDE = {
   supplier: { select: { id: true, name: true, status: true } },
-  lines: { orderBy: { id: "asc" as const }, include: { item: { select: { sku: true, name: true } } } },
+  lines: { orderBy: { lineNo: "asc" as const }, include: { item: { select: { sku: true, name: true } } } },
 } as const;
 
 function branchWhere(session: AuthenticatedSession) {
@@ -208,9 +208,10 @@ export async function createPurchaseOrder(session: AuthenticatedSession, input: 
       },
     });
     await tx.purchaseOrderLine.createMany({
-      data: d.lines.map((l) => ({
+      data: d.lines.map((l, i) => ({
         orgId: session.orgId,
         poId: po.id,
+        lineNo: i + 1,
         itemId: l.itemId,
         quantity: D(l.quantity),
         uom: l.uom,
@@ -304,7 +305,7 @@ export async function updatePurchaseOrder(session: AuthenticatedSession, id: str
       // goods-receipt-service.ts), so replacing lines wholesale is safe.
       await tx.purchaseOrderLine.deleteMany({ where: { orgId: session.orgId, poId: existing.id } });
       await tx.purchaseOrderLine.createMany({
-        data: d.lines.map((l) => ({ orgId: session.orgId, poId: existing.id, itemId: l.itemId, quantity: D(l.quantity), uom: l.uom, unitPrice: D(l.unitPrice), currency: existing.currency })),
+        data: d.lines.map((l, i) => ({ orgId: session.orgId, poId: existing.id, lineNo: i + 1, itemId: l.itemId, quantity: D(l.quantity), uom: l.uom, unitPrice: D(l.unitPrice), currency: existing.currency })),
       });
     }
     await recordAudit(tx, {

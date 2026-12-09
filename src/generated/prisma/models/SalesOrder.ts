@@ -226,6 +226,7 @@ export type SalesOrderWhereInput = {
   customer?: Prisma.XOR<Prisma.CustomerScalarRelationFilter, Prisma.CustomerWhereInput>
   lines?: Prisma.SalesOrderLineListRelationFilter
   dispatches?: Prisma.DispatchListRelationFilter
+  invoices?: Prisma.InvoiceListRelationFilter
 }
 
 export type SalesOrderOrderByWithRelationInput = {
@@ -243,6 +244,7 @@ export type SalesOrderOrderByWithRelationInput = {
   customer?: Prisma.CustomerOrderByWithRelationInput
   lines?: Prisma.SalesOrderLineOrderByRelationAggregateInput
   dispatches?: Prisma.DispatchOrderByRelationAggregateInput
+  invoices?: Prisma.InvoiceOrderByRelationAggregateInput
 }
 
 export type SalesOrderWhereUniqueInput = Prisma.AtLeast<{
@@ -265,6 +267,7 @@ export type SalesOrderWhereUniqueInput = Prisma.AtLeast<{
   customer?: Prisma.XOR<Prisma.CustomerScalarRelationFilter, Prisma.CustomerWhereInput>
   lines?: Prisma.SalesOrderLineListRelationFilter
   dispatches?: Prisma.DispatchListRelationFilter
+  invoices?: Prisma.InvoiceListRelationFilter
 }, "id" | "orgId_orderNumber" | "orgId_id">
 
 export type SalesOrderOrderByWithAggregationInput = {
@@ -311,6 +314,7 @@ export type SalesOrderCreateInput = {
   customer: Prisma.CustomerCreateNestedOneWithoutSalesOrdersInput
   lines?: Prisma.SalesOrderLineCreateNestedManyWithoutSalesOrderInput
   dispatches?: Prisma.DispatchCreateNestedManyWithoutSalesOrderInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutSalesOrderInput
 }
 
 export type SalesOrderUncheckedCreateInput = {
@@ -326,6 +330,7 @@ export type SalesOrderUncheckedCreateInput = {
   updatedAt?: Date | string
   lines?: Prisma.SalesOrderLineUncheckedCreateNestedManyWithoutSalesOrderInput
   dispatches?: Prisma.DispatchUncheckedCreateNestedManyWithoutSalesOrderInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSalesOrderInput
 }
 
 export type SalesOrderUpdateInput = {
@@ -340,6 +345,7 @@ export type SalesOrderUpdateInput = {
   customer?: Prisma.CustomerUpdateOneRequiredWithoutSalesOrdersNestedInput
   lines?: Prisma.SalesOrderLineUpdateManyWithoutSalesOrderNestedInput
   dispatches?: Prisma.DispatchUpdateManyWithoutSalesOrderNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutSalesOrderNestedInput
 }
 
 export type SalesOrderUncheckedUpdateInput = {
@@ -355,6 +361,7 @@ export type SalesOrderUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lines?: Prisma.SalesOrderLineUncheckedUpdateManyWithoutSalesOrderNestedInput
   dispatches?: Prisma.DispatchUncheckedUpdateManyWithoutSalesOrderNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutSalesOrderNestedInput
 }
 
 export type SalesOrderCreateManyInput = {
@@ -573,6 +580,20 @@ export type SalesOrderUpdateOneRequiredWithoutDispatchesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.SalesOrderUpdateToOneWithWhereWithoutDispatchesInput, Prisma.SalesOrderUpdateWithoutDispatchesInput>, Prisma.SalesOrderUncheckedUpdateWithoutDispatchesInput>
 }
 
+export type SalesOrderCreateNestedOneWithoutInvoicesInput = {
+  create?: Prisma.XOR<Prisma.SalesOrderCreateWithoutInvoicesInput, Prisma.SalesOrderUncheckedCreateWithoutInvoicesInput>
+  connectOrCreate?: Prisma.SalesOrderCreateOrConnectWithoutInvoicesInput
+  connect?: Prisma.SalesOrderWhereUniqueInput
+}
+
+export type SalesOrderUpdateOneRequiredWithoutInvoicesNestedInput = {
+  create?: Prisma.XOR<Prisma.SalesOrderCreateWithoutInvoicesInput, Prisma.SalesOrderUncheckedCreateWithoutInvoicesInput>
+  connectOrCreate?: Prisma.SalesOrderCreateOrConnectWithoutInvoicesInput
+  upsert?: Prisma.SalesOrderUpsertWithoutInvoicesInput
+  connect?: Prisma.SalesOrderWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SalesOrderUpdateToOneWithWhereWithoutInvoicesInput, Prisma.SalesOrderUpdateWithoutInvoicesInput>, Prisma.SalesOrderUncheckedUpdateWithoutInvoicesInput>
+}
+
 export type SalesOrderCreateWithoutBranchInput = {
   id?: string
   orderNumber: string
@@ -584,6 +605,7 @@ export type SalesOrderCreateWithoutBranchInput = {
   customer: Prisma.CustomerCreateNestedOneWithoutSalesOrdersInput
   lines?: Prisma.SalesOrderLineCreateNestedManyWithoutSalesOrderInput
   dispatches?: Prisma.DispatchCreateNestedManyWithoutSalesOrderInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutSalesOrderInput
 }
 
 export type SalesOrderUncheckedCreateWithoutBranchInput = {
@@ -597,6 +619,7 @@ export type SalesOrderUncheckedCreateWithoutBranchInput = {
   updatedAt?: Date | string
   lines?: Prisma.SalesOrderLineUncheckedCreateNestedManyWithoutSalesOrderInput
   dispatches?: Prisma.DispatchUncheckedCreateNestedManyWithoutSalesOrderInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSalesOrderInput
 }
 
 export type SalesOrderCreateOrConnectWithoutBranchInput = {
@@ -652,6 +675,7 @@ export type SalesOrderCreateWithoutCustomerInput = {
   branch: Prisma.BranchCreateNestedOneWithoutSalesOrdersInput
   lines?: Prisma.SalesOrderLineCreateNestedManyWithoutSalesOrderInput
   dispatches?: Prisma.DispatchCreateNestedManyWithoutSalesOrderInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutSalesOrderInput
 }
 
 export type SalesOrderUncheckedCreateWithoutCustomerInput = {
@@ -665,6 +689,7 @@ export type SalesOrderUncheckedCreateWithoutCustomerInput = {
   updatedAt?: Date | string
   lines?: Prisma.SalesOrderLineUncheckedCreateNestedManyWithoutSalesOrderInput
   dispatches?: Prisma.DispatchUncheckedCreateNestedManyWithoutSalesOrderInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSalesOrderInput
 }
 
 export type SalesOrderCreateOrConnectWithoutCustomerInput = {
@@ -704,6 +729,7 @@ export type SalesOrderCreateWithoutLinesInput = {
   branch: Prisma.BranchCreateNestedOneWithoutSalesOrdersInput
   customer: Prisma.CustomerCreateNestedOneWithoutSalesOrdersInput
   dispatches?: Prisma.DispatchCreateNestedManyWithoutSalesOrderInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutSalesOrderInput
 }
 
 export type SalesOrderUncheckedCreateWithoutLinesInput = {
@@ -718,6 +744,7 @@ export type SalesOrderUncheckedCreateWithoutLinesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   dispatches?: Prisma.DispatchUncheckedCreateNestedManyWithoutSalesOrderInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSalesOrderInput
 }
 
 export type SalesOrderCreateOrConnectWithoutLinesInput = {
@@ -747,6 +774,7 @@ export type SalesOrderUpdateWithoutLinesInput = {
   branch?: Prisma.BranchUpdateOneRequiredWithoutSalesOrdersNestedInput
   customer?: Prisma.CustomerUpdateOneRequiredWithoutSalesOrdersNestedInput
   dispatches?: Prisma.DispatchUpdateManyWithoutSalesOrderNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutSalesOrderNestedInput
 }
 
 export type SalesOrderUncheckedUpdateWithoutLinesInput = {
@@ -761,6 +789,7 @@ export type SalesOrderUncheckedUpdateWithoutLinesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dispatches?: Prisma.DispatchUncheckedUpdateManyWithoutSalesOrderNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutSalesOrderNestedInput
 }
 
 export type SalesOrderCreateWithoutDispatchesInput = {
@@ -774,6 +803,7 @@ export type SalesOrderCreateWithoutDispatchesInput = {
   branch: Prisma.BranchCreateNestedOneWithoutSalesOrdersInput
   customer: Prisma.CustomerCreateNestedOneWithoutSalesOrdersInput
   lines?: Prisma.SalesOrderLineCreateNestedManyWithoutSalesOrderInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutSalesOrderInput
 }
 
 export type SalesOrderUncheckedCreateWithoutDispatchesInput = {
@@ -788,6 +818,7 @@ export type SalesOrderUncheckedCreateWithoutDispatchesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   lines?: Prisma.SalesOrderLineUncheckedCreateNestedManyWithoutSalesOrderInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSalesOrderInput
 }
 
 export type SalesOrderCreateOrConnectWithoutDispatchesInput = {
@@ -817,6 +848,7 @@ export type SalesOrderUpdateWithoutDispatchesInput = {
   branch?: Prisma.BranchUpdateOneRequiredWithoutSalesOrdersNestedInput
   customer?: Prisma.CustomerUpdateOneRequiredWithoutSalesOrdersNestedInput
   lines?: Prisma.SalesOrderLineUpdateManyWithoutSalesOrderNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutSalesOrderNestedInput
 }
 
 export type SalesOrderUncheckedUpdateWithoutDispatchesInput = {
@@ -831,6 +863,81 @@ export type SalesOrderUncheckedUpdateWithoutDispatchesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lines?: Prisma.SalesOrderLineUncheckedUpdateManyWithoutSalesOrderNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutSalesOrderNestedInput
+}
+
+export type SalesOrderCreateWithoutInvoicesInput = {
+  id?: string
+  orderNumber: string
+  status?: $Enums.SalesOrderStatus
+  currency: string
+  requestedDeliveryDate?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branch: Prisma.BranchCreateNestedOneWithoutSalesOrdersInput
+  customer: Prisma.CustomerCreateNestedOneWithoutSalesOrdersInput
+  lines?: Prisma.SalesOrderLineCreateNestedManyWithoutSalesOrderInput
+  dispatches?: Prisma.DispatchCreateNestedManyWithoutSalesOrderInput
+}
+
+export type SalesOrderUncheckedCreateWithoutInvoicesInput = {
+  id?: string
+  orgId: string
+  branchId: string
+  orderNumber: string
+  customerId: string
+  status?: $Enums.SalesOrderStatus
+  currency: string
+  requestedDeliveryDate?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lines?: Prisma.SalesOrderLineUncheckedCreateNestedManyWithoutSalesOrderInput
+  dispatches?: Prisma.DispatchUncheckedCreateNestedManyWithoutSalesOrderInput
+}
+
+export type SalesOrderCreateOrConnectWithoutInvoicesInput = {
+  where: Prisma.SalesOrderWhereUniqueInput
+  create: Prisma.XOR<Prisma.SalesOrderCreateWithoutInvoicesInput, Prisma.SalesOrderUncheckedCreateWithoutInvoicesInput>
+}
+
+export type SalesOrderUpsertWithoutInvoicesInput = {
+  update: Prisma.XOR<Prisma.SalesOrderUpdateWithoutInvoicesInput, Prisma.SalesOrderUncheckedUpdateWithoutInvoicesInput>
+  create: Prisma.XOR<Prisma.SalesOrderCreateWithoutInvoicesInput, Prisma.SalesOrderUncheckedCreateWithoutInvoicesInput>
+  where?: Prisma.SalesOrderWhereInput
+}
+
+export type SalesOrderUpdateToOneWithWhereWithoutInvoicesInput = {
+  where?: Prisma.SalesOrderWhereInput
+  data: Prisma.XOR<Prisma.SalesOrderUpdateWithoutInvoicesInput, Prisma.SalesOrderUncheckedUpdateWithoutInvoicesInput>
+}
+
+export type SalesOrderUpdateWithoutInvoicesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSalesOrderStatusFieldUpdateOperationsInput | $Enums.SalesOrderStatus
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  requestedDeliveryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branch?: Prisma.BranchUpdateOneRequiredWithoutSalesOrdersNestedInput
+  customer?: Prisma.CustomerUpdateOneRequiredWithoutSalesOrdersNestedInput
+  lines?: Prisma.SalesOrderLineUpdateManyWithoutSalesOrderNestedInput
+  dispatches?: Prisma.DispatchUpdateManyWithoutSalesOrderNestedInput
+}
+
+export type SalesOrderUncheckedUpdateWithoutInvoicesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orgId?: Prisma.StringFieldUpdateOperationsInput | string
+  branchId?: Prisma.StringFieldUpdateOperationsInput | string
+  orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSalesOrderStatusFieldUpdateOperationsInput | $Enums.SalesOrderStatus
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  requestedDeliveryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lines?: Prisma.SalesOrderLineUncheckedUpdateManyWithoutSalesOrderNestedInput
+  dispatches?: Prisma.DispatchUncheckedUpdateManyWithoutSalesOrderNestedInput
 }
 
 export type SalesOrderCreateManyBranchInput = {
@@ -855,6 +962,7 @@ export type SalesOrderUpdateWithoutBranchInput = {
   customer?: Prisma.CustomerUpdateOneRequiredWithoutSalesOrdersNestedInput
   lines?: Prisma.SalesOrderLineUpdateManyWithoutSalesOrderNestedInput
   dispatches?: Prisma.DispatchUpdateManyWithoutSalesOrderNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutSalesOrderNestedInput
 }
 
 export type SalesOrderUncheckedUpdateWithoutBranchInput = {
@@ -868,6 +976,7 @@ export type SalesOrderUncheckedUpdateWithoutBranchInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lines?: Prisma.SalesOrderLineUncheckedUpdateManyWithoutSalesOrderNestedInput
   dispatches?: Prisma.DispatchUncheckedUpdateManyWithoutSalesOrderNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutSalesOrderNestedInput
 }
 
 export type SalesOrderUncheckedUpdateManyWithoutBranchInput = {
@@ -903,6 +1012,7 @@ export type SalesOrderUpdateWithoutCustomerInput = {
   branch?: Prisma.BranchUpdateOneRequiredWithoutSalesOrdersNestedInput
   lines?: Prisma.SalesOrderLineUpdateManyWithoutSalesOrderNestedInput
   dispatches?: Prisma.DispatchUpdateManyWithoutSalesOrderNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutSalesOrderNestedInput
 }
 
 export type SalesOrderUncheckedUpdateWithoutCustomerInput = {
@@ -916,6 +1026,7 @@ export type SalesOrderUncheckedUpdateWithoutCustomerInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lines?: Prisma.SalesOrderLineUncheckedUpdateManyWithoutSalesOrderNestedInput
   dispatches?: Prisma.DispatchUncheckedUpdateManyWithoutSalesOrderNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutSalesOrderNestedInput
 }
 
 export type SalesOrderUncheckedUpdateManyWithoutCustomerInput = {
@@ -937,11 +1048,13 @@ export type SalesOrderUncheckedUpdateManyWithoutCustomerInput = {
 export type SalesOrderCountOutputType = {
   lines: number
   dispatches: number
+  invoices: number
 }
 
 export type SalesOrderCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   lines?: boolean | SalesOrderCountOutputTypeCountLinesArgs
   dispatches?: boolean | SalesOrderCountOutputTypeCountDispatchesArgs
+  invoices?: boolean | SalesOrderCountOutputTypeCountInvoicesArgs
 }
 
 /**
@@ -968,6 +1081,13 @@ export type SalesOrderCountOutputTypeCountDispatchesArgs<ExtArgs extends runtime
   where?: Prisma.DispatchWhereInput
 }
 
+/**
+ * SalesOrderCountOutputType without action
+ */
+export type SalesOrderCountOutputTypeCountInvoicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InvoiceWhereInput
+}
+
 
 export type SalesOrderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -984,6 +1104,7 @@ export type SalesOrderSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
   lines?: boolean | Prisma.SalesOrder$linesArgs<ExtArgs>
   dispatches?: boolean | Prisma.SalesOrder$dispatchesArgs<ExtArgs>
+  invoices?: boolean | Prisma.SalesOrder$invoicesArgs<ExtArgs>
   _count?: boolean | Prisma.SalesOrderCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["salesOrder"]>
 
@@ -1036,6 +1157,7 @@ export type SalesOrderInclude<ExtArgs extends runtime.Types.Extensions.InternalA
   customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
   lines?: boolean | Prisma.SalesOrder$linesArgs<ExtArgs>
   dispatches?: boolean | Prisma.SalesOrder$dispatchesArgs<ExtArgs>
+  invoices?: boolean | Prisma.SalesOrder$invoicesArgs<ExtArgs>
   _count?: boolean | Prisma.SalesOrderCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type SalesOrderIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1054,6 +1176,7 @@ export type $SalesOrderPayload<ExtArgs extends runtime.Types.Extensions.Internal
     customer: Prisma.$CustomerPayload<ExtArgs>
     lines: Prisma.$SalesOrderLinePayload<ExtArgs>[]
     dispatches: Prisma.$DispatchPayload<ExtArgs>[]
+    invoices: Prisma.$InvoicePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1464,6 +1587,7 @@ export interface Prisma__SalesOrderClient<T, Null = never, ExtArgs extends runti
   customer<T extends Prisma.CustomerDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CustomerDefaultArgs<ExtArgs>>): Prisma.Prisma__CustomerClient<runtime.Types.Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   lines<T extends Prisma.SalesOrder$linesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SalesOrder$linesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SalesOrderLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   dispatches<T extends Prisma.SalesOrder$dispatchesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SalesOrder$dispatchesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DispatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  invoices<T extends Prisma.SalesOrder$invoicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SalesOrder$invoicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1949,6 +2073,30 @@ export type SalesOrder$dispatchesArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   distinct?: Prisma.DispatchScalarFieldEnum | Prisma.DispatchScalarFieldEnum[]
+}
+
+/**
+ * SalesOrder.invoices
+ */
+export type SalesOrder$invoicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Invoice
+   */
+  select?: Prisma.InvoiceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Invoice
+   */
+  omit?: Prisma.InvoiceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InvoiceInclude<ExtArgs> | null
+  where?: Prisma.InvoiceWhereInput
+  orderBy?: Prisma.InvoiceOrderByWithRelationInput | Prisma.InvoiceOrderByWithRelationInput[]
+  cursor?: Prisma.InvoiceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InvoiceScalarFieldEnum | Prisma.InvoiceScalarFieldEnum[]
 }
 
 /**

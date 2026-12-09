@@ -11,7 +11,7 @@
 // screen ships; once everything has shipped, delete the field.
 import { hasCapability, type Capability, type Role } from "../../src/server/shared/authz";
 
-export type NavIcon = "currency" | "dashboard" | "production" | "inventory" | "catalog" | "orders" | "customers" | "suppliers" | "purchasing" | "quality" | "reports" | "settings";
+export type NavIcon = "currency" | "dashboard" | "production" | "inventory" | "catalog" | "orders" | "customers" | "suppliers" | "purchasing" | "quality" | "reports" | "receivables" | "settings";
 
 export interface NavChild {
   label: string;
@@ -99,6 +99,20 @@ export const NAV_ITEMS: readonly NavItem[] = [
     children: [
       { label: "All items", href: "/catalog/items", capabilities: ["item:read"] },
       { label: "New item", href: "/catalog/items/new", capabilities: ["item:create"] },
+    ],
+  },
+  {
+    // Invoicing and Accounts Receivable (core): finance-and-management only.
+    label: "Receivables",
+    href: "/invoices",
+    icon: "receivables",
+    capabilities: ["invoice:read", "payment:read"],
+    implemented: true,
+    children: [
+      { label: "Invoices", href: "/invoices", capabilities: ["invoice:read"] },
+      { label: "Payments", href: "/payments", capabilities: ["payment:read"] },
+      { label: "Record payment", href: "/payments/new", capabilities: ["payment:record"] },
+      { label: "AR aging", href: "/receivables/aging", capabilities: ["invoice:read"] },
     ],
   },
   { label: "Exchange rates", href: "/costing/exchange-rates", icon: "currency", capabilities: ["exchange_rate:read"], implemented: true },

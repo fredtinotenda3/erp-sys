@@ -233,9 +233,15 @@ describe("lot allocation on issue", () => {
     await expect(
       issueMaterialToJob(ownerA, jobId, issuePayload(itemId, { quantity: 5, lotAllocations: [{ lotId: foreignLot.id, quantity: 5 }] })),
     ).rejects.toBeInstanceOf(ValidationError); // not a lot of this item/warehouse
+    // More than the WAREHOUSE holds: the ledger's negative-stock guard refuses it (409).
     await expect(
       issueMaterialToJob(ownerA, jobId, issuePayload(itemId, { quantity: 50, lotAllocations: [{ lotId: lot.id, quantity: 50 }] })),
-    ).rejects.toBeInstanceOf(ValidationError); // exceeds remaining
+    ).rejects.toBeInstanceOf(ConflictError);
+    // Warehouse has enough (two lots, 20 total) but the NAMED lot does not: the lot rule refuses it.
+    await receiveLot(itemId, 10, 5);
+    await expect(
+      issueMaterialToJob(ownerA, jobId, issuePayload(itemId, { quantity: 15, lotAllocations: [{ lotId: lot.id, quantity: 15 }] })),
+    ).rejects.toBeInstanceOf(ValidationError); // exceeds this lot's remaining
   });
 
   it("an expired or quarantined lot is never drawn from by auto-FEFO, and is refused by explicit override", async () => {
@@ -523,7 +529,7 @@ describe("lot-service: capability matrix, read endpoints, and isolation", () => 
     const { itemId } = await freshLotMaterial();
     const lot = await receiveLot(itemId, 10, 5);
     for (const s of [prodMgr, viewer, finance, operator]) {
-      await expect(setLotStatus(s, lot.id, { status: "quarantined", reason: "x" })).rejects.toBeInstanceOf(ForbiddenError);
+      await expect(setLotStatus(s, lot.id, { status: "quarantined", reason: "supplier recall" })).rejects.toBeInstanceOf(ForbiddenError);
     }
     const quarantined = await setLotStatus(inv, lot.id, { status: "quarantined", reason: "supplier recall" });
     expect(quarantined.status).toBe("quarantined");
@@ -534,7 +540,7 @@ describe("lot-service: capability matrix, read endpoints, and isolation", () => 
   it("an expired lot's status can never be changed, and repeating the current status is rejected", async () => {
     const { itemId } = await freshLotMaterial();
     const expired = await receiveLot(itemId, 10, 5, { expiryDate: isoDate(-1) });
-    await expect(setLotStatus(inv, expired.id, { status: "quarantined", reason: "x" })).rejects.toBeInstanceOf(ConflictError);
+    await expect(setLotStatus(inv, expired.id, { status: "quarantined", reason: "supplier recall" })).rejects.toBeInstanceOf(ConflictError);
     const stillActive = await receiveLot(itemId, 10, 5); // a second, non-expired lot of the same item
     await expect(setLotStatus(inv, stillActive.id, { status: "active", reason: "already active" })).rejects.toBeInstanceOf(ConflictError);
   });
@@ -550,7 +556,7 @@ describe("lot-service: capability matrix, read endpoints, and isolation", () => 
     const ret = await returnMaterialFromJob(
       operator,
       jobId,
-      returnPayload(itemId, { quantity: 1, reason: "qa", lotReturns: [{ lotId: rows[0].lotId, quantity: 1, disposition: "good" }] }),
+      returnPayload(itemId, { quantity: 1, reason: "qa recheck", lotReturns: [{ lotId: rows[0].lotId, quantity: 1, disposition: "good" }] }),
     );
     expect(ret.replayed).toBe(false);
   });
@@ -565,7 +571,7 @@ describe("lot-service: capability matrix, read endpoints, and isolation", () => 
     const { itemId } = await freshLotMaterial();
     const active = await receiveLot(itemId, 10, 5);
     const toQuarantine = await receiveLot(itemId, 10, 5);
-    await setLotStatus(inv, toQuarantine.id, { status: "quarantined", reason: "x" });
+    await setLotStatus(inv, toQuarantine.id, { status: "quarantined", reason: "supplier recall" });
 
     const all = (await listLots(ownerA, { itemId })) as any[];
     expect(all.map((l) => l.id).sort()).toEqual([active.id, toQuarantine.id].sort());
@@ -587,7 +593,7 @@ describe("lot-service: capability matrix, read endpoints, and isolation", () => 
       await expect(getJobLotConsumption(s, jobId)).rejects.toBeInstanceOf(NotFoundError);
     }
     for (const s of [ownerB, opsMgr2]) {
-      await expect(setLotStatus(s, lot.id, { status: "quarantined", reason: "x" })).rejects.toBeInstanceOf(NotFoundError);
+      await expect(setLotStatus(s, lot.id, { status: "quarantined", reason: "supplier recall" })).rejects.toBeInstanceOf(NotFoundError);
     }
     await expect(issueMaterialToJob(ownerB, jobId, issuePayload(itemId, { quantity: 1 }))).rejects.toBeInstanceOf(NotFoundError);
     await expect(

@@ -113,7 +113,11 @@ export const ModelName = {
   MouldMaintenanceRecord: 'MouldMaintenanceRecord',
   PlasticsMaterialAttributes: 'PlasticsMaterialAttributes',
   PlasticsProductSpec: 'PlasticsProductSpec',
-  PlasticsProcessDetail: 'PlasticsProcessDetail'
+  PlasticsProcessDetail: 'PlasticsProcessDetail',
+  Invoice: 'Invoice',
+  InvoiceLine: 'InvoiceLine',
+  CustomerPayment: 'CustomerPayment',
+  PaymentAllocation: 'PaymentAllocation'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -372,7 +376,8 @@ export const PurchaseOrderLineScalarFieldEnum = {
   quantity: 'quantity',
   uom: 'uom',
   unitPrice: 'unitPrice',
-  currency: 'currency'
+  currency: 'currency',
+  lineNo: 'lineNo'
 } as const
 
 export type PurchaseOrderLineScalarFieldEnum = (typeof PurchaseOrderLineScalarFieldEnum)[keyof typeof PurchaseOrderLineScalarFieldEnum]
@@ -542,7 +547,8 @@ export const SalesOrderLineScalarFieldEnum = {
   itemId: 'itemId',
   quantity: 'quantity',
   unitPrice: 'unitPrice',
-  currency: 'currency'
+  currency: 'currency',
+  lineNo: 'lineNo'
 } as const
 
 export type SalesOrderLineScalarFieldEnum = (typeof SalesOrderLineScalarFieldEnum)[keyof typeof SalesOrderLineScalarFieldEnum]
@@ -1124,6 +1130,89 @@ export const PlasticsProcessDetailScalarFieldEnum = {
 } as const
 
 export type PlasticsProcessDetailScalarFieldEnum = (typeof PlasticsProcessDetailScalarFieldEnum)[keyof typeof PlasticsProcessDetailScalarFieldEnum]
+
+
+export const InvoiceScalarFieldEnum = {
+  id: 'id',
+  orgId: 'orgId',
+  branchId: 'branchId',
+  invoiceNumber: 'invoiceNumber',
+  customerId: 'customerId',
+  salesOrderId: 'salesOrderId',
+  status: 'status',
+  currency: 'currency',
+  issueDate: 'issueDate',
+  dueDate: 'dueDate',
+  customerReference: 'customerReference',
+  notes: 'notes',
+  clientRequestId: 'clientRequestId',
+  createdById: 'createdById',
+  issuedAt: 'issuedAt',
+  issuedById: 'issuedById',
+  voidedAt: 'voidedAt',
+  voidedById: 'voidedById',
+  voidReason: 'voidReason',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type InvoiceScalarFieldEnum = (typeof InvoiceScalarFieldEnum)[keyof typeof InvoiceScalarFieldEnum]
+
+
+export const InvoiceLineScalarFieldEnum = {
+  id: 'id',
+  orgId: 'orgId',
+  invoiceId: 'invoiceId',
+  lineNo: 'lineNo',
+  salesOrderLineId: 'salesOrderLineId',
+  itemId: 'itemId',
+  description: 'description',
+  quantity: 'quantity',
+  uom: 'uom',
+  unitPrice: 'unitPrice',
+  lineTotal: 'lineTotal',
+  currency: 'currency'
+} as const
+
+export type InvoiceLineScalarFieldEnum = (typeof InvoiceLineScalarFieldEnum)[keyof typeof InvoiceLineScalarFieldEnum]
+
+
+export const CustomerPaymentScalarFieldEnum = {
+  id: 'id',
+  orgId: 'orgId',
+  branchId: 'branchId',
+  paymentNumber: 'paymentNumber',
+  customerId: 'customerId',
+  status: 'status',
+  receivedOn: 'receivedOn',
+  amount: 'amount',
+  currency: 'currency',
+  method: 'method',
+  reference: 'reference',
+  notes: 'notes',
+  clientRequestId: 'clientRequestId',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  voidedAt: 'voidedAt',
+  voidedById: 'voidedById',
+  voidReason: 'voidReason'
+} as const
+
+export type CustomerPaymentScalarFieldEnum = (typeof CustomerPaymentScalarFieldEnum)[keyof typeof CustomerPaymentScalarFieldEnum]
+
+
+export const PaymentAllocationScalarFieldEnum = {
+  id: 'id',
+  orgId: 'orgId',
+  paymentId: 'paymentId',
+  invoiceId: 'invoiceId',
+  amount: 'amount',
+  clientRequestId: 'clientRequestId',
+  createdById: 'createdById',
+  createdAt: 'createdAt'
+} as const
+
+export type PaymentAllocationScalarFieldEnum = (typeof PaymentAllocationScalarFieldEnum)[keyof typeof PaymentAllocationScalarFieldEnum]
 
 
 export const SortOrder = {

@@ -165,7 +165,11 @@ describe("sales orders: authorization and isolation", () => {
     await expect(createSalesOrder(prodMgr, body)).rejects.toThrow(/does not have/); // PM reads orders only
     await expect(confirmSalesOrder(viewer, o.id)).rejects.toThrow(/does not have/);
     await expect(cancelSalesOrder(prodMgr, o.id, { reason: "nope nope" })).rejects.toThrow(/does not have/);
-    await expect(listSalesOrders(inventory)).rejects.toThrow(/does not have/); // no sales_order:read
+    // INVENTORY_MANAGER gained read-only sales_order:read in Milestone 3 (it dispatches
+    // against orders -- authz.ts); it still cannot create, edit, confirm or cancel one.
+    await expect(listSalesOrders(inventory)).resolves.toMatchObject({ total: expect.any(Number) });
+    await expect(createSalesOrder(inventory, body)).rejects.toThrow(/does not have/);
+    await expect(confirmSalesOrder(inventory, o.id)).rejects.toThrow(/does not have/);
   });
 
   it("never discloses another organization's order", async () => {

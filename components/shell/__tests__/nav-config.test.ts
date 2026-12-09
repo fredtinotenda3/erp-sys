@@ -13,13 +13,18 @@ describe("getVisibleNavItems", () => {
   it("lists the finished modules to roles that hold their capability, and hides them from roles that don't", () => {
     for (const l of ["Orders", "Customers", "Quality", "Reports", "Settings"]) expect(labels("OWNER_ADMIN")).toContain(l);
     expect(labels("VIEWER")).toEqual(expect.arrayContaining(["Orders", "Customers", "Quality"]));
-    expect(labels("VIEWER")).not.toContain("Reports"); // no cost:read
+    // VIEWER holds finished_goods:read, so Reports is shown with ONLY the FG valuation report,
+    // whose money columns are withheld without cost:read (service + page). No cost-only report.
+    expect(childLabels("VIEWER", "Reports")).toEqual(["Finished-goods valuation"]);
     expect(labels("VIEWER")).not.toContain("Settings"); // no user:read or audit_log:read
-    expect(labels("INVENTORY_MANAGER")).not.toContain("Orders");
+    // INVENTORY_MANAGER dispatches (Milestone 3): it sees Orders read-only, and the Dispatches tab.
+    expect(childLabels("INVENTORY_MANAGER", "Orders")).toEqual(["Orders", "Dispatches"]);
+    expect(labels("PRODUCTION_OPERATOR")).not.toContain("Orders");
     expect(labels("FINANCE_MANAGER")).toContain("Reports");
   });
   it("settings tabs follow the capability behind each one", () => {
-    expect(childLabels("OWNER_ADMIN", "Settings")).toEqual(["Users", "Branches", "Audit log"]);
+    expect(childLabels("OWNER_ADMIN", "Settings")).toEqual(["Users", "Branches", "Audit log", "Manufacturing profile"]);
+    expect(childLabels("OPERATIONS_MANAGER", "Settings")).not.toContain("Manufacturing profile"); // OWNER_ADMIN only
     expect(childLabels("FINANCE_MANAGER", "Settings")).toContain("Audit log");
     expect(childLabels("PRODUCTION_MANAGER", "Settings")).not.toContain("Audit log");
   });
@@ -28,7 +33,7 @@ describe("getVisibleNavItems", () => {
     expect(labels("VIEWER")).not.toContain("Shop floor");
   });
   it("only offers workflow links the role can actually perform", () => {
-    expect(childLabels("VIEWER", "Inventory")).toEqual(["Stock", "Movements", "Warehouses"]);
+    expect(childLabels("VIEWER", "Inventory")).toEqual(["Stock", "Movements", "Warehouses", "Material lots", "Finished goods"]); // read-only views
     expect(childLabels("INVENTORY_MANAGER", "Inventory")).toContain("Receive stock");
     expect(childLabels("VIEWER", "Production")).not.toContain("New job");
     expect(childLabels("PRODUCTION_MANAGER", "Production")).toContain("New job");
@@ -36,6 +41,11 @@ describe("getVisibleNavItems", () => {
   it("exchange rates are visible to those who may read them, and only to them", () => {
     for (const r of ["OWNER_ADMIN", "OPERATIONS_MANAGER", "FINANCE_MANAGER"] as const) expect(labels(r)).toContain("Exchange rates");
     for (const r of ["PRODUCTION_MANAGER", "INVENTORY_MANAGER", "VIEWER"] as const) expect(labels(r)).not.toContain("Exchange rates");
+  });
+  it("receivables are finance-and-management only, and recording money is Owner/Finance only", () => {
+    expect(childLabels("FINANCE_MANAGER", "Receivables")).toEqual(["Invoices", "Payments", "Record payment", "AR aging"]);
+    expect(childLabels("OPERATIONS_MANAGER", "Receivables")).toEqual(["Invoices", "Payments", "AR aging"]); // no payment:record
+    for (const r of ["PRODUCTION_MANAGER", "INVENTORY_MANAGER", "PRODUCTION_OPERATOR", "VIEWER"] as const) expect(labels(r)).not.toContain("Receivables");
   });
   it("returns plain serialisable data", () => {
     expect(() => JSON.stringify(getVisibleNavItems("OWNER_ADMIN"))).not.toThrow();
