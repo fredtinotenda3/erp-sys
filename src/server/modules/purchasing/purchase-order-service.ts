@@ -29,6 +29,7 @@ import { prisma } from "../../shared/db";
 import { assertBranchAccess, assertCapability, hasCapability } from "../../shared/authz";
 import { ConflictError, NotFoundError, ValidationError } from "../../shared/errors";
 import { recordAudit } from "../iam/audit-service";
+import { assertApproved } from "../approvals/approval-service";
 import type { AuthenticatedSession } from "../iam/session-service";
 
 export const PURCHASE_ORDER_STATUS_VALUES = ["draft", "confirmed", "partially_received", "received", "closed", "cancelled"] as const;
@@ -335,6 +336,9 @@ export async function confirmPurchaseOrder(session: AuthenticatedSession, id: st
   await validateRefs(session, { supplierId: existing.supplierId, itemIds: existing.lines.map((l) => l.itemId) });
 
   await prisma.$transaction(async (tx) => {
+    // Approval gate (approvals module): passes when no policy applies, or an approval exists
+    // for exactly this total and currency. Checked in the confirming transaction.
+    await assertApproved(tx, session, "purchase_order", existing.id, D(orderTotal(existing.lines)), existing.currency.trim());
     const res = await tx.purchaseOrder.updateMany({ where: { orgId: session.orgId, id: existing.id, status: "draft" }, data: { status: "confirmed" } });
     if (res.count !== 1) throw new ConflictError("This purchase order is no longer a draft");
     await recordAudit(tx, {

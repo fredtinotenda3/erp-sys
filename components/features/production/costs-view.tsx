@@ -25,6 +25,8 @@ const signed = (v: string) => (v.startsWith("-") || v === "0" ? v : `+${v}`);
 
 // Presentation only. Every figure, every "may we state this?" decision and every
 // reason comes from the server (cost-service). Nothing is calculated here.
+const OVERHEAD_BASIS: Record<string, string> = { percent_of_material: "% of material", percent_of_labour: "% of labour", per_labour_hour: "per labour hour" };
+
 export function CostsView({
   cost: c,
   itemLabel,
@@ -79,7 +81,9 @@ export function CostsView({
                 <span>{m.message}</span>
               </li>
             ))}
-            {c.completeness.missing.filter((m) => m.component !== "overhead").length === 0 ? (
+            {c.completeness.missing.length === 0 ? (
+              <li className="text-muted-foreground">Estimate, material, labour and overhead are all recorded.</li>
+            ) : c.completeness.missing.every((m) => m.component === "overhead") ? (
               <li className="text-muted-foreground">Estimate, material and labour are all recorded. Overhead is the only component not available.</li>
             ) : null}
           </ul>
@@ -144,9 +148,9 @@ export function CostsView({
                 <TR>
                   <TD>Overhead</TD>
                   <TD className="text-right"><Unavailable /></TD>
-                  <TD className="text-right"><Unavailable /></TD>
+                  <TD className="text-right">{l.actual.overhead !== null ? <Money amount={l.actual.overhead} currency={l.currency} /> : <Unavailable />}</TD>
                   <TD className="text-right"><span className="text-muted-foreground">—</span></TD>
-                  <TD className="text-right"><Unavailable /></TD>
+                  <TD className="text-right">{l.actual.overhead !== null ? <Money amount={l.actual.overhead} currency={l.currency} /> : <Unavailable />}</TD>
                   <TD className="text-right"><Unavailable /></TD>
                 </TR>
               </TBody>
@@ -154,7 +158,7 @@ export function CostsView({
           </Card>
         ))
       )}
-      <p className="text-xs text-muted-foreground">Overhead: {c.overheadReason}. Variance is stated only for material, only in a currency that was estimated, and only once the job is completed with a complete estimate.</p>
+      <p className="text-xs text-muted-foreground">Overhead: {c.overhead === "applied" && c.overheadMethod ? `allocated at completion — ${OVERHEAD_BASIS[c.overheadMethod.basis] ?? c.overheadMethod.basis} at ${c.overheadMethod.rate}${c.overheadMethod.currency ? ` ${c.overheadMethod.currency}/h` : "%"}, frozen with the job` : c.overheadReason}. Variance is stated only for material, only in a currency that was estimated, and only once the job is completed with a complete estimate.</p>
 
       {/* Material variance explained */}
       {c.materialBreakdown.length > 0 ? (
@@ -263,7 +267,14 @@ export function CostsView({
               <Row label="Actual cost"><Money amount={c.profit.actualCost} currency={c.profit.currency} /> <span className="text-xs text-muted-foreground">material + labour{c.adjustments.length ? ", including adjustments" : ""}</span></Row>
               <Row label="Gross margin"><Money amount={c.profit.grossProfit} currency={c.profit.currency} /></Row>
               <Row label="Margin %">{c.profit.marginPercent ? `${c.profit.marginPercent}%` : <Unavailable />}</Row>
-              <Row label="Not included"><span className="text-muted-foreground">Overhead (unavailable). This is margin over recorded cost, not net profit.</span></Row>
+              {c.profit.afterOverhead?.available ? (
+                <>
+                  <Row label="Overhead"><Money amount={c.profit.afterOverhead.overheadCost} currency={c.profit.currency} /></Row>
+                  <Row label="Net margin"><Money amount={c.profit.afterOverhead.netProfit} currency={c.profit.currency} /> {c.profit.afterOverhead.netMarginPercent ? <span className="text-muted-foreground">({c.profit.afterOverhead.netMarginPercent}%)</span> : null} <span className="text-xs text-muted-foreground">after the overhead allocated at completion</span></Row>
+                </>
+              ) : (
+                <Row label="Not included"><span className="text-muted-foreground">Overhead (unavailable). This is margin over recorded cost, not net profit.</span></Row>
+              )}
             </dl>
           ) : (
             <div className="space-y-2">

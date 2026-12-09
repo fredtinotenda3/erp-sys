@@ -252,6 +252,7 @@ export type OrganizationWhereInput = {
   customers?: Prisma.CustomerListRelationFilter
   suppliers?: Prisma.SupplierListRelationFilter
   jobCounter?: Prisma.XOR<Prisma.JobNumberCounterNullableScalarRelationFilter, Prisma.JobNumberCounterWhereInput> | null
+  taxRates?: Prisma.TaxRateListRelationFilter
   exchangeRates?: Prisma.ExchangeRateListRelationFilter
 }
 
@@ -273,6 +274,7 @@ export type OrganizationOrderByWithRelationInput = {
   customers?: Prisma.CustomerOrderByRelationAggregateInput
   suppliers?: Prisma.SupplierOrderByRelationAggregateInput
   jobCounter?: Prisma.JobNumberCounterOrderByWithRelationInput
+  taxRates?: Prisma.TaxRateOrderByRelationAggregateInput
   exchangeRates?: Prisma.ExchangeRateOrderByRelationAggregateInput
 }
 
@@ -297,6 +299,7 @@ export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
   customers?: Prisma.CustomerListRelationFilter
   suppliers?: Prisma.SupplierListRelationFilter
   jobCounter?: Prisma.XOR<Prisma.JobNumberCounterNullableScalarRelationFilter, Prisma.JobNumberCounterWhereInput> | null
+  taxRates?: Prisma.TaxRateListRelationFilter
   exchangeRates?: Prisma.ExchangeRateListRelationFilter
 }, "id" | "slug">
 
@@ -349,6 +352,7 @@ export type OrganizationCreateInput = {
   customers?: Prisma.CustomerCreateNestedManyWithoutOrgInput
   suppliers?: Prisma.SupplierCreateNestedManyWithoutOrgInput
   jobCounter?: Prisma.JobNumberCounterCreateNestedOneWithoutOrgInput
+  taxRates?: Prisma.TaxRateCreateNestedManyWithoutOrgInput
   exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrgInput
 }
 
@@ -369,6 +373,7 @@ export type OrganizationUncheckedCreateInput = {
   customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrgInput
   suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrgInput
   jobCounter?: Prisma.JobNumberCounterUncheckedCreateNestedOneWithoutOrgInput
+  taxRates?: Prisma.TaxRateUncheckedCreateNestedManyWithoutOrgInput
   exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrgInput
 }
 
@@ -389,6 +394,7 @@ export type OrganizationUpdateInput = {
   customers?: Prisma.CustomerUpdateManyWithoutOrgNestedInput
   suppliers?: Prisma.SupplierUpdateManyWithoutOrgNestedInput
   jobCounter?: Prisma.JobNumberCounterUpdateOneWithoutOrgNestedInput
+  taxRates?: Prisma.TaxRateUpdateManyWithoutOrgNestedInput
   exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrgNestedInput
 }
 
@@ -409,6 +415,7 @@ export type OrganizationUncheckedUpdateInput = {
   customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrgNestedInput
   suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrgNestedInput
   jobCounter?: Prisma.JobNumberCounterUncheckedUpdateOneWithoutOrgNestedInput
+  taxRates?: Prisma.TaxRateUncheckedUpdateManyWithoutOrgNestedInput
   exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrgNestedInput
 }
 
@@ -678,6 +685,20 @@ export type OrganizationUpdateOneRequiredWithoutJobCounterNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutJobCounterInput, Prisma.OrganizationUpdateWithoutJobCounterInput>, Prisma.OrganizationUncheckedUpdateWithoutJobCounterInput>
 }
 
+export type OrganizationCreateNestedOneWithoutTaxRatesInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutTaxRatesInput, Prisma.OrganizationUncheckedCreateWithoutTaxRatesInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutTaxRatesInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutTaxRatesNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutTaxRatesInput, Prisma.OrganizationUncheckedCreateWithoutTaxRatesInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutTaxRatesInput
+  upsert?: Prisma.OrganizationUpsertWithoutTaxRatesInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutTaxRatesInput, Prisma.OrganizationUpdateWithoutTaxRatesInput>, Prisma.OrganizationUncheckedUpdateWithoutTaxRatesInput>
+}
+
 export type OrganizationCreateWithoutBranchesInput = {
   id?: string
   name: string
@@ -694,6 +715,7 @@ export type OrganizationCreateWithoutBranchesInput = {
   customers?: Prisma.CustomerCreateNestedManyWithoutOrgInput
   suppliers?: Prisma.SupplierCreateNestedManyWithoutOrgInput
   jobCounter?: Prisma.JobNumberCounterCreateNestedOneWithoutOrgInput
+  taxRates?: Prisma.TaxRateCreateNestedManyWithoutOrgInput
   exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrgInput
 }
 
@@ -713,6 +735,7 @@ export type OrganizationUncheckedCreateWithoutBranchesInput = {
   customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrgInput
   suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrgInput
   jobCounter?: Prisma.JobNumberCounterUncheckedCreateNestedOneWithoutOrgInput
+  taxRates?: Prisma.TaxRateUncheckedCreateNestedManyWithoutOrgInput
   exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrgInput
 }
 
@@ -748,6 +771,7 @@ export type OrganizationUpdateWithoutBranchesInput = {
   customers?: Prisma.CustomerUpdateManyWithoutOrgNestedInput
   suppliers?: Prisma.SupplierUpdateManyWithoutOrgNestedInput
   jobCounter?: Prisma.JobNumberCounterUpdateOneWithoutOrgNestedInput
+  taxRates?: Prisma.TaxRateUpdateManyWithoutOrgNestedInput
   exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrgNestedInput
 }
 
@@ -767,6 +791,7 @@ export type OrganizationUncheckedUpdateWithoutBranchesInput = {
   customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrgNestedInput
   suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrgNestedInput
   jobCounter?: Prisma.JobNumberCounterUncheckedUpdateOneWithoutOrgNestedInput
+  taxRates?: Prisma.TaxRateUncheckedUpdateManyWithoutOrgNestedInput
   exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrgNestedInput
 }
 
@@ -786,6 +811,7 @@ export type OrganizationCreateWithoutUsersInput = {
   customers?: Prisma.CustomerCreateNestedManyWithoutOrgInput
   suppliers?: Prisma.SupplierCreateNestedManyWithoutOrgInput
   jobCounter?: Prisma.JobNumberCounterCreateNestedOneWithoutOrgInput
+  taxRates?: Prisma.TaxRateCreateNestedManyWithoutOrgInput
   exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrgInput
 }
 
@@ -805,6 +831,7 @@ export type OrganizationUncheckedCreateWithoutUsersInput = {
   customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrgInput
   suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrgInput
   jobCounter?: Prisma.JobNumberCounterUncheckedCreateNestedOneWithoutOrgInput
+  taxRates?: Prisma.TaxRateUncheckedCreateNestedManyWithoutOrgInput
   exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrgInput
 }
 
@@ -840,6 +867,7 @@ export type OrganizationUpdateWithoutUsersInput = {
   customers?: Prisma.CustomerUpdateManyWithoutOrgNestedInput
   suppliers?: Prisma.SupplierUpdateManyWithoutOrgNestedInput
   jobCounter?: Prisma.JobNumberCounterUpdateOneWithoutOrgNestedInput
+  taxRates?: Prisma.TaxRateUpdateManyWithoutOrgNestedInput
   exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrgNestedInput
 }
 
@@ -859,6 +887,7 @@ export type OrganizationUncheckedUpdateWithoutUsersInput = {
   customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrgNestedInput
   suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrgNestedInput
   jobCounter?: Prisma.JobNumberCounterUncheckedUpdateOneWithoutOrgNestedInput
+  taxRates?: Prisma.TaxRateUncheckedUpdateManyWithoutOrgNestedInput
   exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrgNestedInput
 }
 
@@ -878,6 +907,7 @@ export type OrganizationCreateWithoutAuditLogsInput = {
   customers?: Prisma.CustomerCreateNestedManyWithoutOrgInput
   suppliers?: Prisma.SupplierCreateNestedManyWithoutOrgInput
   jobCounter?: Prisma.JobNumberCounterCreateNestedOneWithoutOrgInput
+  taxRates?: Prisma.TaxRateCreateNestedManyWithoutOrgInput
   exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrgInput
 }
 
@@ -897,6 +927,7 @@ export type OrganizationUncheckedCreateWithoutAuditLogsInput = {
   customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrgInput
   suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrgInput
   jobCounter?: Prisma.JobNumberCounterUncheckedCreateNestedOneWithoutOrgInput
+  taxRates?: Prisma.TaxRateUncheckedCreateNestedManyWithoutOrgInput
   exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrgInput
 }
 
@@ -932,6 +963,7 @@ export type OrganizationUpdateWithoutAuditLogsInput = {
   customers?: Prisma.CustomerUpdateManyWithoutOrgNestedInput
   suppliers?: Prisma.SupplierUpdateManyWithoutOrgNestedInput
   jobCounter?: Prisma.JobNumberCounterUpdateOneWithoutOrgNestedInput
+  taxRates?: Prisma.TaxRateUpdateManyWithoutOrgNestedInput
   exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrgNestedInput
 }
 
@@ -951,6 +983,7 @@ export type OrganizationUncheckedUpdateWithoutAuditLogsInput = {
   customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrgNestedInput
   suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrgNestedInput
   jobCounter?: Prisma.JobNumberCounterUncheckedUpdateOneWithoutOrgNestedInput
+  taxRates?: Prisma.TaxRateUncheckedUpdateManyWithoutOrgNestedInput
   exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrgNestedInput
 }
 
@@ -970,6 +1003,7 @@ export type OrganizationCreateWithoutCurrencyInput = {
   customers?: Prisma.CustomerCreateNestedManyWithoutOrgInput
   suppliers?: Prisma.SupplierCreateNestedManyWithoutOrgInput
   jobCounter?: Prisma.JobNumberCounterCreateNestedOneWithoutOrgInput
+  taxRates?: Prisma.TaxRateCreateNestedManyWithoutOrgInput
   exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrgInput
 }
 
@@ -989,6 +1023,7 @@ export type OrganizationUncheckedCreateWithoutCurrencyInput = {
   customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrgInput
   suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrgInput
   jobCounter?: Prisma.JobNumberCounterUncheckedCreateNestedOneWithoutOrgInput
+  taxRates?: Prisma.TaxRateUncheckedCreateNestedManyWithoutOrgInput
   exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrgInput
 }
 
@@ -1050,6 +1085,7 @@ export type OrganizationCreateWithoutExchangeRatesInput = {
   customers?: Prisma.CustomerCreateNestedManyWithoutOrgInput
   suppliers?: Prisma.SupplierCreateNestedManyWithoutOrgInput
   jobCounter?: Prisma.JobNumberCounterCreateNestedOneWithoutOrgInput
+  taxRates?: Prisma.TaxRateCreateNestedManyWithoutOrgInput
 }
 
 export type OrganizationUncheckedCreateWithoutExchangeRatesInput = {
@@ -1069,6 +1105,7 @@ export type OrganizationUncheckedCreateWithoutExchangeRatesInput = {
   customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrgInput
   suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrgInput
   jobCounter?: Prisma.JobNumberCounterUncheckedCreateNestedOneWithoutOrgInput
+  taxRates?: Prisma.TaxRateUncheckedCreateNestedManyWithoutOrgInput
 }
 
 export type OrganizationCreateOrConnectWithoutExchangeRatesInput = {
@@ -1104,6 +1141,7 @@ export type OrganizationUpdateWithoutExchangeRatesInput = {
   customers?: Prisma.CustomerUpdateManyWithoutOrgNestedInput
   suppliers?: Prisma.SupplierUpdateManyWithoutOrgNestedInput
   jobCounter?: Prisma.JobNumberCounterUpdateOneWithoutOrgNestedInput
+  taxRates?: Prisma.TaxRateUpdateManyWithoutOrgNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutExchangeRatesInput = {
@@ -1123,6 +1161,7 @@ export type OrganizationUncheckedUpdateWithoutExchangeRatesInput = {
   customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrgNestedInput
   suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrgNestedInput
   jobCounter?: Prisma.JobNumberCounterUncheckedUpdateOneWithoutOrgNestedInput
+  taxRates?: Prisma.TaxRateUncheckedUpdateManyWithoutOrgNestedInput
 }
 
 export type OrganizationCreateWithoutItemsInput = {
@@ -1141,6 +1180,7 @@ export type OrganizationCreateWithoutItemsInput = {
   customers?: Prisma.CustomerCreateNestedManyWithoutOrgInput
   suppliers?: Prisma.SupplierCreateNestedManyWithoutOrgInput
   jobCounter?: Prisma.JobNumberCounterCreateNestedOneWithoutOrgInput
+  taxRates?: Prisma.TaxRateCreateNestedManyWithoutOrgInput
   exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrgInput
 }
 
@@ -1160,6 +1200,7 @@ export type OrganizationUncheckedCreateWithoutItemsInput = {
   customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrgInput
   suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrgInput
   jobCounter?: Prisma.JobNumberCounterUncheckedCreateNestedOneWithoutOrgInput
+  taxRates?: Prisma.TaxRateUncheckedCreateNestedManyWithoutOrgInput
   exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrgInput
 }
 
@@ -1195,6 +1236,7 @@ export type OrganizationUpdateWithoutItemsInput = {
   customers?: Prisma.CustomerUpdateManyWithoutOrgNestedInput
   suppliers?: Prisma.SupplierUpdateManyWithoutOrgNestedInput
   jobCounter?: Prisma.JobNumberCounterUpdateOneWithoutOrgNestedInput
+  taxRates?: Prisma.TaxRateUpdateManyWithoutOrgNestedInput
   exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrgNestedInput
 }
 
@@ -1214,6 +1256,7 @@ export type OrganizationUncheckedUpdateWithoutItemsInput = {
   customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrgNestedInput
   suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrgNestedInput
   jobCounter?: Prisma.JobNumberCounterUncheckedUpdateOneWithoutOrgNestedInput
+  taxRates?: Prisma.TaxRateUncheckedUpdateManyWithoutOrgNestedInput
   exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrgNestedInput
 }
 
@@ -1233,6 +1276,7 @@ export type OrganizationCreateWithoutCustomersInput = {
   items?: Prisma.ItemCreateNestedManyWithoutOrgInput
   suppliers?: Prisma.SupplierCreateNestedManyWithoutOrgInput
   jobCounter?: Prisma.JobNumberCounterCreateNestedOneWithoutOrgInput
+  taxRates?: Prisma.TaxRateCreateNestedManyWithoutOrgInput
   exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrgInput
 }
 
@@ -1252,6 +1296,7 @@ export type OrganizationUncheckedCreateWithoutCustomersInput = {
   items?: Prisma.ItemUncheckedCreateNestedManyWithoutOrgInput
   suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrgInput
   jobCounter?: Prisma.JobNumberCounterUncheckedCreateNestedOneWithoutOrgInput
+  taxRates?: Prisma.TaxRateUncheckedCreateNestedManyWithoutOrgInput
   exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrgInput
 }
 
@@ -1287,6 +1332,7 @@ export type OrganizationUpdateWithoutCustomersInput = {
   items?: Prisma.ItemUpdateManyWithoutOrgNestedInput
   suppliers?: Prisma.SupplierUpdateManyWithoutOrgNestedInput
   jobCounter?: Prisma.JobNumberCounterUpdateOneWithoutOrgNestedInput
+  taxRates?: Prisma.TaxRateUpdateManyWithoutOrgNestedInput
   exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrgNestedInput
 }
 
@@ -1306,6 +1352,7 @@ export type OrganizationUncheckedUpdateWithoutCustomersInput = {
   items?: Prisma.ItemUncheckedUpdateManyWithoutOrgNestedInput
   suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrgNestedInput
   jobCounter?: Prisma.JobNumberCounterUncheckedUpdateOneWithoutOrgNestedInput
+  taxRates?: Prisma.TaxRateUncheckedUpdateManyWithoutOrgNestedInput
   exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrgNestedInput
 }
 
@@ -1325,6 +1372,7 @@ export type OrganizationCreateWithoutSuppliersInput = {
   items?: Prisma.ItemCreateNestedManyWithoutOrgInput
   customers?: Prisma.CustomerCreateNestedManyWithoutOrgInput
   jobCounter?: Prisma.JobNumberCounterCreateNestedOneWithoutOrgInput
+  taxRates?: Prisma.TaxRateCreateNestedManyWithoutOrgInput
   exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrgInput
 }
 
@@ -1344,6 +1392,7 @@ export type OrganizationUncheckedCreateWithoutSuppliersInput = {
   items?: Prisma.ItemUncheckedCreateNestedManyWithoutOrgInput
   customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrgInput
   jobCounter?: Prisma.JobNumberCounterUncheckedCreateNestedOneWithoutOrgInput
+  taxRates?: Prisma.TaxRateUncheckedCreateNestedManyWithoutOrgInput
   exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrgInput
 }
 
@@ -1379,6 +1428,7 @@ export type OrganizationUpdateWithoutSuppliersInput = {
   items?: Prisma.ItemUpdateManyWithoutOrgNestedInput
   customers?: Prisma.CustomerUpdateManyWithoutOrgNestedInput
   jobCounter?: Prisma.JobNumberCounterUpdateOneWithoutOrgNestedInput
+  taxRates?: Prisma.TaxRateUpdateManyWithoutOrgNestedInput
   exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrgNestedInput
 }
 
@@ -1398,6 +1448,7 @@ export type OrganizationUncheckedUpdateWithoutSuppliersInput = {
   items?: Prisma.ItemUncheckedUpdateManyWithoutOrgNestedInput
   customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrgNestedInput
   jobCounter?: Prisma.JobNumberCounterUncheckedUpdateOneWithoutOrgNestedInput
+  taxRates?: Prisma.TaxRateUncheckedUpdateManyWithoutOrgNestedInput
   exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrgNestedInput
 }
 
@@ -1417,6 +1468,7 @@ export type OrganizationCreateWithoutJobCounterInput = {
   items?: Prisma.ItemCreateNestedManyWithoutOrgInput
   customers?: Prisma.CustomerCreateNestedManyWithoutOrgInput
   suppliers?: Prisma.SupplierCreateNestedManyWithoutOrgInput
+  taxRates?: Prisma.TaxRateCreateNestedManyWithoutOrgInput
   exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrgInput
 }
 
@@ -1436,6 +1488,7 @@ export type OrganizationUncheckedCreateWithoutJobCounterInput = {
   items?: Prisma.ItemUncheckedCreateNestedManyWithoutOrgInput
   customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrgInput
   suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrgInput
+  taxRates?: Prisma.TaxRateUncheckedCreateNestedManyWithoutOrgInput
   exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrgInput
 }
 
@@ -1471,6 +1524,7 @@ export type OrganizationUpdateWithoutJobCounterInput = {
   items?: Prisma.ItemUpdateManyWithoutOrgNestedInput
   customers?: Prisma.CustomerUpdateManyWithoutOrgNestedInput
   suppliers?: Prisma.SupplierUpdateManyWithoutOrgNestedInput
+  taxRates?: Prisma.TaxRateUpdateManyWithoutOrgNestedInput
   exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrgNestedInput
 }
 
@@ -1490,6 +1544,103 @@ export type OrganizationUncheckedUpdateWithoutJobCounterInput = {
   items?: Prisma.ItemUncheckedUpdateManyWithoutOrgNestedInput
   customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrgNestedInput
   suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrgNestedInput
+  taxRates?: Prisma.TaxRateUncheckedUpdateManyWithoutOrgNestedInput
+  exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrgNestedInput
+}
+
+export type OrganizationCreateWithoutTaxRatesInput = {
+  id?: string
+  name: string
+  slug: string
+  staleOrderThresholdDays?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  industryProfile?: $Enums.IndustryProfile
+  industryProfileModules?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  currency: Prisma.CurrencyCreateNestedOneWithoutOrganizationsInput
+  branches?: Prisma.BranchCreateNestedManyWithoutOrgInput
+  users?: Prisma.UserCreateNestedManyWithoutOrgInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrgInput
+  items?: Prisma.ItemCreateNestedManyWithoutOrgInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrgInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutOrgInput
+  jobCounter?: Prisma.JobNumberCounterCreateNestedOneWithoutOrgInput
+  exchangeRates?: Prisma.ExchangeRateCreateNestedManyWithoutOrgInput
+}
+
+export type OrganizationUncheckedCreateWithoutTaxRatesInput = {
+  id?: string
+  name: string
+  slug: string
+  baseCurrency: string
+  staleOrderThresholdDays?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  industryProfile?: $Enums.IndustryProfile
+  industryProfileModules?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  branches?: Prisma.BranchUncheckedCreateNestedManyWithoutOrgInput
+  users?: Prisma.UserUncheckedCreateNestedManyWithoutOrgInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrgInput
+  items?: Prisma.ItemUncheckedCreateNestedManyWithoutOrgInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrgInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutOrgInput
+  jobCounter?: Prisma.JobNumberCounterUncheckedCreateNestedOneWithoutOrgInput
+  exchangeRates?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutOrgInput
+}
+
+export type OrganizationCreateOrConnectWithoutTaxRatesInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutTaxRatesInput, Prisma.OrganizationUncheckedCreateWithoutTaxRatesInput>
+}
+
+export type OrganizationUpsertWithoutTaxRatesInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutTaxRatesInput, Prisma.OrganizationUncheckedUpdateWithoutTaxRatesInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutTaxRatesInput, Prisma.OrganizationUncheckedCreateWithoutTaxRatesInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutTaxRatesInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutTaxRatesInput, Prisma.OrganizationUncheckedUpdateWithoutTaxRatesInput>
+}
+
+export type OrganizationUpdateWithoutTaxRatesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  staleOrderThresholdDays?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  industryProfile?: Prisma.EnumIndustryProfileFieldUpdateOperationsInput | $Enums.IndustryProfile
+  industryProfileModules?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  currency?: Prisma.CurrencyUpdateOneRequiredWithoutOrganizationsNestedInput
+  branches?: Prisma.BranchUpdateManyWithoutOrgNestedInput
+  users?: Prisma.UserUpdateManyWithoutOrgNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrgNestedInput
+  items?: Prisma.ItemUpdateManyWithoutOrgNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrgNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutOrgNestedInput
+  jobCounter?: Prisma.JobNumberCounterUpdateOneWithoutOrgNestedInput
+  exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrgNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutTaxRatesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  baseCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  staleOrderThresholdDays?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  industryProfile?: Prisma.EnumIndustryProfileFieldUpdateOperationsInput | $Enums.IndustryProfile
+  industryProfileModules?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  branches?: Prisma.BranchUncheckedUpdateManyWithoutOrgNestedInput
+  users?: Prisma.UserUncheckedUpdateManyWithoutOrgNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrgNestedInput
+  items?: Prisma.ItemUncheckedUpdateManyWithoutOrgNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrgNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrgNestedInput
+  jobCounter?: Prisma.JobNumberCounterUncheckedUpdateOneWithoutOrgNestedInput
   exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrgNestedInput
 }
 
@@ -1520,6 +1671,7 @@ export type OrganizationUpdateWithoutCurrencyInput = {
   customers?: Prisma.CustomerUpdateManyWithoutOrgNestedInput
   suppliers?: Prisma.SupplierUpdateManyWithoutOrgNestedInput
   jobCounter?: Prisma.JobNumberCounterUpdateOneWithoutOrgNestedInput
+  taxRates?: Prisma.TaxRateUpdateManyWithoutOrgNestedInput
   exchangeRates?: Prisma.ExchangeRateUpdateManyWithoutOrgNestedInput
 }
 
@@ -1539,6 +1691,7 @@ export type OrganizationUncheckedUpdateWithoutCurrencyInput = {
   customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrgNestedInput
   suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutOrgNestedInput
   jobCounter?: Prisma.JobNumberCounterUncheckedUpdateOneWithoutOrgNestedInput
+  taxRates?: Prisma.TaxRateUncheckedUpdateManyWithoutOrgNestedInput
   exchangeRates?: Prisma.ExchangeRateUncheckedUpdateManyWithoutOrgNestedInput
 }
 
@@ -1565,6 +1718,7 @@ export type OrganizationCountOutputType = {
   items: number
   customers: number
   suppliers: number
+  taxRates: number
   exchangeRates: number
 }
 
@@ -1575,6 +1729,7 @@ export type OrganizationCountOutputTypeSelect<ExtArgs extends runtime.Types.Exte
   items?: boolean | OrganizationCountOutputTypeCountItemsArgs
   customers?: boolean | OrganizationCountOutputTypeCountCustomersArgs
   suppliers?: boolean | OrganizationCountOutputTypeCountSuppliersArgs
+  taxRates?: boolean | OrganizationCountOutputTypeCountTaxRatesArgs
   exchangeRates?: boolean | OrganizationCountOutputTypeCountExchangeRatesArgs
 }
 
@@ -1633,6 +1788,13 @@ export type OrganizationCountOutputTypeCountSuppliersArgs<ExtArgs extends runtim
 /**
  * OrganizationCountOutputType without action
  */
+export type OrganizationCountOutputTypeCountTaxRatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TaxRateWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
 export type OrganizationCountOutputTypeCountExchangeRatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ExchangeRateWhereInput
 }
@@ -1656,6 +1818,7 @@ export type OrganizationSelect<ExtArgs extends runtime.Types.Extensions.Internal
   customers?: boolean | Prisma.Organization$customersArgs<ExtArgs>
   suppliers?: boolean | Prisma.Organization$suppliersArgs<ExtArgs>
   jobCounter?: boolean | Prisma.Organization$jobCounterArgs<ExtArgs>
+  taxRates?: boolean | Prisma.Organization$taxRatesArgs<ExtArgs>
   exchangeRates?: boolean | Prisma.Organization$exchangeRatesArgs<ExtArgs>
   _count?: boolean | Prisma.OrganizationCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["organization"]>
@@ -1708,6 +1871,7 @@ export type OrganizationInclude<ExtArgs extends runtime.Types.Extensions.Interna
   customers?: boolean | Prisma.Organization$customersArgs<ExtArgs>
   suppliers?: boolean | Prisma.Organization$suppliersArgs<ExtArgs>
   jobCounter?: boolean | Prisma.Organization$jobCounterArgs<ExtArgs>
+  taxRates?: boolean | Prisma.Organization$taxRatesArgs<ExtArgs>
   exchangeRates?: boolean | Prisma.Organization$exchangeRatesArgs<ExtArgs>
   _count?: boolean | Prisma.OrganizationCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -1729,6 +1893,7 @@ export type $OrganizationPayload<ExtArgs extends runtime.Types.Extensions.Intern
     customers: Prisma.$CustomerPayload<ExtArgs>[]
     suppliers: Prisma.$SupplierPayload<ExtArgs>[]
     jobCounter: Prisma.$JobNumberCounterPayload<ExtArgs> | null
+    taxRates: Prisma.$TaxRatePayload<ExtArgs>[]
     exchangeRates: Prisma.$ExchangeRatePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -2143,6 +2308,7 @@ export interface Prisma__OrganizationClient<T, Null = never, ExtArgs extends run
   customers<T extends Prisma.Organization$customersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$customersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   suppliers<T extends Prisma.Organization$suppliersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$suppliersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SupplierPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   jobCounter<T extends Prisma.Organization$jobCounterArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$jobCounterArgs<ExtArgs>>): Prisma.Prisma__JobNumberCounterClient<runtime.Types.Result.GetResult<Prisma.$JobNumberCounterPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  taxRates<T extends Prisma.Organization$taxRatesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$taxRatesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TaxRatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   exchangeRates<T extends Prisma.Organization$exchangeRatesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$exchangeRatesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExchangeRatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -2743,6 +2909,30 @@ export type Organization$jobCounterArgs<ExtArgs extends runtime.Types.Extensions
    */
   include?: Prisma.JobNumberCounterInclude<ExtArgs> | null
   where?: Prisma.JobNumberCounterWhereInput
+}
+
+/**
+ * Organization.taxRates
+ */
+export type Organization$taxRatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TaxRate
+   */
+  select?: Prisma.TaxRateSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TaxRate
+   */
+  omit?: Prisma.TaxRateOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TaxRateInclude<ExtArgs> | null
+  where?: Prisma.TaxRateWhereInput
+  orderBy?: Prisma.TaxRateOrderByWithRelationInput | Prisma.TaxRateOrderByWithRelationInput[]
+  cursor?: Prisma.TaxRateWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TaxRateScalarFieldEnum | Prisma.TaxRateScalarFieldEnum[]
 }
 
 /**

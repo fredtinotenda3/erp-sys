@@ -8,6 +8,7 @@ import { Card } from "../../ui/card";
 import { Field } from "../../ui/field";
 import { Input } from "../../ui/input";
 import { Textarea } from "../../ui/textarea";
+import { Select } from "../../ui/select";
 import { Notice } from "../../ui/notice";
 import { Table, TBody, TD, TH, THead, TR } from "../../ui/table";
 import { FormError, SubmitButton } from "../shared/form-bits";
@@ -21,15 +22,29 @@ import type { InvoiceableLine } from "../../../lib/receivables-types";
 interface Row {
   included: boolean;
   quantity: string;
+  /** Percent off the line, "" = none. */
+  discount: string;
+  /** "" = the organization's default rate, "none" = no tax, else a tax rate id. */
+  tax: string;
+}
+
+export interface TaxRateOption {
+  id: string;
+  code: string;
+  name: string;
+  ratePercent: string;
+  isDefault: boolean;
+  isActive: boolean;
 }
 
 /**
  * Drafts an invoice for shipped goods (create), or edits a draft's lines (edit).
  * Billable = dispatched minus what other non-void invoices already claim; the
  * server re-checks it under a lock, so this is guidance, not the authority.
- * Unit prices come from the order and can't be changed here (no discounts yet).
- * The line total shown is an estimate; the server freezes it rounded to the
- * currency's minor units.
+ * Unit prices come from the order; a line can take a discount % and a tax rate
+ * (default = the organization's default rate). The totals shown are an estimate
+ * using the same order of rounding as the server (gross, discount, net, tax per
+ * line); the server freezes the real figures and the tax code/% used.
  */
 export function InvoiceForm({
   mode,
@@ -38,6 +53,7 @@ export function InvoiceForm({
   currency,
   lines,
   initial,
+  taxRates,
 }: {
   mode: "create" | "edit";
   salesOrderId: string;
@@ -45,7 +61,16 @@ export function InvoiceForm({
   currency: string;
   /** For edit, billableQty must already include this draft's own quantities. */
   lines: InvoiceableLine[];
-  initial?: { quantities: Record<string, string>; customerReference: string | null; notes: string | null };
+  /** Active rates the user can pick; empty = the organization has no tax rates. */
+  taxRates: TaxRateOption[];
+  initial?: {
+    quantities: Record<string, string>;
+    discounts?: Record<string, string>;
+    /** taxRateId per order line: null = no tax. */
+    taxes?: Record<string, string | null>;
+    customerReference: string | null;
+    notes: string | null;
+  };
 }) {
   const router = useRouter();
   const sub = useSubmission();
@@ -54,7 +79,9 @@ export function InvoiceForm({
     Object.fromEntries(
       lines.map((l) => {
         const q = initial ? initial.quantities[l.salesOrderLineId] : Number(l.billableQty) > 0 ? l.billableQty : undefined;
-        return [l.salesOrderLineId, { included: q !== undefined, quantity: q ?? "" }];
+        const d = initial?.discounts?.[l.salesOrderLineId];
+        const t = initial?.taxes ? initial.taxes[l.salesOrderLineId] : undefined;
+        return [l.salesOrderLineId, { included: q !== undefined, quantity: q ?? "", discount: d && Number(d) !== 0 ? d : "", tax: t === undefined ? "" : t === null ? "none" : t }];
       }),
     ),
   );
@@ -64,16 +91,26 @@ export function InvoiceForm({
   const errors = { ...sub.fieldErrors, ...local };
   const setRow = (id: string, patch: Partial<Row>) => setRows((r) => ({ ...r, [id]: { ...r[id]!, ...patch } }));
 
-  const estimate = lines.reduce((t, l) => {
-    const r = rows[l.salesOrderLineId]!;
-    const q = Number(r.quantity);
-    return r.included && Number.isFinite(q) && q > 0 ? t + Math.round(q * Number(l.unitPrice) * 100) / 100 : t;
-  }, 0);
+  const defaultRate = taxRates.find((t) => t.isDefault && t.isActive) ?? null;
+  const rateOf = (r: Row) => (r.tax === "none" ? 0 : Number((r.tax ? taxRates.find((t) => t.id === r.tax) : defaultRate)?.ratePercent ?? 0));
+  const round2 = (n: number) => Math.round(n * 100) / 100;
+  const estimate = lines.reduce(
+    (t, l) => {
+      const r = rows[l.salesOrderLineId]!;
+      const q = Number(r.quantity);
+      if (!r.included || !Number.isFinite(q) || q <= 0) return t;
+      const gross = round2(q * Number(l.unitPrice));
+      const net = gross - round2((gross * (Number(r.discount) || 0)) / 100);
+      const tax = round2((net * rateOf(r)) / 100);
+      return { net: t.net + net, tax: t.tax + tax };
+    },
+    { net: 0, tax: 0 },
+  );
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const problems: Record<string, string> = {};
-    const payloadLines: { salesOrderLineId: string; quantity: number }[] = [];
+    const payloadLines: { salesOrderLineId: string; quantity: number; discountPercent?: number; taxRateId?: string | null }[] = [];
     for (const l of lines) {
       const r = rows[l.salesOrderLineId]!;
       if (!r.included) continue;
@@ -86,7 +123,21 @@ export function InvoiceForm({
         problems[`${l.salesOrderLineId}.quantity`] = `Only ${formatQuantity(l.billableQty, l.uom)} can be billed (shipped and not yet invoiced).`;
         continue;
       }
-      payloadLines.push({ salesOrderLineId: l.salesOrderLineId, quantity: parsed.value });
+      let discountPercent: number | undefined;
+      if (r.discount.trim()) {
+        const d = parseDecimalInput(r.discount, { maxDecimals: 4, min: "nonnegative", label: "Discount" });
+        if (!d.ok || d.value > 100) {
+          problems[`${l.salesOrderLineId}.discount`] = d.ok ? "A discount can be at most 100%." : d.message;
+          continue;
+        }
+        discountPercent = d.value;
+      }
+      payloadLines.push({
+        salesOrderLineId: l.salesOrderLineId,
+        quantity: parsed.value,
+        ...(discountPercent ? { discountPercent } : {}),
+        ...(r.tax === "none" ? { taxRateId: null } : r.tax ? { taxRateId: r.tax } : {}),
+      });
     }
     if (payloadLines.length === 0 && Object.keys(problems).length === 0) problems.form = "Include at least one line.";
     setLocal(problems);
@@ -139,6 +190,8 @@ export function InvoiceForm({
               <TH className="text-right">Already invoiced</TH>
               <TH className="text-right">Bill now</TH>
               <TH className="text-right">Unit price</TH>
+              <TH className="text-right">Discount %</TH>
+              <TH>Tax</TH>
             </tr>
           </THead>
           <TBody>
@@ -183,14 +236,29 @@ export function InvoiceForm({
                     )}
                   </TD>
                   <TD className="text-right">{formatMoney(l.unitPrice, currency)}</TD>
+                  <TD className="text-right">
+                    <div className="ml-auto w-20">
+                      <Field id={`d-${l.salesOrderLineId}`} label="Discount percent" error={errors[`${l.salesOrderLineId}.discount`]} className="[&_label]:sr-only">
+                        <Input id={`d-${l.salesOrderLineId}`} inputMode="decimal" className="text-right" placeholder="0" value={r.discount} disabled={!r.included || nothing} onChange={(e) => setRow(l.salesOrderLineId, { discount: e.target.value })} />
+                      </Field>
+                    </div>
+                  </TD>
+                  <TD>
+                    <label htmlFor={`t-${l.salesOrderLineId}`} className="sr-only">Tax rate</label>
+                    <Select id={`t-${l.salesOrderLineId}`} value={r.tax} disabled={!r.included || nothing} onChange={(e) => setRow(l.salesOrderLineId, { tax: e.target.value })}>
+                      <option value="">{defaultRate ? `Default (${defaultRate.code} ${defaultRate.ratePercent}%)` : "Default (no tax)"}</option>
+                      <option value="none">No tax</option>
+                      {taxRates.filter((t) => t.isActive).map((t) => <option key={t.id} value={t.id}>{t.code} — {t.ratePercent}%</option>)}
+                    </Select>
+                  </TD>
                 </TR>
               );
             })}
           </TBody>
         </Table>
         <p className="border-t border-border px-4 py-3 text-right text-sm">
-          Estimated total (no tax or discounts): <strong>{formatMoney(estimate.toFixed(2), currency)}</strong>
-          <span className="block text-xs text-muted-foreground">Each line is rounded to the currency&apos;s smallest unit when saved.</span>
+          Net {formatMoney(estimate.net.toFixed(2), currency)} + tax {formatMoney(estimate.tax.toFixed(2), currency)} = estimated total <strong>{formatMoney((estimate.net + estimate.tax).toFixed(2), currency)}</strong>
+          <span className="block text-xs text-muted-foreground">Estimate. Amounts are rounded per line to the currency&apos;s smallest unit when saved; the saved invoice is authoritative.</span>
         </p>
       </Card>
 

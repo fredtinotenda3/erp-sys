@@ -307,3 +307,41 @@ export function PaymentStatusBadge({ status }: { status: string }) {
     </Badge>
   );
 }
+
+function makeBadge(map: Record<string, { variant: Variant; icon: LucideIcon; label: string }>) {
+  return function StatusBadge({ status }: { status: string }) {
+    const s = map[status] ?? { variant: "status-neutral" as Variant, icon: CircleDashed, label: humanize(status) };
+    const Icon = s.icon;
+    return (
+      <Badge variant={s.variant}>
+        <Icon aria-hidden="true" />
+        {s.label}
+      </Badge>
+    );
+  };
+}
+
+export const CreditNoteStatusBadge = makeBadge({
+  draft: { variant: "status-neutral", icon: CircleDashed, label: "Draft" },
+  issued: { variant: "status-success", icon: CircleCheck, label: "Issued" },
+  void: { variant: "status-danger", icon: Ban, label: "Void" },
+});
+
+export const StocktakeStatusBadge = makeBadge({
+  draft: { variant: "status-neutral", icon: CircleDashed, label: "Draft" },
+  counting: { variant: "status-info", icon: CirclePlay, label: "Counting" },
+  posted: { variant: "status-success", icon: Lock, label: "Posted" },
+  cancelled: { variant: "status-danger", icon: Ban, label: "Cancelled" },
+});
+
+export const ApprovalStatusBadge = makeBadge({
+  pending: { variant: "status-warning", icon: Pause, label: "Pending" },
+  approved: { variant: "status-success", icon: CircleCheck, label: "Approved" },
+  rejected: { variant: "status-danger", icon: CircleX, label: "Rejected" },
+  cancelled: { variant: "status-neutral", icon: Ban, label: "Cancelled" },
+});
+
+export const ReservationStatusBadge = makeBadge({
+  active: { variant: "status-info", icon: Lock, label: "Active" },
+  released: { variant: "status-neutral", icon: CircleDashed, label: "Released" },
+});

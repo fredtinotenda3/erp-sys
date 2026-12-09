@@ -1,9 +1,11 @@
+import { Fragment } from "react";
 import Link from "next/link";
-import { HandCoins, Pencil } from "lucide-react";
+import { FileMinus, HandCoins, Pencil } from "lucide-react";
 
 import { getInvoice } from "../../../../src/server/modules/receivables/invoice-service";
 import { IssueInvoiceAction, VoidInvoiceAction } from "../../../../components/features/receivables/receivables-actions";
 import { PrintButton } from "../../../../components/features/shared/print-button";
+import { AttachmentsPanel } from "../../../../components/features/attachments/attachments-panel";
 import { buttonVariants } from "../../../../components/ui/button";
 import { Card } from "../../../../components/ui/card";
 import { Notice } from "../../../../components/ui/notice";
@@ -47,6 +49,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
           {isDraft && ctx.can("invoice:create") ? <Link href={`/invoices/${inv.id}/edit`} className={buttonVariants({ variant: "outline" })}><Pencil /> Edit draft</Link> : null}
           {isDraft && ctx.can("invoice:issue") ? <IssueInvoiceAction invoiceId={inv.id} total={inv.total} currency={inv.currency} /> : null}
           {canTakePayment ? <Link href={`/payments/new?customerId=${inv.customer.id}`} className={buttonVariants()}><HandCoins /> Record payment</Link> : null}
+          {isIssued && ctx.can("credit_note:create") ? <Link href={`/credit-notes/new?invoiceId=${inv.id}`} className={buttonVariants({ variant: "outline" })}><FileMinus /> Credit</Link> : null}
           {(isDraft || isIssued) && ctx.can("invoice:void") ? <VoidInvoiceAction invoiceId={inv.id} issued={isIssued} /> : null}
           {isIssued ? <PrintButton /> : null}
         </>}
@@ -63,7 +66,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
       <Card className="mb-5">
         <Table>
           <THead>
-            <tr><TH className="w-12">#</TH><TH>Description</TH><TH className="text-right">Quantity</TH><TH className="text-right">Unit price</TH><TH className="text-right">Amount</TH></tr>
+            <tr><TH className="w-12">#</TH><TH>Description</TH><TH className="text-right">Quantity</TH><TH className="text-right">Unit price</TH><TH className="text-right">Discount</TH><TH className="text-right">Net</TH><TH className="text-right">Tax</TH><TH className="text-right">Total</TH></tr>
           </THead>
           <TBody>
             {inv.lines.map((l) => (
@@ -72,17 +75,49 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
                 <TD><span className="font-medium">{l.description}</span><span className="block text-xs text-muted-foreground">{l.sku}</span></TD>
                 <TD className="text-right"><Quantity value={l.quantity} uom={l.uom} /></TD>
                 <TD className="text-right"><Money amount={l.unitPrice} currency={inv.currency} /></TD>
+                <TD className="text-right">{Number(l.discountPercent) > 0 ? <>{l.discountPercent}%<span className="block text-xs text-muted-foreground">−<Money amount={l.discountAmount} currency={inv.currency} /></span></> : <span className="text-muted-foreground">—</span>}</TD>
+                <TD className="text-right"><Money amount={l.netAmount} currency={inv.currency} /></TD>
+                <TD className="text-right">{l.taxCode ? <>{l.taxCode} {l.taxPercent}%<span className="block text-xs"><Money amount={l.taxAmount} currency={inv.currency} /></span></> : <span className="text-muted-foreground">No tax</span>}</TD>
                 <TD className="text-right"><Money amount={l.lineTotal} currency={inv.currency} /></TD>
               </TR>
             ))}
           </TBody>
         </Table>
         <dl className="grid justify-end gap-x-6 gap-y-1 border-t border-border px-4 py-3 text-sm sm:grid-cols-[auto_auto]">
-          <dt className="text-right text-muted-foreground">Total (no tax or discounts)</dt><dd className="text-right font-semibold"><Money amount={inv.total} currency={inv.currency} /></dd>
+          <dt className="text-right text-muted-foreground">Subtotal</dt><dd className="text-right"><Money amount={inv.subtotal} currency={inv.currency} /></dd>
+          {Number(inv.discountTotal) > 0 ? <><dt className="text-right text-muted-foreground">Discounts</dt><dd className="text-right">−<Money amount={inv.discountTotal} currency={inv.currency} /></dd></> : null}
+          <dt className="text-right text-muted-foreground">Net</dt><dd className="text-right"><Money amount={inv.netTotal} currency={inv.currency} /></dd>
+          {inv.taxSummary.filter((t) => t.taxCode).map((t) => (
+            <Fragment key={`${t.taxCode}-${t.taxPercent}`}><dt className="text-right text-muted-foreground">{t.taxCode} {t.taxPercent}% on <Money amount={t.taxableAmount} currency={inv.currency} /></dt><dd className="text-right"><Money amount={t.taxAmount} currency={inv.currency} /></dd></Fragment>
+          ))}
+          <dt className="text-right text-muted-foreground">Total</dt><dd className="text-right font-semibold"><Money amount={inv.total} currency={inv.currency} /></dd>
+          {inv.credited !== null && Number(inv.credited) > 0 ? <><dt className="text-right text-muted-foreground">Credited</dt><dd className="text-right">−<Money amount={inv.credited} currency={inv.currency} /></dd></> : null}
           {inv.paid !== null ? <><dt className="text-right text-muted-foreground">Paid</dt><dd className="text-right"><Money amount={inv.paid} currency={inv.currency} /></dd></> : null}
           {inv.outstanding !== null ? <><dt className="text-right text-muted-foreground">Outstanding</dt><dd className="text-right font-semibold"><Money amount={inv.outstanding} currency={inv.currency} /></dd></> : null}
+          {inv.creditBalance !== null && Number(inv.creditBalance) > 0 ? <><dt className="text-right text-muted-foreground">Customer in credit</dt><dd className="text-right font-semibold"><Money amount={inv.creditBalance} currency={inv.currency} /></dd></> : null}
         </dl>
       </Card>
+
+      {inv.creditNotes.length > 0 ? (
+        <section aria-labelledby="credits-h" className="mb-5" data-print-hide>
+          <h2 id="credits-h" className="mb-2 text-sm font-semibold">Credit notes</h2>
+          <Card>
+            <Table>
+              <THead><tr><TH>Credit note</TH><TH>Status</TH><TH>Issued</TH><TH className="text-right">Total</TH></tr></THead>
+              <TBody>
+                {inv.creditNotes.map((c) => (
+                  <TR key={c.id} className={c.status === "void" ? "text-muted-foreground line-through" : undefined}>
+                    <TD><Link href={`/credit-notes/${c.id}`} className="font-medium text-primary hover:underline">{c.creditNoteNumber ?? "Draft"}</Link></TD>
+                    <TD className="no-underline">{c.status === "draft" ? "Draft — not counted yet" : c.status === "issued" ? "Issued" : "Void"}</TD>
+                    <TD>{c.issueDate ? formatDate(c.issueDate) : "—"}</TD>
+                    <TD className="text-right"><Money amount={c.total} currency={inv.currency} /></TD>
+                  </TR>
+                ))}
+              </TBody>
+            </Table>
+          </Card>
+        </section>
+      ) : null}
 
       {inv.notes ? <Card className="mb-5 p-4 text-sm"><h2 className="mb-1 font-semibold">Notes</h2><p className="whitespace-pre-wrap">{inv.notes}</p></Card> : null}
 
@@ -111,6 +146,8 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
           )}
         </section>
       ) : null}
+
+      <AttachmentsPanel entityType="invoice" entityId={inv.id} canUpload={ctx.can("invoice:create")} />
     </>
   );
 }

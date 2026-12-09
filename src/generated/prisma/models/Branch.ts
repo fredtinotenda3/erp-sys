@@ -198,6 +198,11 @@ export type BranchWhereInput = {
   auditLogs?: Prisma.AuditLogListRelationFilter
   invoices?: Prisma.InvoiceListRelationFilter
   customerPayments?: Prisma.CustomerPaymentListRelationFilter
+  creditNotes?: Prisma.CreditNoteListRelationFilter
+  stocktakes?: Prisma.StocktakeListRelationFilter
+  stockReservations?: Prisma.StockReservationListRelationFilter
+  overheadRates?: Prisma.OverheadRateListRelationFilter
+  approvalRequests?: Prisma.ApprovalRequestListRelationFilter
   purchaseOrders?: Prisma.PurchaseOrderListRelationFilter
   goodsReceipts?: Prisma.GoodsReceiptListRelationFilter
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchListRelationFilter
@@ -221,6 +226,11 @@ export type BranchOrderByWithRelationInput = {
   auditLogs?: Prisma.AuditLogOrderByRelationAggregateInput
   invoices?: Prisma.InvoiceOrderByRelationAggregateInput
   customerPayments?: Prisma.CustomerPaymentOrderByRelationAggregateInput
+  creditNotes?: Prisma.CreditNoteOrderByRelationAggregateInput
+  stocktakes?: Prisma.StocktakeOrderByRelationAggregateInput
+  stockReservations?: Prisma.StockReservationOrderByRelationAggregateInput
+  overheadRates?: Prisma.OverheadRateOrderByRelationAggregateInput
+  approvalRequests?: Prisma.ApprovalRequestOrderByRelationAggregateInput
   purchaseOrders?: Prisma.PurchaseOrderOrderByRelationAggregateInput
   goodsReceipts?: Prisma.GoodsReceiptOrderByRelationAggregateInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchOrderByRelationAggregateInput
@@ -249,6 +259,11 @@ export type BranchWhereUniqueInput = Prisma.AtLeast<{
   auditLogs?: Prisma.AuditLogListRelationFilter
   invoices?: Prisma.InvoiceListRelationFilter
   customerPayments?: Prisma.CustomerPaymentListRelationFilter
+  creditNotes?: Prisma.CreditNoteListRelationFilter
+  stocktakes?: Prisma.StocktakeListRelationFilter
+  stockReservations?: Prisma.StockReservationListRelationFilter
+  overheadRates?: Prisma.OverheadRateListRelationFilter
+  approvalRequests?: Prisma.ApprovalRequestListRelationFilter
   purchaseOrders?: Prisma.PurchaseOrderListRelationFilter
   goodsReceipts?: Prisma.GoodsReceiptListRelationFilter
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchListRelationFilter
@@ -295,6 +310,11 @@ export type BranchCreateInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutBranchInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBranchInput
   customerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutBranchInput
+  creditNotes?: Prisma.CreditNoteCreateNestedManyWithoutBranchInput
+  stocktakes?: Prisma.StocktakeCreateNestedManyWithoutBranchInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutBranchInput
+  overheadRates?: Prisma.OverheadRateCreateNestedManyWithoutBranchInput
+  approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutBranchInput
   purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutBranchInput
   goodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutBranchInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchCreateNestedManyWithoutBranchInput
@@ -317,6 +337,11 @@ export type BranchUncheckedCreateInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutBranchInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBranchInput
   customerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutBranchInput
+  creditNotes?: Prisma.CreditNoteUncheckedCreateNestedManyWithoutBranchInput
+  stocktakes?: Prisma.StocktakeUncheckedCreateNestedManyWithoutBranchInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutBranchInput
+  overheadRates?: Prisma.OverheadRateUncheckedCreateNestedManyWithoutBranchInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutBranchInput
   purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutBranchInput
   goodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutBranchInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedCreateNestedManyWithoutBranchInput
@@ -339,6 +364,11 @@ export type BranchUpdateInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutBranchNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutBranchNestedInput
   customerPayments?: Prisma.CustomerPaymentUpdateManyWithoutBranchNestedInput
+  creditNotes?: Prisma.CreditNoteUpdateManyWithoutBranchNestedInput
+  stocktakes?: Prisma.StocktakeUpdateManyWithoutBranchNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutBranchNestedInput
+  overheadRates?: Prisma.OverheadRateUpdateManyWithoutBranchNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutBranchNestedInput
   purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutBranchNestedInput
   goodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutBranchNestedInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUpdateManyWithoutBranchNestedInput
@@ -361,6 +391,11 @@ export type BranchUncheckedUpdateInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutBranchNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBranchNestedInput
   customerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutBranchNestedInput
+  creditNotes?: Prisma.CreditNoteUncheckedUpdateManyWithoutBranchNestedInput
+  stocktakes?: Prisma.StocktakeUncheckedUpdateManyWithoutBranchNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutBranchNestedInput
+  overheadRates?: Prisma.OverheadRateUncheckedUpdateManyWithoutBranchNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutBranchNestedInput
   purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutBranchNestedInput
   goodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutBranchNestedInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedUpdateManyWithoutBranchNestedInput
@@ -682,6 +717,78 @@ export type BranchUpdateOneRequiredWithoutCustomerPaymentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.BranchUpdateToOneWithWhereWithoutCustomerPaymentsInput, Prisma.BranchUpdateWithoutCustomerPaymentsInput>, Prisma.BranchUncheckedUpdateWithoutCustomerPaymentsInput>
 }
 
+export type BranchCreateNestedOneWithoutCreditNotesInput = {
+  create?: Prisma.XOR<Prisma.BranchCreateWithoutCreditNotesInput, Prisma.BranchUncheckedCreateWithoutCreditNotesInput>
+  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutCreditNotesInput
+  connect?: Prisma.BranchWhereUniqueInput
+}
+
+export type BranchUpdateOneRequiredWithoutCreditNotesNestedInput = {
+  create?: Prisma.XOR<Prisma.BranchCreateWithoutCreditNotesInput, Prisma.BranchUncheckedCreateWithoutCreditNotesInput>
+  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutCreditNotesInput
+  upsert?: Prisma.BranchUpsertWithoutCreditNotesInput
+  connect?: Prisma.BranchWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BranchUpdateToOneWithWhereWithoutCreditNotesInput, Prisma.BranchUpdateWithoutCreditNotesInput>, Prisma.BranchUncheckedUpdateWithoutCreditNotesInput>
+}
+
+export type BranchCreateNestedOneWithoutStocktakesInput = {
+  create?: Prisma.XOR<Prisma.BranchCreateWithoutStocktakesInput, Prisma.BranchUncheckedCreateWithoutStocktakesInput>
+  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutStocktakesInput
+  connect?: Prisma.BranchWhereUniqueInput
+}
+
+export type BranchUpdateOneRequiredWithoutStocktakesNestedInput = {
+  create?: Prisma.XOR<Prisma.BranchCreateWithoutStocktakesInput, Prisma.BranchUncheckedCreateWithoutStocktakesInput>
+  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutStocktakesInput
+  upsert?: Prisma.BranchUpsertWithoutStocktakesInput
+  connect?: Prisma.BranchWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BranchUpdateToOneWithWhereWithoutStocktakesInput, Prisma.BranchUpdateWithoutStocktakesInput>, Prisma.BranchUncheckedUpdateWithoutStocktakesInput>
+}
+
+export type BranchCreateNestedOneWithoutStockReservationsInput = {
+  create?: Prisma.XOR<Prisma.BranchCreateWithoutStockReservationsInput, Prisma.BranchUncheckedCreateWithoutStockReservationsInput>
+  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutStockReservationsInput
+  connect?: Prisma.BranchWhereUniqueInput
+}
+
+export type BranchUpdateOneRequiredWithoutStockReservationsNestedInput = {
+  create?: Prisma.XOR<Prisma.BranchCreateWithoutStockReservationsInput, Prisma.BranchUncheckedCreateWithoutStockReservationsInput>
+  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutStockReservationsInput
+  upsert?: Prisma.BranchUpsertWithoutStockReservationsInput
+  connect?: Prisma.BranchWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BranchUpdateToOneWithWhereWithoutStockReservationsInput, Prisma.BranchUpdateWithoutStockReservationsInput>, Prisma.BranchUncheckedUpdateWithoutStockReservationsInput>
+}
+
+export type BranchCreateNestedOneWithoutApprovalRequestsInput = {
+  create?: Prisma.XOR<Prisma.BranchCreateWithoutApprovalRequestsInput, Prisma.BranchUncheckedCreateWithoutApprovalRequestsInput>
+  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutApprovalRequestsInput
+  connect?: Prisma.BranchWhereUniqueInput
+}
+
+export type BranchUpdateOneRequiredWithoutApprovalRequestsNestedInput = {
+  create?: Prisma.XOR<Prisma.BranchCreateWithoutApprovalRequestsInput, Prisma.BranchUncheckedCreateWithoutApprovalRequestsInput>
+  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutApprovalRequestsInput
+  upsert?: Prisma.BranchUpsertWithoutApprovalRequestsInput
+  connect?: Prisma.BranchWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BranchUpdateToOneWithWhereWithoutApprovalRequestsInput, Prisma.BranchUpdateWithoutApprovalRequestsInput>, Prisma.BranchUncheckedUpdateWithoutApprovalRequestsInput>
+}
+
+export type BranchCreateNestedOneWithoutOverheadRatesInput = {
+  create?: Prisma.XOR<Prisma.BranchCreateWithoutOverheadRatesInput, Prisma.BranchUncheckedCreateWithoutOverheadRatesInput>
+  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutOverheadRatesInput
+  connect?: Prisma.BranchWhereUniqueInput
+}
+
+export type BranchUpdateOneWithoutOverheadRatesNestedInput = {
+  create?: Prisma.XOR<Prisma.BranchCreateWithoutOverheadRatesInput, Prisma.BranchUncheckedCreateWithoutOverheadRatesInput>
+  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutOverheadRatesInput
+  upsert?: Prisma.BranchUpsertWithoutOverheadRatesInput
+  disconnect?: Prisma.BranchWhereInput | boolean
+  delete?: Prisma.BranchWhereInput | boolean
+  connect?: Prisma.BranchWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BranchUpdateToOneWithWhereWithoutOverheadRatesInput, Prisma.BranchUpdateWithoutOverheadRatesInput>, Prisma.BranchUncheckedUpdateWithoutOverheadRatesInput>
+}
+
 export type BranchCreateWithoutOrgInput = {
   id?: string
   name: string
@@ -695,6 +802,11 @@ export type BranchCreateWithoutOrgInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutBranchInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBranchInput
   customerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutBranchInput
+  creditNotes?: Prisma.CreditNoteCreateNestedManyWithoutBranchInput
+  stocktakes?: Prisma.StocktakeCreateNestedManyWithoutBranchInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutBranchInput
+  overheadRates?: Prisma.OverheadRateCreateNestedManyWithoutBranchInput
+  approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutBranchInput
   purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutBranchInput
   goodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutBranchInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchCreateNestedManyWithoutBranchInput
@@ -716,6 +828,11 @@ export type BranchUncheckedCreateWithoutOrgInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutBranchInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBranchInput
   customerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutBranchInput
+  creditNotes?: Prisma.CreditNoteUncheckedCreateNestedManyWithoutBranchInput
+  stocktakes?: Prisma.StocktakeUncheckedCreateNestedManyWithoutBranchInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutBranchInput
+  overheadRates?: Prisma.OverheadRateUncheckedCreateNestedManyWithoutBranchInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutBranchInput
   purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutBranchInput
   goodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutBranchInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedCreateNestedManyWithoutBranchInput
@@ -775,6 +892,11 @@ export type BranchCreateWithoutUserAccessInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutBranchInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBranchInput
   customerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutBranchInput
+  creditNotes?: Prisma.CreditNoteCreateNestedManyWithoutBranchInput
+  stocktakes?: Prisma.StocktakeCreateNestedManyWithoutBranchInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutBranchInput
+  overheadRates?: Prisma.OverheadRateCreateNestedManyWithoutBranchInput
+  approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutBranchInput
   purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutBranchInput
   goodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutBranchInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchCreateNestedManyWithoutBranchInput
@@ -796,6 +918,11 @@ export type BranchUncheckedCreateWithoutUserAccessInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutBranchInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBranchInput
   customerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutBranchInput
+  creditNotes?: Prisma.CreditNoteUncheckedCreateNestedManyWithoutBranchInput
+  stocktakes?: Prisma.StocktakeUncheckedCreateNestedManyWithoutBranchInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutBranchInput
+  overheadRates?: Prisma.OverheadRateUncheckedCreateNestedManyWithoutBranchInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutBranchInput
   purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutBranchInput
   goodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutBranchInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedCreateNestedManyWithoutBranchInput
@@ -833,6 +960,11 @@ export type BranchUpdateWithoutUserAccessInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutBranchNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutBranchNestedInput
   customerPayments?: Prisma.CustomerPaymentUpdateManyWithoutBranchNestedInput
+  creditNotes?: Prisma.CreditNoteUpdateManyWithoutBranchNestedInput
+  stocktakes?: Prisma.StocktakeUpdateManyWithoutBranchNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutBranchNestedInput
+  overheadRates?: Prisma.OverheadRateUpdateManyWithoutBranchNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutBranchNestedInput
   purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutBranchNestedInput
   goodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutBranchNestedInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUpdateManyWithoutBranchNestedInput
@@ -854,6 +986,11 @@ export type BranchUncheckedUpdateWithoutUserAccessInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutBranchNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBranchNestedInput
   customerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutBranchNestedInput
+  creditNotes?: Prisma.CreditNoteUncheckedUpdateManyWithoutBranchNestedInput
+  stocktakes?: Prisma.StocktakeUncheckedUpdateManyWithoutBranchNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutBranchNestedInput
+  overheadRates?: Prisma.OverheadRateUncheckedUpdateManyWithoutBranchNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutBranchNestedInput
   purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutBranchNestedInput
   goodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutBranchNestedInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedUpdateManyWithoutBranchNestedInput
@@ -875,6 +1012,11 @@ export type BranchCreateWithoutAuditLogsInput = {
   salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutBranchInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBranchInput
   customerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutBranchInput
+  creditNotes?: Prisma.CreditNoteCreateNestedManyWithoutBranchInput
+  stocktakes?: Prisma.StocktakeCreateNestedManyWithoutBranchInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutBranchInput
+  overheadRates?: Prisma.OverheadRateCreateNestedManyWithoutBranchInput
+  approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutBranchInput
   purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutBranchInput
   goodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutBranchInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchCreateNestedManyWithoutBranchInput
@@ -896,6 +1038,11 @@ export type BranchUncheckedCreateWithoutAuditLogsInput = {
   salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutBranchInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBranchInput
   customerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutBranchInput
+  creditNotes?: Prisma.CreditNoteUncheckedCreateNestedManyWithoutBranchInput
+  stocktakes?: Prisma.StocktakeUncheckedCreateNestedManyWithoutBranchInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutBranchInput
+  overheadRates?: Prisma.OverheadRateUncheckedCreateNestedManyWithoutBranchInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutBranchInput
   purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutBranchInput
   goodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutBranchInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedCreateNestedManyWithoutBranchInput
@@ -933,6 +1080,11 @@ export type BranchUpdateWithoutAuditLogsInput = {
   salesOrders?: Prisma.SalesOrderUpdateManyWithoutBranchNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutBranchNestedInput
   customerPayments?: Prisma.CustomerPaymentUpdateManyWithoutBranchNestedInput
+  creditNotes?: Prisma.CreditNoteUpdateManyWithoutBranchNestedInput
+  stocktakes?: Prisma.StocktakeUpdateManyWithoutBranchNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutBranchNestedInput
+  overheadRates?: Prisma.OverheadRateUpdateManyWithoutBranchNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutBranchNestedInput
   purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutBranchNestedInput
   goodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutBranchNestedInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUpdateManyWithoutBranchNestedInput
@@ -954,6 +1106,11 @@ export type BranchUncheckedUpdateWithoutAuditLogsInput = {
   salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutBranchNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBranchNestedInput
   customerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutBranchNestedInput
+  creditNotes?: Prisma.CreditNoteUncheckedUpdateManyWithoutBranchNestedInput
+  stocktakes?: Prisma.StocktakeUncheckedUpdateManyWithoutBranchNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutBranchNestedInput
+  overheadRates?: Prisma.OverheadRateUncheckedUpdateManyWithoutBranchNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutBranchNestedInput
   purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutBranchNestedInput
   goodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutBranchNestedInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedUpdateManyWithoutBranchNestedInput
@@ -976,6 +1133,11 @@ export type BranchCreateWithoutPurchaseOrdersInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutBranchInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBranchInput
   customerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutBranchInput
+  creditNotes?: Prisma.CreditNoteCreateNestedManyWithoutBranchInput
+  stocktakes?: Prisma.StocktakeCreateNestedManyWithoutBranchInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutBranchInput
+  overheadRates?: Prisma.OverheadRateCreateNestedManyWithoutBranchInput
+  approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutBranchInput
   goodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutBranchInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchCreateNestedManyWithoutBranchInput
   dispatches?: Prisma.DispatchCreateNestedManyWithoutBranchInput
@@ -997,6 +1159,11 @@ export type BranchUncheckedCreateWithoutPurchaseOrdersInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutBranchInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBranchInput
   customerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutBranchInput
+  creditNotes?: Prisma.CreditNoteUncheckedCreateNestedManyWithoutBranchInput
+  stocktakes?: Prisma.StocktakeUncheckedCreateNestedManyWithoutBranchInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutBranchInput
+  overheadRates?: Prisma.OverheadRateUncheckedCreateNestedManyWithoutBranchInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutBranchInput
   goodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutBranchInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedCreateNestedManyWithoutBranchInput
   dispatches?: Prisma.DispatchUncheckedCreateNestedManyWithoutBranchInput
@@ -1034,6 +1201,11 @@ export type BranchUpdateWithoutPurchaseOrdersInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutBranchNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutBranchNestedInput
   customerPayments?: Prisma.CustomerPaymentUpdateManyWithoutBranchNestedInput
+  creditNotes?: Prisma.CreditNoteUpdateManyWithoutBranchNestedInput
+  stocktakes?: Prisma.StocktakeUpdateManyWithoutBranchNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutBranchNestedInput
+  overheadRates?: Prisma.OverheadRateUpdateManyWithoutBranchNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutBranchNestedInput
   goodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutBranchNestedInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUpdateManyWithoutBranchNestedInput
   dispatches?: Prisma.DispatchUpdateManyWithoutBranchNestedInput
@@ -1055,6 +1227,11 @@ export type BranchUncheckedUpdateWithoutPurchaseOrdersInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutBranchNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBranchNestedInput
   customerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutBranchNestedInput
+  creditNotes?: Prisma.CreditNoteUncheckedUpdateManyWithoutBranchNestedInput
+  stocktakes?: Prisma.StocktakeUncheckedUpdateManyWithoutBranchNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutBranchNestedInput
+  overheadRates?: Prisma.OverheadRateUncheckedUpdateManyWithoutBranchNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutBranchNestedInput
   goodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutBranchNestedInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedUpdateManyWithoutBranchNestedInput
   dispatches?: Prisma.DispatchUncheckedUpdateManyWithoutBranchNestedInput
@@ -1076,6 +1253,11 @@ export type BranchCreateWithoutGoodsReceiptsInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutBranchInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBranchInput
   customerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutBranchInput
+  creditNotes?: Prisma.CreditNoteCreateNestedManyWithoutBranchInput
+  stocktakes?: Prisma.StocktakeCreateNestedManyWithoutBranchInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutBranchInput
+  overheadRates?: Prisma.OverheadRateCreateNestedManyWithoutBranchInput
+  approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutBranchInput
   purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutBranchInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchCreateNestedManyWithoutBranchInput
   dispatches?: Prisma.DispatchCreateNestedManyWithoutBranchInput
@@ -1097,6 +1279,11 @@ export type BranchUncheckedCreateWithoutGoodsReceiptsInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutBranchInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBranchInput
   customerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutBranchInput
+  creditNotes?: Prisma.CreditNoteUncheckedCreateNestedManyWithoutBranchInput
+  stocktakes?: Prisma.StocktakeUncheckedCreateNestedManyWithoutBranchInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutBranchInput
+  overheadRates?: Prisma.OverheadRateUncheckedCreateNestedManyWithoutBranchInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutBranchInput
   purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutBranchInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedCreateNestedManyWithoutBranchInput
   dispatches?: Prisma.DispatchUncheckedCreateNestedManyWithoutBranchInput
@@ -1134,6 +1321,11 @@ export type BranchUpdateWithoutGoodsReceiptsInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutBranchNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutBranchNestedInput
   customerPayments?: Prisma.CustomerPaymentUpdateManyWithoutBranchNestedInput
+  creditNotes?: Prisma.CreditNoteUpdateManyWithoutBranchNestedInput
+  stocktakes?: Prisma.StocktakeUpdateManyWithoutBranchNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutBranchNestedInput
+  overheadRates?: Prisma.OverheadRateUpdateManyWithoutBranchNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutBranchNestedInput
   purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutBranchNestedInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUpdateManyWithoutBranchNestedInput
   dispatches?: Prisma.DispatchUpdateManyWithoutBranchNestedInput
@@ -1155,6 +1347,11 @@ export type BranchUncheckedUpdateWithoutGoodsReceiptsInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutBranchNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBranchNestedInput
   customerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutBranchNestedInput
+  creditNotes?: Prisma.CreditNoteUncheckedUpdateManyWithoutBranchNestedInput
+  stocktakes?: Prisma.StocktakeUncheckedUpdateManyWithoutBranchNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutBranchNestedInput
+  overheadRates?: Prisma.OverheadRateUncheckedUpdateManyWithoutBranchNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutBranchNestedInput
   purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutBranchNestedInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedUpdateManyWithoutBranchNestedInput
   dispatches?: Prisma.DispatchUncheckedUpdateManyWithoutBranchNestedInput
@@ -1176,6 +1373,11 @@ export type BranchCreateWithoutFinishedGoodsBatchesInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutBranchInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBranchInput
   customerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutBranchInput
+  creditNotes?: Prisma.CreditNoteCreateNestedManyWithoutBranchInput
+  stocktakes?: Prisma.StocktakeCreateNestedManyWithoutBranchInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutBranchInput
+  overheadRates?: Prisma.OverheadRateCreateNestedManyWithoutBranchInput
+  approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutBranchInput
   purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutBranchInput
   goodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutBranchInput
   dispatches?: Prisma.DispatchCreateNestedManyWithoutBranchInput
@@ -1197,6 +1399,11 @@ export type BranchUncheckedCreateWithoutFinishedGoodsBatchesInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutBranchInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBranchInput
   customerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutBranchInput
+  creditNotes?: Prisma.CreditNoteUncheckedCreateNestedManyWithoutBranchInput
+  stocktakes?: Prisma.StocktakeUncheckedCreateNestedManyWithoutBranchInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutBranchInput
+  overheadRates?: Prisma.OverheadRateUncheckedCreateNestedManyWithoutBranchInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutBranchInput
   purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutBranchInput
   goodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutBranchInput
   dispatches?: Prisma.DispatchUncheckedCreateNestedManyWithoutBranchInput
@@ -1234,6 +1441,11 @@ export type BranchUpdateWithoutFinishedGoodsBatchesInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutBranchNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutBranchNestedInput
   customerPayments?: Prisma.CustomerPaymentUpdateManyWithoutBranchNestedInput
+  creditNotes?: Prisma.CreditNoteUpdateManyWithoutBranchNestedInput
+  stocktakes?: Prisma.StocktakeUpdateManyWithoutBranchNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutBranchNestedInput
+  overheadRates?: Prisma.OverheadRateUpdateManyWithoutBranchNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutBranchNestedInput
   purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutBranchNestedInput
   goodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutBranchNestedInput
   dispatches?: Prisma.DispatchUpdateManyWithoutBranchNestedInput
@@ -1255,6 +1467,11 @@ export type BranchUncheckedUpdateWithoutFinishedGoodsBatchesInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutBranchNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBranchNestedInput
   customerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutBranchNestedInput
+  creditNotes?: Prisma.CreditNoteUncheckedUpdateManyWithoutBranchNestedInput
+  stocktakes?: Prisma.StocktakeUncheckedUpdateManyWithoutBranchNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutBranchNestedInput
+  overheadRates?: Prisma.OverheadRateUncheckedUpdateManyWithoutBranchNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutBranchNestedInput
   purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutBranchNestedInput
   goodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutBranchNestedInput
   dispatches?: Prisma.DispatchUncheckedUpdateManyWithoutBranchNestedInput
@@ -1275,6 +1492,11 @@ export type BranchCreateWithoutSalesOrdersInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutBranchInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBranchInput
   customerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutBranchInput
+  creditNotes?: Prisma.CreditNoteCreateNestedManyWithoutBranchInput
+  stocktakes?: Prisma.StocktakeCreateNestedManyWithoutBranchInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutBranchInput
+  overheadRates?: Prisma.OverheadRateCreateNestedManyWithoutBranchInput
+  approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutBranchInput
   purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutBranchInput
   goodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutBranchInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchCreateNestedManyWithoutBranchInput
@@ -1296,6 +1518,11 @@ export type BranchUncheckedCreateWithoutSalesOrdersInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutBranchInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBranchInput
   customerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutBranchInput
+  creditNotes?: Prisma.CreditNoteUncheckedCreateNestedManyWithoutBranchInput
+  stocktakes?: Prisma.StocktakeUncheckedCreateNestedManyWithoutBranchInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutBranchInput
+  overheadRates?: Prisma.OverheadRateUncheckedCreateNestedManyWithoutBranchInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutBranchInput
   purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutBranchInput
   goodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutBranchInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedCreateNestedManyWithoutBranchInput
@@ -1333,6 +1560,11 @@ export type BranchUpdateWithoutSalesOrdersInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutBranchNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutBranchNestedInput
   customerPayments?: Prisma.CustomerPaymentUpdateManyWithoutBranchNestedInput
+  creditNotes?: Prisma.CreditNoteUpdateManyWithoutBranchNestedInput
+  stocktakes?: Prisma.StocktakeUpdateManyWithoutBranchNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutBranchNestedInput
+  overheadRates?: Prisma.OverheadRateUpdateManyWithoutBranchNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutBranchNestedInput
   purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutBranchNestedInput
   goodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutBranchNestedInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUpdateManyWithoutBranchNestedInput
@@ -1354,6 +1586,11 @@ export type BranchUncheckedUpdateWithoutSalesOrdersInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutBranchNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBranchNestedInput
   customerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutBranchNestedInput
+  creditNotes?: Prisma.CreditNoteUncheckedUpdateManyWithoutBranchNestedInput
+  stocktakes?: Prisma.StocktakeUncheckedUpdateManyWithoutBranchNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutBranchNestedInput
+  overheadRates?: Prisma.OverheadRateUncheckedUpdateManyWithoutBranchNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutBranchNestedInput
   purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutBranchNestedInput
   goodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutBranchNestedInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedUpdateManyWithoutBranchNestedInput
@@ -1376,6 +1613,11 @@ export type BranchCreateWithoutDispatchesInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutBranchInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBranchInput
   customerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutBranchInput
+  creditNotes?: Prisma.CreditNoteCreateNestedManyWithoutBranchInput
+  stocktakes?: Prisma.StocktakeCreateNestedManyWithoutBranchInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutBranchInput
+  overheadRates?: Prisma.OverheadRateCreateNestedManyWithoutBranchInput
+  approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutBranchInput
   purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutBranchInput
   goodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutBranchInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchCreateNestedManyWithoutBranchInput
@@ -1397,6 +1639,11 @@ export type BranchUncheckedCreateWithoutDispatchesInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutBranchInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBranchInput
   customerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutBranchInput
+  creditNotes?: Prisma.CreditNoteUncheckedCreateNestedManyWithoutBranchInput
+  stocktakes?: Prisma.StocktakeUncheckedCreateNestedManyWithoutBranchInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutBranchInput
+  overheadRates?: Prisma.OverheadRateUncheckedCreateNestedManyWithoutBranchInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutBranchInput
   purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutBranchInput
   goodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutBranchInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedCreateNestedManyWithoutBranchInput
@@ -1434,6 +1681,11 @@ export type BranchUpdateWithoutDispatchesInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutBranchNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutBranchNestedInput
   customerPayments?: Prisma.CustomerPaymentUpdateManyWithoutBranchNestedInput
+  creditNotes?: Prisma.CreditNoteUpdateManyWithoutBranchNestedInput
+  stocktakes?: Prisma.StocktakeUpdateManyWithoutBranchNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutBranchNestedInput
+  overheadRates?: Prisma.OverheadRateUpdateManyWithoutBranchNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutBranchNestedInput
   purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutBranchNestedInput
   goodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutBranchNestedInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUpdateManyWithoutBranchNestedInput
@@ -1455,6 +1707,11 @@ export type BranchUncheckedUpdateWithoutDispatchesInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutBranchNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBranchNestedInput
   customerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutBranchNestedInput
+  creditNotes?: Prisma.CreditNoteUncheckedUpdateManyWithoutBranchNestedInput
+  stocktakes?: Prisma.StocktakeUncheckedUpdateManyWithoutBranchNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutBranchNestedInput
+  overheadRates?: Prisma.OverheadRateUncheckedUpdateManyWithoutBranchNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutBranchNestedInput
   purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutBranchNestedInput
   goodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutBranchNestedInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedUpdateManyWithoutBranchNestedInput
@@ -1475,6 +1732,11 @@ export type BranchCreateWithoutProductionJobsInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutBranchInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBranchInput
   customerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutBranchInput
+  creditNotes?: Prisma.CreditNoteCreateNestedManyWithoutBranchInput
+  stocktakes?: Prisma.StocktakeCreateNestedManyWithoutBranchInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutBranchInput
+  overheadRates?: Prisma.OverheadRateCreateNestedManyWithoutBranchInput
+  approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutBranchInput
   purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutBranchInput
   goodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutBranchInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchCreateNestedManyWithoutBranchInput
@@ -1496,6 +1758,11 @@ export type BranchUncheckedCreateWithoutProductionJobsInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutBranchInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBranchInput
   customerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutBranchInput
+  creditNotes?: Prisma.CreditNoteUncheckedCreateNestedManyWithoutBranchInput
+  stocktakes?: Prisma.StocktakeUncheckedCreateNestedManyWithoutBranchInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutBranchInput
+  overheadRates?: Prisma.OverheadRateUncheckedCreateNestedManyWithoutBranchInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutBranchInput
   purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutBranchInput
   goodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutBranchInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedCreateNestedManyWithoutBranchInput
@@ -1533,6 +1800,11 @@ export type BranchUpdateWithoutProductionJobsInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutBranchNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutBranchNestedInput
   customerPayments?: Prisma.CustomerPaymentUpdateManyWithoutBranchNestedInput
+  creditNotes?: Prisma.CreditNoteUpdateManyWithoutBranchNestedInput
+  stocktakes?: Prisma.StocktakeUpdateManyWithoutBranchNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutBranchNestedInput
+  overheadRates?: Prisma.OverheadRateUpdateManyWithoutBranchNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutBranchNestedInput
   purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutBranchNestedInput
   goodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutBranchNestedInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUpdateManyWithoutBranchNestedInput
@@ -1554,6 +1826,11 @@ export type BranchUncheckedUpdateWithoutProductionJobsInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutBranchNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBranchNestedInput
   customerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutBranchNestedInput
+  creditNotes?: Prisma.CreditNoteUncheckedUpdateManyWithoutBranchNestedInput
+  stocktakes?: Prisma.StocktakeUncheckedUpdateManyWithoutBranchNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutBranchNestedInput
+  overheadRates?: Prisma.OverheadRateUncheckedUpdateManyWithoutBranchNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutBranchNestedInput
   purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutBranchNestedInput
   goodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutBranchNestedInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedUpdateManyWithoutBranchNestedInput
@@ -1575,6 +1852,11 @@ export type BranchCreateWithoutWarehousesInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutBranchInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBranchInput
   customerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutBranchInput
+  creditNotes?: Prisma.CreditNoteCreateNestedManyWithoutBranchInput
+  stocktakes?: Prisma.StocktakeCreateNestedManyWithoutBranchInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutBranchInput
+  overheadRates?: Prisma.OverheadRateCreateNestedManyWithoutBranchInput
+  approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutBranchInput
   purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutBranchInput
   goodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutBranchInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchCreateNestedManyWithoutBranchInput
@@ -1596,6 +1878,11 @@ export type BranchUncheckedCreateWithoutWarehousesInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutBranchInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBranchInput
   customerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutBranchInput
+  creditNotes?: Prisma.CreditNoteUncheckedCreateNestedManyWithoutBranchInput
+  stocktakes?: Prisma.StocktakeUncheckedCreateNestedManyWithoutBranchInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutBranchInput
+  overheadRates?: Prisma.OverheadRateUncheckedCreateNestedManyWithoutBranchInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutBranchInput
   purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutBranchInput
   goodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutBranchInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedCreateNestedManyWithoutBranchInput
@@ -1633,6 +1920,11 @@ export type BranchUpdateWithoutWarehousesInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutBranchNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutBranchNestedInput
   customerPayments?: Prisma.CustomerPaymentUpdateManyWithoutBranchNestedInput
+  creditNotes?: Prisma.CreditNoteUpdateManyWithoutBranchNestedInput
+  stocktakes?: Prisma.StocktakeUpdateManyWithoutBranchNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutBranchNestedInput
+  overheadRates?: Prisma.OverheadRateUpdateManyWithoutBranchNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutBranchNestedInput
   purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutBranchNestedInput
   goodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutBranchNestedInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUpdateManyWithoutBranchNestedInput
@@ -1654,6 +1946,11 @@ export type BranchUncheckedUpdateWithoutWarehousesInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutBranchNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBranchNestedInput
   customerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutBranchNestedInput
+  creditNotes?: Prisma.CreditNoteUncheckedUpdateManyWithoutBranchNestedInput
+  stocktakes?: Prisma.StocktakeUncheckedUpdateManyWithoutBranchNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutBranchNestedInput
+  overheadRates?: Prisma.OverheadRateUncheckedUpdateManyWithoutBranchNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutBranchNestedInput
   purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutBranchNestedInput
   goodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutBranchNestedInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedUpdateManyWithoutBranchNestedInput
@@ -1676,6 +1973,11 @@ export type BranchCreateWithoutWorkCentresInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutBranchInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBranchInput
   customerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutBranchInput
+  creditNotes?: Prisma.CreditNoteCreateNestedManyWithoutBranchInput
+  stocktakes?: Prisma.StocktakeCreateNestedManyWithoutBranchInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutBranchInput
+  overheadRates?: Prisma.OverheadRateCreateNestedManyWithoutBranchInput
+  approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutBranchInput
   purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutBranchInput
   goodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutBranchInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchCreateNestedManyWithoutBranchInput
@@ -1697,6 +1999,11 @@ export type BranchUncheckedCreateWithoutWorkCentresInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutBranchInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBranchInput
   customerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutBranchInput
+  creditNotes?: Prisma.CreditNoteUncheckedCreateNestedManyWithoutBranchInput
+  stocktakes?: Prisma.StocktakeUncheckedCreateNestedManyWithoutBranchInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutBranchInput
+  overheadRates?: Prisma.OverheadRateUncheckedCreateNestedManyWithoutBranchInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutBranchInput
   purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutBranchInput
   goodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutBranchInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedCreateNestedManyWithoutBranchInput
@@ -1734,6 +2041,11 @@ export type BranchUpdateWithoutWorkCentresInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutBranchNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutBranchNestedInput
   customerPayments?: Prisma.CustomerPaymentUpdateManyWithoutBranchNestedInput
+  creditNotes?: Prisma.CreditNoteUpdateManyWithoutBranchNestedInput
+  stocktakes?: Prisma.StocktakeUpdateManyWithoutBranchNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutBranchNestedInput
+  overheadRates?: Prisma.OverheadRateUpdateManyWithoutBranchNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutBranchNestedInput
   purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutBranchNestedInput
   goodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutBranchNestedInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUpdateManyWithoutBranchNestedInput
@@ -1755,6 +2067,11 @@ export type BranchUncheckedUpdateWithoutWorkCentresInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutBranchNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBranchNestedInput
   customerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutBranchNestedInput
+  creditNotes?: Prisma.CreditNoteUncheckedUpdateManyWithoutBranchNestedInput
+  stocktakes?: Prisma.StocktakeUncheckedUpdateManyWithoutBranchNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutBranchNestedInput
+  overheadRates?: Prisma.OverheadRateUncheckedUpdateManyWithoutBranchNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutBranchNestedInput
   purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutBranchNestedInput
   goodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutBranchNestedInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedUpdateManyWithoutBranchNestedInput
@@ -1776,6 +2093,11 @@ export type BranchCreateWithoutMouldsInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutBranchInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBranchInput
   customerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutBranchInput
+  creditNotes?: Prisma.CreditNoteCreateNestedManyWithoutBranchInput
+  stocktakes?: Prisma.StocktakeCreateNestedManyWithoutBranchInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutBranchInput
+  overheadRates?: Prisma.OverheadRateCreateNestedManyWithoutBranchInput
+  approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutBranchInput
   purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutBranchInput
   goodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutBranchInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchCreateNestedManyWithoutBranchInput
@@ -1797,6 +2119,11 @@ export type BranchUncheckedCreateWithoutMouldsInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutBranchInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBranchInput
   customerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutBranchInput
+  creditNotes?: Prisma.CreditNoteUncheckedCreateNestedManyWithoutBranchInput
+  stocktakes?: Prisma.StocktakeUncheckedCreateNestedManyWithoutBranchInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutBranchInput
+  overheadRates?: Prisma.OverheadRateUncheckedCreateNestedManyWithoutBranchInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutBranchInput
   purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutBranchInput
   goodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutBranchInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedCreateNestedManyWithoutBranchInput
@@ -1834,6 +2161,11 @@ export type BranchUpdateWithoutMouldsInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutBranchNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutBranchNestedInput
   customerPayments?: Prisma.CustomerPaymentUpdateManyWithoutBranchNestedInput
+  creditNotes?: Prisma.CreditNoteUpdateManyWithoutBranchNestedInput
+  stocktakes?: Prisma.StocktakeUpdateManyWithoutBranchNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutBranchNestedInput
+  overheadRates?: Prisma.OverheadRateUpdateManyWithoutBranchNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutBranchNestedInput
   purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutBranchNestedInput
   goodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutBranchNestedInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUpdateManyWithoutBranchNestedInput
@@ -1855,6 +2187,11 @@ export type BranchUncheckedUpdateWithoutMouldsInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutBranchNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBranchNestedInput
   customerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutBranchNestedInput
+  creditNotes?: Prisma.CreditNoteUncheckedUpdateManyWithoutBranchNestedInput
+  stocktakes?: Prisma.StocktakeUncheckedUpdateManyWithoutBranchNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutBranchNestedInput
+  overheadRates?: Prisma.OverheadRateUncheckedUpdateManyWithoutBranchNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutBranchNestedInput
   purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutBranchNestedInput
   goodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutBranchNestedInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedUpdateManyWithoutBranchNestedInput
@@ -1875,6 +2212,11 @@ export type BranchCreateWithoutInvoicesInput = {
   salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutBranchInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutBranchInput
   customerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutBranchInput
+  creditNotes?: Prisma.CreditNoteCreateNestedManyWithoutBranchInput
+  stocktakes?: Prisma.StocktakeCreateNestedManyWithoutBranchInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutBranchInput
+  overheadRates?: Prisma.OverheadRateCreateNestedManyWithoutBranchInput
+  approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutBranchInput
   purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutBranchInput
   goodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutBranchInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchCreateNestedManyWithoutBranchInput
@@ -1896,6 +2238,11 @@ export type BranchUncheckedCreateWithoutInvoicesInput = {
   salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutBranchInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutBranchInput
   customerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutBranchInput
+  creditNotes?: Prisma.CreditNoteUncheckedCreateNestedManyWithoutBranchInput
+  stocktakes?: Prisma.StocktakeUncheckedCreateNestedManyWithoutBranchInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutBranchInput
+  overheadRates?: Prisma.OverheadRateUncheckedCreateNestedManyWithoutBranchInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutBranchInput
   purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutBranchInput
   goodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutBranchInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedCreateNestedManyWithoutBranchInput
@@ -1933,6 +2280,11 @@ export type BranchUpdateWithoutInvoicesInput = {
   salesOrders?: Prisma.SalesOrderUpdateManyWithoutBranchNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutBranchNestedInput
   customerPayments?: Prisma.CustomerPaymentUpdateManyWithoutBranchNestedInput
+  creditNotes?: Prisma.CreditNoteUpdateManyWithoutBranchNestedInput
+  stocktakes?: Prisma.StocktakeUpdateManyWithoutBranchNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutBranchNestedInput
+  overheadRates?: Prisma.OverheadRateUpdateManyWithoutBranchNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutBranchNestedInput
   purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutBranchNestedInput
   goodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutBranchNestedInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUpdateManyWithoutBranchNestedInput
@@ -1954,6 +2306,11 @@ export type BranchUncheckedUpdateWithoutInvoicesInput = {
   salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutBranchNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutBranchNestedInput
   customerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutBranchNestedInput
+  creditNotes?: Prisma.CreditNoteUncheckedUpdateManyWithoutBranchNestedInput
+  stocktakes?: Prisma.StocktakeUncheckedUpdateManyWithoutBranchNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutBranchNestedInput
+  overheadRates?: Prisma.OverheadRateUncheckedUpdateManyWithoutBranchNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutBranchNestedInput
   purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutBranchNestedInput
   goodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutBranchNestedInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedUpdateManyWithoutBranchNestedInput
@@ -1975,6 +2332,11 @@ export type BranchCreateWithoutCustomerPaymentsInput = {
   salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutBranchInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutBranchInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBranchInput
+  creditNotes?: Prisma.CreditNoteCreateNestedManyWithoutBranchInput
+  stocktakes?: Prisma.StocktakeCreateNestedManyWithoutBranchInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutBranchInput
+  overheadRates?: Prisma.OverheadRateCreateNestedManyWithoutBranchInput
+  approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutBranchInput
   purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutBranchInput
   goodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutBranchInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchCreateNestedManyWithoutBranchInput
@@ -1996,6 +2358,11 @@ export type BranchUncheckedCreateWithoutCustomerPaymentsInput = {
   salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutBranchInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutBranchInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBranchInput
+  creditNotes?: Prisma.CreditNoteUncheckedCreateNestedManyWithoutBranchInput
+  stocktakes?: Prisma.StocktakeUncheckedCreateNestedManyWithoutBranchInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutBranchInput
+  overheadRates?: Prisma.OverheadRateUncheckedCreateNestedManyWithoutBranchInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutBranchInput
   purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutBranchInput
   goodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutBranchInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedCreateNestedManyWithoutBranchInput
@@ -2033,6 +2400,11 @@ export type BranchUpdateWithoutCustomerPaymentsInput = {
   salesOrders?: Prisma.SalesOrderUpdateManyWithoutBranchNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutBranchNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutBranchNestedInput
+  creditNotes?: Prisma.CreditNoteUpdateManyWithoutBranchNestedInput
+  stocktakes?: Prisma.StocktakeUpdateManyWithoutBranchNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutBranchNestedInput
+  overheadRates?: Prisma.OverheadRateUpdateManyWithoutBranchNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutBranchNestedInput
   purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutBranchNestedInput
   goodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutBranchNestedInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUpdateManyWithoutBranchNestedInput
@@ -2054,6 +2426,611 @@ export type BranchUncheckedUpdateWithoutCustomerPaymentsInput = {
   salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutBranchNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutBranchNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBranchNestedInput
+  creditNotes?: Prisma.CreditNoteUncheckedUpdateManyWithoutBranchNestedInput
+  stocktakes?: Prisma.StocktakeUncheckedUpdateManyWithoutBranchNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutBranchNestedInput
+  overheadRates?: Prisma.OverheadRateUncheckedUpdateManyWithoutBranchNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutBranchNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutBranchNestedInput
+  goodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutBranchNestedInput
+  finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedUpdateManyWithoutBranchNestedInput
+  dispatches?: Prisma.DispatchUncheckedUpdateManyWithoutBranchNestedInput
+  workCentres?: Prisma.WorkCentreUncheckedUpdateManyWithoutBranchNestedInput
+  moulds?: Prisma.MouldUncheckedUpdateManyWithoutBranchNestedInput
+}
+
+export type BranchCreateWithoutCreditNotesInput = {
+  id?: string
+  name: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  org: Prisma.OrganizationCreateNestedOneWithoutBranchesInput
+  userAccess?: Prisma.UserBranchAccessCreateNestedManyWithoutBranchInput
+  warehouses?: Prisma.WarehouseCreateNestedManyWithoutBranchInput
+  productionJobs?: Prisma.ProductionJobCreateNestedManyWithoutBranchInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutBranchInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutBranchInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutBranchInput
+  customerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutBranchInput
+  stocktakes?: Prisma.StocktakeCreateNestedManyWithoutBranchInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutBranchInput
+  overheadRates?: Prisma.OverheadRateCreateNestedManyWithoutBranchInput
+  approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutBranchInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutBranchInput
+  goodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutBranchInput
+  finishedGoodsBatches?: Prisma.FinishedGoodsBatchCreateNestedManyWithoutBranchInput
+  dispatches?: Prisma.DispatchCreateNestedManyWithoutBranchInput
+  workCentres?: Prisma.WorkCentreCreateNestedManyWithoutBranchInput
+  moulds?: Prisma.MouldCreateNestedManyWithoutBranchInput
+}
+
+export type BranchUncheckedCreateWithoutCreditNotesInput = {
+  id?: string
+  orgId: string
+  name: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  userAccess?: Prisma.UserBranchAccessUncheckedCreateNestedManyWithoutBranchInput
+  warehouses?: Prisma.WarehouseUncheckedCreateNestedManyWithoutBranchInput
+  productionJobs?: Prisma.ProductionJobUncheckedCreateNestedManyWithoutBranchInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutBranchInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutBranchInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBranchInput
+  customerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutBranchInput
+  stocktakes?: Prisma.StocktakeUncheckedCreateNestedManyWithoutBranchInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutBranchInput
+  overheadRates?: Prisma.OverheadRateUncheckedCreateNestedManyWithoutBranchInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutBranchInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutBranchInput
+  goodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutBranchInput
+  finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedCreateNestedManyWithoutBranchInput
+  dispatches?: Prisma.DispatchUncheckedCreateNestedManyWithoutBranchInput
+  workCentres?: Prisma.WorkCentreUncheckedCreateNestedManyWithoutBranchInput
+  moulds?: Prisma.MouldUncheckedCreateNestedManyWithoutBranchInput
+}
+
+export type BranchCreateOrConnectWithoutCreditNotesInput = {
+  where: Prisma.BranchWhereUniqueInput
+  create: Prisma.XOR<Prisma.BranchCreateWithoutCreditNotesInput, Prisma.BranchUncheckedCreateWithoutCreditNotesInput>
+}
+
+export type BranchUpsertWithoutCreditNotesInput = {
+  update: Prisma.XOR<Prisma.BranchUpdateWithoutCreditNotesInput, Prisma.BranchUncheckedUpdateWithoutCreditNotesInput>
+  create: Prisma.XOR<Prisma.BranchCreateWithoutCreditNotesInput, Prisma.BranchUncheckedCreateWithoutCreditNotesInput>
+  where?: Prisma.BranchWhereInput
+}
+
+export type BranchUpdateToOneWithWhereWithoutCreditNotesInput = {
+  where?: Prisma.BranchWhereInput
+  data: Prisma.XOR<Prisma.BranchUpdateWithoutCreditNotesInput, Prisma.BranchUncheckedUpdateWithoutCreditNotesInput>
+}
+
+export type BranchUpdateWithoutCreditNotesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  org?: Prisma.OrganizationUpdateOneRequiredWithoutBranchesNestedInput
+  userAccess?: Prisma.UserBranchAccessUpdateManyWithoutBranchNestedInput
+  warehouses?: Prisma.WarehouseUpdateManyWithoutBranchNestedInput
+  productionJobs?: Prisma.ProductionJobUpdateManyWithoutBranchNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutBranchNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutBranchNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutBranchNestedInput
+  customerPayments?: Prisma.CustomerPaymentUpdateManyWithoutBranchNestedInput
+  stocktakes?: Prisma.StocktakeUpdateManyWithoutBranchNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutBranchNestedInput
+  overheadRates?: Prisma.OverheadRateUpdateManyWithoutBranchNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutBranchNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutBranchNestedInput
+  goodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutBranchNestedInput
+  finishedGoodsBatches?: Prisma.FinishedGoodsBatchUpdateManyWithoutBranchNestedInput
+  dispatches?: Prisma.DispatchUpdateManyWithoutBranchNestedInput
+  workCentres?: Prisma.WorkCentreUpdateManyWithoutBranchNestedInput
+  moulds?: Prisma.MouldUpdateManyWithoutBranchNestedInput
+}
+
+export type BranchUncheckedUpdateWithoutCreditNotesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orgId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  userAccess?: Prisma.UserBranchAccessUncheckedUpdateManyWithoutBranchNestedInput
+  warehouses?: Prisma.WarehouseUncheckedUpdateManyWithoutBranchNestedInput
+  productionJobs?: Prisma.ProductionJobUncheckedUpdateManyWithoutBranchNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutBranchNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutBranchNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBranchNestedInput
+  customerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutBranchNestedInput
+  stocktakes?: Prisma.StocktakeUncheckedUpdateManyWithoutBranchNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutBranchNestedInput
+  overheadRates?: Prisma.OverheadRateUncheckedUpdateManyWithoutBranchNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutBranchNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutBranchNestedInput
+  goodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutBranchNestedInput
+  finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedUpdateManyWithoutBranchNestedInput
+  dispatches?: Prisma.DispatchUncheckedUpdateManyWithoutBranchNestedInput
+  workCentres?: Prisma.WorkCentreUncheckedUpdateManyWithoutBranchNestedInput
+  moulds?: Prisma.MouldUncheckedUpdateManyWithoutBranchNestedInput
+}
+
+export type BranchCreateWithoutStocktakesInput = {
+  id?: string
+  name: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  org: Prisma.OrganizationCreateNestedOneWithoutBranchesInput
+  userAccess?: Prisma.UserBranchAccessCreateNestedManyWithoutBranchInput
+  warehouses?: Prisma.WarehouseCreateNestedManyWithoutBranchInput
+  productionJobs?: Prisma.ProductionJobCreateNestedManyWithoutBranchInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutBranchInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutBranchInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutBranchInput
+  customerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutBranchInput
+  creditNotes?: Prisma.CreditNoteCreateNestedManyWithoutBranchInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutBranchInput
+  overheadRates?: Prisma.OverheadRateCreateNestedManyWithoutBranchInput
+  approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutBranchInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutBranchInput
+  goodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutBranchInput
+  finishedGoodsBatches?: Prisma.FinishedGoodsBatchCreateNestedManyWithoutBranchInput
+  dispatches?: Prisma.DispatchCreateNestedManyWithoutBranchInput
+  workCentres?: Prisma.WorkCentreCreateNestedManyWithoutBranchInput
+  moulds?: Prisma.MouldCreateNestedManyWithoutBranchInput
+}
+
+export type BranchUncheckedCreateWithoutStocktakesInput = {
+  id?: string
+  orgId: string
+  name: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  userAccess?: Prisma.UserBranchAccessUncheckedCreateNestedManyWithoutBranchInput
+  warehouses?: Prisma.WarehouseUncheckedCreateNestedManyWithoutBranchInput
+  productionJobs?: Prisma.ProductionJobUncheckedCreateNestedManyWithoutBranchInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutBranchInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutBranchInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBranchInput
+  customerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutBranchInput
+  creditNotes?: Prisma.CreditNoteUncheckedCreateNestedManyWithoutBranchInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutBranchInput
+  overheadRates?: Prisma.OverheadRateUncheckedCreateNestedManyWithoutBranchInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutBranchInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutBranchInput
+  goodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutBranchInput
+  finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedCreateNestedManyWithoutBranchInput
+  dispatches?: Prisma.DispatchUncheckedCreateNestedManyWithoutBranchInput
+  workCentres?: Prisma.WorkCentreUncheckedCreateNestedManyWithoutBranchInput
+  moulds?: Prisma.MouldUncheckedCreateNestedManyWithoutBranchInput
+}
+
+export type BranchCreateOrConnectWithoutStocktakesInput = {
+  where: Prisma.BranchWhereUniqueInput
+  create: Prisma.XOR<Prisma.BranchCreateWithoutStocktakesInput, Prisma.BranchUncheckedCreateWithoutStocktakesInput>
+}
+
+export type BranchUpsertWithoutStocktakesInput = {
+  update: Prisma.XOR<Prisma.BranchUpdateWithoutStocktakesInput, Prisma.BranchUncheckedUpdateWithoutStocktakesInput>
+  create: Prisma.XOR<Prisma.BranchCreateWithoutStocktakesInput, Prisma.BranchUncheckedCreateWithoutStocktakesInput>
+  where?: Prisma.BranchWhereInput
+}
+
+export type BranchUpdateToOneWithWhereWithoutStocktakesInput = {
+  where?: Prisma.BranchWhereInput
+  data: Prisma.XOR<Prisma.BranchUpdateWithoutStocktakesInput, Prisma.BranchUncheckedUpdateWithoutStocktakesInput>
+}
+
+export type BranchUpdateWithoutStocktakesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  org?: Prisma.OrganizationUpdateOneRequiredWithoutBranchesNestedInput
+  userAccess?: Prisma.UserBranchAccessUpdateManyWithoutBranchNestedInput
+  warehouses?: Prisma.WarehouseUpdateManyWithoutBranchNestedInput
+  productionJobs?: Prisma.ProductionJobUpdateManyWithoutBranchNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutBranchNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutBranchNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutBranchNestedInput
+  customerPayments?: Prisma.CustomerPaymentUpdateManyWithoutBranchNestedInput
+  creditNotes?: Prisma.CreditNoteUpdateManyWithoutBranchNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutBranchNestedInput
+  overheadRates?: Prisma.OverheadRateUpdateManyWithoutBranchNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutBranchNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutBranchNestedInput
+  goodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutBranchNestedInput
+  finishedGoodsBatches?: Prisma.FinishedGoodsBatchUpdateManyWithoutBranchNestedInput
+  dispatches?: Prisma.DispatchUpdateManyWithoutBranchNestedInput
+  workCentres?: Prisma.WorkCentreUpdateManyWithoutBranchNestedInput
+  moulds?: Prisma.MouldUpdateManyWithoutBranchNestedInput
+}
+
+export type BranchUncheckedUpdateWithoutStocktakesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orgId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  userAccess?: Prisma.UserBranchAccessUncheckedUpdateManyWithoutBranchNestedInput
+  warehouses?: Prisma.WarehouseUncheckedUpdateManyWithoutBranchNestedInput
+  productionJobs?: Prisma.ProductionJobUncheckedUpdateManyWithoutBranchNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutBranchNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutBranchNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBranchNestedInput
+  customerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutBranchNestedInput
+  creditNotes?: Prisma.CreditNoteUncheckedUpdateManyWithoutBranchNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutBranchNestedInput
+  overheadRates?: Prisma.OverheadRateUncheckedUpdateManyWithoutBranchNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutBranchNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutBranchNestedInput
+  goodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutBranchNestedInput
+  finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedUpdateManyWithoutBranchNestedInput
+  dispatches?: Prisma.DispatchUncheckedUpdateManyWithoutBranchNestedInput
+  workCentres?: Prisma.WorkCentreUncheckedUpdateManyWithoutBranchNestedInput
+  moulds?: Prisma.MouldUncheckedUpdateManyWithoutBranchNestedInput
+}
+
+export type BranchCreateWithoutStockReservationsInput = {
+  id?: string
+  name: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  org: Prisma.OrganizationCreateNestedOneWithoutBranchesInput
+  userAccess?: Prisma.UserBranchAccessCreateNestedManyWithoutBranchInput
+  warehouses?: Prisma.WarehouseCreateNestedManyWithoutBranchInput
+  productionJobs?: Prisma.ProductionJobCreateNestedManyWithoutBranchInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutBranchInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutBranchInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutBranchInput
+  customerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutBranchInput
+  creditNotes?: Prisma.CreditNoteCreateNestedManyWithoutBranchInput
+  stocktakes?: Prisma.StocktakeCreateNestedManyWithoutBranchInput
+  overheadRates?: Prisma.OverheadRateCreateNestedManyWithoutBranchInput
+  approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutBranchInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutBranchInput
+  goodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutBranchInput
+  finishedGoodsBatches?: Prisma.FinishedGoodsBatchCreateNestedManyWithoutBranchInput
+  dispatches?: Prisma.DispatchCreateNestedManyWithoutBranchInput
+  workCentres?: Prisma.WorkCentreCreateNestedManyWithoutBranchInput
+  moulds?: Prisma.MouldCreateNestedManyWithoutBranchInput
+}
+
+export type BranchUncheckedCreateWithoutStockReservationsInput = {
+  id?: string
+  orgId: string
+  name: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  userAccess?: Prisma.UserBranchAccessUncheckedCreateNestedManyWithoutBranchInput
+  warehouses?: Prisma.WarehouseUncheckedCreateNestedManyWithoutBranchInput
+  productionJobs?: Prisma.ProductionJobUncheckedCreateNestedManyWithoutBranchInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutBranchInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutBranchInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBranchInput
+  customerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutBranchInput
+  creditNotes?: Prisma.CreditNoteUncheckedCreateNestedManyWithoutBranchInput
+  stocktakes?: Prisma.StocktakeUncheckedCreateNestedManyWithoutBranchInput
+  overheadRates?: Prisma.OverheadRateUncheckedCreateNestedManyWithoutBranchInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutBranchInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutBranchInput
+  goodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutBranchInput
+  finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedCreateNestedManyWithoutBranchInput
+  dispatches?: Prisma.DispatchUncheckedCreateNestedManyWithoutBranchInput
+  workCentres?: Prisma.WorkCentreUncheckedCreateNestedManyWithoutBranchInput
+  moulds?: Prisma.MouldUncheckedCreateNestedManyWithoutBranchInput
+}
+
+export type BranchCreateOrConnectWithoutStockReservationsInput = {
+  where: Prisma.BranchWhereUniqueInput
+  create: Prisma.XOR<Prisma.BranchCreateWithoutStockReservationsInput, Prisma.BranchUncheckedCreateWithoutStockReservationsInput>
+}
+
+export type BranchUpsertWithoutStockReservationsInput = {
+  update: Prisma.XOR<Prisma.BranchUpdateWithoutStockReservationsInput, Prisma.BranchUncheckedUpdateWithoutStockReservationsInput>
+  create: Prisma.XOR<Prisma.BranchCreateWithoutStockReservationsInput, Prisma.BranchUncheckedCreateWithoutStockReservationsInput>
+  where?: Prisma.BranchWhereInput
+}
+
+export type BranchUpdateToOneWithWhereWithoutStockReservationsInput = {
+  where?: Prisma.BranchWhereInput
+  data: Prisma.XOR<Prisma.BranchUpdateWithoutStockReservationsInput, Prisma.BranchUncheckedUpdateWithoutStockReservationsInput>
+}
+
+export type BranchUpdateWithoutStockReservationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  org?: Prisma.OrganizationUpdateOneRequiredWithoutBranchesNestedInput
+  userAccess?: Prisma.UserBranchAccessUpdateManyWithoutBranchNestedInput
+  warehouses?: Prisma.WarehouseUpdateManyWithoutBranchNestedInput
+  productionJobs?: Prisma.ProductionJobUpdateManyWithoutBranchNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutBranchNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutBranchNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutBranchNestedInput
+  customerPayments?: Prisma.CustomerPaymentUpdateManyWithoutBranchNestedInput
+  creditNotes?: Prisma.CreditNoteUpdateManyWithoutBranchNestedInput
+  stocktakes?: Prisma.StocktakeUpdateManyWithoutBranchNestedInput
+  overheadRates?: Prisma.OverheadRateUpdateManyWithoutBranchNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutBranchNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutBranchNestedInput
+  goodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutBranchNestedInput
+  finishedGoodsBatches?: Prisma.FinishedGoodsBatchUpdateManyWithoutBranchNestedInput
+  dispatches?: Prisma.DispatchUpdateManyWithoutBranchNestedInput
+  workCentres?: Prisma.WorkCentreUpdateManyWithoutBranchNestedInput
+  moulds?: Prisma.MouldUpdateManyWithoutBranchNestedInput
+}
+
+export type BranchUncheckedUpdateWithoutStockReservationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orgId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  userAccess?: Prisma.UserBranchAccessUncheckedUpdateManyWithoutBranchNestedInput
+  warehouses?: Prisma.WarehouseUncheckedUpdateManyWithoutBranchNestedInput
+  productionJobs?: Prisma.ProductionJobUncheckedUpdateManyWithoutBranchNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutBranchNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutBranchNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBranchNestedInput
+  customerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutBranchNestedInput
+  creditNotes?: Prisma.CreditNoteUncheckedUpdateManyWithoutBranchNestedInput
+  stocktakes?: Prisma.StocktakeUncheckedUpdateManyWithoutBranchNestedInput
+  overheadRates?: Prisma.OverheadRateUncheckedUpdateManyWithoutBranchNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutBranchNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutBranchNestedInput
+  goodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutBranchNestedInput
+  finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedUpdateManyWithoutBranchNestedInput
+  dispatches?: Prisma.DispatchUncheckedUpdateManyWithoutBranchNestedInput
+  workCentres?: Prisma.WorkCentreUncheckedUpdateManyWithoutBranchNestedInput
+  moulds?: Prisma.MouldUncheckedUpdateManyWithoutBranchNestedInput
+}
+
+export type BranchCreateWithoutApprovalRequestsInput = {
+  id?: string
+  name: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  org: Prisma.OrganizationCreateNestedOneWithoutBranchesInput
+  userAccess?: Prisma.UserBranchAccessCreateNestedManyWithoutBranchInput
+  warehouses?: Prisma.WarehouseCreateNestedManyWithoutBranchInput
+  productionJobs?: Prisma.ProductionJobCreateNestedManyWithoutBranchInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutBranchInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutBranchInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutBranchInput
+  customerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutBranchInput
+  creditNotes?: Prisma.CreditNoteCreateNestedManyWithoutBranchInput
+  stocktakes?: Prisma.StocktakeCreateNestedManyWithoutBranchInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutBranchInput
+  overheadRates?: Prisma.OverheadRateCreateNestedManyWithoutBranchInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutBranchInput
+  goodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutBranchInput
+  finishedGoodsBatches?: Prisma.FinishedGoodsBatchCreateNestedManyWithoutBranchInput
+  dispatches?: Prisma.DispatchCreateNestedManyWithoutBranchInput
+  workCentres?: Prisma.WorkCentreCreateNestedManyWithoutBranchInput
+  moulds?: Prisma.MouldCreateNestedManyWithoutBranchInput
+}
+
+export type BranchUncheckedCreateWithoutApprovalRequestsInput = {
+  id?: string
+  orgId: string
+  name: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  userAccess?: Prisma.UserBranchAccessUncheckedCreateNestedManyWithoutBranchInput
+  warehouses?: Prisma.WarehouseUncheckedCreateNestedManyWithoutBranchInput
+  productionJobs?: Prisma.ProductionJobUncheckedCreateNestedManyWithoutBranchInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutBranchInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutBranchInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBranchInput
+  customerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutBranchInput
+  creditNotes?: Prisma.CreditNoteUncheckedCreateNestedManyWithoutBranchInput
+  stocktakes?: Prisma.StocktakeUncheckedCreateNestedManyWithoutBranchInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutBranchInput
+  overheadRates?: Prisma.OverheadRateUncheckedCreateNestedManyWithoutBranchInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutBranchInput
+  goodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutBranchInput
+  finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedCreateNestedManyWithoutBranchInput
+  dispatches?: Prisma.DispatchUncheckedCreateNestedManyWithoutBranchInput
+  workCentres?: Prisma.WorkCentreUncheckedCreateNestedManyWithoutBranchInput
+  moulds?: Prisma.MouldUncheckedCreateNestedManyWithoutBranchInput
+}
+
+export type BranchCreateOrConnectWithoutApprovalRequestsInput = {
+  where: Prisma.BranchWhereUniqueInput
+  create: Prisma.XOR<Prisma.BranchCreateWithoutApprovalRequestsInput, Prisma.BranchUncheckedCreateWithoutApprovalRequestsInput>
+}
+
+export type BranchUpsertWithoutApprovalRequestsInput = {
+  update: Prisma.XOR<Prisma.BranchUpdateWithoutApprovalRequestsInput, Prisma.BranchUncheckedUpdateWithoutApprovalRequestsInput>
+  create: Prisma.XOR<Prisma.BranchCreateWithoutApprovalRequestsInput, Prisma.BranchUncheckedCreateWithoutApprovalRequestsInput>
+  where?: Prisma.BranchWhereInput
+}
+
+export type BranchUpdateToOneWithWhereWithoutApprovalRequestsInput = {
+  where?: Prisma.BranchWhereInput
+  data: Prisma.XOR<Prisma.BranchUpdateWithoutApprovalRequestsInput, Prisma.BranchUncheckedUpdateWithoutApprovalRequestsInput>
+}
+
+export type BranchUpdateWithoutApprovalRequestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  org?: Prisma.OrganizationUpdateOneRequiredWithoutBranchesNestedInput
+  userAccess?: Prisma.UserBranchAccessUpdateManyWithoutBranchNestedInput
+  warehouses?: Prisma.WarehouseUpdateManyWithoutBranchNestedInput
+  productionJobs?: Prisma.ProductionJobUpdateManyWithoutBranchNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutBranchNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutBranchNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutBranchNestedInput
+  customerPayments?: Prisma.CustomerPaymentUpdateManyWithoutBranchNestedInput
+  creditNotes?: Prisma.CreditNoteUpdateManyWithoutBranchNestedInput
+  stocktakes?: Prisma.StocktakeUpdateManyWithoutBranchNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutBranchNestedInput
+  overheadRates?: Prisma.OverheadRateUpdateManyWithoutBranchNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutBranchNestedInput
+  goodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutBranchNestedInput
+  finishedGoodsBatches?: Prisma.FinishedGoodsBatchUpdateManyWithoutBranchNestedInput
+  dispatches?: Prisma.DispatchUpdateManyWithoutBranchNestedInput
+  workCentres?: Prisma.WorkCentreUpdateManyWithoutBranchNestedInput
+  moulds?: Prisma.MouldUpdateManyWithoutBranchNestedInput
+}
+
+export type BranchUncheckedUpdateWithoutApprovalRequestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orgId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  userAccess?: Prisma.UserBranchAccessUncheckedUpdateManyWithoutBranchNestedInput
+  warehouses?: Prisma.WarehouseUncheckedUpdateManyWithoutBranchNestedInput
+  productionJobs?: Prisma.ProductionJobUncheckedUpdateManyWithoutBranchNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutBranchNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutBranchNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBranchNestedInput
+  customerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutBranchNestedInput
+  creditNotes?: Prisma.CreditNoteUncheckedUpdateManyWithoutBranchNestedInput
+  stocktakes?: Prisma.StocktakeUncheckedUpdateManyWithoutBranchNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutBranchNestedInput
+  overheadRates?: Prisma.OverheadRateUncheckedUpdateManyWithoutBranchNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutBranchNestedInput
+  goodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutBranchNestedInput
+  finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedUpdateManyWithoutBranchNestedInput
+  dispatches?: Prisma.DispatchUncheckedUpdateManyWithoutBranchNestedInput
+  workCentres?: Prisma.WorkCentreUncheckedUpdateManyWithoutBranchNestedInput
+  moulds?: Prisma.MouldUncheckedUpdateManyWithoutBranchNestedInput
+}
+
+export type BranchCreateWithoutOverheadRatesInput = {
+  id?: string
+  name: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  org: Prisma.OrganizationCreateNestedOneWithoutBranchesInput
+  userAccess?: Prisma.UserBranchAccessCreateNestedManyWithoutBranchInput
+  warehouses?: Prisma.WarehouseCreateNestedManyWithoutBranchInput
+  productionJobs?: Prisma.ProductionJobCreateNestedManyWithoutBranchInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutBranchInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutBranchInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutBranchInput
+  customerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutBranchInput
+  creditNotes?: Prisma.CreditNoteCreateNestedManyWithoutBranchInput
+  stocktakes?: Prisma.StocktakeCreateNestedManyWithoutBranchInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutBranchInput
+  approvalRequests?: Prisma.ApprovalRequestCreateNestedManyWithoutBranchInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutBranchInput
+  goodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutBranchInput
+  finishedGoodsBatches?: Prisma.FinishedGoodsBatchCreateNestedManyWithoutBranchInput
+  dispatches?: Prisma.DispatchCreateNestedManyWithoutBranchInput
+  workCentres?: Prisma.WorkCentreCreateNestedManyWithoutBranchInput
+  moulds?: Prisma.MouldCreateNestedManyWithoutBranchInput
+}
+
+export type BranchUncheckedCreateWithoutOverheadRatesInput = {
+  id?: string
+  orgId: string
+  name: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  userAccess?: Prisma.UserBranchAccessUncheckedCreateNestedManyWithoutBranchInput
+  warehouses?: Prisma.WarehouseUncheckedCreateNestedManyWithoutBranchInput
+  productionJobs?: Prisma.ProductionJobUncheckedCreateNestedManyWithoutBranchInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutBranchInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutBranchInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBranchInput
+  customerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutBranchInput
+  creditNotes?: Prisma.CreditNoteUncheckedCreateNestedManyWithoutBranchInput
+  stocktakes?: Prisma.StocktakeUncheckedCreateNestedManyWithoutBranchInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutBranchInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutBranchInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutBranchInput
+  goodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutBranchInput
+  finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedCreateNestedManyWithoutBranchInput
+  dispatches?: Prisma.DispatchUncheckedCreateNestedManyWithoutBranchInput
+  workCentres?: Prisma.WorkCentreUncheckedCreateNestedManyWithoutBranchInput
+  moulds?: Prisma.MouldUncheckedCreateNestedManyWithoutBranchInput
+}
+
+export type BranchCreateOrConnectWithoutOverheadRatesInput = {
+  where: Prisma.BranchWhereUniqueInput
+  create: Prisma.XOR<Prisma.BranchCreateWithoutOverheadRatesInput, Prisma.BranchUncheckedCreateWithoutOverheadRatesInput>
+}
+
+export type BranchUpsertWithoutOverheadRatesInput = {
+  update: Prisma.XOR<Prisma.BranchUpdateWithoutOverheadRatesInput, Prisma.BranchUncheckedUpdateWithoutOverheadRatesInput>
+  create: Prisma.XOR<Prisma.BranchCreateWithoutOverheadRatesInput, Prisma.BranchUncheckedCreateWithoutOverheadRatesInput>
+  where?: Prisma.BranchWhereInput
+}
+
+export type BranchUpdateToOneWithWhereWithoutOverheadRatesInput = {
+  where?: Prisma.BranchWhereInput
+  data: Prisma.XOR<Prisma.BranchUpdateWithoutOverheadRatesInput, Prisma.BranchUncheckedUpdateWithoutOverheadRatesInput>
+}
+
+export type BranchUpdateWithoutOverheadRatesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  org?: Prisma.OrganizationUpdateOneRequiredWithoutBranchesNestedInput
+  userAccess?: Prisma.UserBranchAccessUpdateManyWithoutBranchNestedInput
+  warehouses?: Prisma.WarehouseUpdateManyWithoutBranchNestedInput
+  productionJobs?: Prisma.ProductionJobUpdateManyWithoutBranchNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutBranchNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutBranchNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutBranchNestedInput
+  customerPayments?: Prisma.CustomerPaymentUpdateManyWithoutBranchNestedInput
+  creditNotes?: Prisma.CreditNoteUpdateManyWithoutBranchNestedInput
+  stocktakes?: Prisma.StocktakeUpdateManyWithoutBranchNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutBranchNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutBranchNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutBranchNestedInput
+  goodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutBranchNestedInput
+  finishedGoodsBatches?: Prisma.FinishedGoodsBatchUpdateManyWithoutBranchNestedInput
+  dispatches?: Prisma.DispatchUpdateManyWithoutBranchNestedInput
+  workCentres?: Prisma.WorkCentreUpdateManyWithoutBranchNestedInput
+  moulds?: Prisma.MouldUpdateManyWithoutBranchNestedInput
+}
+
+export type BranchUncheckedUpdateWithoutOverheadRatesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orgId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  userAccess?: Prisma.UserBranchAccessUncheckedUpdateManyWithoutBranchNestedInput
+  warehouses?: Prisma.WarehouseUncheckedUpdateManyWithoutBranchNestedInput
+  productionJobs?: Prisma.ProductionJobUncheckedUpdateManyWithoutBranchNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutBranchNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutBranchNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBranchNestedInput
+  customerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutBranchNestedInput
+  creditNotes?: Prisma.CreditNoteUncheckedUpdateManyWithoutBranchNestedInput
+  stocktakes?: Prisma.StocktakeUncheckedUpdateManyWithoutBranchNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutBranchNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutBranchNestedInput
   purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutBranchNestedInput
   goodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutBranchNestedInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedUpdateManyWithoutBranchNestedInput
@@ -2083,6 +3060,11 @@ export type BranchUpdateWithoutOrgInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutBranchNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutBranchNestedInput
   customerPayments?: Prisma.CustomerPaymentUpdateManyWithoutBranchNestedInput
+  creditNotes?: Prisma.CreditNoteUpdateManyWithoutBranchNestedInput
+  stocktakes?: Prisma.StocktakeUpdateManyWithoutBranchNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutBranchNestedInput
+  overheadRates?: Prisma.OverheadRateUpdateManyWithoutBranchNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUpdateManyWithoutBranchNestedInput
   purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutBranchNestedInput
   goodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutBranchNestedInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUpdateManyWithoutBranchNestedInput
@@ -2104,6 +3086,11 @@ export type BranchUncheckedUpdateWithoutOrgInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutBranchNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBranchNestedInput
   customerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutBranchNestedInput
+  creditNotes?: Prisma.CreditNoteUncheckedUpdateManyWithoutBranchNestedInput
+  stocktakes?: Prisma.StocktakeUncheckedUpdateManyWithoutBranchNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutBranchNestedInput
+  overheadRates?: Prisma.OverheadRateUncheckedUpdateManyWithoutBranchNestedInput
+  approvalRequests?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutBranchNestedInput
   purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutBranchNestedInput
   goodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutBranchNestedInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedUpdateManyWithoutBranchNestedInput
@@ -2133,6 +3120,11 @@ export type BranchCountOutputType = {
   auditLogs: number
   invoices: number
   customerPayments: number
+  creditNotes: number
+  stocktakes: number
+  stockReservations: number
+  overheadRates: number
+  approvalRequests: number
   purchaseOrders: number
   goodsReceipts: number
   finishedGoodsBatches: number
@@ -2149,6 +3141,11 @@ export type BranchCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions
   auditLogs?: boolean | BranchCountOutputTypeCountAuditLogsArgs
   invoices?: boolean | BranchCountOutputTypeCountInvoicesArgs
   customerPayments?: boolean | BranchCountOutputTypeCountCustomerPaymentsArgs
+  creditNotes?: boolean | BranchCountOutputTypeCountCreditNotesArgs
+  stocktakes?: boolean | BranchCountOutputTypeCountStocktakesArgs
+  stockReservations?: boolean | BranchCountOutputTypeCountStockReservationsArgs
+  overheadRates?: boolean | BranchCountOutputTypeCountOverheadRatesArgs
+  approvalRequests?: boolean | BranchCountOutputTypeCountApprovalRequestsArgs
   purchaseOrders?: boolean | BranchCountOutputTypeCountPurchaseOrdersArgs
   goodsReceipts?: boolean | BranchCountOutputTypeCountGoodsReceiptsArgs
   finishedGoodsBatches?: boolean | BranchCountOutputTypeCountFinishedGoodsBatchesArgs
@@ -2219,6 +3216,41 @@ export type BranchCountOutputTypeCountCustomerPaymentsArgs<ExtArgs extends runti
 /**
  * BranchCountOutputType without action
  */
+export type BranchCountOutputTypeCountCreditNotesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CreditNoteWhereInput
+}
+
+/**
+ * BranchCountOutputType without action
+ */
+export type BranchCountOutputTypeCountStocktakesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StocktakeWhereInput
+}
+
+/**
+ * BranchCountOutputType without action
+ */
+export type BranchCountOutputTypeCountStockReservationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StockReservationWhereInput
+}
+
+/**
+ * BranchCountOutputType without action
+ */
+export type BranchCountOutputTypeCountOverheadRatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OverheadRateWhereInput
+}
+
+/**
+ * BranchCountOutputType without action
+ */
+export type BranchCountOutputTypeCountApprovalRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ApprovalRequestWhereInput
+}
+
+/**
+ * BranchCountOutputType without action
+ */
 export type BranchCountOutputTypeCountPurchaseOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.PurchaseOrderWhereInput
 }
@@ -2274,6 +3306,11 @@ export type BranchSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   auditLogs?: boolean | Prisma.Branch$auditLogsArgs<ExtArgs>
   invoices?: boolean | Prisma.Branch$invoicesArgs<ExtArgs>
   customerPayments?: boolean | Prisma.Branch$customerPaymentsArgs<ExtArgs>
+  creditNotes?: boolean | Prisma.Branch$creditNotesArgs<ExtArgs>
+  stocktakes?: boolean | Prisma.Branch$stocktakesArgs<ExtArgs>
+  stockReservations?: boolean | Prisma.Branch$stockReservationsArgs<ExtArgs>
+  overheadRates?: boolean | Prisma.Branch$overheadRatesArgs<ExtArgs>
+  approvalRequests?: boolean | Prisma.Branch$approvalRequestsArgs<ExtArgs>
   purchaseOrders?: boolean | Prisma.Branch$purchaseOrdersArgs<ExtArgs>
   goodsReceipts?: boolean | Prisma.Branch$goodsReceiptsArgs<ExtArgs>
   finishedGoodsBatches?: boolean | Prisma.Branch$finishedGoodsBatchesArgs<ExtArgs>
@@ -2322,6 +3359,11 @@ export type BranchInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   auditLogs?: boolean | Prisma.Branch$auditLogsArgs<ExtArgs>
   invoices?: boolean | Prisma.Branch$invoicesArgs<ExtArgs>
   customerPayments?: boolean | Prisma.Branch$customerPaymentsArgs<ExtArgs>
+  creditNotes?: boolean | Prisma.Branch$creditNotesArgs<ExtArgs>
+  stocktakes?: boolean | Prisma.Branch$stocktakesArgs<ExtArgs>
+  stockReservations?: boolean | Prisma.Branch$stockReservationsArgs<ExtArgs>
+  overheadRates?: boolean | Prisma.Branch$overheadRatesArgs<ExtArgs>
+  approvalRequests?: boolean | Prisma.Branch$approvalRequestsArgs<ExtArgs>
   purchaseOrders?: boolean | Prisma.Branch$purchaseOrdersArgs<ExtArgs>
   goodsReceipts?: boolean | Prisma.Branch$goodsReceiptsArgs<ExtArgs>
   finishedGoodsBatches?: boolean | Prisma.Branch$finishedGoodsBatchesArgs<ExtArgs>
@@ -2348,6 +3390,11 @@ export type $BranchPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     auditLogs: Prisma.$AuditLogPayload<ExtArgs>[]
     invoices: Prisma.$InvoicePayload<ExtArgs>[]
     customerPayments: Prisma.$CustomerPaymentPayload<ExtArgs>[]
+    creditNotes: Prisma.$CreditNotePayload<ExtArgs>[]
+    stocktakes: Prisma.$StocktakePayload<ExtArgs>[]
+    stockReservations: Prisma.$StockReservationPayload<ExtArgs>[]
+    overheadRates: Prisma.$OverheadRatePayload<ExtArgs>[]
+    approvalRequests: Prisma.$ApprovalRequestPayload<ExtArgs>[]
     purchaseOrders: Prisma.$PurchaseOrderPayload<ExtArgs>[]
     goodsReceipts: Prisma.$GoodsReceiptPayload<ExtArgs>[]
     finishedGoodsBatches: Prisma.$FinishedGoodsBatchPayload<ExtArgs>[]
@@ -2764,6 +3811,11 @@ export interface Prisma__BranchClient<T, Null = never, ExtArgs extends runtime.T
   auditLogs<T extends Prisma.Branch$auditLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   invoices<T extends Prisma.Branch$invoicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$invoicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   customerPayments<T extends Prisma.Branch$customerPaymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$customerPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CustomerPaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  creditNotes<T extends Prisma.Branch$creditNotesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$creditNotesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CreditNotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  stocktakes<T extends Prisma.Branch$stocktakesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$stocktakesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StocktakePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  stockReservations<T extends Prisma.Branch$stockReservationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$stockReservationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockReservationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  overheadRates<T extends Prisma.Branch$overheadRatesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$overheadRatesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OverheadRatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  approvalRequests<T extends Prisma.Branch$approvalRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$approvalRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ApprovalRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   purchaseOrders<T extends Prisma.Branch$purchaseOrdersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$purchaseOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PurchaseOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   goodsReceipts<T extends Prisma.Branch$goodsReceiptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$goodsReceiptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GoodsReceiptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   finishedGoodsBatches<T extends Prisma.Branch$finishedGoodsBatchesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$finishedGoodsBatchesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FinishedGoodsBatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -3371,6 +4423,126 @@ export type Branch$customerPaymentsArgs<ExtArgs extends runtime.Types.Extensions
   take?: number
   skip?: number
   distinct?: Prisma.CustomerPaymentScalarFieldEnum | Prisma.CustomerPaymentScalarFieldEnum[]
+}
+
+/**
+ * Branch.creditNotes
+ */
+export type Branch$creditNotesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CreditNote
+   */
+  select?: Prisma.CreditNoteSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CreditNote
+   */
+  omit?: Prisma.CreditNoteOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CreditNoteInclude<ExtArgs> | null
+  where?: Prisma.CreditNoteWhereInput
+  orderBy?: Prisma.CreditNoteOrderByWithRelationInput | Prisma.CreditNoteOrderByWithRelationInput[]
+  cursor?: Prisma.CreditNoteWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CreditNoteScalarFieldEnum | Prisma.CreditNoteScalarFieldEnum[]
+}
+
+/**
+ * Branch.stocktakes
+ */
+export type Branch$stocktakesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Stocktake
+   */
+  select?: Prisma.StocktakeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Stocktake
+   */
+  omit?: Prisma.StocktakeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StocktakeInclude<ExtArgs> | null
+  where?: Prisma.StocktakeWhereInput
+  orderBy?: Prisma.StocktakeOrderByWithRelationInput | Prisma.StocktakeOrderByWithRelationInput[]
+  cursor?: Prisma.StocktakeWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StocktakeScalarFieldEnum | Prisma.StocktakeScalarFieldEnum[]
+}
+
+/**
+ * Branch.stockReservations
+ */
+export type Branch$stockReservationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StockReservation
+   */
+  select?: Prisma.StockReservationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StockReservation
+   */
+  omit?: Prisma.StockReservationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StockReservationInclude<ExtArgs> | null
+  where?: Prisma.StockReservationWhereInput
+  orderBy?: Prisma.StockReservationOrderByWithRelationInput | Prisma.StockReservationOrderByWithRelationInput[]
+  cursor?: Prisma.StockReservationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StockReservationScalarFieldEnum | Prisma.StockReservationScalarFieldEnum[]
+}
+
+/**
+ * Branch.overheadRates
+ */
+export type Branch$overheadRatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OverheadRate
+   */
+  select?: Prisma.OverheadRateSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OverheadRate
+   */
+  omit?: Prisma.OverheadRateOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OverheadRateInclude<ExtArgs> | null
+  where?: Prisma.OverheadRateWhereInput
+  orderBy?: Prisma.OverheadRateOrderByWithRelationInput | Prisma.OverheadRateOrderByWithRelationInput[]
+  cursor?: Prisma.OverheadRateWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OverheadRateScalarFieldEnum | Prisma.OverheadRateScalarFieldEnum[]
+}
+
+/**
+ * Branch.approvalRequests
+ */
+export type Branch$approvalRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ApprovalRequest
+   */
+  select?: Prisma.ApprovalRequestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ApprovalRequest
+   */
+  omit?: Prisma.ApprovalRequestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ApprovalRequestInclude<ExtArgs> | null
+  where?: Prisma.ApprovalRequestWhereInput
+  orderBy?: Prisma.ApprovalRequestOrderByWithRelationInput | Prisma.ApprovalRequestOrderByWithRelationInput[]
+  cursor?: Prisma.ApprovalRequestWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ApprovalRequestScalarFieldEnum | Prisma.ApprovalRequestScalarFieldEnum[]
 }
 
 /**

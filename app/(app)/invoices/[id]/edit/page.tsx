@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 
 import { getInvoice, getInvoiceableLines } from "../../../../../src/server/modules/receivables/invoice-service";
+import { loadTaxRateOptions } from "../../../../../lib/server/lookups";
 import { InvoiceForm } from "../../../../../components/features/receivables/invoice-form";
 import { PageHeader } from "../../../../../components/ui/page-header";
 import { AccessDenied, LoadFailure } from "../../../../../components/ui/states";
@@ -44,7 +45,14 @@ export default async function EditInvoicePage({ params }: { params: Promise<{ id
         salesOrderId={inv.salesOrder.id}
         currency={inv.currency}
         lines={lines}
-        initial={{ quantities: Object.fromEntries(own), customerReference: inv.customerReference, notes: inv.notes }}
+        taxRates={await loadTaxRateOptions(ctx)}
+        initial={{
+          quantities: Object.fromEntries(own),
+          discounts: Object.fromEntries(inv.lines.map((l) => [l.salesOrderLineId, l.discountPercent])),
+          taxes: Object.fromEntries(inv.lines.map((l) => [l.salesOrderLineId, l.taxRateId])),
+          customerReference: inv.customerReference,
+          notes: inv.notes,
+        }}
       />
     </>
   );

@@ -86,3 +86,7 @@ The first labour record or material issue on a `released` job moves it to `in_pr
 Sales orders and order→job conversion · production stages / shop-floor routing · quality
 records and reject reasons · stock returns and transfers · suppliers and purchasing ·
 overhead allocation (always UNAVAILABLE) · dashboard "needs attention" tiles that depend on those.
+
+## December 2026 additions
+
+Tax, credit notes, stocktakes, reservations, attachments, notifications/approvals, overhead rates and MRP: see [CORE_OPS_EXTENSIONS.md](CORE_OPS_EXTENSIONS.md#endpoints).

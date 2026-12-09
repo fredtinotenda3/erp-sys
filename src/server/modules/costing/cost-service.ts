@@ -30,7 +30,8 @@ const Z = new Prisma.Decimal(0);
 export interface CurrencyCostLine {
   currency: string;
   estimated: { material: string | null; labour: null; overhead: null };
-  actual: { material: string; labour: string | null; overhead: null };
+  /** overhead: frozen at completion when a method applied; null = unavailable. */
+  actual: { material: string; labour: string | null; overhead: string | null };
   variance: { material: string | null };
 }
 
@@ -46,7 +47,7 @@ export function buildCurrencyLines(estimate: EstimateRow[], actual: ActualCostLi
     return {
       currency: c,
       estimated: { material: estMaterial ? estMaterial.toString() : null, labour: null, overhead: null },
-      actual: { material: actMaterial.toString(), labour: a?.labourCost ? a.labourCost.toString() : null, overhead: null },
+      actual: { material: actMaterial.toString(), labour: a?.labourCost ? a.labourCost.toString() : null, overhead: a?.overheadCost ? a.overheadCost.toString() : null },
       // actual - estimated: positive = over estimate.
       variance: { material: estMaterial ? actMaterial.sub(estMaterial).toString() : null },
     };
@@ -78,11 +79,13 @@ export function computeProfit(
     return { available: false as const, reason: gate.blockers[0] as ProfitUnavailableReason, blockers: gate.blockers };
   }
   const a = actual[0];
-  return profit(revenue, a.materialCost.add(a.labourCost ?? Z), a.labourCost !== null);
+  const overhead = a.overheadCost === undefined ? null : a.overheadCost;
+  return profit(revenue, a.materialCost.add(a.labourCost ?? Z), a.labourCost !== null, overhead);
 }
 
-function profit(revenue: { amount: Prisma.Decimal; currency: string }, cost: Prisma.Decimal, labourRecorded: boolean) {
+function profit(revenue: { amount: Prisma.Decimal; currency: string }, cost: Prisma.Decimal, labourRecorded: boolean, overhead: Prisma.Decimal | null = null) {
   const gross = revenue.amount.sub(cost);
+  const net = overhead === null ? null : gross.sub(overhead);
   return {
     available: true as const,
     currency: revenue.currency,
@@ -92,10 +95,29 @@ function profit(revenue: { amount: Prisma.Decimal; currency: string }, cost: Pri
     actualCost: cost.toString(),
     grossProfit: gross.toString(),
     marginPercent: revenue.amount.isZero() ? null : gross.div(revenue.amount).mul(100).toDecimalPlaces(1).toString(),
-    // Both always true today; stated so the UI never presents this as full cost.
+    // The gross figure is always before overhead; stated so the UI never presents it as full cost.
     excludesOverhead: true as const,
     labourRecorded,
+    // After overhead: only when overhead was allocated (frozen at completion) in this currency.
+    afterOverhead:
+      net === null
+        ? { available: false as const, reason: "overhead_unavailable" as const }
+        : {
+            available: true as const,
+            overheadCost: overhead!.toString(),
+            fullCost: cost.add(overhead!).toString(),
+            netProfit: net.toString(),
+            netMarginPercent: revenue.amount.isZero() ? null : net.div(revenue.amount).mul(100).toDecimalPlaces(1).toString(),
+          },
   };
+}
+
+/** The overhead decision frozen in a snapshot's evidence (null for live/unfrozen jobs). */
+export function frozenOverhead(snapshot: { evidence: Record<string, unknown> } | null) {
+  const o = snapshot?.evidence?.overhead as { status?: string; reason?: string; basis?: string; rate?: string; currency?: string | null; rateId?: string | null; perCurrency?: Record<string, string | null> } | undefined;
+  if (!o || o.status !== "applied") return { applied: false as const, reason: o?.reason ?? "no_overhead_method" };
+  const fully = Object.values(o.perCurrency ?? {}).every((v) => v !== null);
+  return { applied: fully, method: { basis: o.basis!, rate: o.rate!, currency: o.currency ?? null, rateId: o.rateId! }, reason: fully ? null : "overhead_base_unknown" };
 }
 
 interface FrozenSnapshot {
@@ -128,6 +150,7 @@ async function loadActual(
           currency: r.currency.trim(),
           materialCost: D(r.actualMaterialCost),
           labourCost: r.actualLabourCost === null ? null : D(r.actualLabourCost),
+          overheadCost: r.actualOverheadCost === null ? null : D(r.actualOverheadCost),
         })),
       };
     }
@@ -216,7 +239,9 @@ export async function getJobCost(session: AuthenticatedSession, jobId: string, q
     costedConsumptionCount: ev.costed,
     labourRecordCount: ev.labour,
     hasLabourAdjustment: adjLike.some((a) => a.component === "labour"),
+    overheadApplied: frozenOverhead(actual.snapshot).applied,
   });
+  const oh = frozenOverhead(actual.snapshot);
 
   // Lines: snapshot/live actual (as before), enriched. Currencies that exist only
   // through an adjustment get an explicit empty snapshot line.
@@ -259,8 +284,17 @@ export async function getJobCost(session: AuthenticatedSession, jobId: string, q
     // variance is only trustworthy when every material was priced.
     varianceReliable: unpriced.length === 0,
     lines,
-    overhead: "unavailable",
-    overheadReason: "no overhead allocation method has been approved",
+    overhead: oh.applied ? "applied" : "unavailable",
+    overheadReason: oh.applied
+      ? null
+      : actual.basis !== "snapshot"
+        ? "overhead is allocated when the job completes"
+        : oh.reason === "overhead_method_none"
+          ? "the organization chose no overhead for this period"
+          : oh.reason === "no_labour_recorded" || oh.reason === "overhead_base_unknown"
+            ? "the overhead base (labour) was not recorded"
+            : "no overhead rate was in force when the job completed",
+    overheadMethod: "method" in oh ? oh.method : null,
     completeness,
     snapshot: {
       status: actual.snapshot ? "frozen" : "not_frozen",
@@ -511,6 +545,7 @@ export async function getProfitabilityReport(session: AuthenticatedSession, inpu
       currency: l.currency.trim(),
       materialCost: D(l.actualMaterialCost),
       labourCost: l.actualLabourCost === null ? null : D(l.actualLabourCost),
+      overheadCost: l.actualOverheadCost === null ? null : D(l.actualOverheadCost),
     }));
     // Corrections to a frozen job count: effective actual = snapshot + adjustments.
     const adj = toAdjLike(adjustments.filter((a) => a.jobId === j.id));
@@ -526,6 +561,7 @@ export async function getProfitabilityReport(session: AuthenticatedSession, inpu
       costedConsumptionCount: num("costedMovements", snapshotActual.some((l) => l.materialCost.gt(0)) ? 1 : 0),
       labourRecordCount: num("labourRecords", snapshotActual.some((l) => l.labourCost !== null) ? 1 : 0),
       hasLabourAdjustment: adj.some((a) => a.component === "labour"),
+      overheadApplied: frozenOverhead({ evidence: ev }).applied,
     });
     const rev = j.costActual && j.costActual.revenue !== null && j.costActual.revenueCurrency
       ? { amount: D(j.costActual.revenue), currency: j.costActual.revenueCurrency.trim() }
@@ -536,7 +572,7 @@ export async function getProfitabilityReport(session: AuthenticatedSession, inpu
       completedAt: j.actualEnd,
       product: { id: j.productItemId, sku: j.productItem.sku, name: j.productItem.name },
       ...(showCustomer ? { customer: j.customer ? { id: j.customer.id, name: j.customer.name } : null } : {}),
-      actualCost: actual.map((a) => ({ currency: a.currency, material: a.materialCost.toString(), labour: a.labourCost?.toString() ?? null })),
+      actualCost: actual.map((a) => ({ currency: a.currency, material: a.materialCost.toString(), labour: a.labourCost?.toString() ?? null, overhead: (a as ActualCostLine).overheadCost?.toString() ?? null })),
       adjusted: adj.length > 0,
       missing: completeness.missing.filter((m) => m.component !== "overhead").map((m) => m.code),
       profit: computeProfit(rev, actual, { blockers: completeness.marginBlockers }),

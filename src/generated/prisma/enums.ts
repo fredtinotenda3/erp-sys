@@ -307,3 +307,50 @@ export const PaymentMethod = {
 } as const
 
 export type PaymentMethod = (typeof PaymentMethod)[keyof typeof PaymentMethod]
+
+
+export const CreditNoteStatus = {
+  draft: 'draft',
+  issued: 'issued',
+  void: 'void'
+} as const
+
+export type CreditNoteStatus = (typeof CreditNoteStatus)[keyof typeof CreditNoteStatus]
+
+
+export const StocktakeStatus = {
+  draft: 'draft',
+  counting: 'counting',
+  posted: 'posted',
+  cancelled: 'cancelled'
+} as const
+
+export type StocktakeStatus = (typeof StocktakeStatus)[keyof typeof StocktakeStatus]
+
+
+export const ReservationStatus = {
+  active: 'active',
+  released: 'released'
+} as const
+
+export type ReservationStatus = (typeof ReservationStatus)[keyof typeof ReservationStatus]
+
+
+export const ApprovalStatus = {
+  pending: 'pending',
+  approved: 'approved',
+  rejected: 'rejected',
+  cancelled: 'cancelled'
+} as const
+
+export type ApprovalStatus = (typeof ApprovalStatus)[keyof typeof ApprovalStatus]
+
+
+export const OverheadBasis = {
+  none: 'none',
+  percent_of_material: 'percent_of_material',
+  percent_of_labour: 'percent_of_labour',
+  per_labour_hour: 'per_labour_hour'
+} as const
+
+export type OverheadBasis = (typeof OverheadBasis)[keyof typeof OverheadBasis]

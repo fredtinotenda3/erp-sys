@@ -29,8 +29,25 @@ npm run test:db:up        # starts postgres:16 in Docker on port 54329 (data in 
 npm run test:db:setup     # roles, database, prisma migrate deploy, runtime grants, currencies
 ```
 
-No Docker? Install PostgreSQL 16 locally, then point `TEST_DB_ADMIN_URL` (and the host/port in the two other URLs)
-in `.env.test` at it and run `npm run test:db:setup`.
+`.env` is never used by tests: they need their own `.env.test` (the copy above), so they can't touch the demo or
+production database.
+
+**Windows: `open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified`** means Docker
+Desktop isn't running. Start Docker Desktop, wait until it says *Engine running*, then re-run `npm run test:db:up`.
+
+**No Docker (Windows):**
+
+```powershell
+winget install PostgreSQL.PostgreSQL.16     # remember the password you give the postgres superuser
+Copy-Item .env.test.example .env.test
+# In .env.test (Option B in the file): port 5432 instead of 54329 in all three URLs, and the
+# superuser password in TEST_DB_ADMIN_URL.
+npm run test:db:setup
+npm test
+```
+
+The setup script creates the `mops_migrator` / `mops_runtime` roles and the `mops_test` database itself; it only
+needs the superuser URL. Nothing else on that PostgreSQL server is touched.
 
 ## Every time
 

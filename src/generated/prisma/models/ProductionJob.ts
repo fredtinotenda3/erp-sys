@@ -362,6 +362,7 @@ export type ProductionJobWhereInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchListRelationFilter
   machineTimeRecords?: Prisma.MachineTimeRecordListRelationFilter
   correctiveActions?: Prisma.CorrectiveActionListRelationFilter
+  stockReservations?: Prisma.StockReservationListRelationFilter
   regrindSpawnedLots?: Prisma.MaterialLotListRelationFilter
 }
 
@@ -408,6 +409,7 @@ export type ProductionJobOrderByWithRelationInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchOrderByRelationAggregateInput
   machineTimeRecords?: Prisma.MachineTimeRecordOrderByRelationAggregateInput
   correctiveActions?: Prisma.CorrectiveActionOrderByRelationAggregateInput
+  stockReservations?: Prisma.StockReservationOrderByRelationAggregateInput
   regrindSpawnedLots?: Prisma.MaterialLotOrderByRelationAggregateInput
 }
 
@@ -460,6 +462,7 @@ export type ProductionJobWhereUniqueInput = Prisma.AtLeast<{
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchListRelationFilter
   machineTimeRecords?: Prisma.MachineTimeRecordListRelationFilter
   correctiveActions?: Prisma.CorrectiveActionListRelationFilter
+  stockReservations?: Prisma.StockReservationListRelationFilter
   regrindSpawnedLots?: Prisma.MaterialLotListRelationFilter
 }, "id" | "orgId_jobNumber" | "orgId_id" | "orgId_salesOrderLineId">
 
@@ -554,6 +557,7 @@ export type ProductionJobCreateInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchCreateNestedManyWithoutJobInput
   machineTimeRecords?: Prisma.MachineTimeRecordCreateNestedManyWithoutJobInput
   correctiveActions?: Prisma.CorrectiveActionCreateNestedManyWithoutJobInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutJobInput
   regrindSpawnedLots?: Prisma.MaterialLotCreateNestedManyWithoutSourceRegrindJobInput
 }
 
@@ -595,6 +599,7 @@ export type ProductionJobUncheckedCreateInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedCreateNestedManyWithoutJobInput
   machineTimeRecords?: Prisma.MachineTimeRecordUncheckedCreateNestedManyWithoutJobInput
   correctiveActions?: Prisma.CorrectiveActionUncheckedCreateNestedManyWithoutJobInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutJobInput
   regrindSpawnedLots?: Prisma.MaterialLotUncheckedCreateNestedManyWithoutSourceRegrindJobInput
 }
 
@@ -635,6 +640,7 @@ export type ProductionJobUpdateInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUpdateManyWithoutJobNestedInput
   machineTimeRecords?: Prisma.MachineTimeRecordUpdateManyWithoutJobNestedInput
   correctiveActions?: Prisma.CorrectiveActionUpdateManyWithoutJobNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutJobNestedInput
   regrindSpawnedLots?: Prisma.MaterialLotUpdateManyWithoutSourceRegrindJobNestedInput
 }
 
@@ -676,6 +682,7 @@ export type ProductionJobUncheckedUpdateInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedUpdateManyWithoutJobNestedInput
   machineTimeRecords?: Prisma.MachineTimeRecordUncheckedUpdateManyWithoutJobNestedInput
   correctiveActions?: Prisma.CorrectiveActionUncheckedUpdateManyWithoutJobNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutJobNestedInput
   regrindSpawnedLots?: Prisma.MaterialLotUncheckedUpdateManyWithoutSourceRegrindJobNestedInput
 }
 
@@ -1320,6 +1327,22 @@ export type ProductionJobUpdateOneRequiredWithoutCorrectiveActionsNestedInput = 
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProductionJobUpdateToOneWithWhereWithoutCorrectiveActionsInput, Prisma.ProductionJobUpdateWithoutCorrectiveActionsInput>, Prisma.ProductionJobUncheckedUpdateWithoutCorrectiveActionsInput>
 }
 
+export type ProductionJobCreateNestedOneWithoutStockReservationsInput = {
+  create?: Prisma.XOR<Prisma.ProductionJobCreateWithoutStockReservationsInput, Prisma.ProductionJobUncheckedCreateWithoutStockReservationsInput>
+  connectOrCreate?: Prisma.ProductionJobCreateOrConnectWithoutStockReservationsInput
+  connect?: Prisma.ProductionJobWhereUniqueInput
+}
+
+export type ProductionJobUpdateOneWithoutStockReservationsNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductionJobCreateWithoutStockReservationsInput, Prisma.ProductionJobUncheckedCreateWithoutStockReservationsInput>
+  connectOrCreate?: Prisma.ProductionJobCreateOrConnectWithoutStockReservationsInput
+  upsert?: Prisma.ProductionJobUpsertWithoutStockReservationsInput
+  disconnect?: Prisma.ProductionJobWhereInput | boolean
+  delete?: Prisma.ProductionJobWhereInput | boolean
+  connect?: Prisma.ProductionJobWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProductionJobUpdateToOneWithWhereWithoutStockReservationsInput, Prisma.ProductionJobUpdateWithoutStockReservationsInput>, Prisma.ProductionJobUncheckedUpdateWithoutStockReservationsInput>
+}
+
 export type ProductionJobCreateWithoutBranchInput = {
   id?: string
   jobNumber: string
@@ -1356,6 +1379,7 @@ export type ProductionJobCreateWithoutBranchInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchCreateNestedManyWithoutJobInput
   machineTimeRecords?: Prisma.MachineTimeRecordCreateNestedManyWithoutJobInput
   correctiveActions?: Prisma.CorrectiveActionCreateNestedManyWithoutJobInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutJobInput
   regrindSpawnedLots?: Prisma.MaterialLotCreateNestedManyWithoutSourceRegrindJobInput
 }
 
@@ -1395,6 +1419,7 @@ export type ProductionJobUncheckedCreateWithoutBranchInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedCreateNestedManyWithoutJobInput
   machineTimeRecords?: Prisma.MachineTimeRecordUncheckedCreateNestedManyWithoutJobInput
   correctiveActions?: Prisma.CorrectiveActionUncheckedCreateNestedManyWithoutJobInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutJobInput
   regrindSpawnedLots?: Prisma.MaterialLotUncheckedCreateNestedManyWithoutSourceRegrindJobInput
 }
 
@@ -1486,6 +1511,7 @@ export type ProductionJobCreateWithoutProductItemInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchCreateNestedManyWithoutJobInput
   machineTimeRecords?: Prisma.MachineTimeRecordCreateNestedManyWithoutJobInput
   correctiveActions?: Prisma.CorrectiveActionCreateNestedManyWithoutJobInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutJobInput
   regrindSpawnedLots?: Prisma.MaterialLotCreateNestedManyWithoutSourceRegrindJobInput
 }
 
@@ -1525,6 +1551,7 @@ export type ProductionJobUncheckedCreateWithoutProductItemInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedCreateNestedManyWithoutJobInput
   machineTimeRecords?: Prisma.MachineTimeRecordUncheckedCreateNestedManyWithoutJobInput
   correctiveActions?: Prisma.CorrectiveActionUncheckedCreateNestedManyWithoutJobInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutJobInput
   regrindSpawnedLots?: Prisma.MaterialLotUncheckedCreateNestedManyWithoutSourceRegrindJobInput
 }
 
@@ -1590,6 +1617,7 @@ export type ProductionJobCreateWithoutBomInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchCreateNestedManyWithoutJobInput
   machineTimeRecords?: Prisma.MachineTimeRecordCreateNestedManyWithoutJobInput
   correctiveActions?: Prisma.CorrectiveActionCreateNestedManyWithoutJobInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutJobInput
   regrindSpawnedLots?: Prisma.MaterialLotCreateNestedManyWithoutSourceRegrindJobInput
 }
 
@@ -1629,6 +1657,7 @@ export type ProductionJobUncheckedCreateWithoutBomInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedCreateNestedManyWithoutJobInput
   machineTimeRecords?: Prisma.MachineTimeRecordUncheckedCreateNestedManyWithoutJobInput
   correctiveActions?: Prisma.CorrectiveActionUncheckedCreateNestedManyWithoutJobInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutJobInput
   regrindSpawnedLots?: Prisma.MaterialLotUncheckedCreateNestedManyWithoutSourceRegrindJobInput
 }
 
@@ -1694,6 +1723,7 @@ export type ProductionJobCreateWithoutCustomerInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchCreateNestedManyWithoutJobInput
   machineTimeRecords?: Prisma.MachineTimeRecordCreateNestedManyWithoutJobInput
   correctiveActions?: Prisma.CorrectiveActionCreateNestedManyWithoutJobInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutJobInput
   regrindSpawnedLots?: Prisma.MaterialLotCreateNestedManyWithoutSourceRegrindJobInput
 }
 
@@ -1733,6 +1763,7 @@ export type ProductionJobUncheckedCreateWithoutCustomerInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedCreateNestedManyWithoutJobInput
   machineTimeRecords?: Prisma.MachineTimeRecordUncheckedCreateNestedManyWithoutJobInput
   correctiveActions?: Prisma.CorrectiveActionUncheckedCreateNestedManyWithoutJobInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutJobInput
   regrindSpawnedLots?: Prisma.MaterialLotUncheckedCreateNestedManyWithoutSourceRegrindJobInput
 }
 
@@ -1798,6 +1829,7 @@ export type ProductionJobCreateWithoutReturnSpawnedLotsInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchCreateNestedManyWithoutJobInput
   machineTimeRecords?: Prisma.MachineTimeRecordCreateNestedManyWithoutJobInput
   correctiveActions?: Prisma.CorrectiveActionCreateNestedManyWithoutJobInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutJobInput
   regrindSpawnedLots?: Prisma.MaterialLotCreateNestedManyWithoutSourceRegrindJobInput
 }
 
@@ -1838,6 +1870,7 @@ export type ProductionJobUncheckedCreateWithoutReturnSpawnedLotsInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedCreateNestedManyWithoutJobInput
   machineTimeRecords?: Prisma.MachineTimeRecordUncheckedCreateNestedManyWithoutJobInput
   correctiveActions?: Prisma.CorrectiveActionUncheckedCreateNestedManyWithoutJobInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutJobInput
   regrindSpawnedLots?: Prisma.MaterialLotUncheckedCreateNestedManyWithoutSourceRegrindJobInput
 }
 
@@ -1883,6 +1916,7 @@ export type ProductionJobCreateWithoutRegrindSpawnedLotsInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchCreateNestedManyWithoutJobInput
   machineTimeRecords?: Prisma.MachineTimeRecordCreateNestedManyWithoutJobInput
   correctiveActions?: Prisma.CorrectiveActionCreateNestedManyWithoutJobInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutJobInput
 }
 
 export type ProductionJobUncheckedCreateWithoutRegrindSpawnedLotsInput = {
@@ -1923,6 +1957,7 @@ export type ProductionJobUncheckedCreateWithoutRegrindSpawnedLotsInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedCreateNestedManyWithoutJobInput
   machineTimeRecords?: Prisma.MachineTimeRecordUncheckedCreateNestedManyWithoutJobInput
   correctiveActions?: Prisma.CorrectiveActionUncheckedCreateNestedManyWithoutJobInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutJobInput
 }
 
 export type ProductionJobCreateOrConnectWithoutRegrindSpawnedLotsInput = {
@@ -1977,6 +2012,7 @@ export type ProductionJobUpdateWithoutReturnSpawnedLotsInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUpdateManyWithoutJobNestedInput
   machineTimeRecords?: Prisma.MachineTimeRecordUpdateManyWithoutJobNestedInput
   correctiveActions?: Prisma.CorrectiveActionUpdateManyWithoutJobNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutJobNestedInput
   regrindSpawnedLots?: Prisma.MaterialLotUpdateManyWithoutSourceRegrindJobNestedInput
 }
 
@@ -2017,6 +2053,7 @@ export type ProductionJobUncheckedUpdateWithoutReturnSpawnedLotsInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedUpdateManyWithoutJobNestedInput
   machineTimeRecords?: Prisma.MachineTimeRecordUncheckedUpdateManyWithoutJobNestedInput
   correctiveActions?: Prisma.CorrectiveActionUncheckedUpdateManyWithoutJobNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutJobNestedInput
   regrindSpawnedLots?: Prisma.MaterialLotUncheckedUpdateManyWithoutSourceRegrindJobNestedInput
 }
 
@@ -2068,6 +2105,7 @@ export type ProductionJobUpdateWithoutRegrindSpawnedLotsInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUpdateManyWithoutJobNestedInput
   machineTimeRecords?: Prisma.MachineTimeRecordUpdateManyWithoutJobNestedInput
   correctiveActions?: Prisma.CorrectiveActionUpdateManyWithoutJobNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutJobNestedInput
 }
 
 export type ProductionJobUncheckedUpdateWithoutRegrindSpawnedLotsInput = {
@@ -2108,6 +2146,7 @@ export type ProductionJobUncheckedUpdateWithoutRegrindSpawnedLotsInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedUpdateManyWithoutJobNestedInput
   machineTimeRecords?: Prisma.MachineTimeRecordUncheckedUpdateManyWithoutJobNestedInput
   correctiveActions?: Prisma.CorrectiveActionUncheckedUpdateManyWithoutJobNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutJobNestedInput
 }
 
 export type ProductionJobCreateWithoutLotConsumptionsInput = {
@@ -2146,6 +2185,7 @@ export type ProductionJobCreateWithoutLotConsumptionsInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchCreateNestedManyWithoutJobInput
   machineTimeRecords?: Prisma.MachineTimeRecordCreateNestedManyWithoutJobInput
   correctiveActions?: Prisma.CorrectiveActionCreateNestedManyWithoutJobInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutJobInput
   regrindSpawnedLots?: Prisma.MaterialLotCreateNestedManyWithoutSourceRegrindJobInput
 }
 
@@ -2186,6 +2226,7 @@ export type ProductionJobUncheckedCreateWithoutLotConsumptionsInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedCreateNestedManyWithoutJobInput
   machineTimeRecords?: Prisma.MachineTimeRecordUncheckedCreateNestedManyWithoutJobInput
   correctiveActions?: Prisma.CorrectiveActionUncheckedCreateNestedManyWithoutJobInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutJobInput
   regrindSpawnedLots?: Prisma.MaterialLotUncheckedCreateNestedManyWithoutSourceRegrindJobInput
 }
 
@@ -2241,6 +2282,7 @@ export type ProductionJobUpdateWithoutLotConsumptionsInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUpdateManyWithoutJobNestedInput
   machineTimeRecords?: Prisma.MachineTimeRecordUpdateManyWithoutJobNestedInput
   correctiveActions?: Prisma.CorrectiveActionUpdateManyWithoutJobNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutJobNestedInput
   regrindSpawnedLots?: Prisma.MaterialLotUpdateManyWithoutSourceRegrindJobNestedInput
 }
 
@@ -2281,6 +2323,7 @@ export type ProductionJobUncheckedUpdateWithoutLotConsumptionsInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedUpdateManyWithoutJobNestedInput
   machineTimeRecords?: Prisma.MachineTimeRecordUncheckedUpdateManyWithoutJobNestedInput
   correctiveActions?: Prisma.CorrectiveActionUncheckedUpdateManyWithoutJobNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutJobNestedInput
   regrindSpawnedLots?: Prisma.MaterialLotUncheckedUpdateManyWithoutSourceRegrindJobNestedInput
 }
 
@@ -2320,6 +2363,7 @@ export type ProductionJobCreateWithoutFinishedGoodsBatchesInput = {
   returnSpawnedLots?: Prisma.MaterialLotCreateNestedManyWithoutSourceReturnJobInput
   machineTimeRecords?: Prisma.MachineTimeRecordCreateNestedManyWithoutJobInput
   correctiveActions?: Prisma.CorrectiveActionCreateNestedManyWithoutJobInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutJobInput
   regrindSpawnedLots?: Prisma.MaterialLotCreateNestedManyWithoutSourceRegrindJobInput
 }
 
@@ -2360,6 +2404,7 @@ export type ProductionJobUncheckedCreateWithoutFinishedGoodsBatchesInput = {
   returnSpawnedLots?: Prisma.MaterialLotUncheckedCreateNestedManyWithoutSourceReturnJobInput
   machineTimeRecords?: Prisma.MachineTimeRecordUncheckedCreateNestedManyWithoutJobInput
   correctiveActions?: Prisma.CorrectiveActionUncheckedCreateNestedManyWithoutJobInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutJobInput
   regrindSpawnedLots?: Prisma.MaterialLotUncheckedCreateNestedManyWithoutSourceRegrindJobInput
 }
 
@@ -2415,6 +2460,7 @@ export type ProductionJobUpdateWithoutFinishedGoodsBatchesInput = {
   returnSpawnedLots?: Prisma.MaterialLotUpdateManyWithoutSourceReturnJobNestedInput
   machineTimeRecords?: Prisma.MachineTimeRecordUpdateManyWithoutJobNestedInput
   correctiveActions?: Prisma.CorrectiveActionUpdateManyWithoutJobNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutJobNestedInput
   regrindSpawnedLots?: Prisma.MaterialLotUpdateManyWithoutSourceRegrindJobNestedInput
 }
 
@@ -2455,6 +2501,7 @@ export type ProductionJobUncheckedUpdateWithoutFinishedGoodsBatchesInput = {
   returnSpawnedLots?: Prisma.MaterialLotUncheckedUpdateManyWithoutSourceReturnJobNestedInput
   machineTimeRecords?: Prisma.MachineTimeRecordUncheckedUpdateManyWithoutJobNestedInput
   correctiveActions?: Prisma.CorrectiveActionUncheckedUpdateManyWithoutJobNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutJobNestedInput
   regrindSpawnedLots?: Prisma.MaterialLotUncheckedUpdateManyWithoutSourceRegrindJobNestedInput
 }
 
@@ -2494,6 +2541,7 @@ export type ProductionJobCreateWithoutSalesOrderLineInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchCreateNestedManyWithoutJobInput
   machineTimeRecords?: Prisma.MachineTimeRecordCreateNestedManyWithoutJobInput
   correctiveActions?: Prisma.CorrectiveActionCreateNestedManyWithoutJobInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutJobInput
   regrindSpawnedLots?: Prisma.MaterialLotCreateNestedManyWithoutSourceRegrindJobInput
 }
 
@@ -2533,6 +2581,7 @@ export type ProductionJobUncheckedCreateWithoutSalesOrderLineInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedCreateNestedManyWithoutJobInput
   machineTimeRecords?: Prisma.MachineTimeRecordUncheckedCreateNestedManyWithoutJobInput
   correctiveActions?: Prisma.CorrectiveActionUncheckedCreateNestedManyWithoutJobInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutJobInput
   regrindSpawnedLots?: Prisma.MaterialLotUncheckedCreateNestedManyWithoutSourceRegrindJobInput
 }
 
@@ -2588,6 +2637,7 @@ export type ProductionJobUpdateWithoutSalesOrderLineInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUpdateManyWithoutJobNestedInput
   machineTimeRecords?: Prisma.MachineTimeRecordUpdateManyWithoutJobNestedInput
   correctiveActions?: Prisma.CorrectiveActionUpdateManyWithoutJobNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutJobNestedInput
   regrindSpawnedLots?: Prisma.MaterialLotUpdateManyWithoutSourceRegrindJobNestedInput
 }
 
@@ -2627,6 +2677,7 @@ export type ProductionJobUncheckedUpdateWithoutSalesOrderLineInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedUpdateManyWithoutJobNestedInput
   machineTimeRecords?: Prisma.MachineTimeRecordUncheckedUpdateManyWithoutJobNestedInput
   correctiveActions?: Prisma.CorrectiveActionUncheckedUpdateManyWithoutJobNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutJobNestedInput
   regrindSpawnedLots?: Prisma.MaterialLotUncheckedUpdateManyWithoutSourceRegrindJobNestedInput
 }
 
@@ -2666,6 +2717,7 @@ export type ProductionJobCreateWithoutMaterialRequirementsInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchCreateNestedManyWithoutJobInput
   machineTimeRecords?: Prisma.MachineTimeRecordCreateNestedManyWithoutJobInput
   correctiveActions?: Prisma.CorrectiveActionCreateNestedManyWithoutJobInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutJobInput
   regrindSpawnedLots?: Prisma.MaterialLotCreateNestedManyWithoutSourceRegrindJobInput
 }
 
@@ -2706,6 +2758,7 @@ export type ProductionJobUncheckedCreateWithoutMaterialRequirementsInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedCreateNestedManyWithoutJobInput
   machineTimeRecords?: Prisma.MachineTimeRecordUncheckedCreateNestedManyWithoutJobInput
   correctiveActions?: Prisma.CorrectiveActionUncheckedCreateNestedManyWithoutJobInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutJobInput
   regrindSpawnedLots?: Prisma.MaterialLotUncheckedCreateNestedManyWithoutSourceRegrindJobInput
 }
 
@@ -2761,6 +2814,7 @@ export type ProductionJobUpdateWithoutMaterialRequirementsInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUpdateManyWithoutJobNestedInput
   machineTimeRecords?: Prisma.MachineTimeRecordUpdateManyWithoutJobNestedInput
   correctiveActions?: Prisma.CorrectiveActionUpdateManyWithoutJobNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutJobNestedInput
   regrindSpawnedLots?: Prisma.MaterialLotUpdateManyWithoutSourceRegrindJobNestedInput
 }
 
@@ -2801,6 +2855,7 @@ export type ProductionJobUncheckedUpdateWithoutMaterialRequirementsInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedUpdateManyWithoutJobNestedInput
   machineTimeRecords?: Prisma.MachineTimeRecordUncheckedUpdateManyWithoutJobNestedInput
   correctiveActions?: Prisma.CorrectiveActionUncheckedUpdateManyWithoutJobNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutJobNestedInput
   regrindSpawnedLots?: Prisma.MaterialLotUncheckedUpdateManyWithoutSourceRegrindJobNestedInput
 }
 
@@ -2840,6 +2895,7 @@ export type ProductionJobCreateWithoutLabourRecordsInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchCreateNestedManyWithoutJobInput
   machineTimeRecords?: Prisma.MachineTimeRecordCreateNestedManyWithoutJobInput
   correctiveActions?: Prisma.CorrectiveActionCreateNestedManyWithoutJobInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutJobInput
   regrindSpawnedLots?: Prisma.MaterialLotCreateNestedManyWithoutSourceRegrindJobInput
 }
 
@@ -2880,6 +2936,7 @@ export type ProductionJobUncheckedCreateWithoutLabourRecordsInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedCreateNestedManyWithoutJobInput
   machineTimeRecords?: Prisma.MachineTimeRecordUncheckedCreateNestedManyWithoutJobInput
   correctiveActions?: Prisma.CorrectiveActionUncheckedCreateNestedManyWithoutJobInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutJobInput
   regrindSpawnedLots?: Prisma.MaterialLotUncheckedCreateNestedManyWithoutSourceRegrindJobInput
 }
 
@@ -2935,6 +2992,7 @@ export type ProductionJobUpdateWithoutLabourRecordsInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUpdateManyWithoutJobNestedInput
   machineTimeRecords?: Prisma.MachineTimeRecordUpdateManyWithoutJobNestedInput
   correctiveActions?: Prisma.CorrectiveActionUpdateManyWithoutJobNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutJobNestedInput
   regrindSpawnedLots?: Prisma.MaterialLotUpdateManyWithoutSourceRegrindJobNestedInput
 }
 
@@ -2975,6 +3033,7 @@ export type ProductionJobUncheckedUpdateWithoutLabourRecordsInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedUpdateManyWithoutJobNestedInput
   machineTimeRecords?: Prisma.MachineTimeRecordUncheckedUpdateManyWithoutJobNestedInput
   correctiveActions?: Prisma.CorrectiveActionUncheckedUpdateManyWithoutJobNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutJobNestedInput
   regrindSpawnedLots?: Prisma.MaterialLotUncheckedUpdateManyWithoutSourceRegrindJobNestedInput
 }
 
@@ -3014,6 +3073,7 @@ export type ProductionJobCreateWithoutStagesInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchCreateNestedManyWithoutJobInput
   machineTimeRecords?: Prisma.MachineTimeRecordCreateNestedManyWithoutJobInput
   correctiveActions?: Prisma.CorrectiveActionCreateNestedManyWithoutJobInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutJobInput
   regrindSpawnedLots?: Prisma.MaterialLotCreateNestedManyWithoutSourceRegrindJobInput
 }
 
@@ -3054,6 +3114,7 @@ export type ProductionJobUncheckedCreateWithoutStagesInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedCreateNestedManyWithoutJobInput
   machineTimeRecords?: Prisma.MachineTimeRecordUncheckedCreateNestedManyWithoutJobInput
   correctiveActions?: Prisma.CorrectiveActionUncheckedCreateNestedManyWithoutJobInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutJobInput
   regrindSpawnedLots?: Prisma.MaterialLotUncheckedCreateNestedManyWithoutSourceRegrindJobInput
 }
 
@@ -3109,6 +3170,7 @@ export type ProductionJobUpdateWithoutStagesInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUpdateManyWithoutJobNestedInput
   machineTimeRecords?: Prisma.MachineTimeRecordUpdateManyWithoutJobNestedInput
   correctiveActions?: Prisma.CorrectiveActionUpdateManyWithoutJobNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutJobNestedInput
   regrindSpawnedLots?: Prisma.MaterialLotUpdateManyWithoutSourceRegrindJobNestedInput
 }
 
@@ -3149,6 +3211,7 @@ export type ProductionJobUncheckedUpdateWithoutStagesInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedUpdateManyWithoutJobNestedInput
   machineTimeRecords?: Prisma.MachineTimeRecordUncheckedUpdateManyWithoutJobNestedInput
   correctiveActions?: Prisma.CorrectiveActionUncheckedUpdateManyWithoutJobNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutJobNestedInput
   regrindSpawnedLots?: Prisma.MaterialLotUncheckedUpdateManyWithoutSourceRegrindJobNestedInput
 }
 
@@ -3188,6 +3251,7 @@ export type ProductionJobCreateWithoutQualityRecordsInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchCreateNestedManyWithoutJobInput
   machineTimeRecords?: Prisma.MachineTimeRecordCreateNestedManyWithoutJobInput
   correctiveActions?: Prisma.CorrectiveActionCreateNestedManyWithoutJobInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutJobInput
   regrindSpawnedLots?: Prisma.MaterialLotCreateNestedManyWithoutSourceRegrindJobInput
 }
 
@@ -3228,6 +3292,7 @@ export type ProductionJobUncheckedCreateWithoutQualityRecordsInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedCreateNestedManyWithoutJobInput
   machineTimeRecords?: Prisma.MachineTimeRecordUncheckedCreateNestedManyWithoutJobInput
   correctiveActions?: Prisma.CorrectiveActionUncheckedCreateNestedManyWithoutJobInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutJobInput
   regrindSpawnedLots?: Prisma.MaterialLotUncheckedCreateNestedManyWithoutSourceRegrindJobInput
 }
 
@@ -3283,6 +3348,7 @@ export type ProductionJobUpdateWithoutQualityRecordsInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUpdateManyWithoutJobNestedInput
   machineTimeRecords?: Prisma.MachineTimeRecordUpdateManyWithoutJobNestedInput
   correctiveActions?: Prisma.CorrectiveActionUpdateManyWithoutJobNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutJobNestedInput
   regrindSpawnedLots?: Prisma.MaterialLotUpdateManyWithoutSourceRegrindJobNestedInput
 }
 
@@ -3323,6 +3389,7 @@ export type ProductionJobUncheckedUpdateWithoutQualityRecordsInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedUpdateManyWithoutJobNestedInput
   machineTimeRecords?: Prisma.MachineTimeRecordUncheckedUpdateManyWithoutJobNestedInput
   correctiveActions?: Prisma.CorrectiveActionUncheckedUpdateManyWithoutJobNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutJobNestedInput
   regrindSpawnedLots?: Prisma.MaterialLotUncheckedUpdateManyWithoutSourceRegrindJobNestedInput
 }
 
@@ -3362,6 +3429,7 @@ export type ProductionJobCreateWithoutCostEstimateInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchCreateNestedManyWithoutJobInput
   machineTimeRecords?: Prisma.MachineTimeRecordCreateNestedManyWithoutJobInput
   correctiveActions?: Prisma.CorrectiveActionCreateNestedManyWithoutJobInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutJobInput
   regrindSpawnedLots?: Prisma.MaterialLotCreateNestedManyWithoutSourceRegrindJobInput
 }
 
@@ -3402,6 +3470,7 @@ export type ProductionJobUncheckedCreateWithoutCostEstimateInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedCreateNestedManyWithoutJobInput
   machineTimeRecords?: Prisma.MachineTimeRecordUncheckedCreateNestedManyWithoutJobInput
   correctiveActions?: Prisma.CorrectiveActionUncheckedCreateNestedManyWithoutJobInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutJobInput
   regrindSpawnedLots?: Prisma.MaterialLotUncheckedCreateNestedManyWithoutSourceRegrindJobInput
 }
 
@@ -3457,6 +3526,7 @@ export type ProductionJobUpdateWithoutCostEstimateInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUpdateManyWithoutJobNestedInput
   machineTimeRecords?: Prisma.MachineTimeRecordUpdateManyWithoutJobNestedInput
   correctiveActions?: Prisma.CorrectiveActionUpdateManyWithoutJobNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutJobNestedInput
   regrindSpawnedLots?: Prisma.MaterialLotUpdateManyWithoutSourceRegrindJobNestedInput
 }
 
@@ -3497,6 +3567,7 @@ export type ProductionJobUncheckedUpdateWithoutCostEstimateInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedUpdateManyWithoutJobNestedInput
   machineTimeRecords?: Prisma.MachineTimeRecordUncheckedUpdateManyWithoutJobNestedInput
   correctiveActions?: Prisma.CorrectiveActionUncheckedUpdateManyWithoutJobNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutJobNestedInput
   regrindSpawnedLots?: Prisma.MaterialLotUncheckedUpdateManyWithoutSourceRegrindJobNestedInput
 }
 
@@ -3536,6 +3607,7 @@ export type ProductionJobCreateWithoutCostEstimateLinesInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchCreateNestedManyWithoutJobInput
   machineTimeRecords?: Prisma.MachineTimeRecordCreateNestedManyWithoutJobInput
   correctiveActions?: Prisma.CorrectiveActionCreateNestedManyWithoutJobInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutJobInput
   regrindSpawnedLots?: Prisma.MaterialLotCreateNestedManyWithoutSourceRegrindJobInput
 }
 
@@ -3576,6 +3648,7 @@ export type ProductionJobUncheckedCreateWithoutCostEstimateLinesInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedCreateNestedManyWithoutJobInput
   machineTimeRecords?: Prisma.MachineTimeRecordUncheckedCreateNestedManyWithoutJobInput
   correctiveActions?: Prisma.CorrectiveActionUncheckedCreateNestedManyWithoutJobInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutJobInput
   regrindSpawnedLots?: Prisma.MaterialLotUncheckedCreateNestedManyWithoutSourceRegrindJobInput
 }
 
@@ -3631,6 +3704,7 @@ export type ProductionJobUpdateWithoutCostEstimateLinesInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUpdateManyWithoutJobNestedInput
   machineTimeRecords?: Prisma.MachineTimeRecordUpdateManyWithoutJobNestedInput
   correctiveActions?: Prisma.CorrectiveActionUpdateManyWithoutJobNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutJobNestedInput
   regrindSpawnedLots?: Prisma.MaterialLotUpdateManyWithoutSourceRegrindJobNestedInput
 }
 
@@ -3671,6 +3745,7 @@ export type ProductionJobUncheckedUpdateWithoutCostEstimateLinesInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedUpdateManyWithoutJobNestedInput
   machineTimeRecords?: Prisma.MachineTimeRecordUncheckedUpdateManyWithoutJobNestedInput
   correctiveActions?: Prisma.CorrectiveActionUncheckedUpdateManyWithoutJobNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutJobNestedInput
   regrindSpawnedLots?: Prisma.MaterialLotUncheckedUpdateManyWithoutSourceRegrindJobNestedInput
 }
 
@@ -3710,6 +3785,7 @@ export type ProductionJobCreateWithoutCostActualInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchCreateNestedManyWithoutJobInput
   machineTimeRecords?: Prisma.MachineTimeRecordCreateNestedManyWithoutJobInput
   correctiveActions?: Prisma.CorrectiveActionCreateNestedManyWithoutJobInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutJobInput
   regrindSpawnedLots?: Prisma.MaterialLotCreateNestedManyWithoutSourceRegrindJobInput
 }
 
@@ -3750,6 +3826,7 @@ export type ProductionJobUncheckedCreateWithoutCostActualInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedCreateNestedManyWithoutJobInput
   machineTimeRecords?: Prisma.MachineTimeRecordUncheckedCreateNestedManyWithoutJobInput
   correctiveActions?: Prisma.CorrectiveActionUncheckedCreateNestedManyWithoutJobInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutJobInput
   regrindSpawnedLots?: Prisma.MaterialLotUncheckedCreateNestedManyWithoutSourceRegrindJobInput
 }
 
@@ -3805,6 +3882,7 @@ export type ProductionJobUpdateWithoutCostActualInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUpdateManyWithoutJobNestedInput
   machineTimeRecords?: Prisma.MachineTimeRecordUpdateManyWithoutJobNestedInput
   correctiveActions?: Prisma.CorrectiveActionUpdateManyWithoutJobNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutJobNestedInput
   regrindSpawnedLots?: Prisma.MaterialLotUpdateManyWithoutSourceRegrindJobNestedInput
 }
 
@@ -3845,6 +3923,7 @@ export type ProductionJobUncheckedUpdateWithoutCostActualInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedUpdateManyWithoutJobNestedInput
   machineTimeRecords?: Prisma.MachineTimeRecordUncheckedUpdateManyWithoutJobNestedInput
   correctiveActions?: Prisma.CorrectiveActionUncheckedUpdateManyWithoutJobNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutJobNestedInput
   regrindSpawnedLots?: Prisma.MaterialLotUncheckedUpdateManyWithoutSourceRegrindJobNestedInput
 }
 
@@ -3884,6 +3963,7 @@ export type ProductionJobCreateWithoutCostActualLinesInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchCreateNestedManyWithoutJobInput
   machineTimeRecords?: Prisma.MachineTimeRecordCreateNestedManyWithoutJobInput
   correctiveActions?: Prisma.CorrectiveActionCreateNestedManyWithoutJobInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutJobInput
   regrindSpawnedLots?: Prisma.MaterialLotCreateNestedManyWithoutSourceRegrindJobInput
 }
 
@@ -3924,6 +4004,7 @@ export type ProductionJobUncheckedCreateWithoutCostActualLinesInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedCreateNestedManyWithoutJobInput
   machineTimeRecords?: Prisma.MachineTimeRecordUncheckedCreateNestedManyWithoutJobInput
   correctiveActions?: Prisma.CorrectiveActionUncheckedCreateNestedManyWithoutJobInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutJobInput
   regrindSpawnedLots?: Prisma.MaterialLotUncheckedCreateNestedManyWithoutSourceRegrindJobInput
 }
 
@@ -3979,6 +4060,7 @@ export type ProductionJobUpdateWithoutCostActualLinesInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUpdateManyWithoutJobNestedInput
   machineTimeRecords?: Prisma.MachineTimeRecordUpdateManyWithoutJobNestedInput
   correctiveActions?: Prisma.CorrectiveActionUpdateManyWithoutJobNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutJobNestedInput
   regrindSpawnedLots?: Prisma.MaterialLotUpdateManyWithoutSourceRegrindJobNestedInput
 }
 
@@ -4019,6 +4101,7 @@ export type ProductionJobUncheckedUpdateWithoutCostActualLinesInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedUpdateManyWithoutJobNestedInput
   machineTimeRecords?: Prisma.MachineTimeRecordUncheckedUpdateManyWithoutJobNestedInput
   correctiveActions?: Prisma.CorrectiveActionUncheckedUpdateManyWithoutJobNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutJobNestedInput
   regrindSpawnedLots?: Prisma.MaterialLotUncheckedUpdateManyWithoutSourceRegrindJobNestedInput
 }
 
@@ -4058,6 +4141,7 @@ export type ProductionJobCreateWithoutCostAdjustmentsInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchCreateNestedManyWithoutJobInput
   machineTimeRecords?: Prisma.MachineTimeRecordCreateNestedManyWithoutJobInput
   correctiveActions?: Prisma.CorrectiveActionCreateNestedManyWithoutJobInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutJobInput
   regrindSpawnedLots?: Prisma.MaterialLotCreateNestedManyWithoutSourceRegrindJobInput
 }
 
@@ -4098,6 +4182,7 @@ export type ProductionJobUncheckedCreateWithoutCostAdjustmentsInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedCreateNestedManyWithoutJobInput
   machineTimeRecords?: Prisma.MachineTimeRecordUncheckedCreateNestedManyWithoutJobInput
   correctiveActions?: Prisma.CorrectiveActionUncheckedCreateNestedManyWithoutJobInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutJobInput
   regrindSpawnedLots?: Prisma.MaterialLotUncheckedCreateNestedManyWithoutSourceRegrindJobInput
 }
 
@@ -4153,6 +4238,7 @@ export type ProductionJobUpdateWithoutCostAdjustmentsInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUpdateManyWithoutJobNestedInput
   machineTimeRecords?: Prisma.MachineTimeRecordUpdateManyWithoutJobNestedInput
   correctiveActions?: Prisma.CorrectiveActionUpdateManyWithoutJobNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutJobNestedInput
   regrindSpawnedLots?: Prisma.MaterialLotUpdateManyWithoutSourceRegrindJobNestedInput
 }
 
@@ -4193,6 +4279,7 @@ export type ProductionJobUncheckedUpdateWithoutCostAdjustmentsInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedUpdateManyWithoutJobNestedInput
   machineTimeRecords?: Prisma.MachineTimeRecordUncheckedUpdateManyWithoutJobNestedInput
   correctiveActions?: Prisma.CorrectiveActionUncheckedUpdateManyWithoutJobNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutJobNestedInput
   regrindSpawnedLots?: Prisma.MaterialLotUncheckedUpdateManyWithoutSourceRegrindJobNestedInput
 }
 
@@ -4232,6 +4319,7 @@ export type ProductionJobCreateWithoutOutputsInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchCreateNestedManyWithoutJobInput
   machineTimeRecords?: Prisma.MachineTimeRecordCreateNestedManyWithoutJobInput
   correctiveActions?: Prisma.CorrectiveActionCreateNestedManyWithoutJobInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutJobInput
   regrindSpawnedLots?: Prisma.MaterialLotCreateNestedManyWithoutSourceRegrindJobInput
 }
 
@@ -4272,6 +4360,7 @@ export type ProductionJobUncheckedCreateWithoutOutputsInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedCreateNestedManyWithoutJobInput
   machineTimeRecords?: Prisma.MachineTimeRecordUncheckedCreateNestedManyWithoutJobInput
   correctiveActions?: Prisma.CorrectiveActionUncheckedCreateNestedManyWithoutJobInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutJobInput
   regrindSpawnedLots?: Prisma.MaterialLotUncheckedCreateNestedManyWithoutSourceRegrindJobInput
 }
 
@@ -4327,6 +4416,7 @@ export type ProductionJobUpdateWithoutOutputsInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUpdateManyWithoutJobNestedInput
   machineTimeRecords?: Prisma.MachineTimeRecordUpdateManyWithoutJobNestedInput
   correctiveActions?: Prisma.CorrectiveActionUpdateManyWithoutJobNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutJobNestedInput
   regrindSpawnedLots?: Prisma.MaterialLotUpdateManyWithoutSourceRegrindJobNestedInput
 }
 
@@ -4367,6 +4457,7 @@ export type ProductionJobUncheckedUpdateWithoutOutputsInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedUpdateManyWithoutJobNestedInput
   machineTimeRecords?: Prisma.MachineTimeRecordUncheckedUpdateManyWithoutJobNestedInput
   correctiveActions?: Prisma.CorrectiveActionUncheckedUpdateManyWithoutJobNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutJobNestedInput
   regrindSpawnedLots?: Prisma.MaterialLotUncheckedUpdateManyWithoutSourceRegrindJobNestedInput
 }
 
@@ -4406,6 +4497,7 @@ export type ProductionJobCreateWithoutOutputVoidsInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchCreateNestedManyWithoutJobInput
   machineTimeRecords?: Prisma.MachineTimeRecordCreateNestedManyWithoutJobInput
   correctiveActions?: Prisma.CorrectiveActionCreateNestedManyWithoutJobInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutJobInput
   regrindSpawnedLots?: Prisma.MaterialLotCreateNestedManyWithoutSourceRegrindJobInput
 }
 
@@ -4446,6 +4538,7 @@ export type ProductionJobUncheckedCreateWithoutOutputVoidsInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedCreateNestedManyWithoutJobInput
   machineTimeRecords?: Prisma.MachineTimeRecordUncheckedCreateNestedManyWithoutJobInput
   correctiveActions?: Prisma.CorrectiveActionUncheckedCreateNestedManyWithoutJobInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutJobInput
   regrindSpawnedLots?: Prisma.MaterialLotUncheckedCreateNestedManyWithoutSourceRegrindJobInput
 }
 
@@ -4501,6 +4594,7 @@ export type ProductionJobUpdateWithoutOutputVoidsInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUpdateManyWithoutJobNestedInput
   machineTimeRecords?: Prisma.MachineTimeRecordUpdateManyWithoutJobNestedInput
   correctiveActions?: Prisma.CorrectiveActionUpdateManyWithoutJobNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutJobNestedInput
   regrindSpawnedLots?: Prisma.MaterialLotUpdateManyWithoutSourceRegrindJobNestedInput
 }
 
@@ -4541,6 +4635,7 @@ export type ProductionJobUncheckedUpdateWithoutOutputVoidsInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedUpdateManyWithoutJobNestedInput
   machineTimeRecords?: Prisma.MachineTimeRecordUncheckedUpdateManyWithoutJobNestedInput
   correctiveActions?: Prisma.CorrectiveActionUncheckedUpdateManyWithoutJobNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutJobNestedInput
   regrindSpawnedLots?: Prisma.MaterialLotUncheckedUpdateManyWithoutSourceRegrindJobNestedInput
 }
 
@@ -4580,6 +4675,7 @@ export type ProductionJobCreateWithoutDispositionsInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchCreateNestedManyWithoutJobInput
   machineTimeRecords?: Prisma.MachineTimeRecordCreateNestedManyWithoutJobInput
   correctiveActions?: Prisma.CorrectiveActionCreateNestedManyWithoutJobInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutJobInput
   regrindSpawnedLots?: Prisma.MaterialLotCreateNestedManyWithoutSourceRegrindJobInput
 }
 
@@ -4620,6 +4716,7 @@ export type ProductionJobUncheckedCreateWithoutDispositionsInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedCreateNestedManyWithoutJobInput
   machineTimeRecords?: Prisma.MachineTimeRecordUncheckedCreateNestedManyWithoutJobInput
   correctiveActions?: Prisma.CorrectiveActionUncheckedCreateNestedManyWithoutJobInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutJobInput
   regrindSpawnedLots?: Prisma.MaterialLotUncheckedCreateNestedManyWithoutSourceRegrindJobInput
 }
 
@@ -4675,6 +4772,7 @@ export type ProductionJobUpdateWithoutDispositionsInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUpdateManyWithoutJobNestedInput
   machineTimeRecords?: Prisma.MachineTimeRecordUpdateManyWithoutJobNestedInput
   correctiveActions?: Prisma.CorrectiveActionUpdateManyWithoutJobNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutJobNestedInput
   regrindSpawnedLots?: Prisma.MaterialLotUpdateManyWithoutSourceRegrindJobNestedInput
 }
 
@@ -4715,6 +4813,7 @@ export type ProductionJobUncheckedUpdateWithoutDispositionsInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedUpdateManyWithoutJobNestedInput
   machineTimeRecords?: Prisma.MachineTimeRecordUncheckedUpdateManyWithoutJobNestedInput
   correctiveActions?: Prisma.CorrectiveActionUncheckedUpdateManyWithoutJobNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutJobNestedInput
   regrindSpawnedLots?: Prisma.MaterialLotUncheckedUpdateManyWithoutSourceRegrindJobNestedInput
 }
 
@@ -4754,6 +4853,7 @@ export type ProductionJobCreateWithoutMachineTimeRecordsInput = {
   returnSpawnedLots?: Prisma.MaterialLotCreateNestedManyWithoutSourceReturnJobInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchCreateNestedManyWithoutJobInput
   correctiveActions?: Prisma.CorrectiveActionCreateNestedManyWithoutJobInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutJobInput
   regrindSpawnedLots?: Prisma.MaterialLotCreateNestedManyWithoutSourceRegrindJobInput
 }
 
@@ -4794,6 +4894,7 @@ export type ProductionJobUncheckedCreateWithoutMachineTimeRecordsInput = {
   returnSpawnedLots?: Prisma.MaterialLotUncheckedCreateNestedManyWithoutSourceReturnJobInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedCreateNestedManyWithoutJobInput
   correctiveActions?: Prisma.CorrectiveActionUncheckedCreateNestedManyWithoutJobInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutJobInput
   regrindSpawnedLots?: Prisma.MaterialLotUncheckedCreateNestedManyWithoutSourceRegrindJobInput
 }
 
@@ -4849,6 +4950,7 @@ export type ProductionJobUpdateWithoutMachineTimeRecordsInput = {
   returnSpawnedLots?: Prisma.MaterialLotUpdateManyWithoutSourceReturnJobNestedInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUpdateManyWithoutJobNestedInput
   correctiveActions?: Prisma.CorrectiveActionUpdateManyWithoutJobNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutJobNestedInput
   regrindSpawnedLots?: Prisma.MaterialLotUpdateManyWithoutSourceRegrindJobNestedInput
 }
 
@@ -4889,6 +4991,7 @@ export type ProductionJobUncheckedUpdateWithoutMachineTimeRecordsInput = {
   returnSpawnedLots?: Prisma.MaterialLotUncheckedUpdateManyWithoutSourceReturnJobNestedInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedUpdateManyWithoutJobNestedInput
   correctiveActions?: Prisma.CorrectiveActionUncheckedUpdateManyWithoutJobNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutJobNestedInput
   regrindSpawnedLots?: Prisma.MaterialLotUncheckedUpdateManyWithoutSourceRegrindJobNestedInput
 }
 
@@ -4928,6 +5031,7 @@ export type ProductionJobCreateWithoutCorrectiveActionsInput = {
   returnSpawnedLots?: Prisma.MaterialLotCreateNestedManyWithoutSourceReturnJobInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchCreateNestedManyWithoutJobInput
   machineTimeRecords?: Prisma.MachineTimeRecordCreateNestedManyWithoutJobInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutJobInput
   regrindSpawnedLots?: Prisma.MaterialLotCreateNestedManyWithoutSourceRegrindJobInput
 }
 
@@ -4968,6 +5072,7 @@ export type ProductionJobUncheckedCreateWithoutCorrectiveActionsInput = {
   returnSpawnedLots?: Prisma.MaterialLotUncheckedCreateNestedManyWithoutSourceReturnJobInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedCreateNestedManyWithoutJobInput
   machineTimeRecords?: Prisma.MachineTimeRecordUncheckedCreateNestedManyWithoutJobInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutJobInput
   regrindSpawnedLots?: Prisma.MaterialLotUncheckedCreateNestedManyWithoutSourceRegrindJobInput
 }
 
@@ -5023,6 +5128,7 @@ export type ProductionJobUpdateWithoutCorrectiveActionsInput = {
   returnSpawnedLots?: Prisma.MaterialLotUpdateManyWithoutSourceReturnJobNestedInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUpdateManyWithoutJobNestedInput
   machineTimeRecords?: Prisma.MachineTimeRecordUpdateManyWithoutJobNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutJobNestedInput
   regrindSpawnedLots?: Prisma.MaterialLotUpdateManyWithoutSourceRegrindJobNestedInput
 }
 
@@ -5063,6 +5169,185 @@ export type ProductionJobUncheckedUpdateWithoutCorrectiveActionsInput = {
   returnSpawnedLots?: Prisma.MaterialLotUncheckedUpdateManyWithoutSourceReturnJobNestedInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedUpdateManyWithoutJobNestedInput
   machineTimeRecords?: Prisma.MachineTimeRecordUncheckedUpdateManyWithoutJobNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutJobNestedInput
+  regrindSpawnedLots?: Prisma.MaterialLotUncheckedUpdateManyWithoutSourceRegrindJobNestedInput
+}
+
+export type ProductionJobCreateWithoutStockReservationsInput = {
+  id?: string
+  jobNumber: string
+  plannedQty: runtime.Decimal | runtime.DecimalJsLike | number | string
+  plannedStart?: Date | string | null
+  plannedEnd?: Date | string | null
+  actualStart?: Date | string | null
+  actualEnd?: Date | string | null
+  status?: $Enums.ProductionJobStatus
+  quotedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  quotedCurrency?: string | null
+  createdById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  priority?: $Enums.JobPriority
+  branch: Prisma.BranchCreateNestedOneWithoutProductionJobsInput
+  salesOrderLine?: Prisma.SalesOrderLineCreateNestedOneWithoutProductionJobInput
+  customer?: Prisma.CustomerCreateNestedOneWithoutProductionJobsInput
+  productItem: Prisma.ItemCreateNestedOneWithoutProductionJobsInput
+  bom: Prisma.BillOfMaterialCreateNestedOneWithoutProductionJobsInput
+  materialRequirements?: Prisma.MaterialRequirementCreateNestedManyWithoutJobInput
+  labourRecords?: Prisma.LabourRecordCreateNestedManyWithoutJobInput
+  costEstimate?: Prisma.JobCostEstimateCreateNestedOneWithoutJobInput
+  costEstimateLines?: Prisma.JobCostEstimateLineCreateNestedManyWithoutJobInput
+  costActualLines?: Prisma.JobCostActualLineCreateNestedManyWithoutJobInput
+  costActual?: Prisma.JobCostActualCreateNestedOneWithoutJobInput
+  costAdjustments?: Prisma.JobCostAdjustmentCreateNestedManyWithoutJobInput
+  stages?: Prisma.ProductionJobStageCreateNestedManyWithoutJobInput
+  qualityRecords?: Prisma.QualityRecordCreateNestedManyWithoutJobInput
+  outputs?: Prisma.ProductionOutputCreateNestedManyWithoutJobInput
+  outputVoids?: Prisma.ProductionOutputVoidCreateNestedManyWithoutJobInput
+  dispositions?: Prisma.QualityDispositionCreateNestedManyWithoutJobInput
+  lotConsumptions?: Prisma.LotConsumptionCreateNestedManyWithoutJobInput
+  returnSpawnedLots?: Prisma.MaterialLotCreateNestedManyWithoutSourceReturnJobInput
+  finishedGoodsBatches?: Prisma.FinishedGoodsBatchCreateNestedManyWithoutJobInput
+  machineTimeRecords?: Prisma.MachineTimeRecordCreateNestedManyWithoutJobInput
+  correctiveActions?: Prisma.CorrectiveActionCreateNestedManyWithoutJobInput
+  regrindSpawnedLots?: Prisma.MaterialLotCreateNestedManyWithoutSourceRegrindJobInput
+}
+
+export type ProductionJobUncheckedCreateWithoutStockReservationsInput = {
+  id?: string
+  orgId: string
+  branchId: string
+  jobNumber: string
+  salesOrderLineId?: string | null
+  customerId?: string | null
+  productItemId: string
+  bomId: string
+  plannedQty: runtime.Decimal | runtime.DecimalJsLike | number | string
+  plannedStart?: Date | string | null
+  plannedEnd?: Date | string | null
+  actualStart?: Date | string | null
+  actualEnd?: Date | string | null
+  status?: $Enums.ProductionJobStatus
+  quotedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  quotedCurrency?: string | null
+  createdById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  priority?: $Enums.JobPriority
+  materialRequirements?: Prisma.MaterialRequirementUncheckedCreateNestedManyWithoutJobInput
+  labourRecords?: Prisma.LabourRecordUncheckedCreateNestedManyWithoutJobInput
+  costEstimate?: Prisma.JobCostEstimateUncheckedCreateNestedOneWithoutJobInput
+  costEstimateLines?: Prisma.JobCostEstimateLineUncheckedCreateNestedManyWithoutJobInput
+  costActualLines?: Prisma.JobCostActualLineUncheckedCreateNestedManyWithoutJobInput
+  costActual?: Prisma.JobCostActualUncheckedCreateNestedOneWithoutJobInput
+  costAdjustments?: Prisma.JobCostAdjustmentUncheckedCreateNestedManyWithoutJobInput
+  stages?: Prisma.ProductionJobStageUncheckedCreateNestedManyWithoutJobInput
+  qualityRecords?: Prisma.QualityRecordUncheckedCreateNestedManyWithoutJobInput
+  outputs?: Prisma.ProductionOutputUncheckedCreateNestedManyWithoutJobInput
+  outputVoids?: Prisma.ProductionOutputVoidUncheckedCreateNestedManyWithoutJobInput
+  dispositions?: Prisma.QualityDispositionUncheckedCreateNestedManyWithoutJobInput
+  lotConsumptions?: Prisma.LotConsumptionUncheckedCreateNestedManyWithoutJobInput
+  returnSpawnedLots?: Prisma.MaterialLotUncheckedCreateNestedManyWithoutSourceReturnJobInput
+  finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedCreateNestedManyWithoutJobInput
+  machineTimeRecords?: Prisma.MachineTimeRecordUncheckedCreateNestedManyWithoutJobInput
+  correctiveActions?: Prisma.CorrectiveActionUncheckedCreateNestedManyWithoutJobInput
+  regrindSpawnedLots?: Prisma.MaterialLotUncheckedCreateNestedManyWithoutSourceRegrindJobInput
+}
+
+export type ProductionJobCreateOrConnectWithoutStockReservationsInput = {
+  where: Prisma.ProductionJobWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProductionJobCreateWithoutStockReservationsInput, Prisma.ProductionJobUncheckedCreateWithoutStockReservationsInput>
+}
+
+export type ProductionJobUpsertWithoutStockReservationsInput = {
+  update: Prisma.XOR<Prisma.ProductionJobUpdateWithoutStockReservationsInput, Prisma.ProductionJobUncheckedUpdateWithoutStockReservationsInput>
+  create: Prisma.XOR<Prisma.ProductionJobCreateWithoutStockReservationsInput, Prisma.ProductionJobUncheckedCreateWithoutStockReservationsInput>
+  where?: Prisma.ProductionJobWhereInput
+}
+
+export type ProductionJobUpdateToOneWithWhereWithoutStockReservationsInput = {
+  where?: Prisma.ProductionJobWhereInput
+  data: Prisma.XOR<Prisma.ProductionJobUpdateWithoutStockReservationsInput, Prisma.ProductionJobUncheckedUpdateWithoutStockReservationsInput>
+}
+
+export type ProductionJobUpdateWithoutStockReservationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  jobNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  plannedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  plannedStart?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  plannedEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  actualStart?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  actualEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumProductionJobStatusFieldUpdateOperationsInput | $Enums.ProductionJobStatus
+  quotedAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  quotedCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  priority?: Prisma.EnumJobPriorityFieldUpdateOperationsInput | $Enums.JobPriority
+  branch?: Prisma.BranchUpdateOneRequiredWithoutProductionJobsNestedInput
+  salesOrderLine?: Prisma.SalesOrderLineUpdateOneWithoutProductionJobNestedInput
+  customer?: Prisma.CustomerUpdateOneWithoutProductionJobsNestedInput
+  productItem?: Prisma.ItemUpdateOneRequiredWithoutProductionJobsNestedInput
+  bom?: Prisma.BillOfMaterialUpdateOneRequiredWithoutProductionJobsNestedInput
+  materialRequirements?: Prisma.MaterialRequirementUpdateManyWithoutJobNestedInput
+  labourRecords?: Prisma.LabourRecordUpdateManyWithoutJobNestedInput
+  costEstimate?: Prisma.JobCostEstimateUpdateOneWithoutJobNestedInput
+  costEstimateLines?: Prisma.JobCostEstimateLineUpdateManyWithoutJobNestedInput
+  costActualLines?: Prisma.JobCostActualLineUpdateManyWithoutJobNestedInput
+  costActual?: Prisma.JobCostActualUpdateOneWithoutJobNestedInput
+  costAdjustments?: Prisma.JobCostAdjustmentUpdateManyWithoutJobNestedInput
+  stages?: Prisma.ProductionJobStageUpdateManyWithoutJobNestedInput
+  qualityRecords?: Prisma.QualityRecordUpdateManyWithoutJobNestedInput
+  outputs?: Prisma.ProductionOutputUpdateManyWithoutJobNestedInput
+  outputVoids?: Prisma.ProductionOutputVoidUpdateManyWithoutJobNestedInput
+  dispositions?: Prisma.QualityDispositionUpdateManyWithoutJobNestedInput
+  lotConsumptions?: Prisma.LotConsumptionUpdateManyWithoutJobNestedInput
+  returnSpawnedLots?: Prisma.MaterialLotUpdateManyWithoutSourceReturnJobNestedInput
+  finishedGoodsBatches?: Prisma.FinishedGoodsBatchUpdateManyWithoutJobNestedInput
+  machineTimeRecords?: Prisma.MachineTimeRecordUpdateManyWithoutJobNestedInput
+  correctiveActions?: Prisma.CorrectiveActionUpdateManyWithoutJobNestedInput
+  regrindSpawnedLots?: Prisma.MaterialLotUpdateManyWithoutSourceRegrindJobNestedInput
+}
+
+export type ProductionJobUncheckedUpdateWithoutStockReservationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orgId?: Prisma.StringFieldUpdateOperationsInput | string
+  branchId?: Prisma.StringFieldUpdateOperationsInput | string
+  jobNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  salesOrderLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  productItemId?: Prisma.StringFieldUpdateOperationsInput | string
+  bomId?: Prisma.StringFieldUpdateOperationsInput | string
+  plannedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  plannedStart?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  plannedEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  actualStart?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  actualEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumProductionJobStatusFieldUpdateOperationsInput | $Enums.ProductionJobStatus
+  quotedAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  quotedCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  priority?: Prisma.EnumJobPriorityFieldUpdateOperationsInput | $Enums.JobPriority
+  materialRequirements?: Prisma.MaterialRequirementUncheckedUpdateManyWithoutJobNestedInput
+  labourRecords?: Prisma.LabourRecordUncheckedUpdateManyWithoutJobNestedInput
+  costEstimate?: Prisma.JobCostEstimateUncheckedUpdateOneWithoutJobNestedInput
+  costEstimateLines?: Prisma.JobCostEstimateLineUncheckedUpdateManyWithoutJobNestedInput
+  costActualLines?: Prisma.JobCostActualLineUncheckedUpdateManyWithoutJobNestedInput
+  costActual?: Prisma.JobCostActualUncheckedUpdateOneWithoutJobNestedInput
+  costAdjustments?: Prisma.JobCostAdjustmentUncheckedUpdateManyWithoutJobNestedInput
+  stages?: Prisma.ProductionJobStageUncheckedUpdateManyWithoutJobNestedInput
+  qualityRecords?: Prisma.QualityRecordUncheckedUpdateManyWithoutJobNestedInput
+  outputs?: Prisma.ProductionOutputUncheckedUpdateManyWithoutJobNestedInput
+  outputVoids?: Prisma.ProductionOutputVoidUncheckedUpdateManyWithoutJobNestedInput
+  dispositions?: Prisma.QualityDispositionUncheckedUpdateManyWithoutJobNestedInput
+  lotConsumptions?: Prisma.LotConsumptionUncheckedUpdateManyWithoutJobNestedInput
+  returnSpawnedLots?: Prisma.MaterialLotUncheckedUpdateManyWithoutSourceReturnJobNestedInput
+  finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedUpdateManyWithoutJobNestedInput
+  machineTimeRecords?: Prisma.MachineTimeRecordUncheckedUpdateManyWithoutJobNestedInput
+  correctiveActions?: Prisma.CorrectiveActionUncheckedUpdateManyWithoutJobNestedInput
   regrindSpawnedLots?: Prisma.MaterialLotUncheckedUpdateManyWithoutSourceRegrindJobNestedInput
 }
 
@@ -5123,6 +5408,7 @@ export type ProductionJobUpdateWithoutBranchInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUpdateManyWithoutJobNestedInput
   machineTimeRecords?: Prisma.MachineTimeRecordUpdateManyWithoutJobNestedInput
   correctiveActions?: Prisma.CorrectiveActionUpdateManyWithoutJobNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutJobNestedInput
   regrindSpawnedLots?: Prisma.MaterialLotUpdateManyWithoutSourceRegrindJobNestedInput
 }
 
@@ -5162,6 +5448,7 @@ export type ProductionJobUncheckedUpdateWithoutBranchInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedUpdateManyWithoutJobNestedInput
   machineTimeRecords?: Prisma.MachineTimeRecordUncheckedUpdateManyWithoutJobNestedInput
   correctiveActions?: Prisma.CorrectiveActionUncheckedUpdateManyWithoutJobNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutJobNestedInput
   regrindSpawnedLots?: Prisma.MaterialLotUncheckedUpdateManyWithoutSourceRegrindJobNestedInput
 }
 
@@ -5243,6 +5530,7 @@ export type ProductionJobUpdateWithoutProductItemInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUpdateManyWithoutJobNestedInput
   machineTimeRecords?: Prisma.MachineTimeRecordUpdateManyWithoutJobNestedInput
   correctiveActions?: Prisma.CorrectiveActionUpdateManyWithoutJobNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutJobNestedInput
   regrindSpawnedLots?: Prisma.MaterialLotUpdateManyWithoutSourceRegrindJobNestedInput
 }
 
@@ -5282,6 +5570,7 @@ export type ProductionJobUncheckedUpdateWithoutProductItemInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedUpdateManyWithoutJobNestedInput
   machineTimeRecords?: Prisma.MachineTimeRecordUncheckedUpdateManyWithoutJobNestedInput
   correctiveActions?: Prisma.CorrectiveActionUncheckedUpdateManyWithoutJobNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutJobNestedInput
   regrindSpawnedLots?: Prisma.MaterialLotUncheckedUpdateManyWithoutSourceRegrindJobNestedInput
 }
 
@@ -5363,6 +5652,7 @@ export type ProductionJobUpdateWithoutBomInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUpdateManyWithoutJobNestedInput
   machineTimeRecords?: Prisma.MachineTimeRecordUpdateManyWithoutJobNestedInput
   correctiveActions?: Prisma.CorrectiveActionUpdateManyWithoutJobNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutJobNestedInput
   regrindSpawnedLots?: Prisma.MaterialLotUpdateManyWithoutSourceRegrindJobNestedInput
 }
 
@@ -5402,6 +5692,7 @@ export type ProductionJobUncheckedUpdateWithoutBomInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedUpdateManyWithoutJobNestedInput
   machineTimeRecords?: Prisma.MachineTimeRecordUncheckedUpdateManyWithoutJobNestedInput
   correctiveActions?: Prisma.CorrectiveActionUncheckedUpdateManyWithoutJobNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutJobNestedInput
   regrindSpawnedLots?: Prisma.MaterialLotUncheckedUpdateManyWithoutSourceRegrindJobNestedInput
 }
 
@@ -5483,6 +5774,7 @@ export type ProductionJobUpdateWithoutCustomerInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUpdateManyWithoutJobNestedInput
   machineTimeRecords?: Prisma.MachineTimeRecordUpdateManyWithoutJobNestedInput
   correctiveActions?: Prisma.CorrectiveActionUpdateManyWithoutJobNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutJobNestedInput
   regrindSpawnedLots?: Prisma.MaterialLotUpdateManyWithoutSourceRegrindJobNestedInput
 }
 
@@ -5522,6 +5814,7 @@ export type ProductionJobUncheckedUpdateWithoutCustomerInput = {
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedUpdateManyWithoutJobNestedInput
   machineTimeRecords?: Prisma.MachineTimeRecordUncheckedUpdateManyWithoutJobNestedInput
   correctiveActions?: Prisma.CorrectiveActionUncheckedUpdateManyWithoutJobNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutJobNestedInput
   regrindSpawnedLots?: Prisma.MaterialLotUncheckedUpdateManyWithoutSourceRegrindJobNestedInput
 }
 
@@ -5567,6 +5860,7 @@ export type ProductionJobCountOutputType = {
   finishedGoodsBatches: number
   machineTimeRecords: number
   correctiveActions: number
+  stockReservations: number
   regrindSpawnedLots: number
 }
 
@@ -5586,6 +5880,7 @@ export type ProductionJobCountOutputTypeSelect<ExtArgs extends runtime.Types.Ext
   finishedGoodsBatches?: boolean | ProductionJobCountOutputTypeCountFinishedGoodsBatchesArgs
   machineTimeRecords?: boolean | ProductionJobCountOutputTypeCountMachineTimeRecordsArgs
   correctiveActions?: boolean | ProductionJobCountOutputTypeCountCorrectiveActionsArgs
+  stockReservations?: boolean | ProductionJobCountOutputTypeCountStockReservationsArgs
   regrindSpawnedLots?: boolean | ProductionJobCountOutputTypeCountRegrindSpawnedLotsArgs
 }
 
@@ -5707,6 +6002,13 @@ export type ProductionJobCountOutputTypeCountCorrectiveActionsArgs<ExtArgs exten
 /**
  * ProductionJobCountOutputType without action
  */
+export type ProductionJobCountOutputTypeCountStockReservationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StockReservationWhereInput
+}
+
+/**
+ * ProductionJobCountOutputType without action
+ */
 export type ProductionJobCountOutputTypeCountRegrindSpawnedLotsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.MaterialLotWhereInput
 }
@@ -5755,6 +6057,7 @@ export type ProductionJobSelect<ExtArgs extends runtime.Types.Extensions.Interna
   finishedGoodsBatches?: boolean | Prisma.ProductionJob$finishedGoodsBatchesArgs<ExtArgs>
   machineTimeRecords?: boolean | Prisma.ProductionJob$machineTimeRecordsArgs<ExtArgs>
   correctiveActions?: boolean | Prisma.ProductionJob$correctiveActionsArgs<ExtArgs>
+  stockReservations?: boolean | Prisma.ProductionJob$stockReservationsArgs<ExtArgs>
   regrindSpawnedLots?: boolean | Prisma.ProductionJob$regrindSpawnedLotsArgs<ExtArgs>
   _count?: boolean | Prisma.ProductionJobCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["productionJob"]>
@@ -5862,6 +6165,7 @@ export type ProductionJobInclude<ExtArgs extends runtime.Types.Extensions.Intern
   finishedGoodsBatches?: boolean | Prisma.ProductionJob$finishedGoodsBatchesArgs<ExtArgs>
   machineTimeRecords?: boolean | Prisma.ProductionJob$machineTimeRecordsArgs<ExtArgs>
   correctiveActions?: boolean | Prisma.ProductionJob$correctiveActionsArgs<ExtArgs>
+  stockReservations?: boolean | Prisma.ProductionJob$stockReservationsArgs<ExtArgs>
   regrindSpawnedLots?: boolean | Prisma.ProductionJob$regrindSpawnedLotsArgs<ExtArgs>
   _count?: boolean | Prisma.ProductionJobCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -5905,6 +6209,7 @@ export type $ProductionJobPayload<ExtArgs extends runtime.Types.Extensions.Inter
     finishedGoodsBatches: Prisma.$FinishedGoodsBatchPayload<ExtArgs>[]
     machineTimeRecords: Prisma.$MachineTimeRecordPayload<ExtArgs>[]
     correctiveActions: Prisma.$CorrectiveActionPayload<ExtArgs>[]
+    stockReservations: Prisma.$StockReservationPayload<ExtArgs>[]
     regrindSpawnedLots: Prisma.$MaterialLotPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -6344,6 +6649,7 @@ export interface Prisma__ProductionJobClient<T, Null = never, ExtArgs extends ru
   finishedGoodsBatches<T extends Prisma.ProductionJob$finishedGoodsBatchesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProductionJob$finishedGoodsBatchesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FinishedGoodsBatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   machineTimeRecords<T extends Prisma.ProductionJob$machineTimeRecordsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProductionJob$machineTimeRecordsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MachineTimeRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   correctiveActions<T extends Prisma.ProductionJob$correctiveActionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProductionJob$correctiveActionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CorrectiveActionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  stockReservations<T extends Prisma.ProductionJob$stockReservationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProductionJob$stockReservationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockReservationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   regrindSpawnedLots<T extends Prisma.ProductionJob$regrindSpawnedLotsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProductionJob$regrindSpawnedLotsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MaterialLotPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -7228,6 +7534,30 @@ export type ProductionJob$correctiveActionsArgs<ExtArgs extends runtime.Types.Ex
   take?: number
   skip?: number
   distinct?: Prisma.CorrectiveActionScalarFieldEnum | Prisma.CorrectiveActionScalarFieldEnum[]
+}
+
+/**
+ * ProductionJob.stockReservations
+ */
+export type ProductionJob$stockReservationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StockReservation
+   */
+  select?: Prisma.StockReservationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StockReservation
+   */
+  omit?: Prisma.StockReservationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StockReservationInclude<ExtArgs> | null
+  where?: Prisma.StockReservationWhereInput
+  orderBy?: Prisma.StockReservationOrderByWithRelationInput | Prisma.StockReservationOrderByWithRelationInput[]
+  cursor?: Prisma.StockReservationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StockReservationScalarFieldEnum | Prisma.StockReservationScalarFieldEnum[]
 }
 
 /**

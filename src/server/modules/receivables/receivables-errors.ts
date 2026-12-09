@@ -24,6 +24,10 @@ const RULES: [RegExp, string][] = [
   [/belong to different (customers|branches)/, "The payment and the invoice belong to different customers or branches"],
   [/(issued|void) invoice cannot be changed|Lines of an (issued|void) invoice/, "This invoice can no longer be changed"],
   [/void payment cannot be changed|recorded payment can only be voided/, "This payment can no longer be changed"],
+  [/has credit notes; void them/, "This invoice has credit notes; void them before voiding the invoice"],
+  [/Crediting .* more would exceed invoice line total/, "That would credit more than was invoiced on this line (another credit note may have claimed it meanwhile)"],
+  [/Only an issued invoice can be credited/, "Only an issued invoice can be credited"],
+  [/(issued|void) credit note cannot be changed|Lines of an (issued|void) credit note/, "This credit note can no longer be changed"],
 ];
 
 export function mapReceivablesDbError(err: unknown): unknown {

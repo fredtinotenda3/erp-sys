@@ -393,6 +393,7 @@ async function applyTransition(
     if (target === "completed") {
       const { actual, completeness } = await createCompletionSnapshot(tx, session.orgId, {
         id: job.id,
+        branchId: job.branchId,
         quotedAmount: job.quotedAmount,
         quotedCurrency: job.quotedCurrency,
       });

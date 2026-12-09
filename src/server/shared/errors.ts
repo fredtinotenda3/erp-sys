@@ -82,3 +82,17 @@ export class RateLimitError extends AppError {
     super(message);
   }
 }
+
+/**
+ * A gated action (confirming a purchase order, issuing a credit note, posting a
+ * stocktake) needs an approved approval request first. Distinct code so a client
+ * can offer "Request approval" rather than a generic conflict.
+ */
+export class ApprovalRequiredError extends AppError {
+  readonly httpStatus = 409;
+  readonly code = "APPROVAL_REQUIRED";
+
+  constructor(message: string) {
+    super(message);
+  }
+}

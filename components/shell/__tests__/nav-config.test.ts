@@ -23,7 +23,7 @@ describe("getVisibleNavItems", () => {
     expect(labels("FINANCE_MANAGER")).toContain("Reports");
   });
   it("settings tabs follow the capability behind each one", () => {
-    expect(childLabels("OWNER_ADMIN", "Settings")).toEqual(["Users", "Branches", "Audit log", "Manufacturing profile"]);
+    expect(childLabels("OWNER_ADMIN", "Settings")).toEqual(["Users", "Branches", "Audit log", "Manufacturing profile", "Tax rates", "Approval rules"]);
     expect(childLabels("OPERATIONS_MANAGER", "Settings")).not.toContain("Manufacturing profile"); // OWNER_ADMIN only
     expect(childLabels("FINANCE_MANAGER", "Settings")).toContain("Audit log");
     expect(childLabels("PRODUCTION_MANAGER", "Settings")).not.toContain("Audit log");
@@ -33,7 +33,7 @@ describe("getVisibleNavItems", () => {
     expect(labels("VIEWER")).not.toContain("Shop floor");
   });
   it("only offers workflow links the role can actually perform", () => {
-    expect(childLabels("VIEWER", "Inventory")).toEqual(["Stock", "Movements", "Warehouses", "Material lots", "Finished goods"]); // read-only views
+    expect(childLabels("VIEWER", "Inventory")).toEqual(["Stock", "Movements", "Availability & reservations", "Stocktakes", "Warehouses", "Material lots", "Finished goods"]); // read-only views
     expect(childLabels("INVENTORY_MANAGER", "Inventory")).toContain("Receive stock");
     expect(childLabels("VIEWER", "Production")).not.toContain("New job");
     expect(childLabels("PRODUCTION_MANAGER", "Production")).toContain("New job");
@@ -43,11 +43,24 @@ describe("getVisibleNavItems", () => {
     for (const r of ["PRODUCTION_MANAGER", "INVENTORY_MANAGER", "VIEWER"] as const) expect(labels(r)).not.toContain("Exchange rates");
   });
   it("receivables are finance-and-management only, and recording money is Owner/Finance only", () => {
-    expect(childLabels("FINANCE_MANAGER", "Receivables")).toEqual(["Invoices", "Payments", "Record payment", "AR aging"]);
-    expect(childLabels("OPERATIONS_MANAGER", "Receivables")).toEqual(["Invoices", "Payments", "AR aging"]); // no payment:record
+    expect(childLabels("FINANCE_MANAGER", "Receivables")).toEqual(["Invoices", "Credit notes", "Payments", "Record payment", "AR aging"]);
+    expect(childLabels("OPERATIONS_MANAGER", "Receivables")).toEqual(["Invoices", "Credit notes", "Payments", "AR aging"]); // no payment:record
     for (const r of ["PRODUCTION_MANAGER", "INVENTORY_MANAGER", "PRODUCTION_OPERATOR", "VIEWER"] as const) expect(labels(r)).not.toContain("Receivables");
   });
   it("returns plain serialisable data", () => {
     expect(() => JSON.stringify(getVisibleNavItems("OWNER_ADMIN"))).not.toThrow();
+  });
+});
+
+describe("nav: tax, credits, stock control, approvals, planning", () => {
+  const items = (role: Parameters<typeof getVisibleNavItems>[0]) => getVisibleNavItems(role).map((i) => i.label);
+  it("shows each new screen only to roles holding its capability", () => {
+    expect(items("FINANCE_MANAGER")).toContain("Approvals");
+    expect(items("VIEWER")).not.toContain("Approvals");
+    expect(items("INVENTORY_MANAGER")).toContain("Material planning");
+    expect(items("FINANCE_MANAGER")).not.toContain("Material planning");
+    const settings = (r: Parameters<typeof getVisibleNavItems>[0]) => getVisibleNavItems(r).find((i) => i.label === "Settings")?.children.map((c) => c.label) ?? [];
+    expect(settings("FINANCE_MANAGER")).toContain("Tax rates");
+    expect(settings("FINANCE_MANAGER")).not.toContain("Approval rules");
   });
 });

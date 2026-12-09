@@ -20,11 +20,14 @@ import { Prisma } from "../../../generated/prisma/client";
 import { computeActualCostLines, computeConsumptionEvidence } from "./actual-cost";
 import { assessCompleteness, type Completeness } from "./cost-completeness";
 import { summarizeShopfloor } from "../production/shopfloor-data";
+import { allocateOverhead, overheadFullyKnown, resolveOverheadRate } from "./overhead-service";
 
 type Tx = Prisma.TransactionClient;
 
 export interface SnapshotJob {
   id: string;
+  /** For the overhead rate (branch-specific first). */
+  branchId: string;
   quotedAmount: Prisma.Decimal | null;
   quotedCurrency: string | null;
 }
@@ -41,6 +44,17 @@ export async function createCompletionSnapshot(tx: Tx, orgId: string, job: Snaps
   const shopfloor = await summarizeShopfloor(tx, orgId, job.id);
   const unpriced = Array.isArray(estimate?.unpricedMaterials) ? (estimate!.unpricedMaterials as { materialItemId: string; reason: string }[]) : [];
 
+  // Overhead: the rate in force today (the completion date), frozen with the snapshot.
+  const rate = await resolveOverheadRate(tx, orgId, job.branchId, new Date());
+  const overhead = allocateOverhead(rate, actual, { records: evidence.labourRecords, hours: Number(evidence.labourHours) });
+  // per_labour_hour can put overhead in a currency with no material/labour line: add that line
+  // with material 0 (true: none recorded in that currency) and labour null (none recorded).
+  if (overhead.status === "applied") {
+    for (const c of Object.keys(overhead.perCurrency)) {
+      if (!actual.some((l) => l.currency === c)) actual.push({ currency: c, materialCost: new Prisma.Decimal(0), labourCost: null });
+    }
+  }
+
   const completeness: Completeness = assessCompleteness({
     isFinal: true,
     hasEstimate: estimate !== null,
@@ -48,6 +62,7 @@ export async function createCompletionSnapshot(tx: Tx, orgId: string, job: Snaps
     uncostedConsumptionCount: evidence.uncostedMovements,
     costedConsumptionCount: evidence.costedMovements,
     labourRecordCount: evidence.labourRecords,
+    overheadApplied: overheadFullyKnown(overhead),
   });
 
   await tx.jobCostActual.create({
@@ -65,6 +80,8 @@ export async function createCompletionSnapshot(tx: Tx, orgId: string, job: Snaps
         labourHours: evidence.labourHours,
         estimateComputedAt: estimate ? estimate.computedAt.toISOString() : null,
         unpricedMaterials: unpriced,
+        // How overhead was (or wasn't) applied, frozen: method, rate and the rate row cited.
+        overhead: overhead as unknown as Prisma.InputJsonValue,
         // Quantities only (no money): output, yield and inspections as they stood at completion.
         shopfloor: shopfloor as unknown as Prisma.InputJsonValue,
         source: "ledger_and_labour_records_at_completion",
@@ -79,9 +96,10 @@ export async function createCompletionSnapshot(tx: Tx, orgId: string, job: Snaps
         currency: l.currency,
         actualMaterialCost: l.materialCost,
         actualLabourCost: l.labourCost,
-        actualOverheadCost: null, // unavailable: no allocation method approved
+        // null = unavailable (no method, method "none", or its base unknown) -- never 0 by default.
+        actualOverheadCost: overhead.status === "applied" && overhead.perCurrency[l.currency] != null ? new Prisma.Decimal(overhead.perCurrency[l.currency]!) : null,
       })),
     });
   }
-  return { actual, completeness };
+  return { actual, completeness, overhead };
 }

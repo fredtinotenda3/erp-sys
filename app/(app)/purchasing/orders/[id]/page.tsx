@@ -1,5 +1,8 @@
 import Link from "next/link";
-import { Pencil, Truck } from "lucide-react";
+import { Pencil, ShieldCheck, Truck } from "lucide-react";
+import { PostAction } from "../../../../../components/features/shared/post-action";
+import { AttachmentsPanel } from "../../../../../components/features/attachments/attachments-panel";
+import { isApprovalPolicyActive } from "../../../../../src/server/modules/approvals/approval-service";
 
 import { PurchaseOrderActions } from "../../../../../components/features/purchasing/purchase-order-actions";
 import { buttonVariants } from "../../../../../components/ui/button";
@@ -60,6 +63,9 @@ export default async function PurchaseOrderPage({ params }: { params: Promise<{ 
         actions={<>
           {o.status === "draft" && ctx.can("purchase_order:update") ? <Link href={`/purchasing/orders/${o.id}/edit`} className={buttonVariants({ variant: "outline" })}><Pencil /> Edit draft</Link> : null}
           {canReceive && hasOutstanding ? <Link href={`/purchasing/orders/${o.id}/receive`} className={buttonVariants()}><Truck /> Receive goods</Link> : null}
+          {o.status === "draft" && ctx.can("purchase_order:confirm") && (await isApprovalPolicyActive(ctx.session, "purchase_order")) ? (
+            <PostAction path="/api/v1/approvals" label="Send for approval" icon={<ShieldCheck />} variant="outline" title="Send this order for approval?" description="Your organization requires approval to confirm purchase orders above its threshold. Approvers in this branch are notified; once approved you can confirm it." extraBody={{ entityType: "purchase_order", entityId: o.id }} reason={{ field: "note", label: "Note for the approver", minLength: 0, hint: "Optional." }} confirmLabel="Send for approval" />
+          ) : null}
           <PurchaseOrderActions orderId={o.id} poNumber={o.poNumber} status={o.status} canConfirm={ctx.can("purchase_order:confirm")} canUpdate={ctx.can("purchase_order:update")} />
         </>}
       />
@@ -132,6 +138,7 @@ export default async function PurchaseOrderPage({ params }: { params: Promise<{ 
           )}
         </section>
       ) : null}
+      <AttachmentsPanel entityType="purchase_order" entityId={o.id} canUpload={ctx.can("purchase_order:update")} />
     </>
   );
 }

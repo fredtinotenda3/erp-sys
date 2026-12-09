@@ -1,3 +1,4 @@
+import { AttachmentsPanel } from "../../../../../components/features/attachments/attachments-panel";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Plus } from "lucide-react";
@@ -102,6 +103,7 @@ export default async function ItemDetailPage({
       ) : (
         <OverviewTab ctx={ctx} item={item} showCost={showCost} />
       )}
+      <AttachmentsPanel entityType="item" entityId={item.id} canUpload={ctx.can("item:update")} />
     </>
   );
 }

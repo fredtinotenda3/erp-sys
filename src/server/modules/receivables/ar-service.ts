@@ -48,8 +48,12 @@ interface OpenInvoiceRow {
   issue_date: Date;
   due_date: Date;
   total: Prisma.Decimal;
+  credited: Prisma.Decimal;
   paid: Prisma.Decimal;
 }
+
+/** total - credited - paid: positive = owed; negative = the customer is in credit on this invoice. */
+const balanceOf = (r: OpenInvoiceRow) => r.total.sub(r.credited).sub(r.paid);
 
 interface UnappliedRow {
   id: string;
@@ -75,6 +79,8 @@ async function loadOpenInvoices(orgId: string, asOf: Date, branchIds: string[] |
     SELECT i.id, i.invoice_number, i.customer_id, c.name AS customer_name, i.branch_id, i.currency,
            i.issue_date, i.due_date,
            (SELECT COALESCE(sum(l.line_total), 0) FROM invoice_line l WHERE l.invoice_id = i.id) AS total,
+           (SELECT COALESCE(sum(cl.line_total), 0) FROM credit_note_line cl JOIN credit_note c ON c.id = cl.credit_note_id
+             WHERE c.invoice_id = i.id AND c.status = 'issued' AND c.issue_date <= ${asOfStr}::date) AS credited,
            (SELECT COALESCE(sum(a.amount), 0)
               FROM payment_allocation a JOIN customer_payment p ON p.id = a.payment_id
              WHERE a.invoice_id = i.id AND p.status = 'recorded'
@@ -86,7 +92,8 @@ async function loadOpenInvoices(orgId: string, asOf: Date, branchIds: string[] |
        AND (${branchIds === null} OR i.branch_id = ANY(${branchIds ?? []}::uuid[]))
        AND (${customerId === undefined} OR i.customer_id = ${customerId ?? null}::uuid)
      ORDER BY i.due_date, i.invoice_number`;
-  return rows.map((r) => ({ ...r, currency: r.currency.trim(), total: D(r.total), paid: D(r.paid) })).filter((r) => r.total.greaterThan(r.paid));
+  // Keep every invoice that is not exactly settled: owed (positive) feeds the buckets, in credit (negative) is customer credit.
+  return rows.map((r) => ({ ...r, currency: r.currency.trim(), total: D(r.total), credited: D(r.credited), paid: D(r.paid) })).filter((r) => !balanceOf(r).isZero());
 }
 
 async function loadUnapplied(orgId: string, asOf: Date, branchIds: string[] | null, customerId?: string): Promise<UnappliedRow[]> {
@@ -147,8 +154,14 @@ export async function getArAging(session: AuthenticatedSession, filter: ArAgingF
 
   for (const inv of invoices) {
     const a = acc(inv.customer_id, inv.customer_name, inv.currency);
+    const balance = balanceOf(inv);
+    if (balance.lessThan(0)) {
+      // Credited/paid beyond the total: money owed TO the customer, reported with unapplied cash.
+      a.unapplied = a.unapplied.add(balance.neg());
+      continue;
+    }
     const bucket: AgingBucket = agingBucket(inv.due_date, asOf);
-    a.buckets[bucket] = a.buckets[bucket].add(inv.total.sub(inv.paid));
+    a.buckets[bucket] = a.buckets[bucket].add(balance);
     a.invoiceCount += 1;
     if (!a.oldestDueDate || inv.due_date < a.oldestDueDate) a.oldestDueDate = inv.due_date;
   }
@@ -213,11 +226,13 @@ export async function getCustomerAccount(session: AuthenticatedSession, customer
     customer,
     asOf: isoDate(asOf),
     balances: currencies.map((currency) => {
-      const inv = invoices.filter((i) => i.currency === currency);
+      const all = invoices.filter((i) => i.currency === currency);
+      const inv = all.filter((i) => balanceOf(i).greaterThan(0));
+      const inCredit = all.filter((i) => balanceOf(i).lessThan(0)).reduce((t, i) => t.add(balanceOf(i).neg()), ZERO);
       const pay = unapplied.filter((p) => p.currency === currency);
-      const outstanding = inv.reduce((t, i) => t.add(i.total.sub(i.paid)), ZERO);
-      const unappliedTotal = pay.reduce((t, p) => t.add(p.amount.sub(p.allocated)), ZERO);
-      const overdue = inv.filter((i) => i.due_date.getTime() < asOf.getTime()).reduce((t, i) => t.add(i.total.sub(i.paid)), ZERO);
+      const outstanding = inv.reduce((t, i) => t.add(balanceOf(i)), ZERO);
+      const unappliedTotal = pay.reduce((t, p) => t.add(p.amount.sub(p.allocated)), ZERO).add(inCredit);
+      const overdue = inv.filter((i) => i.due_date.getTime() < asOf.getTime()).reduce((t, i) => t.add(balanceOf(i)), ZERO);
       return {
         currency,
         outstanding: outstanding.toString(),
@@ -231,8 +246,9 @@ export async function getCustomerAccount(session: AuthenticatedSession, customer
           issueDate: isoDate(i.issue_date),
           dueDate: isoDate(i.due_date),
           total: i.total.toString(),
+          credited: i.credited.toString(),
           paid: i.paid.toString(),
-          outstanding: i.total.sub(i.paid).toString(),
+          outstanding: balanceOf(i).toString(),
           daysOverdue: daysOverdue(i.due_date, asOf),
         })),
         unappliedPayments: pay.map((p) => ({

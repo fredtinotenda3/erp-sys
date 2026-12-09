@@ -316,6 +316,7 @@ export type StockMovementWhereInput = {
   fgBatchProduced?: Prisma.XOR<Prisma.FinishedGoodsBatchNullableScalarRelationFilter, Prisma.FinishedGoodsBatchWhereInput> | null
   fgBatchTransferredInTo?: Prisma.XOR<Prisma.FinishedGoodsBatchNullableScalarRelationFilter, Prisma.FinishedGoodsBatchWhereInput> | null
   fgBatchMovements?: Prisma.FgBatchMovementListRelationFilter
+  stocktakeLines?: Prisma.StocktakeLineListRelationFilter
 }
 
 export type StockMovementOrderByWithRelationInput = {
@@ -343,6 +344,7 @@ export type StockMovementOrderByWithRelationInput = {
   fgBatchProduced?: Prisma.FinishedGoodsBatchOrderByWithRelationInput
   fgBatchTransferredInTo?: Prisma.FinishedGoodsBatchOrderByWithRelationInput
   fgBatchMovements?: Prisma.FgBatchMovementOrderByRelationAggregateInput
+  stocktakeLines?: Prisma.StocktakeLineOrderByRelationAggregateInput
 }
 
 export type StockMovementWhereUniqueInput = Prisma.AtLeast<{
@@ -375,6 +377,7 @@ export type StockMovementWhereUniqueInput = Prisma.AtLeast<{
   fgBatchProduced?: Prisma.XOR<Prisma.FinishedGoodsBatchNullableScalarRelationFilter, Prisma.FinishedGoodsBatchWhereInput> | null
   fgBatchTransferredInTo?: Prisma.XOR<Prisma.FinishedGoodsBatchNullableScalarRelationFilter, Prisma.FinishedGoodsBatchWhereInput> | null
   fgBatchMovements?: Prisma.FgBatchMovementListRelationFilter
+  stocktakeLines?: Prisma.StocktakeLineListRelationFilter
 }, "id" | "orgId_clientRequestId" | "orgId_id">
 
 export type StockMovementOrderByWithAggregationInput = {
@@ -445,6 +448,7 @@ export type StockMovementCreateInput = {
   fgBatchProduced?: Prisma.FinishedGoodsBatchCreateNestedOneWithoutProducedMovementInput
   fgBatchTransferredInTo?: Prisma.FinishedGoodsBatchCreateNestedOneWithoutTransferredFromMovementInput
   fgBatchMovements?: Prisma.FgBatchMovementCreateNestedManyWithoutMovementInput
+  stocktakeLines?: Prisma.StocktakeLineCreateNestedManyWithoutAdjustmentMovementInput
 }
 
 export type StockMovementUncheckedCreateInput = {
@@ -470,6 +474,7 @@ export type StockMovementUncheckedCreateInput = {
   fgBatchProduced?: Prisma.FinishedGoodsBatchUncheckedCreateNestedOneWithoutProducedMovementInput
   fgBatchTransferredInTo?: Prisma.FinishedGoodsBatchUncheckedCreateNestedOneWithoutTransferredFromMovementInput
   fgBatchMovements?: Prisma.FgBatchMovementUncheckedCreateNestedManyWithoutMovementInput
+  stocktakeLines?: Prisma.StocktakeLineUncheckedCreateNestedManyWithoutAdjustmentMovementInput
 }
 
 export type StockMovementUpdateInput = {
@@ -494,6 +499,7 @@ export type StockMovementUpdateInput = {
   fgBatchProduced?: Prisma.FinishedGoodsBatchUpdateOneWithoutProducedMovementNestedInput
   fgBatchTransferredInTo?: Prisma.FinishedGoodsBatchUpdateOneWithoutTransferredFromMovementNestedInput
   fgBatchMovements?: Prisma.FgBatchMovementUpdateManyWithoutMovementNestedInput
+  stocktakeLines?: Prisma.StocktakeLineUpdateManyWithoutAdjustmentMovementNestedInput
 }
 
 export type StockMovementUncheckedUpdateInput = {
@@ -519,6 +525,7 @@ export type StockMovementUncheckedUpdateInput = {
   fgBatchProduced?: Prisma.FinishedGoodsBatchUncheckedUpdateOneWithoutProducedMovementNestedInput
   fgBatchTransferredInTo?: Prisma.FinishedGoodsBatchUncheckedUpdateOneWithoutTransferredFromMovementNestedInput
   fgBatchMovements?: Prisma.FgBatchMovementUncheckedUpdateManyWithoutMovementNestedInput
+  stocktakeLines?: Prisma.StocktakeLineUncheckedUpdateManyWithoutAdjustmentMovementNestedInput
 }
 
 export type StockMovementCreateManyInput = {
@@ -854,6 +861,22 @@ export type NullableEnumReferenceTypeFieldUpdateOperationsInput = {
   set?: $Enums.ReferenceType | null
 }
 
+export type StockMovementCreateNestedOneWithoutStocktakeLinesInput = {
+  create?: Prisma.XOR<Prisma.StockMovementCreateWithoutStocktakeLinesInput, Prisma.StockMovementUncheckedCreateWithoutStocktakeLinesInput>
+  connectOrCreate?: Prisma.StockMovementCreateOrConnectWithoutStocktakeLinesInput
+  connect?: Prisma.StockMovementWhereUniqueInput
+}
+
+export type StockMovementUpdateOneWithoutStocktakeLinesNestedInput = {
+  create?: Prisma.XOR<Prisma.StockMovementCreateWithoutStocktakeLinesInput, Prisma.StockMovementUncheckedCreateWithoutStocktakeLinesInput>
+  connectOrCreate?: Prisma.StockMovementCreateOrConnectWithoutStocktakeLinesInput
+  upsert?: Prisma.StockMovementUpsertWithoutStocktakeLinesInput
+  disconnect?: Prisma.StockMovementWhereInput | boolean
+  delete?: Prisma.StockMovementWhereInput | boolean
+  connect?: Prisma.StockMovementWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.StockMovementUpdateToOneWithWhereWithoutStocktakeLinesInput, Prisma.StockMovementUpdateWithoutStocktakeLinesInput>, Prisma.StockMovementUncheckedUpdateWithoutStocktakeLinesInput>
+}
+
 export type StockMovementCreateWithoutItemInput = {
   id?: string
   branchId: string
@@ -875,6 +898,7 @@ export type StockMovementCreateWithoutItemInput = {
   fgBatchProduced?: Prisma.FinishedGoodsBatchCreateNestedOneWithoutProducedMovementInput
   fgBatchTransferredInTo?: Prisma.FinishedGoodsBatchCreateNestedOneWithoutTransferredFromMovementInput
   fgBatchMovements?: Prisma.FgBatchMovementCreateNestedManyWithoutMovementInput
+  stocktakeLines?: Prisma.StocktakeLineCreateNestedManyWithoutAdjustmentMovementInput
 }
 
 export type StockMovementUncheckedCreateWithoutItemInput = {
@@ -898,6 +922,7 @@ export type StockMovementUncheckedCreateWithoutItemInput = {
   fgBatchProduced?: Prisma.FinishedGoodsBatchUncheckedCreateNestedOneWithoutProducedMovementInput
   fgBatchTransferredInTo?: Prisma.FinishedGoodsBatchUncheckedCreateNestedOneWithoutTransferredFromMovementInput
   fgBatchMovements?: Prisma.FgBatchMovementUncheckedCreateNestedManyWithoutMovementInput
+  stocktakeLines?: Prisma.StocktakeLineUncheckedCreateNestedManyWithoutAdjustmentMovementInput
 }
 
 export type StockMovementCreateOrConnectWithoutItemInput = {
@@ -969,6 +994,7 @@ export type StockMovementCreateWithoutLotsReturnedFromInput = {
   fgBatchProduced?: Prisma.FinishedGoodsBatchCreateNestedOneWithoutProducedMovementInput
   fgBatchTransferredInTo?: Prisma.FinishedGoodsBatchCreateNestedOneWithoutTransferredFromMovementInput
   fgBatchMovements?: Prisma.FgBatchMovementCreateNestedManyWithoutMovementInput
+  stocktakeLines?: Prisma.StocktakeLineCreateNestedManyWithoutAdjustmentMovementInput
 }
 
 export type StockMovementUncheckedCreateWithoutLotsReturnedFromInput = {
@@ -993,6 +1019,7 @@ export type StockMovementUncheckedCreateWithoutLotsReturnedFromInput = {
   fgBatchProduced?: Prisma.FinishedGoodsBatchUncheckedCreateNestedOneWithoutProducedMovementInput
   fgBatchTransferredInTo?: Prisma.FinishedGoodsBatchUncheckedCreateNestedOneWithoutTransferredFromMovementInput
   fgBatchMovements?: Prisma.FgBatchMovementUncheckedCreateNestedManyWithoutMovementInput
+  stocktakeLines?: Prisma.StocktakeLineUncheckedCreateNestedManyWithoutAdjustmentMovementInput
 }
 
 export type StockMovementCreateOrConnectWithoutLotsReturnedFromInput = {
@@ -1021,6 +1048,7 @@ export type StockMovementCreateWithoutLotsFromRegrindInput = {
   fgBatchProduced?: Prisma.FinishedGoodsBatchCreateNestedOneWithoutProducedMovementInput
   fgBatchTransferredInTo?: Prisma.FinishedGoodsBatchCreateNestedOneWithoutTransferredFromMovementInput
   fgBatchMovements?: Prisma.FgBatchMovementCreateNestedManyWithoutMovementInput
+  stocktakeLines?: Prisma.StocktakeLineCreateNestedManyWithoutAdjustmentMovementInput
 }
 
 export type StockMovementUncheckedCreateWithoutLotsFromRegrindInput = {
@@ -1045,6 +1073,7 @@ export type StockMovementUncheckedCreateWithoutLotsFromRegrindInput = {
   fgBatchProduced?: Prisma.FinishedGoodsBatchUncheckedCreateNestedOneWithoutProducedMovementInput
   fgBatchTransferredInTo?: Prisma.FinishedGoodsBatchUncheckedCreateNestedOneWithoutTransferredFromMovementInput
   fgBatchMovements?: Prisma.FgBatchMovementUncheckedCreateNestedManyWithoutMovementInput
+  stocktakeLines?: Prisma.StocktakeLineUncheckedCreateNestedManyWithoutAdjustmentMovementInput
 }
 
 export type StockMovementCreateOrConnectWithoutLotsFromRegrindInput = {
@@ -1084,6 +1113,7 @@ export type StockMovementUpdateWithoutLotsReturnedFromInput = {
   fgBatchProduced?: Prisma.FinishedGoodsBatchUpdateOneWithoutProducedMovementNestedInput
   fgBatchTransferredInTo?: Prisma.FinishedGoodsBatchUpdateOneWithoutTransferredFromMovementNestedInput
   fgBatchMovements?: Prisma.FgBatchMovementUpdateManyWithoutMovementNestedInput
+  stocktakeLines?: Prisma.StocktakeLineUpdateManyWithoutAdjustmentMovementNestedInput
 }
 
 export type StockMovementUncheckedUpdateWithoutLotsReturnedFromInput = {
@@ -1108,6 +1138,7 @@ export type StockMovementUncheckedUpdateWithoutLotsReturnedFromInput = {
   fgBatchProduced?: Prisma.FinishedGoodsBatchUncheckedUpdateOneWithoutProducedMovementNestedInput
   fgBatchTransferredInTo?: Prisma.FinishedGoodsBatchUncheckedUpdateOneWithoutTransferredFromMovementNestedInput
   fgBatchMovements?: Prisma.FgBatchMovementUncheckedUpdateManyWithoutMovementNestedInput
+  stocktakeLines?: Prisma.StocktakeLineUncheckedUpdateManyWithoutAdjustmentMovementNestedInput
 }
 
 export type StockMovementUpsertWithoutLotsFromRegrindInput = {
@@ -1142,6 +1173,7 @@ export type StockMovementUpdateWithoutLotsFromRegrindInput = {
   fgBatchProduced?: Prisma.FinishedGoodsBatchUpdateOneWithoutProducedMovementNestedInput
   fgBatchTransferredInTo?: Prisma.FinishedGoodsBatchUpdateOneWithoutTransferredFromMovementNestedInput
   fgBatchMovements?: Prisma.FgBatchMovementUpdateManyWithoutMovementNestedInput
+  stocktakeLines?: Prisma.StocktakeLineUpdateManyWithoutAdjustmentMovementNestedInput
 }
 
 export type StockMovementUncheckedUpdateWithoutLotsFromRegrindInput = {
@@ -1166,6 +1198,7 @@ export type StockMovementUncheckedUpdateWithoutLotsFromRegrindInput = {
   fgBatchProduced?: Prisma.FinishedGoodsBatchUncheckedUpdateOneWithoutProducedMovementNestedInput
   fgBatchTransferredInTo?: Prisma.FinishedGoodsBatchUncheckedUpdateOneWithoutTransferredFromMovementNestedInput
   fgBatchMovements?: Prisma.FgBatchMovementUncheckedUpdateManyWithoutMovementNestedInput
+  stocktakeLines?: Prisma.StocktakeLineUncheckedUpdateManyWithoutAdjustmentMovementNestedInput
 }
 
 export type StockMovementCreateWithoutLotConsumptionsInput = {
@@ -1189,6 +1222,7 @@ export type StockMovementCreateWithoutLotConsumptionsInput = {
   fgBatchProduced?: Prisma.FinishedGoodsBatchCreateNestedOneWithoutProducedMovementInput
   fgBatchTransferredInTo?: Prisma.FinishedGoodsBatchCreateNestedOneWithoutTransferredFromMovementInput
   fgBatchMovements?: Prisma.FgBatchMovementCreateNestedManyWithoutMovementInput
+  stocktakeLines?: Prisma.StocktakeLineCreateNestedManyWithoutAdjustmentMovementInput
 }
 
 export type StockMovementUncheckedCreateWithoutLotConsumptionsInput = {
@@ -1213,6 +1247,7 @@ export type StockMovementUncheckedCreateWithoutLotConsumptionsInput = {
   fgBatchProduced?: Prisma.FinishedGoodsBatchUncheckedCreateNestedOneWithoutProducedMovementInput
   fgBatchTransferredInTo?: Prisma.FinishedGoodsBatchUncheckedCreateNestedOneWithoutTransferredFromMovementInput
   fgBatchMovements?: Prisma.FgBatchMovementUncheckedCreateNestedManyWithoutMovementInput
+  stocktakeLines?: Prisma.StocktakeLineUncheckedCreateNestedManyWithoutAdjustmentMovementInput
 }
 
 export type StockMovementCreateOrConnectWithoutLotConsumptionsInput = {
@@ -1252,6 +1287,7 @@ export type StockMovementUpdateWithoutLotConsumptionsInput = {
   fgBatchProduced?: Prisma.FinishedGoodsBatchUpdateOneWithoutProducedMovementNestedInput
   fgBatchTransferredInTo?: Prisma.FinishedGoodsBatchUpdateOneWithoutTransferredFromMovementNestedInput
   fgBatchMovements?: Prisma.FgBatchMovementUpdateManyWithoutMovementNestedInput
+  stocktakeLines?: Prisma.StocktakeLineUpdateManyWithoutAdjustmentMovementNestedInput
 }
 
 export type StockMovementUncheckedUpdateWithoutLotConsumptionsInput = {
@@ -1276,6 +1312,7 @@ export type StockMovementUncheckedUpdateWithoutLotConsumptionsInput = {
   fgBatchProduced?: Prisma.FinishedGoodsBatchUncheckedUpdateOneWithoutProducedMovementNestedInput
   fgBatchTransferredInTo?: Prisma.FinishedGoodsBatchUncheckedUpdateOneWithoutTransferredFromMovementNestedInput
   fgBatchMovements?: Prisma.FgBatchMovementUncheckedUpdateManyWithoutMovementNestedInput
+  stocktakeLines?: Prisma.StocktakeLineUncheckedUpdateManyWithoutAdjustmentMovementNestedInput
 }
 
 export type StockMovementCreateWithoutFgBatchProducedInput = {
@@ -1299,6 +1336,7 @@ export type StockMovementCreateWithoutFgBatchProducedInput = {
   lotsFromRegrind?: Prisma.MaterialLotCreateNestedManyWithoutSourceRegrindMovementInput
   fgBatchTransferredInTo?: Prisma.FinishedGoodsBatchCreateNestedOneWithoutTransferredFromMovementInput
   fgBatchMovements?: Prisma.FgBatchMovementCreateNestedManyWithoutMovementInput
+  stocktakeLines?: Prisma.StocktakeLineCreateNestedManyWithoutAdjustmentMovementInput
 }
 
 export type StockMovementUncheckedCreateWithoutFgBatchProducedInput = {
@@ -1323,6 +1361,7 @@ export type StockMovementUncheckedCreateWithoutFgBatchProducedInput = {
   lotsFromRegrind?: Prisma.MaterialLotUncheckedCreateNestedManyWithoutSourceRegrindMovementInput
   fgBatchTransferredInTo?: Prisma.FinishedGoodsBatchUncheckedCreateNestedOneWithoutTransferredFromMovementInput
   fgBatchMovements?: Prisma.FgBatchMovementUncheckedCreateNestedManyWithoutMovementInput
+  stocktakeLines?: Prisma.StocktakeLineUncheckedCreateNestedManyWithoutAdjustmentMovementInput
 }
 
 export type StockMovementCreateOrConnectWithoutFgBatchProducedInput = {
@@ -1351,6 +1390,7 @@ export type StockMovementCreateWithoutFgBatchTransferredInToInput = {
   lotsFromRegrind?: Prisma.MaterialLotCreateNestedManyWithoutSourceRegrindMovementInput
   fgBatchProduced?: Prisma.FinishedGoodsBatchCreateNestedOneWithoutProducedMovementInput
   fgBatchMovements?: Prisma.FgBatchMovementCreateNestedManyWithoutMovementInput
+  stocktakeLines?: Prisma.StocktakeLineCreateNestedManyWithoutAdjustmentMovementInput
 }
 
 export type StockMovementUncheckedCreateWithoutFgBatchTransferredInToInput = {
@@ -1375,6 +1415,7 @@ export type StockMovementUncheckedCreateWithoutFgBatchTransferredInToInput = {
   lotsFromRegrind?: Prisma.MaterialLotUncheckedCreateNestedManyWithoutSourceRegrindMovementInput
   fgBatchProduced?: Prisma.FinishedGoodsBatchUncheckedCreateNestedOneWithoutProducedMovementInput
   fgBatchMovements?: Prisma.FgBatchMovementUncheckedCreateNestedManyWithoutMovementInput
+  stocktakeLines?: Prisma.StocktakeLineUncheckedCreateNestedManyWithoutAdjustmentMovementInput
 }
 
 export type StockMovementCreateOrConnectWithoutFgBatchTransferredInToInput = {
@@ -1414,6 +1455,7 @@ export type StockMovementUpdateWithoutFgBatchProducedInput = {
   lotsFromRegrind?: Prisma.MaterialLotUpdateManyWithoutSourceRegrindMovementNestedInput
   fgBatchTransferredInTo?: Prisma.FinishedGoodsBatchUpdateOneWithoutTransferredFromMovementNestedInput
   fgBatchMovements?: Prisma.FgBatchMovementUpdateManyWithoutMovementNestedInput
+  stocktakeLines?: Prisma.StocktakeLineUpdateManyWithoutAdjustmentMovementNestedInput
 }
 
 export type StockMovementUncheckedUpdateWithoutFgBatchProducedInput = {
@@ -1438,6 +1480,7 @@ export type StockMovementUncheckedUpdateWithoutFgBatchProducedInput = {
   lotsFromRegrind?: Prisma.MaterialLotUncheckedUpdateManyWithoutSourceRegrindMovementNestedInput
   fgBatchTransferredInTo?: Prisma.FinishedGoodsBatchUncheckedUpdateOneWithoutTransferredFromMovementNestedInput
   fgBatchMovements?: Prisma.FgBatchMovementUncheckedUpdateManyWithoutMovementNestedInput
+  stocktakeLines?: Prisma.StocktakeLineUncheckedUpdateManyWithoutAdjustmentMovementNestedInput
 }
 
 export type StockMovementUpsertWithoutFgBatchTransferredInToInput = {
@@ -1472,6 +1515,7 @@ export type StockMovementUpdateWithoutFgBatchTransferredInToInput = {
   lotsFromRegrind?: Prisma.MaterialLotUpdateManyWithoutSourceRegrindMovementNestedInput
   fgBatchProduced?: Prisma.FinishedGoodsBatchUpdateOneWithoutProducedMovementNestedInput
   fgBatchMovements?: Prisma.FgBatchMovementUpdateManyWithoutMovementNestedInput
+  stocktakeLines?: Prisma.StocktakeLineUpdateManyWithoutAdjustmentMovementNestedInput
 }
 
 export type StockMovementUncheckedUpdateWithoutFgBatchTransferredInToInput = {
@@ -1496,6 +1540,7 @@ export type StockMovementUncheckedUpdateWithoutFgBatchTransferredInToInput = {
   lotsFromRegrind?: Prisma.MaterialLotUncheckedUpdateManyWithoutSourceRegrindMovementNestedInput
   fgBatchProduced?: Prisma.FinishedGoodsBatchUncheckedUpdateOneWithoutProducedMovementNestedInput
   fgBatchMovements?: Prisma.FgBatchMovementUncheckedUpdateManyWithoutMovementNestedInput
+  stocktakeLines?: Prisma.StocktakeLineUncheckedUpdateManyWithoutAdjustmentMovementNestedInput
 }
 
 export type StockMovementCreateWithoutFgBatchMovementsInput = {
@@ -1519,6 +1564,7 @@ export type StockMovementCreateWithoutFgBatchMovementsInput = {
   lotsFromRegrind?: Prisma.MaterialLotCreateNestedManyWithoutSourceRegrindMovementInput
   fgBatchProduced?: Prisma.FinishedGoodsBatchCreateNestedOneWithoutProducedMovementInput
   fgBatchTransferredInTo?: Prisma.FinishedGoodsBatchCreateNestedOneWithoutTransferredFromMovementInput
+  stocktakeLines?: Prisma.StocktakeLineCreateNestedManyWithoutAdjustmentMovementInput
 }
 
 export type StockMovementUncheckedCreateWithoutFgBatchMovementsInput = {
@@ -1543,6 +1589,7 @@ export type StockMovementUncheckedCreateWithoutFgBatchMovementsInput = {
   lotsFromRegrind?: Prisma.MaterialLotUncheckedCreateNestedManyWithoutSourceRegrindMovementInput
   fgBatchProduced?: Prisma.FinishedGoodsBatchUncheckedCreateNestedOneWithoutProducedMovementInput
   fgBatchTransferredInTo?: Prisma.FinishedGoodsBatchUncheckedCreateNestedOneWithoutTransferredFromMovementInput
+  stocktakeLines?: Prisma.StocktakeLineUncheckedCreateNestedManyWithoutAdjustmentMovementInput
 }
 
 export type StockMovementCreateOrConnectWithoutFgBatchMovementsInput = {
@@ -1582,6 +1629,7 @@ export type StockMovementUpdateWithoutFgBatchMovementsInput = {
   lotsFromRegrind?: Prisma.MaterialLotUpdateManyWithoutSourceRegrindMovementNestedInput
   fgBatchProduced?: Prisma.FinishedGoodsBatchUpdateOneWithoutProducedMovementNestedInput
   fgBatchTransferredInTo?: Prisma.FinishedGoodsBatchUpdateOneWithoutTransferredFromMovementNestedInput
+  stocktakeLines?: Prisma.StocktakeLineUpdateManyWithoutAdjustmentMovementNestedInput
 }
 
 export type StockMovementUncheckedUpdateWithoutFgBatchMovementsInput = {
@@ -1606,6 +1654,7 @@ export type StockMovementUncheckedUpdateWithoutFgBatchMovementsInput = {
   lotsFromRegrind?: Prisma.MaterialLotUncheckedUpdateManyWithoutSourceRegrindMovementNestedInput
   fgBatchProduced?: Prisma.FinishedGoodsBatchUncheckedUpdateOneWithoutProducedMovementNestedInput
   fgBatchTransferredInTo?: Prisma.FinishedGoodsBatchUncheckedUpdateOneWithoutTransferredFromMovementNestedInput
+  stocktakeLines?: Prisma.StocktakeLineUncheckedUpdateManyWithoutAdjustmentMovementNestedInput
 }
 
 export type StockMovementCreateWithoutWarehouseInput = {
@@ -1629,6 +1678,7 @@ export type StockMovementCreateWithoutWarehouseInput = {
   fgBatchProduced?: Prisma.FinishedGoodsBatchCreateNestedOneWithoutProducedMovementInput
   fgBatchTransferredInTo?: Prisma.FinishedGoodsBatchCreateNestedOneWithoutTransferredFromMovementInput
   fgBatchMovements?: Prisma.FgBatchMovementCreateNestedManyWithoutMovementInput
+  stocktakeLines?: Prisma.StocktakeLineCreateNestedManyWithoutAdjustmentMovementInput
 }
 
 export type StockMovementUncheckedCreateWithoutWarehouseInput = {
@@ -1652,6 +1702,7 @@ export type StockMovementUncheckedCreateWithoutWarehouseInput = {
   fgBatchProduced?: Prisma.FinishedGoodsBatchUncheckedCreateNestedOneWithoutProducedMovementInput
   fgBatchTransferredInTo?: Prisma.FinishedGoodsBatchUncheckedCreateNestedOneWithoutTransferredFromMovementInput
   fgBatchMovements?: Prisma.FgBatchMovementUncheckedCreateNestedManyWithoutMovementInput
+  stocktakeLines?: Prisma.StocktakeLineUncheckedCreateNestedManyWithoutAdjustmentMovementInput
 }
 
 export type StockMovementCreateOrConnectWithoutWarehouseInput = {
@@ -1678,6 +1729,120 @@ export type StockMovementUpdateWithWhereUniqueWithoutWarehouseInput = {
 export type StockMovementUpdateManyWithWhereWithoutWarehouseInput = {
   where: Prisma.StockMovementScalarWhereInput
   data: Prisma.XOR<Prisma.StockMovementUpdateManyMutationInput, Prisma.StockMovementUncheckedUpdateManyWithoutWarehouseInput>
+}
+
+export type StockMovementCreateWithoutStocktakeLinesInput = {
+  id?: string
+  branchId: string
+  movementType: $Enums.MovementType
+  quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  referenceType?: $Enums.ReferenceType | null
+  referenceId?: string | null
+  reason?: string | null
+  clientRequestId?: string | null
+  createdById?: string | null
+  occurredAt?: Date | string
+  syncedAt?: Date | string
+  item: Prisma.ItemCreateNestedOneWithoutStockMovementsInput
+  warehouse: Prisma.WarehouseCreateNestedOneWithoutStockMovementsInput
+  lotConsumptions?: Prisma.LotConsumptionCreateNestedManyWithoutMovementInput
+  lotsReturnedFrom?: Prisma.MaterialLotCreateNestedManyWithoutSourceReturnMovementInput
+  lotsFromRegrind?: Prisma.MaterialLotCreateNestedManyWithoutSourceRegrindMovementInput
+  fgBatchProduced?: Prisma.FinishedGoodsBatchCreateNestedOneWithoutProducedMovementInput
+  fgBatchTransferredInTo?: Prisma.FinishedGoodsBatchCreateNestedOneWithoutTransferredFromMovementInput
+  fgBatchMovements?: Prisma.FgBatchMovementCreateNestedManyWithoutMovementInput
+}
+
+export type StockMovementUncheckedCreateWithoutStocktakeLinesInput = {
+  id?: string
+  orgId: string
+  branchId: string
+  itemId: string
+  warehouseId: string
+  movementType: $Enums.MovementType
+  quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  referenceType?: $Enums.ReferenceType | null
+  referenceId?: string | null
+  reason?: string | null
+  clientRequestId?: string | null
+  createdById?: string | null
+  occurredAt?: Date | string
+  syncedAt?: Date | string
+  lotConsumptions?: Prisma.LotConsumptionUncheckedCreateNestedManyWithoutMovementInput
+  lotsReturnedFrom?: Prisma.MaterialLotUncheckedCreateNestedManyWithoutSourceReturnMovementInput
+  lotsFromRegrind?: Prisma.MaterialLotUncheckedCreateNestedManyWithoutSourceRegrindMovementInput
+  fgBatchProduced?: Prisma.FinishedGoodsBatchUncheckedCreateNestedOneWithoutProducedMovementInput
+  fgBatchTransferredInTo?: Prisma.FinishedGoodsBatchUncheckedCreateNestedOneWithoutTransferredFromMovementInput
+  fgBatchMovements?: Prisma.FgBatchMovementUncheckedCreateNestedManyWithoutMovementInput
+}
+
+export type StockMovementCreateOrConnectWithoutStocktakeLinesInput = {
+  where: Prisma.StockMovementWhereUniqueInput
+  create: Prisma.XOR<Prisma.StockMovementCreateWithoutStocktakeLinesInput, Prisma.StockMovementUncheckedCreateWithoutStocktakeLinesInput>
+}
+
+export type StockMovementUpsertWithoutStocktakeLinesInput = {
+  update: Prisma.XOR<Prisma.StockMovementUpdateWithoutStocktakeLinesInput, Prisma.StockMovementUncheckedUpdateWithoutStocktakeLinesInput>
+  create: Prisma.XOR<Prisma.StockMovementCreateWithoutStocktakeLinesInput, Prisma.StockMovementUncheckedCreateWithoutStocktakeLinesInput>
+  where?: Prisma.StockMovementWhereInput
+}
+
+export type StockMovementUpdateToOneWithWhereWithoutStocktakeLinesInput = {
+  where?: Prisma.StockMovementWhereInput
+  data: Prisma.XOR<Prisma.StockMovementUpdateWithoutStocktakeLinesInput, Prisma.StockMovementUncheckedUpdateWithoutStocktakeLinesInput>
+}
+
+export type StockMovementUpdateWithoutStocktakeLinesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  branchId?: Prisma.StringFieldUpdateOperationsInput | string
+  movementType?: Prisma.EnumMovementTypeFieldUpdateOperationsInput | $Enums.MovementType
+  quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referenceType?: Prisma.NullableEnumReferenceTypeFieldUpdateOperationsInput | $Enums.ReferenceType | null
+  referenceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  syncedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  item?: Prisma.ItemUpdateOneRequiredWithoutStockMovementsNestedInput
+  warehouse?: Prisma.WarehouseUpdateOneRequiredWithoutStockMovementsNestedInput
+  lotConsumptions?: Prisma.LotConsumptionUpdateManyWithoutMovementNestedInput
+  lotsReturnedFrom?: Prisma.MaterialLotUpdateManyWithoutSourceReturnMovementNestedInput
+  lotsFromRegrind?: Prisma.MaterialLotUpdateManyWithoutSourceRegrindMovementNestedInput
+  fgBatchProduced?: Prisma.FinishedGoodsBatchUpdateOneWithoutProducedMovementNestedInput
+  fgBatchTransferredInTo?: Prisma.FinishedGoodsBatchUpdateOneWithoutTransferredFromMovementNestedInput
+  fgBatchMovements?: Prisma.FgBatchMovementUpdateManyWithoutMovementNestedInput
+}
+
+export type StockMovementUncheckedUpdateWithoutStocktakeLinesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orgId?: Prisma.StringFieldUpdateOperationsInput | string
+  branchId?: Prisma.StringFieldUpdateOperationsInput | string
+  itemId?: Prisma.StringFieldUpdateOperationsInput | string
+  warehouseId?: Prisma.StringFieldUpdateOperationsInput | string
+  movementType?: Prisma.EnumMovementTypeFieldUpdateOperationsInput | $Enums.MovementType
+  quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referenceType?: Prisma.NullableEnumReferenceTypeFieldUpdateOperationsInput | $Enums.ReferenceType | null
+  referenceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  syncedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lotConsumptions?: Prisma.LotConsumptionUncheckedUpdateManyWithoutMovementNestedInput
+  lotsReturnedFrom?: Prisma.MaterialLotUncheckedUpdateManyWithoutSourceReturnMovementNestedInput
+  lotsFromRegrind?: Prisma.MaterialLotUncheckedUpdateManyWithoutSourceRegrindMovementNestedInput
+  fgBatchProduced?: Prisma.FinishedGoodsBatchUncheckedUpdateOneWithoutProducedMovementNestedInput
+  fgBatchTransferredInTo?: Prisma.FinishedGoodsBatchUncheckedUpdateOneWithoutTransferredFromMovementNestedInput
+  fgBatchMovements?: Prisma.FgBatchMovementUncheckedUpdateManyWithoutMovementNestedInput
 }
 
 export type StockMovementCreateManyItemInput = {
@@ -1718,6 +1883,7 @@ export type StockMovementUpdateWithoutItemInput = {
   fgBatchProduced?: Prisma.FinishedGoodsBatchUpdateOneWithoutProducedMovementNestedInput
   fgBatchTransferredInTo?: Prisma.FinishedGoodsBatchUpdateOneWithoutTransferredFromMovementNestedInput
   fgBatchMovements?: Prisma.FgBatchMovementUpdateManyWithoutMovementNestedInput
+  stocktakeLines?: Prisma.StocktakeLineUpdateManyWithoutAdjustmentMovementNestedInput
 }
 
 export type StockMovementUncheckedUpdateWithoutItemInput = {
@@ -1741,6 +1907,7 @@ export type StockMovementUncheckedUpdateWithoutItemInput = {
   fgBatchProduced?: Prisma.FinishedGoodsBatchUncheckedUpdateOneWithoutProducedMovementNestedInput
   fgBatchTransferredInTo?: Prisma.FinishedGoodsBatchUncheckedUpdateOneWithoutTransferredFromMovementNestedInput
   fgBatchMovements?: Prisma.FgBatchMovementUncheckedUpdateManyWithoutMovementNestedInput
+  stocktakeLines?: Prisma.StocktakeLineUncheckedUpdateManyWithoutAdjustmentMovementNestedInput
 }
 
 export type StockMovementUncheckedUpdateManyWithoutItemInput = {
@@ -1798,6 +1965,7 @@ export type StockMovementUpdateWithoutWarehouseInput = {
   fgBatchProduced?: Prisma.FinishedGoodsBatchUpdateOneWithoutProducedMovementNestedInput
   fgBatchTransferredInTo?: Prisma.FinishedGoodsBatchUpdateOneWithoutTransferredFromMovementNestedInput
   fgBatchMovements?: Prisma.FgBatchMovementUpdateManyWithoutMovementNestedInput
+  stocktakeLines?: Prisma.StocktakeLineUpdateManyWithoutAdjustmentMovementNestedInput
 }
 
 export type StockMovementUncheckedUpdateWithoutWarehouseInput = {
@@ -1821,6 +1989,7 @@ export type StockMovementUncheckedUpdateWithoutWarehouseInput = {
   fgBatchProduced?: Prisma.FinishedGoodsBatchUncheckedUpdateOneWithoutProducedMovementNestedInput
   fgBatchTransferredInTo?: Prisma.FinishedGoodsBatchUncheckedUpdateOneWithoutTransferredFromMovementNestedInput
   fgBatchMovements?: Prisma.FgBatchMovementUncheckedUpdateManyWithoutMovementNestedInput
+  stocktakeLines?: Prisma.StocktakeLineUncheckedUpdateManyWithoutAdjustmentMovementNestedInput
 }
 
 export type StockMovementUncheckedUpdateManyWithoutWarehouseInput = {
@@ -1850,6 +2019,7 @@ export type StockMovementCountOutputType = {
   lotsReturnedFrom: number
   lotsFromRegrind: number
   fgBatchMovements: number
+  stocktakeLines: number
 }
 
 export type StockMovementCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1857,6 +2027,7 @@ export type StockMovementCountOutputTypeSelect<ExtArgs extends runtime.Types.Ext
   lotsReturnedFrom?: boolean | StockMovementCountOutputTypeCountLotsReturnedFromArgs
   lotsFromRegrind?: boolean | StockMovementCountOutputTypeCountLotsFromRegrindArgs
   fgBatchMovements?: boolean | StockMovementCountOutputTypeCountFgBatchMovementsArgs
+  stocktakeLines?: boolean | StockMovementCountOutputTypeCountStocktakeLinesArgs
 }
 
 /**
@@ -1897,6 +2068,13 @@ export type StockMovementCountOutputTypeCountFgBatchMovementsArgs<ExtArgs extend
   where?: Prisma.FgBatchMovementWhereInput
 }
 
+/**
+ * StockMovementCountOutputType without action
+ */
+export type StockMovementCountOutputTypeCountStocktakeLinesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StocktakeLineWhereInput
+}
+
 
 export type StockMovementSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1923,6 +2101,7 @@ export type StockMovementSelect<ExtArgs extends runtime.Types.Extensions.Interna
   fgBatchProduced?: boolean | Prisma.StockMovement$fgBatchProducedArgs<ExtArgs>
   fgBatchTransferredInTo?: boolean | Prisma.StockMovement$fgBatchTransferredInToArgs<ExtArgs>
   fgBatchMovements?: boolean | Prisma.StockMovement$fgBatchMovementsArgs<ExtArgs>
+  stocktakeLines?: boolean | Prisma.StockMovement$stocktakeLinesArgs<ExtArgs>
   _count?: boolean | Prisma.StockMovementCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["stockMovement"]>
 
@@ -1997,6 +2176,7 @@ export type StockMovementInclude<ExtArgs extends runtime.Types.Extensions.Intern
   fgBatchProduced?: boolean | Prisma.StockMovement$fgBatchProducedArgs<ExtArgs>
   fgBatchTransferredInTo?: boolean | Prisma.StockMovement$fgBatchTransferredInToArgs<ExtArgs>
   fgBatchMovements?: boolean | Prisma.StockMovement$fgBatchMovementsArgs<ExtArgs>
+  stocktakeLines?: boolean | Prisma.StockMovement$stocktakeLinesArgs<ExtArgs>
   _count?: boolean | Prisma.StockMovementCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type StockMovementIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2019,6 +2199,7 @@ export type $StockMovementPayload<ExtArgs extends runtime.Types.Extensions.Inter
     fgBatchProduced: Prisma.$FinishedGoodsBatchPayload<ExtArgs> | null
     fgBatchTransferredInTo: Prisma.$FinishedGoodsBatchPayload<ExtArgs> | null
     fgBatchMovements: Prisma.$FgBatchMovementPayload<ExtArgs>[]
+    stocktakeLines: Prisma.$StocktakeLinePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2439,6 +2620,7 @@ export interface Prisma__StockMovementClient<T, Null = never, ExtArgs extends ru
   fgBatchProduced<T extends Prisma.StockMovement$fgBatchProducedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StockMovement$fgBatchProducedArgs<ExtArgs>>): Prisma.Prisma__FinishedGoodsBatchClient<runtime.Types.Result.GetResult<Prisma.$FinishedGoodsBatchPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   fgBatchTransferredInTo<T extends Prisma.StockMovement$fgBatchTransferredInToArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StockMovement$fgBatchTransferredInToArgs<ExtArgs>>): Prisma.Prisma__FinishedGoodsBatchClient<runtime.Types.Result.GetResult<Prisma.$FinishedGoodsBatchPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   fgBatchMovements<T extends Prisma.StockMovement$fgBatchMovementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StockMovement$fgBatchMovementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FgBatchMovementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  stocktakeLines<T extends Prisma.StockMovement$stocktakeLinesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StockMovement$stocktakeLinesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StocktakeLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3016,6 +3198,30 @@ export type StockMovement$fgBatchMovementsArgs<ExtArgs extends runtime.Types.Ext
   take?: number
   skip?: number
   distinct?: Prisma.FgBatchMovementScalarFieldEnum | Prisma.FgBatchMovementScalarFieldEnum[]
+}
+
+/**
+ * StockMovement.stocktakeLines
+ */
+export type StockMovement$stocktakeLinesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StocktakeLine
+   */
+  select?: Prisma.StocktakeLineSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StocktakeLine
+   */
+  omit?: Prisma.StocktakeLineOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StocktakeLineInclude<ExtArgs> | null
+  where?: Prisma.StocktakeLineWhereInput
+  orderBy?: Prisma.StocktakeLineOrderByWithRelationInput | Prisma.StocktakeLineOrderByWithRelationInput[]
+  cursor?: Prisma.StocktakeLineWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StocktakeLineScalarFieldEnum | Prisma.StocktakeLineScalarFieldEnum[]
 }
 
 /**

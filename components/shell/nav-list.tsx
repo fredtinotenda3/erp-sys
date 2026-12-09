@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Boxes, ChartColumn, ClipboardList, Coins, ClipboardCheck, Factory, LayoutDashboard, Package, ReceiptText, Settings, ShoppingCart, Truck, Users, type LucideIcon } from "lucide-react";
+import { Boxes, ChartColumn, ClipboardList, Coins, ClipboardCheck, Factory, LayoutDashboard, ListChecks, Package, ReceiptText, Settings, ShieldCheck, ShoppingCart, Truck, Users, type LucideIcon } from "lucide-react";
 
 import type { NavIcon, VisibleNavItem } from "./nav-config";
 import { cn } from "@/lib/utils";
@@ -21,6 +21,8 @@ const ICONS: Record<NavIcon, LucideIcon> = {
   reports: ChartColumn,
   receivables: ReceiptText,
   settings: Settings,
+  approvals: ShieldCheck,
+  planning: ListChecks,
 };
 
 function sectionActive(pathname: string, item: VisibleNavItem): boolean {

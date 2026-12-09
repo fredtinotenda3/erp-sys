@@ -90,3 +90,10 @@ export function itemLabel(item: Pick<Item, "name" | "sku"> | undefined, fallback
   if (item) return `${item.name} (${item.sku})`;
   return fallbackId ? `Item ${fallbackId.slice(0, 8)}` : "Unknown item";
 }
+
+/** Active tax rates for invoice/credit forms; empty when the caller can't read them. */
+export async function loadTaxRateOptions(ctx: PageContext) {
+  const { listTaxRates } = await import("../../src/server/modules/tax/tax-rate-service");
+  const r = await load<Awaited<ReturnType<typeof listTaxRates>>>(async () => listTaxRates(ctx.session, { activeOnly: true }));
+  return r.ok ? r.data.map((t) => ({ id: t.id, code: t.code, name: t.name, ratePercent: t.ratePercent, isDefault: t.isDefault, isActive: t.isActive })) : [];
+}

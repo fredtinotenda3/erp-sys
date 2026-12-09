@@ -352,3 +352,63 @@ export type CustomerPayment = Prisma.CustomerPaymentModel
  * 
  */
 export type PaymentAllocation = Prisma.PaymentAllocationModel
+/**
+ * Model TaxRate
+ * 
+ */
+export type TaxRate = Prisma.TaxRateModel
+/**
+ * Model CreditNote
+ * 
+ */
+export type CreditNote = Prisma.CreditNoteModel
+/**
+ * Model CreditNoteLine
+ * 
+ */
+export type CreditNoteLine = Prisma.CreditNoteLineModel
+/**
+ * Model Stocktake
+ * 
+ */
+export type Stocktake = Prisma.StocktakeModel
+/**
+ * Model StocktakeLine
+ * 
+ */
+export type StocktakeLine = Prisma.StocktakeLineModel
+/**
+ * Model StockReservation
+ * 
+ */
+export type StockReservation = Prisma.StockReservationModel
+/**
+ * Model Attachment
+ * 
+ */
+export type Attachment = Prisma.AttachmentModel
+/**
+ * Model AttachmentBlob
+ * 
+ */
+export type AttachmentBlob = Prisma.AttachmentBlobModel
+/**
+ * Model Notification
+ * 
+ */
+export type Notification = Prisma.NotificationModel
+/**
+ * Model ApprovalPolicy
+ * One per (organization, entity type). Optional amount threshold for money documents.
+ */
+export type ApprovalPolicy = Prisma.ApprovalPolicyModel
+/**
+ * Model ApprovalRequest
+ * 
+ */
+export type ApprovalRequest = Prisma.ApprovalRequestModel
+/**
+ * Model OverheadRate
+ * 
+ */
+export type OverheadRate = Prisma.OverheadRateModel

@@ -13,6 +13,7 @@ import {
   DropdownMenuTrigger,
 } from "../ui/dropdown-menu";
 import { BranchSwitcher } from "./branch-switcher";
+import { NotificationBell } from "./notification-bell";
 import { MobileNav } from "./mobile-nav";
 import type { VisibleNavItem } from "./nav-config";
 
@@ -60,6 +61,7 @@ export function TopBar({ fullName, email, orgName, roleLabel, branches, selected
 
       <div className="flex items-center gap-2 sm:gap-3">
         <BranchSwitcher branches={branches} selectedId={selectedBranchId} />
+        <NotificationBell />
 
         <DropdownMenu>
           <DropdownMenuTrigger asChild>

@@ -35,6 +35,8 @@ export interface CompletenessInput {
   labourRecordCount: number;
   /** A labour cost adjustment exists (it counts as recorded labour). */
   hasLabourAdjustment?: boolean;
+  /** Overhead was allocated (frozen at completion) for every currency of the job. */
+  overheadApplied?: boolean;
 }
 
 export type MissingComponent = "job" | "estimate" | "material" | "labour" | "overhead";
@@ -50,7 +52,7 @@ export interface Completeness {
   estimate: "complete" | "incomplete" | "none";
   material: "recorded" | "none_recorded" | "has_uncosted";
   labour: "recorded" | "none_recorded";
-  overhead: "unavailable";
+  overhead: "unavailable" | "applied";
   missing: Missing[];
   /** Codes that stop a margin being stated. Empty = margin may be shown (subject to currency rules). */
   marginBlockers: string[];
@@ -91,7 +93,9 @@ export function assessCompleteness(i: CompletenessInput): Completeness {
   if (labour === "none_recorded") {
     missing.push({ component: "labour", code: "no_labour_recorded", message: "No labour has been recorded against this job." });
   }
-  missing.push({ component: "overhead", code: "no_overhead_method", message: "Overhead is unavailable: no allocation method has been approved." });
+  if (!i.overheadApplied) {
+    missing.push({ component: "overhead", code: "no_overhead_method", message: "Overhead is unavailable: no allocation method applied to this job." });
+  }
 
   const marginBlockers: string[] = [];
   if (!i.isFinal) marginBlockers.push("job_not_completed");
@@ -110,7 +114,7 @@ export function assessCompleteness(i: CompletenessInput): Completeness {
     estimate,
     material,
     labour,
-    overhead: "unavailable",
+    overhead: i.overheadApplied ? "applied" : "unavailable",
     missing,
     marginBlockers,
     varianceComparable: varianceBlocker === null,

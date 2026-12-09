@@ -247,7 +247,45 @@ export type Capability =
   | "invoice:void"
   | "payment:read"
   | "payment:record"
-  | "payment:void";
+  | "payment:void"
+  // Tax rates (migration 20261210090000). Managing the org's tax table is a
+  // financial-integrity act: OWNER_ADMIN + FINANCE_MANAGER only (same narrowing
+  // as exchange_rate:create). Reading rates needs invoice:read or this.
+  | "tax_rate:manage"
+  // Credit notes (migration 20261210100000). Same draft-vs-commit split as
+  // invoices: create (draft) = OWNER_ADMIN, OPERATIONS_MANAGER, FINANCE_MANAGER;
+  // issue/void (financially binding) = OWNER_ADMIN + FINANCE_MANAGER. Reading
+  // reuses invoice:read (a credit note is a receivables document).
+  | "credit_note:create"
+  | "credit_note:issue"
+  | "credit_note:void"
+  // Stocktakes / cycle counts (migration 20261210110000). Classic count-vs-
+  // approve segregation: counting = the stock-owning roles (OWNER_ADMIN,
+  // OPERATIONS_MANAGER, INVENTORY_MANAGER); posting the variances (which
+  // revalues inventory) = OWNER_ADMIN, OPERATIONS_MANAGER, FINANCE_MANAGER --
+  // deliberately NOT INVENTORY_MANAGER, so the person who counted is not the
+  // person who writes off the difference. Reading reuses stock:read.
+  | "stocktake:count"
+  | "stocktake:post"
+  // Stock reservations (migration 20261210120000). Planning act: the roles
+  // that plan production or fulfilment -- OWNER_ADMIN, OPERATIONS_MANAGER,
+  // PRODUCTION_MANAGER, INVENTORY_MANAGER. Reading reuses stock:read.
+  | "reservation:manage"
+  // Approvals (migration 20261210140000). approval:decide -- approving or rejecting a
+  // gated action (PO confirmation, credit-note issue, stocktake posting): OWNER_ADMIN,
+  // OPERATIONS_MANAGER, FINANCE_MANAGER; a requester can never decide their own request
+  // (service AND a DB CHECK). approval_policy:manage -- which actions need approval and
+  // above what amount: OWNER_ADMIN only (same tier as industry_profile:manage).
+  // Requesting an approval needs the gated action's own capability.
+  | "approval:decide"
+  | "approval_policy:manage"
+  // Overhead allocation rates (migration 20261210150000): a costing-policy decision that
+  // changes every completed job's cost -- OWNER_ADMIN + FINANCE_MANAGER (same narrowing as
+  // exchange_rate:create / cost:adjust). Reading rates reuses cost:read.
+  | "overhead:manage"
+  // Basic MRP (read-only planning report): the planning roles -- OWNER_ADMIN,
+  // OPERATIONS_MANAGER, PRODUCTION_MANAGER, INVENTORY_MANAGER.
+  | "mrp:read";
 
 // Deliberately NOT granting user:update_role to anyone but OWNER_ADMIN.
 // Role changes are the one IAM action with privilege-escalation potential
@@ -358,6 +396,19 @@ const CAPABILITIES_BY_ROLE: Readonly<Record<Role, ReadonlySet<Capability>>> = {
     "payment:read",
     "payment:record",
     "payment:void",
+    // Tax, credit notes, stocktakes, reservations (2026-12-10).
+    "tax_rate:manage",
+    "credit_note:create",
+    "credit_note:issue",
+    "credit_note:void",
+    "stocktake:count",
+    "stocktake:post",
+    "reservation:manage",
+    // Approvals, overhead, MRP (2026-12-10).
+    "approval:decide",
+    "approval_policy:manage",
+    "overhead:manage",
+    "mrp:read",
   ]),
   OPERATIONS_MANAGER: new Set<Capability>([
     "branch:create",
@@ -433,6 +484,14 @@ const CAPABILITIES_BY_ROLE: Readonly<Record<Role, ReadonlySet<Capability>>> = {
     "invoice:read",
     "invoice:create",
     "payment:read",
+    // Drafts credit notes; counts and posts stocktakes; reserves stock. Not tax_rate:manage / credit_note:issue|void.
+    "credit_note:create",
+    "stocktake:count",
+    "stocktake:post",
+    "reservation:manage",
+    // Decides approvals (never its own) and plans; not approval_policy:manage / overhead:manage.
+    "approval:decide",
+    "mrp:read",
   ]),
   PRODUCTION_MANAGER: new Set<Capability>([
     "branch:read",
@@ -476,6 +535,10 @@ const CAPABILITIES_BY_ROLE: Readonly<Record<Role, ReadonlySet<Capability>>> = {
     // which this role does not hold either (it has lot:read, not
     // lot:manage, below).
     "plastics_process:record",
+    // Reserves materials for the jobs it plans.
+    "reservation:manage",
+    // Plans production and purchasing needs.
+    "mrp:read",
   ]),
   // purchase_order:confirm is deliberately NOT granted here, unlike
   // purchase_order:create/update (which mirror the same reasoning as
@@ -545,6 +608,11 @@ const CAPABILITIES_BY_ROLE: Readonly<Record<Role, ReadonlySet<Capability>>> = {
     // is NOT granted, mirroring machine:manage's omission here too.
     "plastics_spec:manage",
     "regrind:create",
+    // Counts (but does not post) stocktakes; reserves stock for orders and jobs.
+    "stocktake:count",
+    "reservation:manage",
+    // Plans purchasing needs.
+    "mrp:read",
   ]),
   PRODUCTION_OPERATOR: new Set<Capability>([
     "branch:read",
@@ -607,6 +675,15 @@ const CAPABILITIES_BY_ROLE: Readonly<Record<Role, ReadonlySet<Capability>>> = {
     "payment:read",
     "payment:record",
     "payment:void",
+    // Owns tax and credit notes; approves (posts) stocktake variances but does not count.
+    "tax_rate:manage",
+    "credit_note:create",
+    "credit_note:issue",
+    "credit_note:void",
+    "stocktake:post",
+    // Decides approvals (never its own); owns overhead costing policy.
+    "approval:decide",
+    "overhead:manage",
   ]),
   VIEWER: new Set<Capability>([
     "branch:read",

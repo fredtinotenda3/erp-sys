@@ -218,6 +218,7 @@ export type UserWhereInput = {
   branchAccessGranted?: Prisma.UserBranchAccessListRelationFilter
   branchAccessGivenBy?: Prisma.UserBranchAccessListRelationFilter
   sessions?: Prisma.UserSessionListRelationFilter
+  notifications?: Prisma.NotificationListRelationFilter
   passwordResetTokens?: Prisma.PasswordResetTokenListRelationFilter
   auditActions?: Prisma.AuditLogListRelationFilter
 }
@@ -236,6 +237,7 @@ export type UserOrderByWithRelationInput = {
   branchAccessGranted?: Prisma.UserBranchAccessOrderByRelationAggregateInput
   branchAccessGivenBy?: Prisma.UserBranchAccessOrderByRelationAggregateInput
   sessions?: Prisma.UserSessionOrderByRelationAggregateInput
+  notifications?: Prisma.NotificationOrderByRelationAggregateInput
   passwordResetTokens?: Prisma.PasswordResetTokenOrderByRelationAggregateInput
   auditActions?: Prisma.AuditLogOrderByRelationAggregateInput
 }
@@ -259,6 +261,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   branchAccessGranted?: Prisma.UserBranchAccessListRelationFilter
   branchAccessGivenBy?: Prisma.UserBranchAccessListRelationFilter
   sessions?: Prisma.UserSessionListRelationFilter
+  notifications?: Prisma.NotificationListRelationFilter
   passwordResetTokens?: Prisma.PasswordResetTokenListRelationFilter
   auditActions?: Prisma.AuditLogListRelationFilter
 }, "id" | "orgId_email" | "orgId_id">
@@ -306,6 +309,7 @@ export type UserCreateInput = {
   branchAccessGranted?: Prisma.UserBranchAccessCreateNestedManyWithoutUserInput
   branchAccessGivenBy?: Prisma.UserBranchAccessCreateNestedManyWithoutGranterInput
   sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
   auditActions?: Prisma.AuditLogCreateNestedManyWithoutActorInput
 }
@@ -323,6 +327,7 @@ export type UserUncheckedCreateInput = {
   branchAccessGranted?: Prisma.UserBranchAccessUncheckedCreateNestedManyWithoutUserInput
   branchAccessGivenBy?: Prisma.UserBranchAccessUncheckedCreateNestedManyWithoutGranterInput
   sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
   auditActions?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
 }
@@ -340,6 +345,7 @@ export type UserUpdateInput = {
   branchAccessGranted?: Prisma.UserBranchAccessUpdateManyWithoutUserNestedInput
   branchAccessGivenBy?: Prisma.UserBranchAccessUpdateManyWithoutGranterNestedInput
   sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
   auditActions?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
 }
@@ -357,6 +363,7 @@ export type UserUncheckedUpdateInput = {
   branchAccessGranted?: Prisma.UserBranchAccessUncheckedUpdateManyWithoutUserNestedInput
   branchAccessGivenBy?: Prisma.UserBranchAccessUncheckedUpdateManyWithoutGranterNestedInput
   sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
   auditActions?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
 }
@@ -582,6 +589,20 @@ export type UserUpdateOneWithoutAuditActionsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAuditActionsInput, Prisma.UserUpdateWithoutAuditActionsInput>, Prisma.UserUncheckedUpdateWithoutAuditActionsInput>
 }
 
+export type UserCreateNestedOneWithoutNotificationsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutNotificationsInput, Prisma.UserUncheckedCreateWithoutNotificationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutNotificationsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutNotificationsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutNotificationsInput, Prisma.UserUncheckedCreateWithoutNotificationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutNotificationsInput
+  upsert?: Prisma.UserUpsertWithoutNotificationsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutNotificationsInput, Prisma.UserUpdateWithoutNotificationsInput>, Prisma.UserUncheckedUpdateWithoutNotificationsInput>
+}
+
 export type UserCreateWithoutOrgInput = {
   id?: string
   email: string
@@ -594,6 +615,7 @@ export type UserCreateWithoutOrgInput = {
   branchAccessGranted?: Prisma.UserBranchAccessCreateNestedManyWithoutUserInput
   branchAccessGivenBy?: Prisma.UserBranchAccessCreateNestedManyWithoutGranterInput
   sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
   auditActions?: Prisma.AuditLogCreateNestedManyWithoutActorInput
 }
@@ -610,6 +632,7 @@ export type UserUncheckedCreateWithoutOrgInput = {
   branchAccessGranted?: Prisma.UserBranchAccessUncheckedCreateNestedManyWithoutUserInput
   branchAccessGivenBy?: Prisma.UserBranchAccessUncheckedCreateNestedManyWithoutGranterInput
   sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
   auditActions?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
 }
@@ -667,6 +690,7 @@ export type UserCreateWithoutBranchAccessGrantedInput = {
   org: Prisma.OrganizationCreateNestedOneWithoutUsersInput
   branchAccessGivenBy?: Prisma.UserBranchAccessCreateNestedManyWithoutGranterInput
   sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
   auditActions?: Prisma.AuditLogCreateNestedManyWithoutActorInput
 }
@@ -683,6 +707,7 @@ export type UserUncheckedCreateWithoutBranchAccessGrantedInput = {
   updatedAt?: Date | string
   branchAccessGivenBy?: Prisma.UserBranchAccessUncheckedCreateNestedManyWithoutGranterInput
   sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
   auditActions?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
 }
@@ -704,6 +729,7 @@ export type UserCreateWithoutBranchAccessGivenByInput = {
   org: Prisma.OrganizationCreateNestedOneWithoutUsersInput
   branchAccessGranted?: Prisma.UserBranchAccessCreateNestedManyWithoutUserInput
   sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
   auditActions?: Prisma.AuditLogCreateNestedManyWithoutActorInput
 }
@@ -720,6 +746,7 @@ export type UserUncheckedCreateWithoutBranchAccessGivenByInput = {
   updatedAt?: Date | string
   branchAccessGranted?: Prisma.UserBranchAccessUncheckedCreateNestedManyWithoutUserInput
   sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
   auditActions?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
 }
@@ -752,6 +779,7 @@ export type UserUpdateWithoutBranchAccessGrantedInput = {
   org?: Prisma.OrganizationUpdateOneRequiredWithoutUsersNestedInput
   branchAccessGivenBy?: Prisma.UserBranchAccessUpdateManyWithoutGranterNestedInput
   sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
   auditActions?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
 }
@@ -768,6 +796,7 @@ export type UserUncheckedUpdateWithoutBranchAccessGrantedInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branchAccessGivenBy?: Prisma.UserBranchAccessUncheckedUpdateManyWithoutGranterNestedInput
   sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
   auditActions?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
 }
@@ -795,6 +824,7 @@ export type UserUpdateWithoutBranchAccessGivenByInput = {
   org?: Prisma.OrganizationUpdateOneRequiredWithoutUsersNestedInput
   branchAccessGranted?: Prisma.UserBranchAccessUpdateManyWithoutUserNestedInput
   sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
   auditActions?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
 }
@@ -811,6 +841,7 @@ export type UserUncheckedUpdateWithoutBranchAccessGivenByInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branchAccessGranted?: Prisma.UserBranchAccessUncheckedUpdateManyWithoutUserNestedInput
   sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
   auditActions?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
 }
@@ -828,6 +859,7 @@ export type UserCreateWithoutPasswordResetTokensInput = {
   branchAccessGranted?: Prisma.UserBranchAccessCreateNestedManyWithoutUserInput
   branchAccessGivenBy?: Prisma.UserBranchAccessCreateNestedManyWithoutGranterInput
   sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   auditActions?: Prisma.AuditLogCreateNestedManyWithoutActorInput
 }
 
@@ -844,6 +876,7 @@ export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
   branchAccessGranted?: Prisma.UserBranchAccessUncheckedCreateNestedManyWithoutUserInput
   branchAccessGivenBy?: Prisma.UserBranchAccessUncheckedCreateNestedManyWithoutGranterInput
   sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   auditActions?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
 }
 
@@ -876,6 +909,7 @@ export type UserUpdateWithoutPasswordResetTokensInput = {
   branchAccessGranted?: Prisma.UserBranchAccessUpdateManyWithoutUserNestedInput
   branchAccessGivenBy?: Prisma.UserBranchAccessUpdateManyWithoutGranterNestedInput
   sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   auditActions?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
 }
 
@@ -892,6 +926,7 @@ export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
   branchAccessGranted?: Prisma.UserBranchAccessUncheckedUpdateManyWithoutUserNestedInput
   branchAccessGivenBy?: Prisma.UserBranchAccessUncheckedUpdateManyWithoutGranterNestedInput
   sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   auditActions?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
 }
 
@@ -907,6 +942,7 @@ export type UserCreateWithoutSessionsInput = {
   org: Prisma.OrganizationCreateNestedOneWithoutUsersInput
   branchAccessGranted?: Prisma.UserBranchAccessCreateNestedManyWithoutUserInput
   branchAccessGivenBy?: Prisma.UserBranchAccessCreateNestedManyWithoutGranterInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
   auditActions?: Prisma.AuditLogCreateNestedManyWithoutActorInput
 }
@@ -923,6 +959,7 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   updatedAt?: Date | string
   branchAccessGranted?: Prisma.UserBranchAccessUncheckedCreateNestedManyWithoutUserInput
   branchAccessGivenBy?: Prisma.UserBranchAccessUncheckedCreateNestedManyWithoutGranterInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
   auditActions?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
 }
@@ -955,6 +992,7 @@ export type UserUpdateWithoutSessionsInput = {
   org?: Prisma.OrganizationUpdateOneRequiredWithoutUsersNestedInput
   branchAccessGranted?: Prisma.UserBranchAccessUpdateManyWithoutUserNestedInput
   branchAccessGivenBy?: Prisma.UserBranchAccessUpdateManyWithoutGranterNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
   auditActions?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
 }
@@ -971,6 +1009,7 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branchAccessGranted?: Prisma.UserBranchAccessUncheckedUpdateManyWithoutUserNestedInput
   branchAccessGivenBy?: Prisma.UserBranchAccessUncheckedUpdateManyWithoutGranterNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
   auditActions?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
 }
@@ -988,6 +1027,7 @@ export type UserCreateWithoutAuditActionsInput = {
   branchAccessGranted?: Prisma.UserBranchAccessCreateNestedManyWithoutUserInput
   branchAccessGivenBy?: Prisma.UserBranchAccessCreateNestedManyWithoutGranterInput
   sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
 }
 
@@ -1004,6 +1044,7 @@ export type UserUncheckedCreateWithoutAuditActionsInput = {
   branchAccessGranted?: Prisma.UserBranchAccessUncheckedCreateNestedManyWithoutUserInput
   branchAccessGivenBy?: Prisma.UserBranchAccessUncheckedCreateNestedManyWithoutGranterInput
   sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -1036,6 +1077,7 @@ export type UserUpdateWithoutAuditActionsInput = {
   branchAccessGranted?: Prisma.UserBranchAccessUpdateManyWithoutUserNestedInput
   branchAccessGivenBy?: Prisma.UserBranchAccessUpdateManyWithoutGranterNestedInput
   sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
 }
 
@@ -1052,7 +1094,92 @@ export type UserUncheckedUpdateWithoutAuditActionsInput = {
   branchAccessGranted?: Prisma.UserBranchAccessUncheckedUpdateManyWithoutUserNestedInput
   branchAccessGivenBy?: Prisma.UserBranchAccessUncheckedUpdateManyWithoutGranterNestedInput
   sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutNotificationsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  fullName: string
+  role: $Enums.Role
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  org: Prisma.OrganizationCreateNestedOneWithoutUsersInput
+  branchAccessGranted?: Prisma.UserBranchAccessCreateNestedManyWithoutUserInput
+  branchAccessGivenBy?: Prisma.UserBranchAccessCreateNestedManyWithoutGranterInput
+  sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  auditActions?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutNotificationsInput = {
+  id?: string
+  orgId: string
+  email: string
+  passwordHash: string
+  fullName: string
+  role: $Enums.Role
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branchAccessGranted?: Prisma.UserBranchAccessUncheckedCreateNestedManyWithoutUserInput
+  branchAccessGivenBy?: Prisma.UserBranchAccessUncheckedCreateNestedManyWithoutGranterInput
+  sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  auditActions?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutNotificationsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutNotificationsInput, Prisma.UserUncheckedCreateWithoutNotificationsInput>
+}
+
+export type UserUpsertWithoutNotificationsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutNotificationsInput, Prisma.UserUncheckedUpdateWithoutNotificationsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutNotificationsInput, Prisma.UserUncheckedCreateWithoutNotificationsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutNotificationsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutNotificationsInput, Prisma.UserUncheckedUpdateWithoutNotificationsInput>
+}
+
+export type UserUpdateWithoutNotificationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  org?: Prisma.OrganizationUpdateOneRequiredWithoutUsersNestedInput
+  branchAccessGranted?: Prisma.UserBranchAccessUpdateManyWithoutUserNestedInput
+  branchAccessGivenBy?: Prisma.UserBranchAccessUpdateManyWithoutGranterNestedInput
+  sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  auditActions?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutNotificationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orgId?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branchAccessGranted?: Prisma.UserBranchAccessUncheckedUpdateManyWithoutUserNestedInput
+  branchAccessGivenBy?: Prisma.UserBranchAccessUncheckedUpdateManyWithoutGranterNestedInput
+  sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  auditActions?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateManyOrgInput = {
@@ -1078,6 +1205,7 @@ export type UserUpdateWithoutOrgInput = {
   branchAccessGranted?: Prisma.UserBranchAccessUpdateManyWithoutUserNestedInput
   branchAccessGivenBy?: Prisma.UserBranchAccessUpdateManyWithoutGranterNestedInput
   sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
   auditActions?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
 }
@@ -1094,6 +1222,7 @@ export type UserUncheckedUpdateWithoutOrgInput = {
   branchAccessGranted?: Prisma.UserBranchAccessUncheckedUpdateManyWithoutUserNestedInput
   branchAccessGivenBy?: Prisma.UserBranchAccessUncheckedUpdateManyWithoutGranterNestedInput
   sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
   auditActions?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
 }
@@ -1118,6 +1247,7 @@ export type UserCountOutputType = {
   branchAccessGranted: number
   branchAccessGivenBy: number
   sessions: number
+  notifications: number
   passwordResetTokens: number
   auditActions: number
 }
@@ -1126,6 +1256,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   branchAccessGranted?: boolean | UserCountOutputTypeCountBranchAccessGrantedArgs
   branchAccessGivenBy?: boolean | UserCountOutputTypeCountBranchAccessGivenByArgs
   sessions?: boolean | UserCountOutputTypeCountSessionsArgs
+  notifications?: boolean | UserCountOutputTypeCountNotificationsArgs
   passwordResetTokens?: boolean | UserCountOutputTypeCountPasswordResetTokensArgs
   auditActions?: boolean | UserCountOutputTypeCountAuditActionsArgs
 }
@@ -1164,6 +1295,13 @@ export type UserCountOutputTypeCountSessionsArgs<ExtArgs extends runtime.Types.E
 /**
  * UserCountOutputType without action
  */
+export type UserCountOutputTypeCountNotificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.NotificationWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
 export type UserCountOutputTypeCountPasswordResetTokensArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.PasswordResetTokenWhereInput
 }
@@ -1190,6 +1328,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   branchAccessGranted?: boolean | Prisma.User$branchAccessGrantedArgs<ExtArgs>
   branchAccessGivenBy?: boolean | Prisma.User$branchAccessGivenByArgs<ExtArgs>
   sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
+  notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
   passwordResetTokens?: boolean | Prisma.User$passwordResetTokensArgs<ExtArgs>
   auditActions?: boolean | Prisma.User$auditActionsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
@@ -1239,6 +1378,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   branchAccessGranted?: boolean | Prisma.User$branchAccessGrantedArgs<ExtArgs>
   branchAccessGivenBy?: boolean | Prisma.User$branchAccessGivenByArgs<ExtArgs>
   sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
+  notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
   passwordResetTokens?: boolean | Prisma.User$passwordResetTokensArgs<ExtArgs>
   auditActions?: boolean | Prisma.User$auditActionsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
@@ -1257,6 +1397,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     branchAccessGranted: Prisma.$UserBranchAccessPayload<ExtArgs>[]
     branchAccessGivenBy: Prisma.$UserBranchAccessPayload<ExtArgs>[]
     sessions: Prisma.$UserSessionPayload<ExtArgs>[]
+    notifications: Prisma.$NotificationPayload<ExtArgs>[]
     passwordResetTokens: Prisma.$PasswordResetTokenPayload<ExtArgs>[]
     auditActions: Prisma.$AuditLogPayload<ExtArgs>[]
   }
@@ -1668,6 +1809,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   branchAccessGranted<T extends Prisma.User$branchAccessGrantedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$branchAccessGrantedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserBranchAccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   branchAccessGivenBy<T extends Prisma.User$branchAccessGivenByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$branchAccessGivenByArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserBranchAccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   sessions<T extends Prisma.User$sessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  notifications<T extends Prisma.User$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   passwordResetTokens<T extends Prisma.User$passwordResetTokensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$passwordResetTokensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PasswordResetTokenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   auditActions<T extends Prisma.User$auditActionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$auditActionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -2178,6 +2320,30 @@ export type User$sessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   distinct?: Prisma.UserSessionScalarFieldEnum | Prisma.UserSessionScalarFieldEnum[]
+}
+
+/**
+ * User.notifications
+ */
+export type User$notificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Notification
+   */
+  select?: Prisma.NotificationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Notification
+   */
+  omit?: Prisma.NotificationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NotificationInclude<ExtArgs> | null
+  where?: Prisma.NotificationWhereInput
+  orderBy?: Prisma.NotificationOrderByWithRelationInput | Prisma.NotificationOrderByWithRelationInput[]
+  cursor?: Prisma.NotificationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.NotificationScalarFieldEnum | Prisma.NotificationScalarFieldEnum[]
 }
 
 /**

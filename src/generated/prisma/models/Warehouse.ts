@@ -189,6 +189,8 @@ export type WarehouseWhereInput = {
   materialLots?: Prisma.MaterialLotListRelationFilter
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchListRelationFilter
   dispatches?: Prisma.DispatchListRelationFilter
+  stocktakes?: Prisma.StocktakeListRelationFilter
+  stockReservations?: Prisma.StockReservationListRelationFilter
 }
 
 export type WarehouseOrderByWithRelationInput = {
@@ -204,6 +206,8 @@ export type WarehouseOrderByWithRelationInput = {
   materialLots?: Prisma.MaterialLotOrderByRelationAggregateInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchOrderByRelationAggregateInput
   dispatches?: Prisma.DispatchOrderByRelationAggregateInput
+  stocktakes?: Prisma.StocktakeOrderByRelationAggregateInput
+  stockReservations?: Prisma.StockReservationOrderByRelationAggregateInput
 }
 
 export type WarehouseWhereUniqueInput = Prisma.AtLeast<{
@@ -224,6 +228,8 @@ export type WarehouseWhereUniqueInput = Prisma.AtLeast<{
   materialLots?: Prisma.MaterialLotListRelationFilter
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchListRelationFilter
   dispatches?: Prisma.DispatchListRelationFilter
+  stocktakes?: Prisma.StocktakeListRelationFilter
+  stockReservations?: Prisma.StockReservationListRelationFilter
 }, "id" | "branchId_name" | "orgId_id">
 
 export type WarehouseOrderByWithAggregationInput = {
@@ -259,6 +265,8 @@ export type WarehouseCreateInput = {
   materialLots?: Prisma.MaterialLotCreateNestedManyWithoutWarehouseInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchCreateNestedManyWithoutWarehouseInput
   dispatches?: Prisma.DispatchCreateNestedManyWithoutWarehouseInput
+  stocktakes?: Prisma.StocktakeCreateNestedManyWithoutWarehouseInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutWarehouseInput
 }
 
 export type WarehouseUncheckedCreateInput = {
@@ -273,6 +281,8 @@ export type WarehouseUncheckedCreateInput = {
   materialLots?: Prisma.MaterialLotUncheckedCreateNestedManyWithoutWarehouseInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedCreateNestedManyWithoutWarehouseInput
   dispatches?: Prisma.DispatchUncheckedCreateNestedManyWithoutWarehouseInput
+  stocktakes?: Prisma.StocktakeUncheckedCreateNestedManyWithoutWarehouseInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutWarehouseInput
 }
 
 export type WarehouseUpdateInput = {
@@ -286,6 +296,8 @@ export type WarehouseUpdateInput = {
   materialLots?: Prisma.MaterialLotUpdateManyWithoutWarehouseNestedInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUpdateManyWithoutWarehouseNestedInput
   dispatches?: Prisma.DispatchUpdateManyWithoutWarehouseNestedInput
+  stocktakes?: Prisma.StocktakeUpdateManyWithoutWarehouseNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutWarehouseNestedInput
 }
 
 export type WarehouseUncheckedUpdateInput = {
@@ -300,6 +312,8 @@ export type WarehouseUncheckedUpdateInput = {
   materialLots?: Prisma.MaterialLotUncheckedUpdateManyWithoutWarehouseNestedInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedUpdateManyWithoutWarehouseNestedInput
   dispatches?: Prisma.DispatchUncheckedUpdateManyWithoutWarehouseNestedInput
+  stocktakes?: Prisma.StocktakeUncheckedUpdateManyWithoutWarehouseNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutWarehouseNestedInput
 }
 
 export type WarehouseCreateManyInput = {
@@ -499,6 +513,34 @@ export type WarehouseUpdateOneRequiredWithoutStockBalancesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.WarehouseUpdateToOneWithWhereWithoutStockBalancesInput, Prisma.WarehouseUpdateWithoutStockBalancesInput>, Prisma.WarehouseUncheckedUpdateWithoutStockBalancesInput>
 }
 
+export type WarehouseCreateNestedOneWithoutStocktakesInput = {
+  create?: Prisma.XOR<Prisma.WarehouseCreateWithoutStocktakesInput, Prisma.WarehouseUncheckedCreateWithoutStocktakesInput>
+  connectOrCreate?: Prisma.WarehouseCreateOrConnectWithoutStocktakesInput
+  connect?: Prisma.WarehouseWhereUniqueInput
+}
+
+export type WarehouseUpdateOneRequiredWithoutStocktakesNestedInput = {
+  create?: Prisma.XOR<Prisma.WarehouseCreateWithoutStocktakesInput, Prisma.WarehouseUncheckedCreateWithoutStocktakesInput>
+  connectOrCreate?: Prisma.WarehouseCreateOrConnectWithoutStocktakesInput
+  upsert?: Prisma.WarehouseUpsertWithoutStocktakesInput
+  connect?: Prisma.WarehouseWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.WarehouseUpdateToOneWithWhereWithoutStocktakesInput, Prisma.WarehouseUpdateWithoutStocktakesInput>, Prisma.WarehouseUncheckedUpdateWithoutStocktakesInput>
+}
+
+export type WarehouseCreateNestedOneWithoutStockReservationsInput = {
+  create?: Prisma.XOR<Prisma.WarehouseCreateWithoutStockReservationsInput, Prisma.WarehouseUncheckedCreateWithoutStockReservationsInput>
+  connectOrCreate?: Prisma.WarehouseCreateOrConnectWithoutStockReservationsInput
+  connect?: Prisma.WarehouseWhereUniqueInput
+}
+
+export type WarehouseUpdateOneRequiredWithoutStockReservationsNestedInput = {
+  create?: Prisma.XOR<Prisma.WarehouseCreateWithoutStockReservationsInput, Prisma.WarehouseUncheckedCreateWithoutStockReservationsInput>
+  connectOrCreate?: Prisma.WarehouseCreateOrConnectWithoutStockReservationsInput
+  upsert?: Prisma.WarehouseUpsertWithoutStockReservationsInput
+  connect?: Prisma.WarehouseWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.WarehouseUpdateToOneWithWhereWithoutStockReservationsInput, Prisma.WarehouseUpdateWithoutStockReservationsInput>, Prisma.WarehouseUncheckedUpdateWithoutStockReservationsInput>
+}
+
 export type WarehouseCreateWithoutBranchInput = {
   id?: string
   name: string
@@ -509,6 +551,8 @@ export type WarehouseCreateWithoutBranchInput = {
   materialLots?: Prisma.MaterialLotCreateNestedManyWithoutWarehouseInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchCreateNestedManyWithoutWarehouseInput
   dispatches?: Prisma.DispatchCreateNestedManyWithoutWarehouseInput
+  stocktakes?: Prisma.StocktakeCreateNestedManyWithoutWarehouseInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutWarehouseInput
 }
 
 export type WarehouseUncheckedCreateWithoutBranchInput = {
@@ -521,6 +565,8 @@ export type WarehouseUncheckedCreateWithoutBranchInput = {
   materialLots?: Prisma.MaterialLotUncheckedCreateNestedManyWithoutWarehouseInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedCreateNestedManyWithoutWarehouseInput
   dispatches?: Prisma.DispatchUncheckedCreateNestedManyWithoutWarehouseInput
+  stocktakes?: Prisma.StocktakeUncheckedCreateNestedManyWithoutWarehouseInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutWarehouseInput
 }
 
 export type WarehouseCreateOrConnectWithoutBranchInput = {
@@ -570,6 +616,8 @@ export type WarehouseCreateWithoutGoodsReceiptLinesInput = {
   materialLots?: Prisma.MaterialLotCreateNestedManyWithoutWarehouseInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchCreateNestedManyWithoutWarehouseInput
   dispatches?: Prisma.DispatchCreateNestedManyWithoutWarehouseInput
+  stocktakes?: Prisma.StocktakeCreateNestedManyWithoutWarehouseInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutWarehouseInput
 }
 
 export type WarehouseUncheckedCreateWithoutGoodsReceiptLinesInput = {
@@ -583,6 +631,8 @@ export type WarehouseUncheckedCreateWithoutGoodsReceiptLinesInput = {
   materialLots?: Prisma.MaterialLotUncheckedCreateNestedManyWithoutWarehouseInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedCreateNestedManyWithoutWarehouseInput
   dispatches?: Prisma.DispatchUncheckedCreateNestedManyWithoutWarehouseInput
+  stocktakes?: Prisma.StocktakeUncheckedCreateNestedManyWithoutWarehouseInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutWarehouseInput
 }
 
 export type WarehouseCreateOrConnectWithoutGoodsReceiptLinesInput = {
@@ -611,6 +661,8 @@ export type WarehouseUpdateWithoutGoodsReceiptLinesInput = {
   materialLots?: Prisma.MaterialLotUpdateManyWithoutWarehouseNestedInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUpdateManyWithoutWarehouseNestedInput
   dispatches?: Prisma.DispatchUpdateManyWithoutWarehouseNestedInput
+  stocktakes?: Prisma.StocktakeUpdateManyWithoutWarehouseNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutWarehouseNestedInput
 }
 
 export type WarehouseUncheckedUpdateWithoutGoodsReceiptLinesInput = {
@@ -624,6 +676,8 @@ export type WarehouseUncheckedUpdateWithoutGoodsReceiptLinesInput = {
   materialLots?: Prisma.MaterialLotUncheckedUpdateManyWithoutWarehouseNestedInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedUpdateManyWithoutWarehouseNestedInput
   dispatches?: Prisma.DispatchUncheckedUpdateManyWithoutWarehouseNestedInput
+  stocktakes?: Prisma.StocktakeUncheckedUpdateManyWithoutWarehouseNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutWarehouseNestedInput
 }
 
 export type WarehouseCreateWithoutMaterialLotsInput = {
@@ -636,6 +690,8 @@ export type WarehouseCreateWithoutMaterialLotsInput = {
   goodsReceiptLines?: Prisma.GoodsReceiptLineCreateNestedManyWithoutWarehouseInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchCreateNestedManyWithoutWarehouseInput
   dispatches?: Prisma.DispatchCreateNestedManyWithoutWarehouseInput
+  stocktakes?: Prisma.StocktakeCreateNestedManyWithoutWarehouseInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutWarehouseInput
 }
 
 export type WarehouseUncheckedCreateWithoutMaterialLotsInput = {
@@ -649,6 +705,8 @@ export type WarehouseUncheckedCreateWithoutMaterialLotsInput = {
   goodsReceiptLines?: Prisma.GoodsReceiptLineUncheckedCreateNestedManyWithoutWarehouseInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedCreateNestedManyWithoutWarehouseInput
   dispatches?: Prisma.DispatchUncheckedCreateNestedManyWithoutWarehouseInput
+  stocktakes?: Prisma.StocktakeUncheckedCreateNestedManyWithoutWarehouseInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutWarehouseInput
 }
 
 export type WarehouseCreateOrConnectWithoutMaterialLotsInput = {
@@ -677,6 +735,8 @@ export type WarehouseUpdateWithoutMaterialLotsInput = {
   goodsReceiptLines?: Prisma.GoodsReceiptLineUpdateManyWithoutWarehouseNestedInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUpdateManyWithoutWarehouseNestedInput
   dispatches?: Prisma.DispatchUpdateManyWithoutWarehouseNestedInput
+  stocktakes?: Prisma.StocktakeUpdateManyWithoutWarehouseNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutWarehouseNestedInput
 }
 
 export type WarehouseUncheckedUpdateWithoutMaterialLotsInput = {
@@ -690,6 +750,8 @@ export type WarehouseUncheckedUpdateWithoutMaterialLotsInput = {
   goodsReceiptLines?: Prisma.GoodsReceiptLineUncheckedUpdateManyWithoutWarehouseNestedInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedUpdateManyWithoutWarehouseNestedInput
   dispatches?: Prisma.DispatchUncheckedUpdateManyWithoutWarehouseNestedInput
+  stocktakes?: Prisma.StocktakeUncheckedUpdateManyWithoutWarehouseNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutWarehouseNestedInput
 }
 
 export type WarehouseCreateWithoutFinishedGoodsBatchesInput = {
@@ -702,6 +764,8 @@ export type WarehouseCreateWithoutFinishedGoodsBatchesInput = {
   goodsReceiptLines?: Prisma.GoodsReceiptLineCreateNestedManyWithoutWarehouseInput
   materialLots?: Prisma.MaterialLotCreateNestedManyWithoutWarehouseInput
   dispatches?: Prisma.DispatchCreateNestedManyWithoutWarehouseInput
+  stocktakes?: Prisma.StocktakeCreateNestedManyWithoutWarehouseInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutWarehouseInput
 }
 
 export type WarehouseUncheckedCreateWithoutFinishedGoodsBatchesInput = {
@@ -715,6 +779,8 @@ export type WarehouseUncheckedCreateWithoutFinishedGoodsBatchesInput = {
   goodsReceiptLines?: Prisma.GoodsReceiptLineUncheckedCreateNestedManyWithoutWarehouseInput
   materialLots?: Prisma.MaterialLotUncheckedCreateNestedManyWithoutWarehouseInput
   dispatches?: Prisma.DispatchUncheckedCreateNestedManyWithoutWarehouseInput
+  stocktakes?: Prisma.StocktakeUncheckedCreateNestedManyWithoutWarehouseInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutWarehouseInput
 }
 
 export type WarehouseCreateOrConnectWithoutFinishedGoodsBatchesInput = {
@@ -743,6 +809,8 @@ export type WarehouseUpdateWithoutFinishedGoodsBatchesInput = {
   goodsReceiptLines?: Prisma.GoodsReceiptLineUpdateManyWithoutWarehouseNestedInput
   materialLots?: Prisma.MaterialLotUpdateManyWithoutWarehouseNestedInput
   dispatches?: Prisma.DispatchUpdateManyWithoutWarehouseNestedInput
+  stocktakes?: Prisma.StocktakeUpdateManyWithoutWarehouseNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutWarehouseNestedInput
 }
 
 export type WarehouseUncheckedUpdateWithoutFinishedGoodsBatchesInput = {
@@ -756,6 +824,8 @@ export type WarehouseUncheckedUpdateWithoutFinishedGoodsBatchesInput = {
   goodsReceiptLines?: Prisma.GoodsReceiptLineUncheckedUpdateManyWithoutWarehouseNestedInput
   materialLots?: Prisma.MaterialLotUncheckedUpdateManyWithoutWarehouseNestedInput
   dispatches?: Prisma.DispatchUncheckedUpdateManyWithoutWarehouseNestedInput
+  stocktakes?: Prisma.StocktakeUncheckedUpdateManyWithoutWarehouseNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutWarehouseNestedInput
 }
 
 export type WarehouseCreateWithoutDispatchesInput = {
@@ -768,6 +838,8 @@ export type WarehouseCreateWithoutDispatchesInput = {
   goodsReceiptLines?: Prisma.GoodsReceiptLineCreateNestedManyWithoutWarehouseInput
   materialLots?: Prisma.MaterialLotCreateNestedManyWithoutWarehouseInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchCreateNestedManyWithoutWarehouseInput
+  stocktakes?: Prisma.StocktakeCreateNestedManyWithoutWarehouseInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutWarehouseInput
 }
 
 export type WarehouseUncheckedCreateWithoutDispatchesInput = {
@@ -781,6 +853,8 @@ export type WarehouseUncheckedCreateWithoutDispatchesInput = {
   goodsReceiptLines?: Prisma.GoodsReceiptLineUncheckedCreateNestedManyWithoutWarehouseInput
   materialLots?: Prisma.MaterialLotUncheckedCreateNestedManyWithoutWarehouseInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedCreateNestedManyWithoutWarehouseInput
+  stocktakes?: Prisma.StocktakeUncheckedCreateNestedManyWithoutWarehouseInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutWarehouseInput
 }
 
 export type WarehouseCreateOrConnectWithoutDispatchesInput = {
@@ -809,6 +883,8 @@ export type WarehouseUpdateWithoutDispatchesInput = {
   goodsReceiptLines?: Prisma.GoodsReceiptLineUpdateManyWithoutWarehouseNestedInput
   materialLots?: Prisma.MaterialLotUpdateManyWithoutWarehouseNestedInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUpdateManyWithoutWarehouseNestedInput
+  stocktakes?: Prisma.StocktakeUpdateManyWithoutWarehouseNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutWarehouseNestedInput
 }
 
 export type WarehouseUncheckedUpdateWithoutDispatchesInput = {
@@ -822,6 +898,8 @@ export type WarehouseUncheckedUpdateWithoutDispatchesInput = {
   goodsReceiptLines?: Prisma.GoodsReceiptLineUncheckedUpdateManyWithoutWarehouseNestedInput
   materialLots?: Prisma.MaterialLotUncheckedUpdateManyWithoutWarehouseNestedInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedUpdateManyWithoutWarehouseNestedInput
+  stocktakes?: Prisma.StocktakeUncheckedUpdateManyWithoutWarehouseNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutWarehouseNestedInput
 }
 
 export type WarehouseCreateWithoutStockMovementsInput = {
@@ -834,6 +912,8 @@ export type WarehouseCreateWithoutStockMovementsInput = {
   materialLots?: Prisma.MaterialLotCreateNestedManyWithoutWarehouseInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchCreateNestedManyWithoutWarehouseInput
   dispatches?: Prisma.DispatchCreateNestedManyWithoutWarehouseInput
+  stocktakes?: Prisma.StocktakeCreateNestedManyWithoutWarehouseInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutWarehouseInput
 }
 
 export type WarehouseUncheckedCreateWithoutStockMovementsInput = {
@@ -847,6 +927,8 @@ export type WarehouseUncheckedCreateWithoutStockMovementsInput = {
   materialLots?: Prisma.MaterialLotUncheckedCreateNestedManyWithoutWarehouseInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedCreateNestedManyWithoutWarehouseInput
   dispatches?: Prisma.DispatchUncheckedCreateNestedManyWithoutWarehouseInput
+  stocktakes?: Prisma.StocktakeUncheckedCreateNestedManyWithoutWarehouseInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutWarehouseInput
 }
 
 export type WarehouseCreateOrConnectWithoutStockMovementsInput = {
@@ -875,6 +957,8 @@ export type WarehouseUpdateWithoutStockMovementsInput = {
   materialLots?: Prisma.MaterialLotUpdateManyWithoutWarehouseNestedInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUpdateManyWithoutWarehouseNestedInput
   dispatches?: Prisma.DispatchUpdateManyWithoutWarehouseNestedInput
+  stocktakes?: Prisma.StocktakeUpdateManyWithoutWarehouseNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutWarehouseNestedInput
 }
 
 export type WarehouseUncheckedUpdateWithoutStockMovementsInput = {
@@ -888,6 +972,8 @@ export type WarehouseUncheckedUpdateWithoutStockMovementsInput = {
   materialLots?: Prisma.MaterialLotUncheckedUpdateManyWithoutWarehouseNestedInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedUpdateManyWithoutWarehouseNestedInput
   dispatches?: Prisma.DispatchUncheckedUpdateManyWithoutWarehouseNestedInput
+  stocktakes?: Prisma.StocktakeUncheckedUpdateManyWithoutWarehouseNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutWarehouseNestedInput
 }
 
 export type WarehouseCreateWithoutStockBalancesInput = {
@@ -900,6 +986,8 @@ export type WarehouseCreateWithoutStockBalancesInput = {
   materialLots?: Prisma.MaterialLotCreateNestedManyWithoutWarehouseInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchCreateNestedManyWithoutWarehouseInput
   dispatches?: Prisma.DispatchCreateNestedManyWithoutWarehouseInput
+  stocktakes?: Prisma.StocktakeCreateNestedManyWithoutWarehouseInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutWarehouseInput
 }
 
 export type WarehouseUncheckedCreateWithoutStockBalancesInput = {
@@ -913,6 +1001,8 @@ export type WarehouseUncheckedCreateWithoutStockBalancesInput = {
   materialLots?: Prisma.MaterialLotUncheckedCreateNestedManyWithoutWarehouseInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedCreateNestedManyWithoutWarehouseInput
   dispatches?: Prisma.DispatchUncheckedCreateNestedManyWithoutWarehouseInput
+  stocktakes?: Prisma.StocktakeUncheckedCreateNestedManyWithoutWarehouseInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutWarehouseInput
 }
 
 export type WarehouseCreateOrConnectWithoutStockBalancesInput = {
@@ -941,6 +1031,8 @@ export type WarehouseUpdateWithoutStockBalancesInput = {
   materialLots?: Prisma.MaterialLotUpdateManyWithoutWarehouseNestedInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUpdateManyWithoutWarehouseNestedInput
   dispatches?: Prisma.DispatchUpdateManyWithoutWarehouseNestedInput
+  stocktakes?: Prisma.StocktakeUpdateManyWithoutWarehouseNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutWarehouseNestedInput
 }
 
 export type WarehouseUncheckedUpdateWithoutStockBalancesInput = {
@@ -954,6 +1046,156 @@ export type WarehouseUncheckedUpdateWithoutStockBalancesInput = {
   materialLots?: Prisma.MaterialLotUncheckedUpdateManyWithoutWarehouseNestedInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedUpdateManyWithoutWarehouseNestedInput
   dispatches?: Prisma.DispatchUncheckedUpdateManyWithoutWarehouseNestedInput
+  stocktakes?: Prisma.StocktakeUncheckedUpdateManyWithoutWarehouseNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutWarehouseNestedInput
+}
+
+export type WarehouseCreateWithoutStocktakesInput = {
+  id?: string
+  name: string
+  isActive?: boolean
+  branch: Prisma.BranchCreateNestedOneWithoutWarehousesInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutWarehouseInput
+  stockBalances?: Prisma.StockBalanceCreateNestedManyWithoutWarehouseInput
+  goodsReceiptLines?: Prisma.GoodsReceiptLineCreateNestedManyWithoutWarehouseInput
+  materialLots?: Prisma.MaterialLotCreateNestedManyWithoutWarehouseInput
+  finishedGoodsBatches?: Prisma.FinishedGoodsBatchCreateNestedManyWithoutWarehouseInput
+  dispatches?: Prisma.DispatchCreateNestedManyWithoutWarehouseInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutWarehouseInput
+}
+
+export type WarehouseUncheckedCreateWithoutStocktakesInput = {
+  id?: string
+  orgId: string
+  branchId: string
+  name: string
+  isActive?: boolean
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutWarehouseInput
+  stockBalances?: Prisma.StockBalanceUncheckedCreateNestedManyWithoutWarehouseInput
+  goodsReceiptLines?: Prisma.GoodsReceiptLineUncheckedCreateNestedManyWithoutWarehouseInput
+  materialLots?: Prisma.MaterialLotUncheckedCreateNestedManyWithoutWarehouseInput
+  finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedCreateNestedManyWithoutWarehouseInput
+  dispatches?: Prisma.DispatchUncheckedCreateNestedManyWithoutWarehouseInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutWarehouseInput
+}
+
+export type WarehouseCreateOrConnectWithoutStocktakesInput = {
+  where: Prisma.WarehouseWhereUniqueInput
+  create: Prisma.XOR<Prisma.WarehouseCreateWithoutStocktakesInput, Prisma.WarehouseUncheckedCreateWithoutStocktakesInput>
+}
+
+export type WarehouseUpsertWithoutStocktakesInput = {
+  update: Prisma.XOR<Prisma.WarehouseUpdateWithoutStocktakesInput, Prisma.WarehouseUncheckedUpdateWithoutStocktakesInput>
+  create: Prisma.XOR<Prisma.WarehouseCreateWithoutStocktakesInput, Prisma.WarehouseUncheckedCreateWithoutStocktakesInput>
+  where?: Prisma.WarehouseWhereInput
+}
+
+export type WarehouseUpdateToOneWithWhereWithoutStocktakesInput = {
+  where?: Prisma.WarehouseWhereInput
+  data: Prisma.XOR<Prisma.WarehouseUpdateWithoutStocktakesInput, Prisma.WarehouseUncheckedUpdateWithoutStocktakesInput>
+}
+
+export type WarehouseUpdateWithoutStocktakesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  branch?: Prisma.BranchUpdateOneRequiredWithoutWarehousesNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutWarehouseNestedInput
+  stockBalances?: Prisma.StockBalanceUpdateManyWithoutWarehouseNestedInput
+  goodsReceiptLines?: Prisma.GoodsReceiptLineUpdateManyWithoutWarehouseNestedInput
+  materialLots?: Prisma.MaterialLotUpdateManyWithoutWarehouseNestedInput
+  finishedGoodsBatches?: Prisma.FinishedGoodsBatchUpdateManyWithoutWarehouseNestedInput
+  dispatches?: Prisma.DispatchUpdateManyWithoutWarehouseNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutWarehouseNestedInput
+}
+
+export type WarehouseUncheckedUpdateWithoutStocktakesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orgId?: Prisma.StringFieldUpdateOperationsInput | string
+  branchId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutWarehouseNestedInput
+  stockBalances?: Prisma.StockBalanceUncheckedUpdateManyWithoutWarehouseNestedInput
+  goodsReceiptLines?: Prisma.GoodsReceiptLineUncheckedUpdateManyWithoutWarehouseNestedInput
+  materialLots?: Prisma.MaterialLotUncheckedUpdateManyWithoutWarehouseNestedInput
+  finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedUpdateManyWithoutWarehouseNestedInput
+  dispatches?: Prisma.DispatchUncheckedUpdateManyWithoutWarehouseNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutWarehouseNestedInput
+}
+
+export type WarehouseCreateWithoutStockReservationsInput = {
+  id?: string
+  name: string
+  isActive?: boolean
+  branch: Prisma.BranchCreateNestedOneWithoutWarehousesInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutWarehouseInput
+  stockBalances?: Prisma.StockBalanceCreateNestedManyWithoutWarehouseInput
+  goodsReceiptLines?: Prisma.GoodsReceiptLineCreateNestedManyWithoutWarehouseInput
+  materialLots?: Prisma.MaterialLotCreateNestedManyWithoutWarehouseInput
+  finishedGoodsBatches?: Prisma.FinishedGoodsBatchCreateNestedManyWithoutWarehouseInput
+  dispatches?: Prisma.DispatchCreateNestedManyWithoutWarehouseInput
+  stocktakes?: Prisma.StocktakeCreateNestedManyWithoutWarehouseInput
+}
+
+export type WarehouseUncheckedCreateWithoutStockReservationsInput = {
+  id?: string
+  orgId: string
+  branchId: string
+  name: string
+  isActive?: boolean
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutWarehouseInput
+  stockBalances?: Prisma.StockBalanceUncheckedCreateNestedManyWithoutWarehouseInput
+  goodsReceiptLines?: Prisma.GoodsReceiptLineUncheckedCreateNestedManyWithoutWarehouseInput
+  materialLots?: Prisma.MaterialLotUncheckedCreateNestedManyWithoutWarehouseInput
+  finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedCreateNestedManyWithoutWarehouseInput
+  dispatches?: Prisma.DispatchUncheckedCreateNestedManyWithoutWarehouseInput
+  stocktakes?: Prisma.StocktakeUncheckedCreateNestedManyWithoutWarehouseInput
+}
+
+export type WarehouseCreateOrConnectWithoutStockReservationsInput = {
+  where: Prisma.WarehouseWhereUniqueInput
+  create: Prisma.XOR<Prisma.WarehouseCreateWithoutStockReservationsInput, Prisma.WarehouseUncheckedCreateWithoutStockReservationsInput>
+}
+
+export type WarehouseUpsertWithoutStockReservationsInput = {
+  update: Prisma.XOR<Prisma.WarehouseUpdateWithoutStockReservationsInput, Prisma.WarehouseUncheckedUpdateWithoutStockReservationsInput>
+  create: Prisma.XOR<Prisma.WarehouseCreateWithoutStockReservationsInput, Prisma.WarehouseUncheckedCreateWithoutStockReservationsInput>
+  where?: Prisma.WarehouseWhereInput
+}
+
+export type WarehouseUpdateToOneWithWhereWithoutStockReservationsInput = {
+  where?: Prisma.WarehouseWhereInput
+  data: Prisma.XOR<Prisma.WarehouseUpdateWithoutStockReservationsInput, Prisma.WarehouseUncheckedUpdateWithoutStockReservationsInput>
+}
+
+export type WarehouseUpdateWithoutStockReservationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  branch?: Prisma.BranchUpdateOneRequiredWithoutWarehousesNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutWarehouseNestedInput
+  stockBalances?: Prisma.StockBalanceUpdateManyWithoutWarehouseNestedInput
+  goodsReceiptLines?: Prisma.GoodsReceiptLineUpdateManyWithoutWarehouseNestedInput
+  materialLots?: Prisma.MaterialLotUpdateManyWithoutWarehouseNestedInput
+  finishedGoodsBatches?: Prisma.FinishedGoodsBatchUpdateManyWithoutWarehouseNestedInput
+  dispatches?: Prisma.DispatchUpdateManyWithoutWarehouseNestedInput
+  stocktakes?: Prisma.StocktakeUpdateManyWithoutWarehouseNestedInput
+}
+
+export type WarehouseUncheckedUpdateWithoutStockReservationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orgId?: Prisma.StringFieldUpdateOperationsInput | string
+  branchId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutWarehouseNestedInput
+  stockBalances?: Prisma.StockBalanceUncheckedUpdateManyWithoutWarehouseNestedInput
+  goodsReceiptLines?: Prisma.GoodsReceiptLineUncheckedUpdateManyWithoutWarehouseNestedInput
+  materialLots?: Prisma.MaterialLotUncheckedUpdateManyWithoutWarehouseNestedInput
+  finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedUpdateManyWithoutWarehouseNestedInput
+  dispatches?: Prisma.DispatchUncheckedUpdateManyWithoutWarehouseNestedInput
+  stocktakes?: Prisma.StocktakeUncheckedUpdateManyWithoutWarehouseNestedInput
 }
 
 export type WarehouseCreateManyBranchInput = {
@@ -972,6 +1214,8 @@ export type WarehouseUpdateWithoutBranchInput = {
   materialLots?: Prisma.MaterialLotUpdateManyWithoutWarehouseNestedInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUpdateManyWithoutWarehouseNestedInput
   dispatches?: Prisma.DispatchUpdateManyWithoutWarehouseNestedInput
+  stocktakes?: Prisma.StocktakeUpdateManyWithoutWarehouseNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutWarehouseNestedInput
 }
 
 export type WarehouseUncheckedUpdateWithoutBranchInput = {
@@ -984,6 +1228,8 @@ export type WarehouseUncheckedUpdateWithoutBranchInput = {
   materialLots?: Prisma.MaterialLotUncheckedUpdateManyWithoutWarehouseNestedInput
   finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedUpdateManyWithoutWarehouseNestedInput
   dispatches?: Prisma.DispatchUncheckedUpdateManyWithoutWarehouseNestedInput
+  stocktakes?: Prisma.StocktakeUncheckedUpdateManyWithoutWarehouseNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutWarehouseNestedInput
 }
 
 export type WarehouseUncheckedUpdateManyWithoutBranchInput = {
@@ -1004,6 +1250,8 @@ export type WarehouseCountOutputType = {
   materialLots: number
   finishedGoodsBatches: number
   dispatches: number
+  stocktakes: number
+  stockReservations: number
 }
 
 export type WarehouseCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1013,6 +1261,8 @@ export type WarehouseCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensi
   materialLots?: boolean | WarehouseCountOutputTypeCountMaterialLotsArgs
   finishedGoodsBatches?: boolean | WarehouseCountOutputTypeCountFinishedGoodsBatchesArgs
   dispatches?: boolean | WarehouseCountOutputTypeCountDispatchesArgs
+  stocktakes?: boolean | WarehouseCountOutputTypeCountStocktakesArgs
+  stockReservations?: boolean | WarehouseCountOutputTypeCountStockReservationsArgs
 }
 
 /**
@@ -1067,6 +1317,20 @@ export type WarehouseCountOutputTypeCountDispatchesArgs<ExtArgs extends runtime.
   where?: Prisma.DispatchWhereInput
 }
 
+/**
+ * WarehouseCountOutputType without action
+ */
+export type WarehouseCountOutputTypeCountStocktakesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StocktakeWhereInput
+}
+
+/**
+ * WarehouseCountOutputType without action
+ */
+export type WarehouseCountOutputTypeCountStockReservationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StockReservationWhereInput
+}
+
 
 export type WarehouseSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1081,6 +1345,8 @@ export type WarehouseSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   materialLots?: boolean | Prisma.Warehouse$materialLotsArgs<ExtArgs>
   finishedGoodsBatches?: boolean | Prisma.Warehouse$finishedGoodsBatchesArgs<ExtArgs>
   dispatches?: boolean | Prisma.Warehouse$dispatchesArgs<ExtArgs>
+  stocktakes?: boolean | Prisma.Warehouse$stocktakesArgs<ExtArgs>
+  stockReservations?: boolean | Prisma.Warehouse$stockReservationsArgs<ExtArgs>
   _count?: boolean | Prisma.WarehouseCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["warehouse"]>
 
@@ -1119,6 +1385,8 @@ export type WarehouseInclude<ExtArgs extends runtime.Types.Extensions.InternalAr
   materialLots?: boolean | Prisma.Warehouse$materialLotsArgs<ExtArgs>
   finishedGoodsBatches?: boolean | Prisma.Warehouse$finishedGoodsBatchesArgs<ExtArgs>
   dispatches?: boolean | Prisma.Warehouse$dispatchesArgs<ExtArgs>
+  stocktakes?: boolean | Prisma.Warehouse$stocktakesArgs<ExtArgs>
+  stockReservations?: boolean | Prisma.Warehouse$stockReservationsArgs<ExtArgs>
   _count?: boolean | Prisma.WarehouseCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type WarehouseIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1138,6 +1406,8 @@ export type $WarehousePayload<ExtArgs extends runtime.Types.Extensions.InternalA
     materialLots: Prisma.$MaterialLotPayload<ExtArgs>[]
     finishedGoodsBatches: Prisma.$FinishedGoodsBatchPayload<ExtArgs>[]
     dispatches: Prisma.$DispatchPayload<ExtArgs>[]
+    stocktakes: Prisma.$StocktakePayload<ExtArgs>[]
+    stockReservations: Prisma.$StockReservationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1546,6 +1816,8 @@ export interface Prisma__WarehouseClient<T, Null = never, ExtArgs extends runtim
   materialLots<T extends Prisma.Warehouse$materialLotsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Warehouse$materialLotsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MaterialLotPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   finishedGoodsBatches<T extends Prisma.Warehouse$finishedGoodsBatchesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Warehouse$finishedGoodsBatchesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FinishedGoodsBatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   dispatches<T extends Prisma.Warehouse$dispatchesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Warehouse$dispatchesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DispatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  stocktakes<T extends Prisma.Warehouse$stocktakesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Warehouse$stocktakesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StocktakePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  stockReservations<T extends Prisma.Warehouse$stockReservationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Warehouse$stockReservationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockReservationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2122,6 +2394,54 @@ export type Warehouse$dispatchesArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.DispatchScalarFieldEnum | Prisma.DispatchScalarFieldEnum[]
+}
+
+/**
+ * Warehouse.stocktakes
+ */
+export type Warehouse$stocktakesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Stocktake
+   */
+  select?: Prisma.StocktakeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Stocktake
+   */
+  omit?: Prisma.StocktakeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StocktakeInclude<ExtArgs> | null
+  where?: Prisma.StocktakeWhereInput
+  orderBy?: Prisma.StocktakeOrderByWithRelationInput | Prisma.StocktakeOrderByWithRelationInput[]
+  cursor?: Prisma.StocktakeWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StocktakeScalarFieldEnum | Prisma.StocktakeScalarFieldEnum[]
+}
+
+/**
+ * Warehouse.stockReservations
+ */
+export type Warehouse$stockReservationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StockReservation
+   */
+  select?: Prisma.StockReservationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StockReservation
+   */
+  omit?: Prisma.StockReservationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StockReservationInclude<ExtArgs> | null
+  where?: Prisma.StockReservationWhereInput
+  orderBy?: Prisma.StockReservationOrderByWithRelationInput | Prisma.StockReservationOrderByWithRelationInput[]
+  cursor?: Prisma.StockReservationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StockReservationScalarFieldEnum | Prisma.StockReservationScalarFieldEnum[]
 }
 
 /**

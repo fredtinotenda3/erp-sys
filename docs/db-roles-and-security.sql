@@ -167,6 +167,39 @@ GRANT UPDATE (status, issue_date, due_date, invoice_number, customer_reference, 
 GRANT SELECT, INSERT, DELETE ON invoice_line TO mops_runtime; -- draft line replacement only (trigger-guarded)
 GRANT UPDATE (status, voided_at, voided_by, void_reason) ON customer_payment TO mops_runtime;
 
+-- Tax, credit notes, stocktakes, reservations, attachments, notifications/approvals and
+-- overhead (migrations 20261210090000..20261210150000, which grant these themselves,
+-- guarded). Repeated so re-running Stage 3 repairs them. Append-only tables get no UPDATE or
+-- DELETE; where UPDATE exists it is column-scoped and trigger-guarded.
+-- 20261210090000_tax_and_discounts
+GRANT SELECT, INSERT ON tax_rate TO mops_runtime;
+GRANT UPDATE (name, is_default, is_active, updated_at) ON tax_rate TO mops_runtime;
+-- 20261210100000_credit_notes
+GRANT SELECT, INSERT ON credit_note TO mops_runtime;
+GRANT UPDATE (status, credit_note_number, issue_date, reason, issued_at, issued_by, voided_at, voided_by, void_reason, updated_at) ON credit_note TO mops_runtime;
+GRANT SELECT, INSERT, DELETE ON credit_note_line TO mops_runtime;
+-- 20261210110000_stocktakes
+GRANT SELECT, INSERT ON stocktake TO mops_runtime;
+GRANT UPDATE (status, notes, started_at, started_by, posted_at, posted_by, cancelled_at, cancel_reason, updated_at) ON stocktake TO mops_runtime;
+GRANT SELECT, INSERT, DELETE ON stocktake_line TO mops_runtime;
+GRANT UPDATE (expected_qty, counted_qty, counted_by, counted_at, unit_cost, unit_cost_currency, adjustment_movement_id) ON stocktake_line TO mops_runtime;
+-- 20261210120000_stock_reservations
+GRANT SELECT, INSERT ON stock_reservation TO mops_runtime;
+GRANT UPDATE (status, released_at, released_by, release_reason) ON stock_reservation TO mops_runtime;
+-- 20261210130000_attachments
+GRANT SELECT, INSERT ON attachment TO mops_runtime;
+GRANT UPDATE (deleted_at, deleted_by, delete_reason) ON attachment TO mops_runtime;
+GRANT SELECT, INSERT ON attachment_blob TO mops_runtime;
+-- 20261210140000_notifications_and_approvals
+GRANT SELECT, INSERT ON notification TO mops_runtime;
+GRANT UPDATE (read_at) ON notification TO mops_runtime;
+GRANT SELECT, INSERT ON approval_policy TO mops_runtime;
+GRANT UPDATE (is_active, min_amount, currency, updated_at) ON approval_policy TO mops_runtime;
+GRANT SELECT, INSERT ON approval_request TO mops_runtime;
+GRANT UPDATE (status, decided_by, decided_at, decision_note) ON approval_request TO mops_runtime;
+-- 20261210150000_overhead_rates
+GRANT SELECT, INSERT ON overhead_rate TO mops_runtime;
+
 -- ----------------------------------------------------------------------------
 -- The append-only immutability triggers (prevent_mutation() and its four
 -- attachments on stock_movement, audit_log, exchange_rate, job_cost_actual)

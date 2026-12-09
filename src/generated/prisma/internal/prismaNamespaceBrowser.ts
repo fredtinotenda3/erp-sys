@@ -117,7 +117,19 @@ export const ModelName = {
   Invoice: 'Invoice',
   InvoiceLine: 'InvoiceLine',
   CustomerPayment: 'CustomerPayment',
-  PaymentAllocation: 'PaymentAllocation'
+  PaymentAllocation: 'PaymentAllocation',
+  TaxRate: 'TaxRate',
+  CreditNote: 'CreditNote',
+  CreditNoteLine: 'CreditNoteLine',
+  Stocktake: 'Stocktake',
+  StocktakeLine: 'StocktakeLine',
+  StockReservation: 'StockReservation',
+  Attachment: 'Attachment',
+  AttachmentBlob: 'AttachmentBlob',
+  Notification: 'Notification',
+  ApprovalPolicy: 'ApprovalPolicy',
+  ApprovalRequest: 'ApprovalRequest',
+  OverheadRate: 'OverheadRate'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1170,6 +1182,14 @@ export const InvoiceLineScalarFieldEnum = {
   quantity: 'quantity',
   uom: 'uom',
   unitPrice: 'unitPrice',
+  grossAmount: 'grossAmount',
+  discountPercent: 'discountPercent',
+  discountAmount: 'discountAmount',
+  netAmount: 'netAmount',
+  taxRateId: 'taxRateId',
+  taxCode: 'taxCode',
+  taxPercent: 'taxPercent',
+  taxAmount: 'taxAmount',
   lineTotal: 'lineTotal',
   currency: 'currency'
 } as const
@@ -1213,6 +1233,230 @@ export const PaymentAllocationScalarFieldEnum = {
 } as const
 
 export type PaymentAllocationScalarFieldEnum = (typeof PaymentAllocationScalarFieldEnum)[keyof typeof PaymentAllocationScalarFieldEnum]
+
+
+export const TaxRateScalarFieldEnum = {
+  id: 'id',
+  orgId: 'orgId',
+  code: 'code',
+  name: 'name',
+  ratePercent: 'ratePercent',
+  isDefault: 'isDefault',
+  isActive: 'isActive',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TaxRateScalarFieldEnum = (typeof TaxRateScalarFieldEnum)[keyof typeof TaxRateScalarFieldEnum]
+
+
+export const CreditNoteScalarFieldEnum = {
+  id: 'id',
+  orgId: 'orgId',
+  branchId: 'branchId',
+  creditNoteNumber: 'creditNoteNumber',
+  invoiceId: 'invoiceId',
+  customerId: 'customerId',
+  status: 'status',
+  currency: 'currency',
+  reason: 'reason',
+  issueDate: 'issueDate',
+  clientRequestId: 'clientRequestId',
+  createdById: 'createdById',
+  issuedAt: 'issuedAt',
+  issuedById: 'issuedById',
+  voidedAt: 'voidedAt',
+  voidedById: 'voidedById',
+  voidReason: 'voidReason',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CreditNoteScalarFieldEnum = (typeof CreditNoteScalarFieldEnum)[keyof typeof CreditNoteScalarFieldEnum]
+
+
+export const CreditNoteLineScalarFieldEnum = {
+  id: 'id',
+  orgId: 'orgId',
+  creditNoteId: 'creditNoteId',
+  lineNo: 'lineNo',
+  invoiceLineId: 'invoiceLineId',
+  description: 'description',
+  quantity: 'quantity',
+  uom: 'uom',
+  unitPrice: 'unitPrice',
+  grossAmount: 'grossAmount',
+  discountPercent: 'discountPercent',
+  discountAmount: 'discountAmount',
+  netAmount: 'netAmount',
+  taxCode: 'taxCode',
+  taxPercent: 'taxPercent',
+  taxAmount: 'taxAmount',
+  lineTotal: 'lineTotal',
+  currency: 'currency'
+} as const
+
+export type CreditNoteLineScalarFieldEnum = (typeof CreditNoteLineScalarFieldEnum)[keyof typeof CreditNoteLineScalarFieldEnum]
+
+
+export const StocktakeScalarFieldEnum = {
+  id: 'id',
+  orgId: 'orgId',
+  branchId: 'branchId',
+  warehouseId: 'warehouseId',
+  stocktakeNumber: 'stocktakeNumber',
+  status: 'status',
+  isFullCount: 'isFullCount',
+  notes: 'notes',
+  clientRequestId: 'clientRequestId',
+  createdById: 'createdById',
+  startedAt: 'startedAt',
+  startedById: 'startedById',
+  postedAt: 'postedAt',
+  postedById: 'postedById',
+  cancelledAt: 'cancelledAt',
+  cancelReason: 'cancelReason',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StocktakeScalarFieldEnum = (typeof StocktakeScalarFieldEnum)[keyof typeof StocktakeScalarFieldEnum]
+
+
+export const StocktakeLineScalarFieldEnum = {
+  id: 'id',
+  orgId: 'orgId',
+  stocktakeId: 'stocktakeId',
+  itemId: 'itemId',
+  uom: 'uom',
+  expectedQty: 'expectedQty',
+  countedQty: 'countedQty',
+  countedById: 'countedById',
+  countedAt: 'countedAt',
+  unitCost: 'unitCost',
+  unitCostCurrency: 'unitCostCurrency',
+  adjustmentMovementId: 'adjustmentMovementId'
+} as const
+
+export type StocktakeLineScalarFieldEnum = (typeof StocktakeLineScalarFieldEnum)[keyof typeof StocktakeLineScalarFieldEnum]
+
+
+export const StockReservationScalarFieldEnum = {
+  id: 'id',
+  orgId: 'orgId',
+  branchId: 'branchId',
+  warehouseId: 'warehouseId',
+  itemId: 'itemId',
+  quantity: 'quantity',
+  salesOrderLineId: 'salesOrderLineId',
+  jobId: 'jobId',
+  status: 'status',
+  notes: 'notes',
+  clientRequestId: 'clientRequestId',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  releasedAt: 'releasedAt',
+  releasedById: 'releasedById',
+  releaseReason: 'releaseReason'
+} as const
+
+export type StockReservationScalarFieldEnum = (typeof StockReservationScalarFieldEnum)[keyof typeof StockReservationScalarFieldEnum]
+
+
+export const AttachmentScalarFieldEnum = {
+  id: 'id',
+  orgId: 'orgId',
+  entityType: 'entityType',
+  entityId: 'entityId',
+  fileName: 'fileName',
+  contentType: 'contentType',
+  sizeBytes: 'sizeBytes',
+  sha256: 'sha256',
+  description: 'description',
+  uploadedById: 'uploadedById',
+  createdAt: 'createdAt',
+  deletedAt: 'deletedAt',
+  deletedById: 'deletedById',
+  deleteReason: 'deleteReason'
+} as const
+
+export type AttachmentScalarFieldEnum = (typeof AttachmentScalarFieldEnum)[keyof typeof AttachmentScalarFieldEnum]
+
+
+export const AttachmentBlobScalarFieldEnum = {
+  attachmentId: 'attachmentId',
+  orgId: 'orgId',
+  data: 'data'
+} as const
+
+export type AttachmentBlobScalarFieldEnum = (typeof AttachmentBlobScalarFieldEnum)[keyof typeof AttachmentBlobScalarFieldEnum]
+
+
+export const NotificationScalarFieldEnum = {
+  id: 'id',
+  orgId: 'orgId',
+  userId: 'userId',
+  type: 'type',
+  title: 'title',
+  body: 'body',
+  link: 'link',
+  createdAt: 'createdAt',
+  readAt: 'readAt'
+} as const
+
+export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
+
+
+export const ApprovalPolicyScalarFieldEnum = {
+  id: 'id',
+  orgId: 'orgId',
+  entityType: 'entityType',
+  isActive: 'isActive',
+  minAmount: 'minAmount',
+  currency: 'currency',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ApprovalPolicyScalarFieldEnum = (typeof ApprovalPolicyScalarFieldEnum)[keyof typeof ApprovalPolicyScalarFieldEnum]
+
+
+export const ApprovalRequestScalarFieldEnum = {
+  id: 'id',
+  orgId: 'orgId',
+  branchId: 'branchId',
+  entityType: 'entityType',
+  entityId: 'entityId',
+  status: 'status',
+  amount: 'amount',
+  currency: 'currency',
+  summary: 'summary',
+  requestedById: 'requestedById',
+  requestedAt: 'requestedAt',
+  decidedById: 'decidedById',
+  decidedAt: 'decidedAt',
+  decisionNote: 'decisionNote'
+} as const
+
+export type ApprovalRequestScalarFieldEnum = (typeof ApprovalRequestScalarFieldEnum)[keyof typeof ApprovalRequestScalarFieldEnum]
+
+
+export const OverheadRateScalarFieldEnum = {
+  id: 'id',
+  orgId: 'orgId',
+  branchId: 'branchId',
+  basis: 'basis',
+  rate: 'rate',
+  currency: 'currency',
+  effectiveFrom: 'effectiveFrom',
+  notes: 'notes',
+  createdById: 'createdById',
+  createdAt: 'createdAt'
+} as const
+
+export type OverheadRateScalarFieldEnum = (typeof OverheadRateScalarFieldEnum)[keyof typeof OverheadRateScalarFieldEnum]
 
 
 export const SortOrder = {

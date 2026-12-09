@@ -1,3 +1,4 @@
+import { AttachmentsPanel } from "../../../../../components/features/attachments/attachments-panel";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -162,6 +163,7 @@ export default async function JobDetailPage({
       ) : (
         <OverviewTab ctx={ctx} job={job} productName={productName} customerName={job.customerId ? customers.byId.get(job.customerId)?.name : undefined} customersAvailable={customers.available} isOverdue={isOverdue} showCost={showCost} />
       )}
+      <AttachmentsPanel entityType="production_job" entityId={id} canUpload={ctx.can("production_job:update")} />
     </>
   );
 }

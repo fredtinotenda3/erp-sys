@@ -20,6 +20,36 @@ export function lineTotal(quantity: DecimalInput, unitPrice: DecimalInput, curre
   return D(quantity).mul(D(unitPrice)).toDecimalPlaces(currencyDecimals, Prisma.Decimal.ROUND_HALF_UP);
 }
 
+export interface LineAmounts {
+  gross: Prisma.Decimal;
+  discount: Prisma.Decimal;
+  net: Prisma.Decimal;
+  tax: Prisma.Decimal;
+  total: Prisma.Decimal;
+}
+
+/**
+ * The frozen arithmetic of every commercial document line (invoice, credit note).
+ * Identical to SQL assert_line_amounts (migration 20261210090000), which verifies it:
+ *   gross = round(qty x price); discount = round(gross x discount% / 100);
+ *   net = gross - discount; tax = round(net x tax% / 100); total = net + tax.
+ * Prices are tax-exclusive; each step rounds half-up to the currency's minor units.
+ */
+export function computeLine(
+  quantity: DecimalInput,
+  unitPrice: DecimalInput,
+  discountPercent: DecimalInput,
+  taxPercent: DecimalInput,
+  currencyDecimals: number,
+): LineAmounts {
+  const r = (v: Prisma.Decimal) => v.toDecimalPlaces(currencyDecimals, Prisma.Decimal.ROUND_HALF_UP);
+  const gross = r(D(quantity).mul(D(unitPrice)));
+  const discount = r(gross.mul(D(discountPercent)).div(100));
+  const net = gross.sub(discount);
+  const tax = r(net.mul(D(taxPercent)).div(100));
+  return { gross, discount, net, tax, total: net.add(tax) };
+}
+
 /** True if `amount` has no more decimal places than the currency allows (e.g. no 10.005 USD). */
 export function fitsCurrency(amount: DecimalInput, currencyDecimals: number): boolean {
   const d = D(amount);

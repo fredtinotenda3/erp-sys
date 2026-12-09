@@ -12,6 +12,8 @@ export interface ActualCostLine {
   materialCost: Prisma.Decimal;
   /** null = no labour recorded in this currency (not "zero"). */
   labourCost: Prisma.Decimal | null;
+  /** Frozen at completion only. null/undefined = unavailable (never "zero"). */
+  overheadCost?: Prisma.Decimal | null;
 }
 
 type Raw = Pick<Prisma.TransactionClient, "$queryRaw">;

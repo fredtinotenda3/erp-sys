@@ -253,6 +253,7 @@ export type SalesOrderLineWhereInput = {
   productionJob?: Prisma.XOR<Prisma.ProductionJobNullableScalarRelationFilter, Prisma.ProductionJobWhereInput> | null
   dispatchLines?: Prisma.DispatchLineListRelationFilter
   invoiceLines?: Prisma.InvoiceLineListRelationFilter
+  reservations?: Prisma.StockReservationListRelationFilter
 }
 
 export type SalesOrderLineOrderByWithRelationInput = {
@@ -269,6 +270,7 @@ export type SalesOrderLineOrderByWithRelationInput = {
   productionJob?: Prisma.ProductionJobOrderByWithRelationInput
   dispatchLines?: Prisma.DispatchLineOrderByRelationAggregateInput
   invoiceLines?: Prisma.InvoiceLineOrderByRelationAggregateInput
+  reservations?: Prisma.StockReservationOrderByRelationAggregateInput
 }
 
 export type SalesOrderLineWhereUniqueInput = Prisma.AtLeast<{
@@ -290,6 +292,7 @@ export type SalesOrderLineWhereUniqueInput = Prisma.AtLeast<{
   productionJob?: Prisma.XOR<Prisma.ProductionJobNullableScalarRelationFilter, Prisma.ProductionJobWhereInput> | null
   dispatchLines?: Prisma.DispatchLineListRelationFilter
   invoiceLines?: Prisma.InvoiceLineListRelationFilter
+  reservations?: Prisma.StockReservationListRelationFilter
 }, "id" | "orgId_id" | "salesOrderId_lineNo">
 
 export type SalesOrderLineOrderByWithAggregationInput = {
@@ -333,6 +336,7 @@ export type SalesOrderLineCreateInput = {
   productionJob?: Prisma.ProductionJobCreateNestedOneWithoutSalesOrderLineInput
   dispatchLines?: Prisma.DispatchLineCreateNestedManyWithoutSalesOrderLineInput
   invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutSalesOrderLineInput
+  reservations?: Prisma.StockReservationCreateNestedManyWithoutSalesOrderLineInput
 }
 
 export type SalesOrderLineUncheckedCreateInput = {
@@ -347,6 +351,7 @@ export type SalesOrderLineUncheckedCreateInput = {
   productionJob?: Prisma.ProductionJobUncheckedCreateNestedOneWithoutSalesOrderLineInput
   dispatchLines?: Prisma.DispatchLineUncheckedCreateNestedManyWithoutSalesOrderLineInput
   invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutSalesOrderLineInput
+  reservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutSalesOrderLineInput
 }
 
 export type SalesOrderLineUpdateInput = {
@@ -360,6 +365,7 @@ export type SalesOrderLineUpdateInput = {
   productionJob?: Prisma.ProductionJobUpdateOneWithoutSalesOrderLineNestedInput
   dispatchLines?: Prisma.DispatchLineUpdateManyWithoutSalesOrderLineNestedInput
   invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutSalesOrderLineNestedInput
+  reservations?: Prisma.StockReservationUpdateManyWithoutSalesOrderLineNestedInput
 }
 
 export type SalesOrderLineUncheckedUpdateInput = {
@@ -374,6 +380,7 @@ export type SalesOrderLineUncheckedUpdateInput = {
   productionJob?: Prisma.ProductionJobUncheckedUpdateOneWithoutSalesOrderLineNestedInput
   dispatchLines?: Prisma.DispatchLineUncheckedUpdateManyWithoutSalesOrderLineNestedInput
   invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutSalesOrderLineNestedInput
+  reservations?: Prisma.StockReservationUncheckedUpdateManyWithoutSalesOrderLineNestedInput
 }
 
 export type SalesOrderLineCreateManyInput = {
@@ -609,6 +616,22 @@ export type SalesOrderLineUpdateOneRequiredWithoutInvoiceLinesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.SalesOrderLineUpdateToOneWithWhereWithoutInvoiceLinesInput, Prisma.SalesOrderLineUpdateWithoutInvoiceLinesInput>, Prisma.SalesOrderLineUncheckedUpdateWithoutInvoiceLinesInput>
 }
 
+export type SalesOrderLineCreateNestedOneWithoutReservationsInput = {
+  create?: Prisma.XOR<Prisma.SalesOrderLineCreateWithoutReservationsInput, Prisma.SalesOrderLineUncheckedCreateWithoutReservationsInput>
+  connectOrCreate?: Prisma.SalesOrderLineCreateOrConnectWithoutReservationsInput
+  connect?: Prisma.SalesOrderLineWhereUniqueInput
+}
+
+export type SalesOrderLineUpdateOneWithoutReservationsNestedInput = {
+  create?: Prisma.XOR<Prisma.SalesOrderLineCreateWithoutReservationsInput, Prisma.SalesOrderLineUncheckedCreateWithoutReservationsInput>
+  connectOrCreate?: Prisma.SalesOrderLineCreateOrConnectWithoutReservationsInput
+  upsert?: Prisma.SalesOrderLineUpsertWithoutReservationsInput
+  disconnect?: Prisma.SalesOrderLineWhereInput | boolean
+  delete?: Prisma.SalesOrderLineWhereInput | boolean
+  connect?: Prisma.SalesOrderLineWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SalesOrderLineUpdateToOneWithWhereWithoutReservationsInput, Prisma.SalesOrderLineUpdateWithoutReservationsInput>, Prisma.SalesOrderLineUncheckedUpdateWithoutReservationsInput>
+}
+
 export type SalesOrderLineCreateWithoutItemInput = {
   id?: string
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -619,6 +642,7 @@ export type SalesOrderLineCreateWithoutItemInput = {
   productionJob?: Prisma.ProductionJobCreateNestedOneWithoutSalesOrderLineInput
   dispatchLines?: Prisma.DispatchLineCreateNestedManyWithoutSalesOrderLineInput
   invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutSalesOrderLineInput
+  reservations?: Prisma.StockReservationCreateNestedManyWithoutSalesOrderLineInput
 }
 
 export type SalesOrderLineUncheckedCreateWithoutItemInput = {
@@ -631,6 +655,7 @@ export type SalesOrderLineUncheckedCreateWithoutItemInput = {
   productionJob?: Prisma.ProductionJobUncheckedCreateNestedOneWithoutSalesOrderLineInput
   dispatchLines?: Prisma.DispatchLineUncheckedCreateNestedManyWithoutSalesOrderLineInput
   invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutSalesOrderLineInput
+  reservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutSalesOrderLineInput
 }
 
 export type SalesOrderLineCreateOrConnectWithoutItemInput = {
@@ -683,6 +708,7 @@ export type SalesOrderLineCreateWithoutSalesOrderInput = {
   productionJob?: Prisma.ProductionJobCreateNestedOneWithoutSalesOrderLineInput
   dispatchLines?: Prisma.DispatchLineCreateNestedManyWithoutSalesOrderLineInput
   invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutSalesOrderLineInput
+  reservations?: Prisma.StockReservationCreateNestedManyWithoutSalesOrderLineInput
 }
 
 export type SalesOrderLineUncheckedCreateWithoutSalesOrderInput = {
@@ -695,6 +721,7 @@ export type SalesOrderLineUncheckedCreateWithoutSalesOrderInput = {
   productionJob?: Prisma.ProductionJobUncheckedCreateNestedOneWithoutSalesOrderLineInput
   dispatchLines?: Prisma.DispatchLineUncheckedCreateNestedManyWithoutSalesOrderLineInput
   invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutSalesOrderLineInput
+  reservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutSalesOrderLineInput
 }
 
 export type SalesOrderLineCreateOrConnectWithoutSalesOrderInput = {
@@ -733,6 +760,7 @@ export type SalesOrderLineCreateWithoutDispatchLinesInput = {
   item: Prisma.ItemCreateNestedOneWithoutSalesOrderLinesInput
   productionJob?: Prisma.ProductionJobCreateNestedOneWithoutSalesOrderLineInput
   invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutSalesOrderLineInput
+  reservations?: Prisma.StockReservationCreateNestedManyWithoutSalesOrderLineInput
 }
 
 export type SalesOrderLineUncheckedCreateWithoutDispatchLinesInput = {
@@ -746,6 +774,7 @@ export type SalesOrderLineUncheckedCreateWithoutDispatchLinesInput = {
   lineNo: number
   productionJob?: Prisma.ProductionJobUncheckedCreateNestedOneWithoutSalesOrderLineInput
   invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutSalesOrderLineInput
+  reservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutSalesOrderLineInput
 }
 
 export type SalesOrderLineCreateOrConnectWithoutDispatchLinesInput = {
@@ -774,6 +803,7 @@ export type SalesOrderLineUpdateWithoutDispatchLinesInput = {
   item?: Prisma.ItemUpdateOneRequiredWithoutSalesOrderLinesNestedInput
   productionJob?: Prisma.ProductionJobUpdateOneWithoutSalesOrderLineNestedInput
   invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutSalesOrderLineNestedInput
+  reservations?: Prisma.StockReservationUpdateManyWithoutSalesOrderLineNestedInput
 }
 
 export type SalesOrderLineUncheckedUpdateWithoutDispatchLinesInput = {
@@ -787,6 +817,7 @@ export type SalesOrderLineUncheckedUpdateWithoutDispatchLinesInput = {
   lineNo?: Prisma.IntFieldUpdateOperationsInput | number
   productionJob?: Prisma.ProductionJobUncheckedUpdateOneWithoutSalesOrderLineNestedInput
   invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutSalesOrderLineNestedInput
+  reservations?: Prisma.StockReservationUncheckedUpdateManyWithoutSalesOrderLineNestedInput
 }
 
 export type SalesOrderLineCreateWithoutProductionJobInput = {
@@ -799,6 +830,7 @@ export type SalesOrderLineCreateWithoutProductionJobInput = {
   item: Prisma.ItemCreateNestedOneWithoutSalesOrderLinesInput
   dispatchLines?: Prisma.DispatchLineCreateNestedManyWithoutSalesOrderLineInput
   invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutSalesOrderLineInput
+  reservations?: Prisma.StockReservationCreateNestedManyWithoutSalesOrderLineInput
 }
 
 export type SalesOrderLineUncheckedCreateWithoutProductionJobInput = {
@@ -812,6 +844,7 @@ export type SalesOrderLineUncheckedCreateWithoutProductionJobInput = {
   lineNo: number
   dispatchLines?: Prisma.DispatchLineUncheckedCreateNestedManyWithoutSalesOrderLineInput
   invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutSalesOrderLineInput
+  reservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutSalesOrderLineInput
 }
 
 export type SalesOrderLineCreateOrConnectWithoutProductionJobInput = {
@@ -840,6 +873,7 @@ export type SalesOrderLineUpdateWithoutProductionJobInput = {
   item?: Prisma.ItemUpdateOneRequiredWithoutSalesOrderLinesNestedInput
   dispatchLines?: Prisma.DispatchLineUpdateManyWithoutSalesOrderLineNestedInput
   invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutSalesOrderLineNestedInput
+  reservations?: Prisma.StockReservationUpdateManyWithoutSalesOrderLineNestedInput
 }
 
 export type SalesOrderLineUncheckedUpdateWithoutProductionJobInput = {
@@ -853,6 +887,7 @@ export type SalesOrderLineUncheckedUpdateWithoutProductionJobInput = {
   lineNo?: Prisma.IntFieldUpdateOperationsInput | number
   dispatchLines?: Prisma.DispatchLineUncheckedUpdateManyWithoutSalesOrderLineNestedInput
   invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutSalesOrderLineNestedInput
+  reservations?: Prisma.StockReservationUncheckedUpdateManyWithoutSalesOrderLineNestedInput
 }
 
 export type SalesOrderLineCreateWithoutInvoiceLinesInput = {
@@ -865,6 +900,7 @@ export type SalesOrderLineCreateWithoutInvoiceLinesInput = {
   item: Prisma.ItemCreateNestedOneWithoutSalesOrderLinesInput
   productionJob?: Prisma.ProductionJobCreateNestedOneWithoutSalesOrderLineInput
   dispatchLines?: Prisma.DispatchLineCreateNestedManyWithoutSalesOrderLineInput
+  reservations?: Prisma.StockReservationCreateNestedManyWithoutSalesOrderLineInput
 }
 
 export type SalesOrderLineUncheckedCreateWithoutInvoiceLinesInput = {
@@ -878,6 +914,7 @@ export type SalesOrderLineUncheckedCreateWithoutInvoiceLinesInput = {
   lineNo: number
   productionJob?: Prisma.ProductionJobUncheckedCreateNestedOneWithoutSalesOrderLineInput
   dispatchLines?: Prisma.DispatchLineUncheckedCreateNestedManyWithoutSalesOrderLineInput
+  reservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutSalesOrderLineInput
 }
 
 export type SalesOrderLineCreateOrConnectWithoutInvoiceLinesInput = {
@@ -906,6 +943,7 @@ export type SalesOrderLineUpdateWithoutInvoiceLinesInput = {
   item?: Prisma.ItemUpdateOneRequiredWithoutSalesOrderLinesNestedInput
   productionJob?: Prisma.ProductionJobUpdateOneWithoutSalesOrderLineNestedInput
   dispatchLines?: Prisma.DispatchLineUpdateManyWithoutSalesOrderLineNestedInput
+  reservations?: Prisma.StockReservationUpdateManyWithoutSalesOrderLineNestedInput
 }
 
 export type SalesOrderLineUncheckedUpdateWithoutInvoiceLinesInput = {
@@ -919,6 +957,77 @@ export type SalesOrderLineUncheckedUpdateWithoutInvoiceLinesInput = {
   lineNo?: Prisma.IntFieldUpdateOperationsInput | number
   productionJob?: Prisma.ProductionJobUncheckedUpdateOneWithoutSalesOrderLineNestedInput
   dispatchLines?: Prisma.DispatchLineUncheckedUpdateManyWithoutSalesOrderLineNestedInput
+  reservations?: Prisma.StockReservationUncheckedUpdateManyWithoutSalesOrderLineNestedInput
+}
+
+export type SalesOrderLineCreateWithoutReservationsInput = {
+  id?: string
+  quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency: string
+  lineNo: number
+  salesOrder: Prisma.SalesOrderCreateNestedOneWithoutLinesInput
+  item: Prisma.ItemCreateNestedOneWithoutSalesOrderLinesInput
+  productionJob?: Prisma.ProductionJobCreateNestedOneWithoutSalesOrderLineInput
+  dispatchLines?: Prisma.DispatchLineCreateNestedManyWithoutSalesOrderLineInput
+  invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutSalesOrderLineInput
+}
+
+export type SalesOrderLineUncheckedCreateWithoutReservationsInput = {
+  id?: string
+  orgId: string
+  salesOrderId: string
+  itemId: string
+  quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency: string
+  lineNo: number
+  productionJob?: Prisma.ProductionJobUncheckedCreateNestedOneWithoutSalesOrderLineInput
+  dispatchLines?: Prisma.DispatchLineUncheckedCreateNestedManyWithoutSalesOrderLineInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutSalesOrderLineInput
+}
+
+export type SalesOrderLineCreateOrConnectWithoutReservationsInput = {
+  where: Prisma.SalesOrderLineWhereUniqueInput
+  create: Prisma.XOR<Prisma.SalesOrderLineCreateWithoutReservationsInput, Prisma.SalesOrderLineUncheckedCreateWithoutReservationsInput>
+}
+
+export type SalesOrderLineUpsertWithoutReservationsInput = {
+  update: Prisma.XOR<Prisma.SalesOrderLineUpdateWithoutReservationsInput, Prisma.SalesOrderLineUncheckedUpdateWithoutReservationsInput>
+  create: Prisma.XOR<Prisma.SalesOrderLineCreateWithoutReservationsInput, Prisma.SalesOrderLineUncheckedCreateWithoutReservationsInput>
+  where?: Prisma.SalesOrderLineWhereInput
+}
+
+export type SalesOrderLineUpdateToOneWithWhereWithoutReservationsInput = {
+  where?: Prisma.SalesOrderLineWhereInput
+  data: Prisma.XOR<Prisma.SalesOrderLineUpdateWithoutReservationsInput, Prisma.SalesOrderLineUncheckedUpdateWithoutReservationsInput>
+}
+
+export type SalesOrderLineUpdateWithoutReservationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  lineNo?: Prisma.IntFieldUpdateOperationsInput | number
+  salesOrder?: Prisma.SalesOrderUpdateOneRequiredWithoutLinesNestedInput
+  item?: Prisma.ItemUpdateOneRequiredWithoutSalesOrderLinesNestedInput
+  productionJob?: Prisma.ProductionJobUpdateOneWithoutSalesOrderLineNestedInput
+  dispatchLines?: Prisma.DispatchLineUpdateManyWithoutSalesOrderLineNestedInput
+  invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutSalesOrderLineNestedInput
+}
+
+export type SalesOrderLineUncheckedUpdateWithoutReservationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orgId?: Prisma.StringFieldUpdateOperationsInput | string
+  salesOrderId?: Prisma.StringFieldUpdateOperationsInput | string
+  itemId?: Prisma.StringFieldUpdateOperationsInput | string
+  quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  lineNo?: Prisma.IntFieldUpdateOperationsInput | number
+  productionJob?: Prisma.ProductionJobUncheckedUpdateOneWithoutSalesOrderLineNestedInput
+  dispatchLines?: Prisma.DispatchLineUncheckedUpdateManyWithoutSalesOrderLineNestedInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutSalesOrderLineNestedInput
 }
 
 export type SalesOrderLineCreateManyItemInput = {
@@ -940,6 +1049,7 @@ export type SalesOrderLineUpdateWithoutItemInput = {
   productionJob?: Prisma.ProductionJobUpdateOneWithoutSalesOrderLineNestedInput
   dispatchLines?: Prisma.DispatchLineUpdateManyWithoutSalesOrderLineNestedInput
   invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutSalesOrderLineNestedInput
+  reservations?: Prisma.StockReservationUpdateManyWithoutSalesOrderLineNestedInput
 }
 
 export type SalesOrderLineUncheckedUpdateWithoutItemInput = {
@@ -952,6 +1062,7 @@ export type SalesOrderLineUncheckedUpdateWithoutItemInput = {
   productionJob?: Prisma.ProductionJobUncheckedUpdateOneWithoutSalesOrderLineNestedInput
   dispatchLines?: Prisma.DispatchLineUncheckedUpdateManyWithoutSalesOrderLineNestedInput
   invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutSalesOrderLineNestedInput
+  reservations?: Prisma.StockReservationUncheckedUpdateManyWithoutSalesOrderLineNestedInput
 }
 
 export type SalesOrderLineUncheckedUpdateManyWithoutItemInput = {
@@ -982,6 +1093,7 @@ export type SalesOrderLineUpdateWithoutSalesOrderInput = {
   productionJob?: Prisma.ProductionJobUpdateOneWithoutSalesOrderLineNestedInput
   dispatchLines?: Prisma.DispatchLineUpdateManyWithoutSalesOrderLineNestedInput
   invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutSalesOrderLineNestedInput
+  reservations?: Prisma.StockReservationUpdateManyWithoutSalesOrderLineNestedInput
 }
 
 export type SalesOrderLineUncheckedUpdateWithoutSalesOrderInput = {
@@ -994,6 +1106,7 @@ export type SalesOrderLineUncheckedUpdateWithoutSalesOrderInput = {
   productionJob?: Prisma.ProductionJobUncheckedUpdateOneWithoutSalesOrderLineNestedInput
   dispatchLines?: Prisma.DispatchLineUncheckedUpdateManyWithoutSalesOrderLineNestedInput
   invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutSalesOrderLineNestedInput
+  reservations?: Prisma.StockReservationUncheckedUpdateManyWithoutSalesOrderLineNestedInput
 }
 
 export type SalesOrderLineUncheckedUpdateManyWithoutSalesOrderInput = {
@@ -1013,11 +1126,13 @@ export type SalesOrderLineUncheckedUpdateManyWithoutSalesOrderInput = {
 export type SalesOrderLineCountOutputType = {
   dispatchLines: number
   invoiceLines: number
+  reservations: number
 }
 
 export type SalesOrderLineCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   dispatchLines?: boolean | SalesOrderLineCountOutputTypeCountDispatchLinesArgs
   invoiceLines?: boolean | SalesOrderLineCountOutputTypeCountInvoiceLinesArgs
+  reservations?: boolean | SalesOrderLineCountOutputTypeCountReservationsArgs
 }
 
 /**
@@ -1044,6 +1159,13 @@ export type SalesOrderLineCountOutputTypeCountInvoiceLinesArgs<ExtArgs extends r
   where?: Prisma.InvoiceLineWhereInput
 }
 
+/**
+ * SalesOrderLineCountOutputType without action
+ */
+export type SalesOrderLineCountOutputTypeCountReservationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StockReservationWhereInput
+}
+
 
 export type SalesOrderLineSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1059,6 +1181,7 @@ export type SalesOrderLineSelect<ExtArgs extends runtime.Types.Extensions.Intern
   productionJob?: boolean | Prisma.SalesOrderLine$productionJobArgs<ExtArgs>
   dispatchLines?: boolean | Prisma.SalesOrderLine$dispatchLinesArgs<ExtArgs>
   invoiceLines?: boolean | Prisma.SalesOrderLine$invoiceLinesArgs<ExtArgs>
+  reservations?: boolean | Prisma.SalesOrderLine$reservationsArgs<ExtArgs>
   _count?: boolean | Prisma.SalesOrderLineCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["salesOrderLine"]>
 
@@ -1106,6 +1229,7 @@ export type SalesOrderLineInclude<ExtArgs extends runtime.Types.Extensions.Inter
   productionJob?: boolean | Prisma.SalesOrderLine$productionJobArgs<ExtArgs>
   dispatchLines?: boolean | Prisma.SalesOrderLine$dispatchLinesArgs<ExtArgs>
   invoiceLines?: boolean | Prisma.SalesOrderLine$invoiceLinesArgs<ExtArgs>
+  reservations?: boolean | Prisma.SalesOrderLine$reservationsArgs<ExtArgs>
   _count?: boolean | Prisma.SalesOrderLineCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type SalesOrderLineIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1125,6 +1249,7 @@ export type $SalesOrderLinePayload<ExtArgs extends runtime.Types.Extensions.Inte
     productionJob: Prisma.$ProductionJobPayload<ExtArgs> | null
     dispatchLines: Prisma.$DispatchLinePayload<ExtArgs>[]
     invoiceLines: Prisma.$InvoiceLinePayload<ExtArgs>[]
+    reservations: Prisma.$StockReservationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1534,6 +1659,7 @@ export interface Prisma__SalesOrderLineClient<T, Null = never, ExtArgs extends r
   productionJob<T extends Prisma.SalesOrderLine$productionJobArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SalesOrderLine$productionJobArgs<ExtArgs>>): Prisma.Prisma__ProductionJobClient<runtime.Types.Result.GetResult<Prisma.$ProductionJobPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   dispatchLines<T extends Prisma.SalesOrderLine$dispatchLinesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SalesOrderLine$dispatchLinesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DispatchLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   invoiceLines<T extends Prisma.SalesOrderLine$invoiceLinesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SalesOrderLine$invoiceLinesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoiceLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reservations<T extends Prisma.SalesOrderLine$reservationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SalesOrderLine$reservationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockReservationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2036,6 +2162,30 @@ export type SalesOrderLine$invoiceLinesArgs<ExtArgs extends runtime.Types.Extens
   take?: number
   skip?: number
   distinct?: Prisma.InvoiceLineScalarFieldEnum | Prisma.InvoiceLineScalarFieldEnum[]
+}
+
+/**
+ * SalesOrderLine.reservations
+ */
+export type SalesOrderLine$reservationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StockReservation
+   */
+  select?: Prisma.StockReservationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StockReservation
+   */
+  omit?: Prisma.StockReservationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StockReservationInclude<ExtArgs> | null
+  where?: Prisma.StockReservationWhereInput
+  orderBy?: Prisma.StockReservationOrderByWithRelationInput | Prisma.StockReservationOrderByWithRelationInput[]
+  cursor?: Prisma.StockReservationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StockReservationScalarFieldEnum | Prisma.StockReservationScalarFieldEnum[]
 }
 
 /**

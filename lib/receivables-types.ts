@@ -11,7 +11,23 @@ export interface InvoiceLineView {
   quantity: string;
   uom: string;
   unitPrice: string;
+  grossAmount: string;
+  discountPercent: string;
+  discountAmount: string;
+  netAmount: string;
+  /** null = no tax rate on this line. */
+  taxRateId: string | null;
+  taxCode: string | null;
+  taxPercent: string;
+  taxAmount: string;
   lineTotal: string;
+}
+
+export interface TaxSummaryRow {
+  taxCode: string | null;
+  taxPercent: string;
+  taxableAmount: string;
+  taxAmount: string;
 }
 
 export interface InvoiceView {
@@ -27,7 +43,17 @@ export interface InvoiceView {
   customerReference: string | null;
   notes: string | null;
   lines: InvoiceLineView[];
+  subtotal: string;
+  discountTotal: string;
+  netTotal: string;
+  taxTotal: string;
+  taxSummary: TaxSummaryRow[];
   total: string;
+  /** Issued credit notes; null unless issued. */
+  credited: string | null;
+  /** Owed TO the customer after credits exceed what was left; null unless issued. */
+  creditBalance: string | null;
+  creditNotes: { id: string; creditNoteNumber: string | null; status: "draft" | "issued" | "void"; issueDate: string | null; total: string }[];
   /** null unless issued. */
   paid: string | null;
   outstanding: string | null;

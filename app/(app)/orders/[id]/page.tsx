@@ -1,3 +1,4 @@
+import { AttachmentsPanel } from "../../../../components/features/attachments/attachments-panel";
 import Link from "next/link";
 import { Pencil, ReceiptText, Truck } from "lucide-react";
 
@@ -168,6 +169,7 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
           )}
         </section>
       ) : null}
+      <AttachmentsPanel entityType="sales_order" entityId={o.id} canUpload={ctx.can("sales_order:update")} />
     </>
   );
 }

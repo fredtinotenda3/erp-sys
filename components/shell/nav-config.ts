@@ -11,7 +11,7 @@
 // screen ships; once everything has shipped, delete the field.
 import { hasCapability, type Capability, type Role } from "../../src/server/shared/authz";
 
-export type NavIcon = "currency" | "dashboard" | "production" | "inventory" | "catalog" | "orders" | "customers" | "suppliers" | "purchasing" | "quality" | "reports" | "receivables" | "settings";
+export type NavIcon = "currency" | "dashboard" | "production" | "inventory" | "catalog" | "orders" | "customers" | "suppliers" | "purchasing" | "quality" | "reports" | "receivables" | "settings" | "approvals" | "planning";
 
 export interface NavChild {
   label: string;
@@ -72,6 +72,8 @@ export const NAV_ITEMS: readonly NavItem[] = [
       { label: "Moulds", href: "/production/moulds", capabilities: ["mould:read"] },
     ],
   },
+  // Basic MRP: what to make and buy. Its own entry because Inventory roles plan purchases too.
+  { label: "Material planning", href: "/planning/mrp", icon: "planning", capabilities: ["mrp:read"], implemented: true },
   {
     label: "Inventory",
     href: "/inventory/stock",
@@ -81,6 +83,8 @@ export const NAV_ITEMS: readonly NavItem[] = [
     children: [
       { label: "Stock", href: "/inventory/stock", capabilities: ["stock:read"] },
       { label: "Movements", href: "/inventory/movements", capabilities: ["stock:read"] },
+      { label: "Availability & reservations", href: "/inventory/availability", capabilities: ["stock:read"] },
+      { label: "Stocktakes", href: "/inventory/stocktakes", capabilities: ["stock:read"] },
       { label: "Warehouses", href: "/inventory/warehouses", capabilities: ["stock:read"] },
       { label: "Receive stock", href: "/inventory/receive", capabilities: ["stock:receive"] },
       { label: "Adjust stock", href: "/inventory/adjust", capabilities: ["stock:adjust"] },
@@ -110,12 +114,15 @@ export const NAV_ITEMS: readonly NavItem[] = [
     implemented: true,
     children: [
       { label: "Invoices", href: "/invoices", capabilities: ["invoice:read"] },
+      { label: "Credit notes", href: "/credit-notes", capabilities: ["invoice:read"] },
       { label: "Payments", href: "/payments", capabilities: ["payment:read"] },
       { label: "Record payment", href: "/payments/new", capabilities: ["payment:record"] },
       { label: "AR aging", href: "/receivables/aging", capabilities: ["invoice:read"] },
     ],
   },
   { label: "Exchange rates", href: "/costing/exchange-rates", icon: "currency", capabilities: ["exchange_rate:read"], implemented: true },
+  // Everyone who can commit a gated document sees their own requests; deciders see the queue.
+  { label: "Approvals", href: "/approvals", icon: "approvals", capabilities: ["approval:decide", "purchase_order:confirm", "credit_note:issue", "stocktake:post"], implemented: true },
   { label: "Customers", href: "/customers", icon: "customers", capabilities: ["customer:read"], implemented: true },
   { label: "Suppliers", href: "/suppliers", icon: "suppliers", capabilities: ["supplier:read"], implemented: true },
   {
@@ -150,6 +157,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
       { label: "Job costs", href: "/reports/job-costs", capabilities: ["cost:read"] },
       { label: "Profitability", href: "/reports/profitability", capabilities: ["cost:read"] },
       { label: "WIP valuation", href: "/reports/wip-valuation", capabilities: ["cost:read"] },
+      { label: "Overhead rates", href: "/costing/overhead", capabilities: ["cost:read"] },
       { label: "Finished-goods valuation", href: "/reports/fg-valuation", capabilities: ["finished_goods:read"] },
     ],
   },
@@ -162,13 +170,15 @@ export const NAV_ITEMS: readonly NavItem[] = [
     // defensive widening pattern used throughout this file. In practice
     // this changes nothing today: industry_profile:manage is OWNER_ADMIN-
     // only, and OWNER_ADMIN already holds user:read.
-    capabilities: ["user:read", "audit_log:read", "industry_profile:manage"],
+    capabilities: ["user:read", "audit_log:read", "industry_profile:manage", "tax_rate:manage", "approval_policy:manage"],
     implemented: true,
     children: [
       { label: "Users", href: "/settings/users", capabilities: ["user:read"] },
       { label: "Branches", href: "/settings/branches", capabilities: ["user:read"] },
       { label: "Audit log", href: "/settings/audit-log", capabilities: ["audit_log:read"] },
       { label: "Manufacturing profile", href: "/settings/industry-profile", capabilities: ["industry_profile:manage"] },
+      { label: "Tax rates", href: "/settings/tax-rates", capabilities: ["tax_rate:manage"] },
+      { label: "Approval rules", href: "/settings/approvals", capabilities: ["approval_policy:manage"] },
     ],
   },
 ] as const;

@@ -1,3 +1,4 @@
+import { AttachmentsPanel } from "../../../../components/features/attachments/attachments-panel";
 import Link from "next/link";
 import { Pencil } from "lucide-react";
 
@@ -138,6 +139,7 @@ export default async function CustomerPage({ params }: { params: Promise<{ id: s
           )}
         </section>
       ) : null}
+      <AttachmentsPanel entityType="customer" entityId={id} canUpload={ctx.can("customer:update")} />
     </>
   );
 }

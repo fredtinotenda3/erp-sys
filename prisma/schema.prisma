@@ -104,6 +104,7 @@ model Organization {
   customers Customer[]
   suppliers Supplier[]
   jobCounter JobNumberCounter?
+  taxRates   TaxRate[]
   exchangeRates ExchangeRate[]
 
   @@map("organization")
@@ -125,6 +126,11 @@ model Branch {
   auditLogs      AuditLog[]
   invoices         Invoice[]
   customerPayments CustomerPayment[]
+  creditNotes      CreditNote[]
+  stocktakes       Stocktake[]
+  stockReservations StockReservation[]
+  overheadRates    OverheadRate[]
+  approvalRequests ApprovalRequest[]
   purchaseOrders PurchaseOrder[]
   goodsReceipts  GoodsReceipt[]
   finishedGoodsBatches FinishedGoodsBatch[]
@@ -154,6 +160,7 @@ model User {
   branchAccessGranted UserBranchAccess[] @relation("accessForUser")
   branchAccessGivenBy UserBranchAccess[] @relation("grantedByUser")
   sessions            UserSession[]
+  notifications       Notification[]
   passwordResetTokens PasswordResetToken[]
   auditActions        AuditLog[]
 
@@ -268,6 +275,8 @@ model Currency {
   exchangeRatesAsQuote ExchangeRate[] @relation("quoteCurrency")
   invoices             Invoice[]
   customerPayments     CustomerPayment[]
+  creditNotes          CreditNote[]
+  overheadRates        OverheadRate[]
 
   @@map("currency")
 }
@@ -328,6 +337,8 @@ model Item {
   bomLinesAsMaterial   BomLine[]                 @relation("materialItem")
   salesOrderLines      SalesOrderLine[]
   invoiceLines         InvoiceLine[]
+  stocktakeLines       StocktakeLine[]
+  stockReservations    StockReservation[]
   productionJobs       ProductionJob[]
   materialRequirements MaterialRequirement[]
   stockMovements       StockMovement[]
@@ -441,6 +452,7 @@ model Customer {
   productionJobs ProductionJob[]
   invoices       Invoice[]
   payments       CustomerPayment[]
+  creditNotes    CreditNote[]
 
   @@unique([orgId, id])
   @@map("customer")
@@ -1083,6 +1095,7 @@ model SalesOrderLine {
   productionJob ProductionJob?
   dispatchLines DispatchLine[]
   invoiceLines  InvoiceLine[]
+  reservations  StockReservation[]
 
   @@unique([orgId, id])
   @@unique([salesOrderId, lineNo])
@@ -1268,6 +1281,7 @@ model ProductionJob {
   // Milestone 4 additions
   machineTimeRecords   MachineTimeRecord[]
   correctiveActions    CorrectiveAction[]
+  stockReservations    StockReservation[]
   priority             JobPriority            @default(normal)
   // Milestone 6: reverse of MaterialLot.sourceRegrindJobId -- regrind lots
   // generated from THIS job's scrap (distinct from returnSpawnedLots above,
@@ -1463,6 +1477,8 @@ model Warehouse {
   materialLots      MaterialLot[]
   finishedGoodsBatches FinishedGoodsBatch[]
   dispatches           Dispatch[]
+  stocktakes           Stocktake[]
+  stockReservations    StockReservation[]
 
   @@unique([branchId, name])
   @@unique([orgId, id])
@@ -1529,6 +1545,7 @@ model StockMovement {
   fgBatchProduced        FinishedGoodsBatch? @relation("FgBatchProducedMovement")
   fgBatchTransferredInTo FinishedGoodsBatch? @relation("FgBatchTransferInMovement")
   fgBatchMovements       FgBatchMovement[]   @relation("FgBatchMovementRef")
+  stocktakeLines         StocktakeLine[]
 
   @@unique([orgId, clientRequestId])
   @@unique([orgId, id])
@@ -2306,6 +2323,7 @@ model Invoice {
 
   lines       InvoiceLine[]
   allocations PaymentAllocation[]
+  creditNotes CreditNote[]
 
   @@unique([orgId, invoiceNumber])
   @@unique([orgId, id])
@@ -2329,8 +2347,22 @@ model InvoiceLine {
   quantity         Decimal        @db.Decimal(14, 4)
   uom              String
   unitPrice        Decimal        @map("unit_price") @db.Decimal(14, 4)
-  lineTotal        Decimal        @map("line_total") @db.Decimal(14, 4) // round(quantity x unit_price, currency decimals) -- trigger-verified
+  // Frozen line arithmetic (migration 20261210090000_tax_and_discounts, trigger-verified):
+  // gross = round(qty x price); discount = round(gross x discount% / 100); net = gross - discount;
+  // tax = round(net x tax% / 100); lineTotal = net + tax. All rounded to the currency's minor units.
+  grossAmount      Decimal        @map("gross_amount") @db.Decimal(14, 4)
+  discountPercent  Decimal        @default(0) @map("discount_percent") @db.Decimal(7, 4)
+  discountAmount   Decimal        @default(0) @map("discount_amount") @db.Decimal(14, 4)
+  netAmount        Decimal        @map("net_amount") @db.Decimal(14, 4)
+  taxRateId        String?        @map("tax_rate_id") @db.Uuid
+  taxRate          TaxRate?       @relation(fields: [orgId, taxRateId], references: [orgId, id])
+  taxCode          String?        @map("tax_code") // snapshot of the rate's code
+  taxPercent       Decimal        @default(0) @map("tax_percent") @db.Decimal(7, 4) // snapshot of the rate's percent
+  taxAmount        Decimal        @default(0) @map("tax_amount") @db.Decimal(14, 4)
+  lineTotal        Decimal        @map("line_total") @db.Decimal(14, 4) // net + tax: what the customer owes for this line
   currency         String         @db.Char(3)
+
+  creditNoteLines CreditNoteLine[]
 
   @@unique([orgId, id])
   @@unique([invoiceId, lineNo])
@@ -2387,4 +2419,353 @@ model PaymentAllocation {
   @@index([paymentId])
   @@index([invoiceId])
   @@map("payment_allocation")
+}
+
+// ---------------------------------------------------------------------------
+// TAX (migration 20261210090000_tax_and_discounts). Org-wide sales tax rates
+// (e.g. VAT). code and ratePercent never change once created (trigger): a new
+// rate is a new row, the old one is deactivated, so historical document lines
+// always cite the rate they were charged at. At most one default per org
+// (partial unique index, manual SQL).
+// ---------------------------------------------------------------------------
+model TaxRate {
+  id          String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orgId       String       @map("org_id") @db.Uuid
+  org         Organization @relation(fields: [orgId], references: [id])
+  code        String // e.g. VAT15, ZERO, EXEMPT -- uppercase, immutable
+  name        String
+  ratePercent Decimal      @map("rate_percent") @db.Decimal(7, 4) // immutable
+  isDefault   Boolean      @default(false) @map("is_default")
+  isActive    Boolean      @default(true) @map("is_active")
+  createdById String?      @map("created_by") @db.Uuid
+  createdAt   DateTime     @default(now()) @map("created_at")
+  updatedAt   DateTime     @updatedAt @map("updated_at")
+
+  invoiceLines InvoiceLine[]
+
+  @@unique([orgId, code])
+  @@unique([orgId, id])
+  @@map("tax_rate")
+}
+
+// ---------------------------------------------------------------------------
+// CREDIT NOTES (migration 20261210100000_credit_notes). Raised against one
+// issued invoice; each line credits part of one invoice line -- a quantity at
+// the invoice's unit price, or at a LOWER price for a price correction -- using
+// that invoice line's own discount % and frozen tax %. Same frozen line
+// arithmetic as invoices (assert_line_amounts). draft -> issued (CN- number) ->
+// void. Issued credit notes reduce what the invoice is owed; crediting a paid
+// invoice leaves the customer in credit. Financial only: no stock moves.
+// ---------------------------------------------------------------------------
+enum CreditNoteStatus {
+  draft
+  issued
+  void
+}
+
+model CreditNote {
+  id               String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orgId            String           @map("org_id") @db.Uuid
+  branchId         String           @map("branch_id") @db.Uuid
+  branch           Branch           @relation(fields: [orgId, branchId], references: [orgId, id])
+  creditNoteNumber String?          @map("credit_note_number") // CN-000001, assigned at issue
+  invoiceId        String           @map("invoice_id") @db.Uuid
+  invoice          Invoice          @relation(fields: [orgId, invoiceId], references: [orgId, id])
+  customerId       String           @map("customer_id") @db.Uuid
+  customer         Customer         @relation(fields: [orgId, customerId], references: [orgId, id])
+  status           CreditNoteStatus @default(draft)
+  currency         String           @db.Char(3)
+  currencyRef      Currency         @relation(fields: [currency], references: [code])
+  reason           String
+  issueDate        DateTime?        @map("issue_date") @db.Date
+  clientRequestId  String           @map("client_request_id") @db.Uuid
+  createdById      String?          @map("created_by") @db.Uuid
+  issuedAt         DateTime?        @map("issued_at")
+  issuedById       String?          @map("issued_by") @db.Uuid
+  voidedAt         DateTime?        @map("voided_at")
+  voidedById       String?          @map("voided_by") @db.Uuid
+  voidReason       String?          @map("void_reason")
+  createdAt        DateTime         @default(now()) @map("created_at")
+  updatedAt        DateTime         @updatedAt @map("updated_at")
+
+  lines CreditNoteLine[]
+
+  @@unique([orgId, creditNoteNumber])
+  @@unique([orgId, id])
+  @@unique([orgId, clientRequestId])
+  @@index([orgId, invoiceId])
+  @@map("credit_note")
+}
+
+model CreditNoteLine {
+  id              String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orgId           String      @map("org_id") @db.Uuid
+  creditNoteId    String      @map("credit_note_id") @db.Uuid
+  creditNote      CreditNote  @relation(fields: [orgId, creditNoteId], references: [orgId, id], onDelete: Cascade)
+  lineNo          Int         @map("line_no")
+  invoiceLineId   String      @map("invoice_line_id") @db.Uuid
+  invoiceLine     InvoiceLine @relation(fields: [orgId, invoiceLineId], references: [orgId, id])
+  description     String
+  quantity        Decimal     @db.Decimal(14, 4)
+  uom             String
+  unitPrice       Decimal     @map("unit_price") @db.Decimal(14, 4)
+  grossAmount     Decimal     @map("gross_amount") @db.Decimal(14, 4)
+  discountPercent Decimal     @map("discount_percent") @db.Decimal(7, 4)
+  discountAmount  Decimal     @map("discount_amount") @db.Decimal(14, 4)
+  netAmount       Decimal     @map("net_amount") @db.Decimal(14, 4)
+  taxCode         String?     @map("tax_code")
+  taxPercent      Decimal     @map("tax_percent") @db.Decimal(7, 4)
+  taxAmount       Decimal     @map("tax_amount") @db.Decimal(14, 4)
+  lineTotal       Decimal     @map("line_total") @db.Decimal(14, 4) // net + tax credited
+  currency        String      @db.Char(3)
+
+  @@unique([orgId, id])
+  @@unique([creditNoteId, lineNo])
+  @@index([invoiceLineId])
+  @@map("credit_note_line")
+}
+
+// ---------------------------------------------------------------------------
+// STOCKTAKES / CYCLE COUNTS (migration 20261210110000_stocktakes). Expected
+// quantities are snapshotted when counting starts; posting writes one
+// adjustment movement per variance line through stock-core with
+// variance = counted - expected, so movements made after the snapshot are kept.
+// ---------------------------------------------------------------------------
+enum StocktakeStatus {
+  draft
+  counting
+  posted
+  cancelled
+}
+
+model Stocktake {
+  id              String          @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orgId           String          @map("org_id") @db.Uuid
+  branchId        String          @map("branch_id") @db.Uuid
+  branch          Branch          @relation(fields: [orgId, branchId], references: [orgId, id])
+  warehouseId     String          @map("warehouse_id") @db.Uuid
+  warehouse       Warehouse       @relation(fields: [orgId, warehouseId], references: [orgId, id])
+  stocktakeNumber String          @map("stocktake_number") // ST-000001
+  status          StocktakeStatus @default(draft)
+  isFullCount     Boolean         @map("is_full_count") // false = cycle count of selected items
+  notes           String?
+  clientRequestId String          @map("client_request_id") @db.Uuid
+  createdById     String?         @map("created_by") @db.Uuid
+  startedAt       DateTime?       @map("started_at")
+  startedById     String?         @map("started_by") @db.Uuid
+  postedAt        DateTime?       @map("posted_at")
+  postedById      String?         @map("posted_by") @db.Uuid
+  cancelledAt     DateTime?       @map("cancelled_at")
+  cancelReason    String?         @map("cancel_reason")
+  createdAt       DateTime        @default(now()) @map("created_at")
+  updatedAt       DateTime        @updatedAt @map("updated_at")
+
+  lines StocktakeLine[]
+
+  @@unique([orgId, stocktakeNumber])
+  @@unique([orgId, id])
+  @@unique([orgId, clientRequestId])
+  @@map("stocktake")
+}
+
+model StocktakeLine {
+  id                   String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orgId                String         @map("org_id") @db.Uuid
+  stocktakeId          String         @map("stocktake_id") @db.Uuid
+  stocktake            Stocktake      @relation(fields: [orgId, stocktakeId], references: [orgId, id], onDelete: Cascade)
+  itemId               String         @map("item_id") @db.Uuid
+  item                 Item           @relation(fields: [orgId, itemId], references: [orgId, id])
+  uom                  String
+  expectedQty          Decimal?       @map("expected_qty") @db.Decimal(14, 4) // snapshot taken when counting starts
+  countedQty           Decimal?       @map("counted_qty") @db.Decimal(14, 4)
+  countedById          String?        @map("counted_by") @db.Uuid
+  countedAt            DateTime?      @map("counted_at")
+  // Needed only for a positive variance on an item with no cost basis in this warehouse.
+  unitCost             Decimal?       @map("unit_cost") @db.Decimal(14, 4)
+  unitCostCurrency     String?        @map("unit_cost_currency") @db.Char(3)
+  adjustmentMovementId String?        @map("adjustment_movement_id") @db.Uuid
+  adjustmentMovement   StockMovement? @relation(fields: [orgId, adjustmentMovementId], references: [orgId, id])
+
+  @@unique([orgId, id])
+  @@unique([stocktakeId, itemId])
+  @@map("stocktake_line")
+}
+
+// ---------------------------------------------------------------------------
+// STOCK RESERVATIONS (migration 20261210120000_stock_reservations). Holds
+// on-hand stock for one sales-order line or one job. What is still held is
+// DERIVED: reserved minus what that order line has dispatched / that job has
+// consumed (net of returns) from the same warehouse, and zero once the order or
+// job is finished. available = on hand - held. Reservations never move stock.
+// ---------------------------------------------------------------------------
+enum ReservationStatus {
+  active
+  released
+}
+
+model StockReservation {
+  id               String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orgId            String            @map("org_id") @db.Uuid
+  branchId         String            @map("branch_id") @db.Uuid
+  branch           Branch            @relation(fields: [orgId, branchId], references: [orgId, id])
+  warehouseId      String            @map("warehouse_id") @db.Uuid
+  warehouse        Warehouse         @relation(fields: [orgId, warehouseId], references: [orgId, id])
+  itemId           String            @map("item_id") @db.Uuid
+  item             Item              @relation(fields: [orgId, itemId], references: [orgId, id])
+  quantity         Decimal           @db.Decimal(14, 4)
+  salesOrderLineId String?           @map("sales_order_line_id") @db.Uuid
+  salesOrderLine   SalesOrderLine?   @relation(fields: [orgId, salesOrderLineId], references: [orgId, id])
+  jobId            String?           @map("job_id") @db.Uuid
+  job              ProductionJob?    @relation(fields: [orgId, jobId], references: [orgId, id])
+  status           ReservationStatus @default(active)
+  notes            String?
+  clientRequestId  String            @map("client_request_id") @db.Uuid
+  createdById      String?           @map("created_by") @db.Uuid
+  createdAt        DateTime          @default(now()) @map("created_at")
+  releasedAt       DateTime?         @map("released_at")
+  releasedById     String?           @map("released_by") @db.Uuid
+  releaseReason    String?           @map("release_reason")
+
+  @@unique([orgId, id])
+  @@unique([orgId, clientRequestId])
+  @@index([orgId, itemId, warehouseId])
+  @@map("stock_reservation")
+}
+
+// ---------------------------------------------------------------------------
+// ATTACHMENTS (migration 20261210130000_attachments). A file belongs to one
+// record (entity_type + entity_id) and inherits that record's visibility.
+// Bytes live in attachment_blob (Postgres bytea, size-capped) behind a storage
+// interface so object storage can replace it without touching callers.
+// Soft-deleted only; the row and its audit trail stay.
+// ---------------------------------------------------------------------------
+model Attachment {
+  id           String          @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orgId        String          @map("org_id") @db.Uuid
+  entityType   String          @map("entity_type") // CHECK-constrained list
+  entityId     String          @map("entity_id") @db.Uuid
+  fileName     String          @map("file_name")
+  contentType  String          @map("content_type")
+  sizeBytes    Int             @map("size_bytes")
+  sha256       String
+  description  String?
+  uploadedById String?         @map("uploaded_by") @db.Uuid
+  createdAt    DateTime        @default(now()) @map("created_at")
+  deletedAt    DateTime?       @map("deleted_at")
+  deletedById  String?         @map("deleted_by") @db.Uuid
+  deleteReason String?         @map("delete_reason")
+
+  blob AttachmentBlob?
+
+  @@unique([orgId, id])
+  @@index([orgId, entityType, entityId])
+  @@map("attachment")
+}
+
+model AttachmentBlob {
+  attachmentId String     @id @map("attachment_id") @db.Uuid
+  orgId        String     @map("org_id") @db.Uuid
+  attachment   Attachment @relation(fields: [orgId, attachmentId], references: [orgId, id])
+  data         Bytes
+
+  @@unique([orgId, attachmentId])
+  @@map("attachment_blob")
+}
+
+// ---------------------------------------------------------------------------
+// NOTIFICATIONS AND APPROVALS (migration 20261210140000_notifications_and_approvals).
+// ---------------------------------------------------------------------------
+model Notification {
+  id        String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orgId     String    @map("org_id") @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  user      User      @relation(fields: [orgId, userId], references: [orgId, id])
+  type      String // approval_requested | approval_decided
+  title     String
+  body      String?
+  link      String? // app-relative path, e.g. /approvals
+  createdAt DateTime  @default(now()) @map("created_at")
+  readAt    DateTime? @map("read_at")
+
+  @@index([orgId, userId, readAt])
+  @@map("notification")
+}
+
+enum ApprovalStatus {
+  pending
+  approved
+  rejected
+  cancelled
+}
+
+/// One per (organization, entity type). Optional amount threshold for money documents.
+model ApprovalPolicy {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orgId       String   @map("org_id") @db.Uuid
+  entityType  String   @map("entity_type") // purchase_order | credit_note | stocktake
+  isActive    Boolean  @default(true) @map("is_active")
+  minAmount   Decimal? @map("min_amount") @db.Decimal(14, 4)
+  currency    String?  @db.Char(3)
+  createdById String?  @map("created_by") @db.Uuid
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@unique([orgId, entityType])
+  @@map("approval_policy")
+}
+
+model ApprovalRequest {
+  id            String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orgId         String         @map("org_id") @db.Uuid
+  branchId      String         @map("branch_id") @db.Uuid
+  branch        Branch         @relation(fields: [orgId, branchId], references: [orgId, id])
+  entityType    String         @map("entity_type")
+  entityId      String         @map("entity_id") @db.Uuid
+  status        ApprovalStatus @default(pending)
+  // What was approved: if the document's amount or currency later differs, the approval no longer applies.
+  amount        Decimal?       @db.Decimal(14, 4)
+  currency      String?        @db.Char(3)
+  summary       String
+  requestedById String         @map("requested_by") @db.Uuid
+  requestedAt   DateTime       @default(now()) @map("requested_at")
+  decidedById   String?        @map("decided_by") @db.Uuid
+  decidedAt     DateTime?      @map("decided_at")
+  decisionNote  String?        @map("decision_note")
+
+  @@unique([orgId, id])
+  @@index([orgId, entityType, entityId])
+  @@index([orgId, status])
+  @@map("approval_request")
+}
+
+// ---------------------------------------------------------------------------
+// OVERHEAD RATES (migration 20261210150000_overhead_rates). Append-only and
+// dated: the rate in force on a job's completion date is frozen into its cost
+// snapshot. A branch-specific rate wins over the organization-wide one.
+// basis "none" records an explicit decision of no overhead (still unavailable).
+// ---------------------------------------------------------------------------
+enum OverheadBasis {
+  none
+  percent_of_material
+  percent_of_labour
+  per_labour_hour
+}
+
+model OverheadRate {
+  id            String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orgId         String        @map("org_id") @db.Uuid
+  branchId      String?       @map("branch_id") @db.Uuid
+  branch        Branch?       @relation(fields: [orgId, branchId], references: [orgId, id])
+  basis         OverheadBasis
+  rate          Decimal?      @db.Decimal(14, 4) // percent (percent bases) or amount per hour (per_labour_hour)
+  currency      String?       @db.Char(3) // per_labour_hour only
+  currencyRef   Currency?     @relation(fields: [currency], references: [code])
+  effectiveFrom DateTime      @map("effective_from") @db.Date
+  notes         String?
+  createdById   String?       @map("created_by") @db.Uuid
+  createdAt     DateTime      @default(now()) @map("created_at")
+
+  @@unique([orgId, id])
+  @@index([orgId, effectiveFrom])
+  @@map("overhead_rate")
 }

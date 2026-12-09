@@ -219,6 +219,7 @@ export type CustomerWhereInput = {
   productionJobs?: Prisma.ProductionJobListRelationFilter
   invoices?: Prisma.InvoiceListRelationFilter
   payments?: Prisma.CustomerPaymentListRelationFilter
+  creditNotes?: Prisma.CreditNoteListRelationFilter
 }
 
 export type CustomerOrderByWithRelationInput = {
@@ -236,6 +237,7 @@ export type CustomerOrderByWithRelationInput = {
   productionJobs?: Prisma.ProductionJobOrderByRelationAggregateInput
   invoices?: Prisma.InvoiceOrderByRelationAggregateInput
   payments?: Prisma.CustomerPaymentOrderByRelationAggregateInput
+  creditNotes?: Prisma.CreditNoteOrderByRelationAggregateInput
 }
 
 export type CustomerWhereUniqueInput = Prisma.AtLeast<{
@@ -257,6 +259,7 @@ export type CustomerWhereUniqueInput = Prisma.AtLeast<{
   productionJobs?: Prisma.ProductionJobListRelationFilter
   invoices?: Prisma.InvoiceListRelationFilter
   payments?: Prisma.CustomerPaymentListRelationFilter
+  creditNotes?: Prisma.CreditNoteListRelationFilter
 }, "id" | "orgId_id">
 
 export type CustomerOrderByWithAggregationInput = {
@@ -303,6 +306,7 @@ export type CustomerCreateInput = {
   productionJobs?: Prisma.ProductionJobCreateNestedManyWithoutCustomerInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutCustomerInput
   payments?: Prisma.CustomerPaymentCreateNestedManyWithoutCustomerInput
+  creditNotes?: Prisma.CreditNoteCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateInput = {
@@ -319,6 +323,7 @@ export type CustomerUncheckedCreateInput = {
   productionJobs?: Prisma.ProductionJobUncheckedCreateNestedManyWithoutCustomerInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCustomerInput
   payments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutCustomerInput
+  creditNotes?: Prisma.CreditNoteUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUpdateInput = {
@@ -335,6 +340,7 @@ export type CustomerUpdateInput = {
   productionJobs?: Prisma.ProductionJobUpdateManyWithoutCustomerNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutCustomerNestedInput
   payments?: Prisma.CustomerPaymentUpdateManyWithoutCustomerNestedInput
+  creditNotes?: Prisma.CreditNoteUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateInput = {
@@ -351,6 +357,7 @@ export type CustomerUncheckedUpdateInput = {
   productionJobs?: Prisma.ProductionJobUncheckedUpdateManyWithoutCustomerNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCustomerNestedInput
   payments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutCustomerNestedInput
+  creditNotes?: Prisma.CreditNoteUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerCreateManyInput = {
@@ -553,6 +560,20 @@ export type CustomerUpdateOneRequiredWithoutPaymentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CustomerUpdateToOneWithWhereWithoutPaymentsInput, Prisma.CustomerUpdateWithoutPaymentsInput>, Prisma.CustomerUncheckedUpdateWithoutPaymentsInput>
 }
 
+export type CustomerCreateNestedOneWithoutCreditNotesInput = {
+  create?: Prisma.XOR<Prisma.CustomerCreateWithoutCreditNotesInput, Prisma.CustomerUncheckedCreateWithoutCreditNotesInput>
+  connectOrCreate?: Prisma.CustomerCreateOrConnectWithoutCreditNotesInput
+  connect?: Prisma.CustomerWhereUniqueInput
+}
+
+export type CustomerUpdateOneRequiredWithoutCreditNotesNestedInput = {
+  create?: Prisma.XOR<Prisma.CustomerCreateWithoutCreditNotesInput, Prisma.CustomerUncheckedCreateWithoutCreditNotesInput>
+  connectOrCreate?: Prisma.CustomerCreateOrConnectWithoutCreditNotesInput
+  upsert?: Prisma.CustomerUpsertWithoutCreditNotesInput
+  connect?: Prisma.CustomerWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CustomerUpdateToOneWithWhereWithoutCreditNotesInput, Prisma.CustomerUpdateWithoutCreditNotesInput>, Prisma.CustomerUncheckedUpdateWithoutCreditNotesInput>
+}
+
 export type CustomerCreateWithoutOrgInput = {
   id?: string
   name: string
@@ -566,6 +587,7 @@ export type CustomerCreateWithoutOrgInput = {
   productionJobs?: Prisma.ProductionJobCreateNestedManyWithoutCustomerInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutCustomerInput
   payments?: Prisma.CustomerPaymentCreateNestedManyWithoutCustomerInput
+  creditNotes?: Prisma.CreditNoteCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutOrgInput = {
@@ -581,6 +603,7 @@ export type CustomerUncheckedCreateWithoutOrgInput = {
   productionJobs?: Prisma.ProductionJobUncheckedCreateNestedManyWithoutCustomerInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCustomerInput
   payments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutCustomerInput
+  creditNotes?: Prisma.CreditNoteUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutOrgInput = {
@@ -637,6 +660,7 @@ export type CustomerCreateWithoutSalesOrdersInput = {
   productionJobs?: Prisma.ProductionJobCreateNestedManyWithoutCustomerInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutCustomerInput
   payments?: Prisma.CustomerPaymentCreateNestedManyWithoutCustomerInput
+  creditNotes?: Prisma.CreditNoteCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutSalesOrdersInput = {
@@ -652,6 +676,7 @@ export type CustomerUncheckedCreateWithoutSalesOrdersInput = {
   productionJobs?: Prisma.ProductionJobUncheckedCreateNestedManyWithoutCustomerInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCustomerInput
   payments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutCustomerInput
+  creditNotes?: Prisma.CreditNoteUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutSalesOrdersInput = {
@@ -683,6 +708,7 @@ export type CustomerUpdateWithoutSalesOrdersInput = {
   productionJobs?: Prisma.ProductionJobUpdateManyWithoutCustomerNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutCustomerNestedInput
   payments?: Prisma.CustomerPaymentUpdateManyWithoutCustomerNestedInput
+  creditNotes?: Prisma.CreditNoteUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutSalesOrdersInput = {
@@ -698,6 +724,7 @@ export type CustomerUncheckedUpdateWithoutSalesOrdersInput = {
   productionJobs?: Prisma.ProductionJobUncheckedUpdateManyWithoutCustomerNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCustomerNestedInput
   payments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutCustomerNestedInput
+  creditNotes?: Prisma.CreditNoteUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerCreateWithoutProductionJobsInput = {
@@ -713,6 +740,7 @@ export type CustomerCreateWithoutProductionJobsInput = {
   salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutCustomerInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutCustomerInput
   payments?: Prisma.CustomerPaymentCreateNestedManyWithoutCustomerInput
+  creditNotes?: Prisma.CreditNoteCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutProductionJobsInput = {
@@ -728,6 +756,7 @@ export type CustomerUncheckedCreateWithoutProductionJobsInput = {
   salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutCustomerInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCustomerInput
   payments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutCustomerInput
+  creditNotes?: Prisma.CreditNoteUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutProductionJobsInput = {
@@ -759,6 +788,7 @@ export type CustomerUpdateWithoutProductionJobsInput = {
   salesOrders?: Prisma.SalesOrderUpdateManyWithoutCustomerNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutCustomerNestedInput
   payments?: Prisma.CustomerPaymentUpdateManyWithoutCustomerNestedInput
+  creditNotes?: Prisma.CreditNoteUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutProductionJobsInput = {
@@ -774,6 +804,7 @@ export type CustomerUncheckedUpdateWithoutProductionJobsInput = {
   salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutCustomerNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCustomerNestedInput
   payments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutCustomerNestedInput
+  creditNotes?: Prisma.CreditNoteUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerCreateWithoutInvoicesInput = {
@@ -789,6 +820,7 @@ export type CustomerCreateWithoutInvoicesInput = {
   salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutCustomerInput
   productionJobs?: Prisma.ProductionJobCreateNestedManyWithoutCustomerInput
   payments?: Prisma.CustomerPaymentCreateNestedManyWithoutCustomerInput
+  creditNotes?: Prisma.CreditNoteCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutInvoicesInput = {
@@ -804,6 +836,7 @@ export type CustomerUncheckedCreateWithoutInvoicesInput = {
   salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutCustomerInput
   productionJobs?: Prisma.ProductionJobUncheckedCreateNestedManyWithoutCustomerInput
   payments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutCustomerInput
+  creditNotes?: Prisma.CreditNoteUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutInvoicesInput = {
@@ -835,6 +868,7 @@ export type CustomerUpdateWithoutInvoicesInput = {
   salesOrders?: Prisma.SalesOrderUpdateManyWithoutCustomerNestedInput
   productionJobs?: Prisma.ProductionJobUpdateManyWithoutCustomerNestedInput
   payments?: Prisma.CustomerPaymentUpdateManyWithoutCustomerNestedInput
+  creditNotes?: Prisma.CreditNoteUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutInvoicesInput = {
@@ -850,6 +884,7 @@ export type CustomerUncheckedUpdateWithoutInvoicesInput = {
   salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutCustomerNestedInput
   productionJobs?: Prisma.ProductionJobUncheckedUpdateManyWithoutCustomerNestedInput
   payments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutCustomerNestedInput
+  creditNotes?: Prisma.CreditNoteUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerCreateWithoutPaymentsInput = {
@@ -865,6 +900,7 @@ export type CustomerCreateWithoutPaymentsInput = {
   salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutCustomerInput
   productionJobs?: Prisma.ProductionJobCreateNestedManyWithoutCustomerInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutCustomerInput
+  creditNotes?: Prisma.CreditNoteCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutPaymentsInput = {
@@ -880,6 +916,7 @@ export type CustomerUncheckedCreateWithoutPaymentsInput = {
   salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutCustomerInput
   productionJobs?: Prisma.ProductionJobUncheckedCreateNestedManyWithoutCustomerInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCustomerInput
+  creditNotes?: Prisma.CreditNoteUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutPaymentsInput = {
@@ -911,6 +948,7 @@ export type CustomerUpdateWithoutPaymentsInput = {
   salesOrders?: Prisma.SalesOrderUpdateManyWithoutCustomerNestedInput
   productionJobs?: Prisma.ProductionJobUpdateManyWithoutCustomerNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutCustomerNestedInput
+  creditNotes?: Prisma.CreditNoteUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutPaymentsInput = {
@@ -926,6 +964,87 @@ export type CustomerUncheckedUpdateWithoutPaymentsInput = {
   salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutCustomerNestedInput
   productionJobs?: Prisma.ProductionJobUncheckedUpdateManyWithoutCustomerNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCustomerNestedInput
+  creditNotes?: Prisma.CreditNoteUncheckedUpdateManyWithoutCustomerNestedInput
+}
+
+export type CustomerCreateWithoutCreditNotesInput = {
+  id?: string
+  name: string
+  contact?: string | null
+  address?: string | null
+  status?: $Enums.CustomerStatus
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  org: Prisma.OrganizationCreateNestedOneWithoutCustomersInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutCustomerInput
+  productionJobs?: Prisma.ProductionJobCreateNestedManyWithoutCustomerInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutCustomerInput
+  payments?: Prisma.CustomerPaymentCreateNestedManyWithoutCustomerInput
+}
+
+export type CustomerUncheckedCreateWithoutCreditNotesInput = {
+  id?: string
+  orgId: string
+  name: string
+  contact?: string | null
+  address?: string | null
+  status?: $Enums.CustomerStatus
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutCustomerInput
+  productionJobs?: Prisma.ProductionJobUncheckedCreateNestedManyWithoutCustomerInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCustomerInput
+  payments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutCustomerInput
+}
+
+export type CustomerCreateOrConnectWithoutCreditNotesInput = {
+  where: Prisma.CustomerWhereUniqueInput
+  create: Prisma.XOR<Prisma.CustomerCreateWithoutCreditNotesInput, Prisma.CustomerUncheckedCreateWithoutCreditNotesInput>
+}
+
+export type CustomerUpsertWithoutCreditNotesInput = {
+  update: Prisma.XOR<Prisma.CustomerUpdateWithoutCreditNotesInput, Prisma.CustomerUncheckedUpdateWithoutCreditNotesInput>
+  create: Prisma.XOR<Prisma.CustomerCreateWithoutCreditNotesInput, Prisma.CustomerUncheckedCreateWithoutCreditNotesInput>
+  where?: Prisma.CustomerWhereInput
+}
+
+export type CustomerUpdateToOneWithWhereWithoutCreditNotesInput = {
+  where?: Prisma.CustomerWhereInput
+  data: Prisma.XOR<Prisma.CustomerUpdateWithoutCreditNotesInput, Prisma.CustomerUncheckedUpdateWithoutCreditNotesInput>
+}
+
+export type CustomerUpdateWithoutCreditNotesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  contact?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumCustomerStatusFieldUpdateOperationsInput | $Enums.CustomerStatus
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  org?: Prisma.OrganizationUpdateOneRequiredWithoutCustomersNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutCustomerNestedInput
+  productionJobs?: Prisma.ProductionJobUpdateManyWithoutCustomerNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutCustomerNestedInput
+  payments?: Prisma.CustomerPaymentUpdateManyWithoutCustomerNestedInput
+}
+
+export type CustomerUncheckedUpdateWithoutCreditNotesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orgId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  contact?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumCustomerStatusFieldUpdateOperationsInput | $Enums.CustomerStatus
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutCustomerNestedInput
+  productionJobs?: Prisma.ProductionJobUncheckedUpdateManyWithoutCustomerNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCustomerNestedInput
+  payments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerCreateManyOrgInput = {
@@ -952,6 +1071,7 @@ export type CustomerUpdateWithoutOrgInput = {
   productionJobs?: Prisma.ProductionJobUpdateManyWithoutCustomerNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutCustomerNestedInput
   payments?: Prisma.CustomerPaymentUpdateManyWithoutCustomerNestedInput
+  creditNotes?: Prisma.CreditNoteUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutOrgInput = {
@@ -967,6 +1087,7 @@ export type CustomerUncheckedUpdateWithoutOrgInput = {
   productionJobs?: Prisma.ProductionJobUncheckedUpdateManyWithoutCustomerNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCustomerNestedInput
   payments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutCustomerNestedInput
+  creditNotes?: Prisma.CreditNoteUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateManyWithoutOrgInput = {
@@ -990,6 +1111,7 @@ export type CustomerCountOutputType = {
   productionJobs: number
   invoices: number
   payments: number
+  creditNotes: number
 }
 
 export type CustomerCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -997,6 +1119,7 @@ export type CustomerCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensio
   productionJobs?: boolean | CustomerCountOutputTypeCountProductionJobsArgs
   invoices?: boolean | CustomerCountOutputTypeCountInvoicesArgs
   payments?: boolean | CustomerCountOutputTypeCountPaymentsArgs
+  creditNotes?: boolean | CustomerCountOutputTypeCountCreditNotesArgs
 }
 
 /**
@@ -1037,6 +1160,13 @@ export type CustomerCountOutputTypeCountPaymentsArgs<ExtArgs extends runtime.Typ
   where?: Prisma.CustomerPaymentWhereInput
 }
 
+/**
+ * CustomerCountOutputType without action
+ */
+export type CustomerCountOutputTypeCountCreditNotesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CreditNoteWhereInput
+}
+
 
 export type CustomerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1053,6 +1183,7 @@ export type CustomerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   productionJobs?: boolean | Prisma.Customer$productionJobsArgs<ExtArgs>
   invoices?: boolean | Prisma.Customer$invoicesArgs<ExtArgs>
   payments?: boolean | Prisma.Customer$paymentsArgs<ExtArgs>
+  creditNotes?: boolean | Prisma.Customer$creditNotesArgs<ExtArgs>
   _count?: boolean | Prisma.CustomerCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["customer"]>
 
@@ -1101,6 +1232,7 @@ export type CustomerInclude<ExtArgs extends runtime.Types.Extensions.InternalArg
   productionJobs?: boolean | Prisma.Customer$productionJobsArgs<ExtArgs>
   invoices?: boolean | Prisma.Customer$invoicesArgs<ExtArgs>
   payments?: boolean | Prisma.Customer$paymentsArgs<ExtArgs>
+  creditNotes?: boolean | Prisma.Customer$creditNotesArgs<ExtArgs>
   _count?: boolean | Prisma.CustomerCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CustomerIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1118,6 +1250,7 @@ export type $CustomerPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     productionJobs: Prisma.$ProductionJobPayload<ExtArgs>[]
     invoices: Prisma.$InvoicePayload<ExtArgs>[]
     payments: Prisma.$CustomerPaymentPayload<ExtArgs>[]
+    creditNotes: Prisma.$CreditNotePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1528,6 +1661,7 @@ export interface Prisma__CustomerClient<T, Null = never, ExtArgs extends runtime
   productionJobs<T extends Prisma.Customer$productionJobsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$productionJobsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductionJobPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   invoices<T extends Prisma.Customer$invoicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$invoicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   payments<T extends Prisma.Customer$paymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CustomerPaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  creditNotes<T extends Prisma.Customer$creditNotesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$creditNotesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CreditNotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2060,6 +2194,30 @@ export type Customer$paymentsArgs<ExtArgs extends runtime.Types.Extensions.Inter
   take?: number
   skip?: number
   distinct?: Prisma.CustomerPaymentScalarFieldEnum | Prisma.CustomerPaymentScalarFieldEnum[]
+}
+
+/**
+ * Customer.creditNotes
+ */
+export type Customer$creditNotesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CreditNote
+   */
+  select?: Prisma.CreditNoteSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CreditNote
+   */
+  omit?: Prisma.CreditNoteOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CreditNoteInclude<ExtArgs> | null
+  where?: Prisma.CreditNoteWhereInput
+  orderBy?: Prisma.CreditNoteOrderByWithRelationInput | Prisma.CreditNoteOrderByWithRelationInput[]
+  cursor?: Prisma.CreditNoteWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CreditNoteScalarFieldEnum | Prisma.CreditNoteScalarFieldEnum[]
 }
 
 /**

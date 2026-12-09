@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 
 import { getInvoiceableLines } from "../../../../../src/server/modules/receivables/invoice-service";
+import { loadTaxRateOptions } from "../../../../../lib/server/lookups";
 import { InvoiceForm } from "../../../../../components/features/receivables/invoice-form";
 import { PageHeader } from "../../../../../components/ui/page-header";
 import { AccessDenied, LoadFailure } from "../../../../../components/ui/states";
@@ -27,7 +28,7 @@ export default async function CreateInvoicePage({ params }: { params: Promise<{ 
         crumbs={[{ label: "Orders", href: "/orders" }, { label: inv.salesOrder.orderNumber, href: `/orders/${id}` }, { label: "Create invoice" }]}
         description={`Bill ${inv.salesOrder.customer.name} for goods already shipped. Everything billable is pre-selected; untick or reduce lines to bill less. This saves a draft — it gets a number when it's issued.`}
       />
-      <InvoiceForm mode="create" salesOrderId={id} currency={inv.currency} lines={inv.lines} />
+      <InvoiceForm mode="create" salesOrderId={id} currency={inv.currency} lines={inv.lines} taxRates={await loadTaxRateOptions(ctx)} />
     </>
   );
 }

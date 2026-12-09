@@ -146,7 +146,8 @@ export interface CostLine {
   currency: string;
   estimated: { material: Dec | null; labour: null; overhead: null };
   /** Snapshot (final) or live (to date). Adjustments are shown separately. */
-  actual: { material: Dec; labour: Dec | null; overhead: null };
+  /** overhead: frozen at completion when a method applied; null = unavailable. */
+  actual: { material: Dec; labour: Dec | null; overhead: Dec | null };
   variance: VarianceInfo;
   adjustments: { material: Dec | null; labour: Dec | null };
   /** actual + adjustments */
@@ -165,6 +166,9 @@ export type JobProfit =
       marginPercent: Dec | null;
       excludesOverhead: true;
       labourRecorded: boolean;
+      afterOverhead?:
+        | { available: false; reason: "overhead_unavailable" }
+        | { available: true; overheadCost: Dec; fullCost: Dec; netProfit: Dec; netMarginPercent: Dec | null };
     };
 
 export interface MissingComponent {
@@ -178,7 +182,7 @@ export interface Completeness {
   estimate: "complete" | "incomplete" | "none";
   material: "recorded" | "none_recorded" | "has_uncosted";
   labour: "recorded" | "none_recorded";
-  overhead: "unavailable";
+  overhead: "unavailable" | "applied";
   missing: MissingComponent[];
   marginBlockers: string[];
   varianceComparable: boolean;
@@ -240,8 +244,9 @@ export interface JobCost {
   unpricedMaterials: { materialItemId: string; reason: "no_standard_cost" | "uom_mismatch" }[];
   varianceReliable: boolean;
   lines: CostLine[];
-  overhead: "unavailable";
-  overheadReason: string;
+  overhead: "unavailable" | "applied";
+  overheadReason: string | null;
+  overheadMethod: { basis: string; rate: string; currency: string | null; rateId: string } | null;
   completeness: Completeness;
   snapshot: { status: "frozen" | "not_frozen"; snapshottedAt: string | null; completenessAtCompletion: unknown; evidence: Record<string, unknown> | null };
   adjustments: CostAdjustment[];
