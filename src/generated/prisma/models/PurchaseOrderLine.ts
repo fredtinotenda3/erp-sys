@@ -259,6 +259,8 @@ export type PurchaseOrderLineWhereInput = {
   po?: Prisma.XOR<Prisma.PurchaseOrderScalarRelationFilter, Prisma.PurchaseOrderWhereInput>
   item?: Prisma.XOR<Prisma.ItemScalarRelationFilter, Prisma.ItemWhereInput>
   goodsReceiptLines?: Prisma.GoodsReceiptLineListRelationFilter
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineListRelationFilter
+  requisitionConversions?: Prisma.PurchaseRequisitionConversionListRelationFilter
 }
 
 export type PurchaseOrderLineOrderByWithRelationInput = {
@@ -274,6 +276,8 @@ export type PurchaseOrderLineOrderByWithRelationInput = {
   po?: Prisma.PurchaseOrderOrderByWithRelationInput
   item?: Prisma.ItemOrderByWithRelationInput
   goodsReceiptLines?: Prisma.GoodsReceiptLineOrderByRelationAggregateInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineOrderByRelationAggregateInput
+  requisitionConversions?: Prisma.PurchaseRequisitionConversionOrderByRelationAggregateInput
 }
 
 export type PurchaseOrderLineWhereUniqueInput = Prisma.AtLeast<{
@@ -294,6 +298,8 @@ export type PurchaseOrderLineWhereUniqueInput = Prisma.AtLeast<{
   po?: Prisma.XOR<Prisma.PurchaseOrderScalarRelationFilter, Prisma.PurchaseOrderWhereInput>
   item?: Prisma.XOR<Prisma.ItemScalarRelationFilter, Prisma.ItemWhereInput>
   goodsReceiptLines?: Prisma.GoodsReceiptLineListRelationFilter
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineListRelationFilter
+  requisitionConversions?: Prisma.PurchaseRequisitionConversionListRelationFilter
 }, "id" | "orgId_id" | "poId_lineNo">
 
 export type PurchaseOrderLineOrderByWithAggregationInput = {
@@ -338,6 +344,8 @@ export type PurchaseOrderLineCreateInput = {
   po: Prisma.PurchaseOrderCreateNestedOneWithoutLinesInput
   item: Prisma.ItemCreateNestedOneWithoutPurchaseOrderLinesInput
   goodsReceiptLines?: Prisma.GoodsReceiptLineCreateNestedManyWithoutPoLineInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineCreateNestedManyWithoutPurchaseOrderLineInput
+  requisitionConversions?: Prisma.PurchaseRequisitionConversionCreateNestedManyWithoutPurchaseOrderLineInput
 }
 
 export type PurchaseOrderLineUncheckedCreateInput = {
@@ -351,6 +359,8 @@ export type PurchaseOrderLineUncheckedCreateInput = {
   currency: string
   lineNo: number
   goodsReceiptLines?: Prisma.GoodsReceiptLineUncheckedCreateNestedManyWithoutPoLineInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedCreateNestedManyWithoutPurchaseOrderLineInput
+  requisitionConversions?: Prisma.PurchaseRequisitionConversionUncheckedCreateNestedManyWithoutPurchaseOrderLineInput
 }
 
 export type PurchaseOrderLineUpdateInput = {
@@ -363,6 +373,8 @@ export type PurchaseOrderLineUpdateInput = {
   po?: Prisma.PurchaseOrderUpdateOneRequiredWithoutLinesNestedInput
   item?: Prisma.ItemUpdateOneRequiredWithoutPurchaseOrderLinesNestedInput
   goodsReceiptLines?: Prisma.GoodsReceiptLineUpdateManyWithoutPoLineNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUpdateManyWithoutPurchaseOrderLineNestedInput
+  requisitionConversions?: Prisma.PurchaseRequisitionConversionUpdateManyWithoutPurchaseOrderLineNestedInput
 }
 
 export type PurchaseOrderLineUncheckedUpdateInput = {
@@ -376,6 +388,8 @@ export type PurchaseOrderLineUncheckedUpdateInput = {
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   lineNo?: Prisma.IntFieldUpdateOperationsInput | number
   goodsReceiptLines?: Prisma.GoodsReceiptLineUncheckedUpdateManyWithoutPoLineNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedUpdateManyWithoutPurchaseOrderLineNestedInput
+  requisitionConversions?: Prisma.PurchaseRequisitionConversionUncheckedUpdateManyWithoutPurchaseOrderLineNestedInput
 }
 
 export type PurchaseOrderLineCreateManyInput = {
@@ -484,6 +498,11 @@ export type PurchaseOrderLineScalarRelationFilter = {
   isNot?: Prisma.PurchaseOrderLineWhereInput
 }
 
+export type PurchaseOrderLineNullableScalarRelationFilter = {
+  is?: Prisma.PurchaseOrderLineWhereInput | null
+  isNot?: Prisma.PurchaseOrderLineWhereInput | null
+}
+
 export type PurchaseOrderLineCreateNestedManyWithoutItemInput = {
   create?: Prisma.XOR<Prisma.PurchaseOrderLineCreateWithoutItemInput, Prisma.PurchaseOrderLineUncheckedCreateWithoutItemInput> | Prisma.PurchaseOrderLineCreateWithoutItemInput[] | Prisma.PurchaseOrderLineUncheckedCreateWithoutItemInput[]
   connectOrCreate?: Prisma.PurchaseOrderLineCreateOrConnectWithoutItemInput | Prisma.PurchaseOrderLineCreateOrConnectWithoutItemInput[]
@@ -582,6 +601,36 @@ export type PurchaseOrderLineUpdateOneRequiredWithoutGoodsReceiptLinesNestedInpu
   update?: Prisma.XOR<Prisma.XOR<Prisma.PurchaseOrderLineUpdateToOneWithWhereWithoutGoodsReceiptLinesInput, Prisma.PurchaseOrderLineUpdateWithoutGoodsReceiptLinesInput>, Prisma.PurchaseOrderLineUncheckedUpdateWithoutGoodsReceiptLinesInput>
 }
 
+export type PurchaseOrderLineCreateNestedOneWithoutSupplierInvoiceLinesInput = {
+  create?: Prisma.XOR<Prisma.PurchaseOrderLineCreateWithoutSupplierInvoiceLinesInput, Prisma.PurchaseOrderLineUncheckedCreateWithoutSupplierInvoiceLinesInput>
+  connectOrCreate?: Prisma.PurchaseOrderLineCreateOrConnectWithoutSupplierInvoiceLinesInput
+  connect?: Prisma.PurchaseOrderLineWhereUniqueInput
+}
+
+export type PurchaseOrderLineUpdateOneWithoutSupplierInvoiceLinesNestedInput = {
+  create?: Prisma.XOR<Prisma.PurchaseOrderLineCreateWithoutSupplierInvoiceLinesInput, Prisma.PurchaseOrderLineUncheckedCreateWithoutSupplierInvoiceLinesInput>
+  connectOrCreate?: Prisma.PurchaseOrderLineCreateOrConnectWithoutSupplierInvoiceLinesInput
+  upsert?: Prisma.PurchaseOrderLineUpsertWithoutSupplierInvoiceLinesInput
+  disconnect?: Prisma.PurchaseOrderLineWhereInput | boolean
+  delete?: Prisma.PurchaseOrderLineWhereInput | boolean
+  connect?: Prisma.PurchaseOrderLineWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PurchaseOrderLineUpdateToOneWithWhereWithoutSupplierInvoiceLinesInput, Prisma.PurchaseOrderLineUpdateWithoutSupplierInvoiceLinesInput>, Prisma.PurchaseOrderLineUncheckedUpdateWithoutSupplierInvoiceLinesInput>
+}
+
+export type PurchaseOrderLineCreateNestedOneWithoutRequisitionConversionsInput = {
+  create?: Prisma.XOR<Prisma.PurchaseOrderLineCreateWithoutRequisitionConversionsInput, Prisma.PurchaseOrderLineUncheckedCreateWithoutRequisitionConversionsInput>
+  connectOrCreate?: Prisma.PurchaseOrderLineCreateOrConnectWithoutRequisitionConversionsInput
+  connect?: Prisma.PurchaseOrderLineWhereUniqueInput
+}
+
+export type PurchaseOrderLineUpdateOneRequiredWithoutRequisitionConversionsNestedInput = {
+  create?: Prisma.XOR<Prisma.PurchaseOrderLineCreateWithoutRequisitionConversionsInput, Prisma.PurchaseOrderLineUncheckedCreateWithoutRequisitionConversionsInput>
+  connectOrCreate?: Prisma.PurchaseOrderLineCreateOrConnectWithoutRequisitionConversionsInput
+  upsert?: Prisma.PurchaseOrderLineUpsertWithoutRequisitionConversionsInput
+  connect?: Prisma.PurchaseOrderLineWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PurchaseOrderLineUpdateToOneWithWhereWithoutRequisitionConversionsInput, Prisma.PurchaseOrderLineUpdateWithoutRequisitionConversionsInput>, Prisma.PurchaseOrderLineUncheckedUpdateWithoutRequisitionConversionsInput>
+}
+
 export type PurchaseOrderLineCreateWithoutItemInput = {
   id?: string
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -591,6 +640,8 @@ export type PurchaseOrderLineCreateWithoutItemInput = {
   lineNo: number
   po: Prisma.PurchaseOrderCreateNestedOneWithoutLinesInput
   goodsReceiptLines?: Prisma.GoodsReceiptLineCreateNestedManyWithoutPoLineInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineCreateNestedManyWithoutPurchaseOrderLineInput
+  requisitionConversions?: Prisma.PurchaseRequisitionConversionCreateNestedManyWithoutPurchaseOrderLineInput
 }
 
 export type PurchaseOrderLineUncheckedCreateWithoutItemInput = {
@@ -602,6 +653,8 @@ export type PurchaseOrderLineUncheckedCreateWithoutItemInput = {
   currency: string
   lineNo: number
   goodsReceiptLines?: Prisma.GoodsReceiptLineUncheckedCreateNestedManyWithoutPoLineInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedCreateNestedManyWithoutPurchaseOrderLineInput
+  requisitionConversions?: Prisma.PurchaseRequisitionConversionUncheckedCreateNestedManyWithoutPurchaseOrderLineInput
 }
 
 export type PurchaseOrderLineCreateOrConnectWithoutItemInput = {
@@ -654,6 +707,8 @@ export type PurchaseOrderLineCreateWithoutPoInput = {
   lineNo: number
   item: Prisma.ItemCreateNestedOneWithoutPurchaseOrderLinesInput
   goodsReceiptLines?: Prisma.GoodsReceiptLineCreateNestedManyWithoutPoLineInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineCreateNestedManyWithoutPurchaseOrderLineInput
+  requisitionConversions?: Prisma.PurchaseRequisitionConversionCreateNestedManyWithoutPurchaseOrderLineInput
 }
 
 export type PurchaseOrderLineUncheckedCreateWithoutPoInput = {
@@ -665,6 +720,8 @@ export type PurchaseOrderLineUncheckedCreateWithoutPoInput = {
   currency: string
   lineNo: number
   goodsReceiptLines?: Prisma.GoodsReceiptLineUncheckedCreateNestedManyWithoutPoLineInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedCreateNestedManyWithoutPurchaseOrderLineInput
+  requisitionConversions?: Prisma.PurchaseRequisitionConversionUncheckedCreateNestedManyWithoutPurchaseOrderLineInput
 }
 
 export type PurchaseOrderLineCreateOrConnectWithoutPoInput = {
@@ -702,6 +759,8 @@ export type PurchaseOrderLineCreateWithoutGoodsReceiptLinesInput = {
   lineNo: number
   po: Prisma.PurchaseOrderCreateNestedOneWithoutLinesInput
   item: Prisma.ItemCreateNestedOneWithoutPurchaseOrderLinesInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineCreateNestedManyWithoutPurchaseOrderLineInput
+  requisitionConversions?: Prisma.PurchaseRequisitionConversionCreateNestedManyWithoutPurchaseOrderLineInput
 }
 
 export type PurchaseOrderLineUncheckedCreateWithoutGoodsReceiptLinesInput = {
@@ -714,6 +773,8 @@ export type PurchaseOrderLineUncheckedCreateWithoutGoodsReceiptLinesInput = {
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   currency: string
   lineNo: number
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedCreateNestedManyWithoutPurchaseOrderLineInput
+  requisitionConversions?: Prisma.PurchaseRequisitionConversionUncheckedCreateNestedManyWithoutPurchaseOrderLineInput
 }
 
 export type PurchaseOrderLineCreateOrConnectWithoutGoodsReceiptLinesInput = {
@@ -741,6 +802,8 @@ export type PurchaseOrderLineUpdateWithoutGoodsReceiptLinesInput = {
   lineNo?: Prisma.IntFieldUpdateOperationsInput | number
   po?: Prisma.PurchaseOrderUpdateOneRequiredWithoutLinesNestedInput
   item?: Prisma.ItemUpdateOneRequiredWithoutPurchaseOrderLinesNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUpdateManyWithoutPurchaseOrderLineNestedInput
+  requisitionConversions?: Prisma.PurchaseRequisitionConversionUpdateManyWithoutPurchaseOrderLineNestedInput
 }
 
 export type PurchaseOrderLineUncheckedUpdateWithoutGoodsReceiptLinesInput = {
@@ -753,6 +816,148 @@ export type PurchaseOrderLineUncheckedUpdateWithoutGoodsReceiptLinesInput = {
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   lineNo?: Prisma.IntFieldUpdateOperationsInput | number
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedUpdateManyWithoutPurchaseOrderLineNestedInput
+  requisitionConversions?: Prisma.PurchaseRequisitionConversionUncheckedUpdateManyWithoutPurchaseOrderLineNestedInput
+}
+
+export type PurchaseOrderLineCreateWithoutSupplierInvoiceLinesInput = {
+  id?: string
+  quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  uom: string
+  unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency: string
+  lineNo: number
+  po: Prisma.PurchaseOrderCreateNestedOneWithoutLinesInput
+  item: Prisma.ItemCreateNestedOneWithoutPurchaseOrderLinesInput
+  goodsReceiptLines?: Prisma.GoodsReceiptLineCreateNestedManyWithoutPoLineInput
+  requisitionConversions?: Prisma.PurchaseRequisitionConversionCreateNestedManyWithoutPurchaseOrderLineInput
+}
+
+export type PurchaseOrderLineUncheckedCreateWithoutSupplierInvoiceLinesInput = {
+  id?: string
+  orgId: string
+  poId: string
+  itemId: string
+  quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  uom: string
+  unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency: string
+  lineNo: number
+  goodsReceiptLines?: Prisma.GoodsReceiptLineUncheckedCreateNestedManyWithoutPoLineInput
+  requisitionConversions?: Prisma.PurchaseRequisitionConversionUncheckedCreateNestedManyWithoutPurchaseOrderLineInput
+}
+
+export type PurchaseOrderLineCreateOrConnectWithoutSupplierInvoiceLinesInput = {
+  where: Prisma.PurchaseOrderLineWhereUniqueInput
+  create: Prisma.XOR<Prisma.PurchaseOrderLineCreateWithoutSupplierInvoiceLinesInput, Prisma.PurchaseOrderLineUncheckedCreateWithoutSupplierInvoiceLinesInput>
+}
+
+export type PurchaseOrderLineUpsertWithoutSupplierInvoiceLinesInput = {
+  update: Prisma.XOR<Prisma.PurchaseOrderLineUpdateWithoutSupplierInvoiceLinesInput, Prisma.PurchaseOrderLineUncheckedUpdateWithoutSupplierInvoiceLinesInput>
+  create: Prisma.XOR<Prisma.PurchaseOrderLineCreateWithoutSupplierInvoiceLinesInput, Prisma.PurchaseOrderLineUncheckedCreateWithoutSupplierInvoiceLinesInput>
+  where?: Prisma.PurchaseOrderLineWhereInput
+}
+
+export type PurchaseOrderLineUpdateToOneWithWhereWithoutSupplierInvoiceLinesInput = {
+  where?: Prisma.PurchaseOrderLineWhereInput
+  data: Prisma.XOR<Prisma.PurchaseOrderLineUpdateWithoutSupplierInvoiceLinesInput, Prisma.PurchaseOrderLineUncheckedUpdateWithoutSupplierInvoiceLinesInput>
+}
+
+export type PurchaseOrderLineUpdateWithoutSupplierInvoiceLinesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  uom?: Prisma.StringFieldUpdateOperationsInput | string
+  unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  lineNo?: Prisma.IntFieldUpdateOperationsInput | number
+  po?: Prisma.PurchaseOrderUpdateOneRequiredWithoutLinesNestedInput
+  item?: Prisma.ItemUpdateOneRequiredWithoutPurchaseOrderLinesNestedInput
+  goodsReceiptLines?: Prisma.GoodsReceiptLineUpdateManyWithoutPoLineNestedInput
+  requisitionConversions?: Prisma.PurchaseRequisitionConversionUpdateManyWithoutPurchaseOrderLineNestedInput
+}
+
+export type PurchaseOrderLineUncheckedUpdateWithoutSupplierInvoiceLinesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orgId?: Prisma.StringFieldUpdateOperationsInput | string
+  poId?: Prisma.StringFieldUpdateOperationsInput | string
+  itemId?: Prisma.StringFieldUpdateOperationsInput | string
+  quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  uom?: Prisma.StringFieldUpdateOperationsInput | string
+  unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  lineNo?: Prisma.IntFieldUpdateOperationsInput | number
+  goodsReceiptLines?: Prisma.GoodsReceiptLineUncheckedUpdateManyWithoutPoLineNestedInput
+  requisitionConversions?: Prisma.PurchaseRequisitionConversionUncheckedUpdateManyWithoutPurchaseOrderLineNestedInput
+}
+
+export type PurchaseOrderLineCreateWithoutRequisitionConversionsInput = {
+  id?: string
+  quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  uom: string
+  unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency: string
+  lineNo: number
+  po: Prisma.PurchaseOrderCreateNestedOneWithoutLinesInput
+  item: Prisma.ItemCreateNestedOneWithoutPurchaseOrderLinesInput
+  goodsReceiptLines?: Prisma.GoodsReceiptLineCreateNestedManyWithoutPoLineInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineCreateNestedManyWithoutPurchaseOrderLineInput
+}
+
+export type PurchaseOrderLineUncheckedCreateWithoutRequisitionConversionsInput = {
+  id?: string
+  orgId: string
+  poId: string
+  itemId: string
+  quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  uom: string
+  unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency: string
+  lineNo: number
+  goodsReceiptLines?: Prisma.GoodsReceiptLineUncheckedCreateNestedManyWithoutPoLineInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedCreateNestedManyWithoutPurchaseOrderLineInput
+}
+
+export type PurchaseOrderLineCreateOrConnectWithoutRequisitionConversionsInput = {
+  where: Prisma.PurchaseOrderLineWhereUniqueInput
+  create: Prisma.XOR<Prisma.PurchaseOrderLineCreateWithoutRequisitionConversionsInput, Prisma.PurchaseOrderLineUncheckedCreateWithoutRequisitionConversionsInput>
+}
+
+export type PurchaseOrderLineUpsertWithoutRequisitionConversionsInput = {
+  update: Prisma.XOR<Prisma.PurchaseOrderLineUpdateWithoutRequisitionConversionsInput, Prisma.PurchaseOrderLineUncheckedUpdateWithoutRequisitionConversionsInput>
+  create: Prisma.XOR<Prisma.PurchaseOrderLineCreateWithoutRequisitionConversionsInput, Prisma.PurchaseOrderLineUncheckedCreateWithoutRequisitionConversionsInput>
+  where?: Prisma.PurchaseOrderLineWhereInput
+}
+
+export type PurchaseOrderLineUpdateToOneWithWhereWithoutRequisitionConversionsInput = {
+  where?: Prisma.PurchaseOrderLineWhereInput
+  data: Prisma.XOR<Prisma.PurchaseOrderLineUpdateWithoutRequisitionConversionsInput, Prisma.PurchaseOrderLineUncheckedUpdateWithoutRequisitionConversionsInput>
+}
+
+export type PurchaseOrderLineUpdateWithoutRequisitionConversionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  uom?: Prisma.StringFieldUpdateOperationsInput | string
+  unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  lineNo?: Prisma.IntFieldUpdateOperationsInput | number
+  po?: Prisma.PurchaseOrderUpdateOneRequiredWithoutLinesNestedInput
+  item?: Prisma.ItemUpdateOneRequiredWithoutPurchaseOrderLinesNestedInput
+  goodsReceiptLines?: Prisma.GoodsReceiptLineUpdateManyWithoutPoLineNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUpdateManyWithoutPurchaseOrderLineNestedInput
+}
+
+export type PurchaseOrderLineUncheckedUpdateWithoutRequisitionConversionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orgId?: Prisma.StringFieldUpdateOperationsInput | string
+  poId?: Prisma.StringFieldUpdateOperationsInput | string
+  itemId?: Prisma.StringFieldUpdateOperationsInput | string
+  quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  uom?: Prisma.StringFieldUpdateOperationsInput | string
+  unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  lineNo?: Prisma.IntFieldUpdateOperationsInput | number
+  goodsReceiptLines?: Prisma.GoodsReceiptLineUncheckedUpdateManyWithoutPoLineNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedUpdateManyWithoutPurchaseOrderLineNestedInput
 }
 
 export type PurchaseOrderLineCreateManyItemInput = {
@@ -774,6 +979,8 @@ export type PurchaseOrderLineUpdateWithoutItemInput = {
   lineNo?: Prisma.IntFieldUpdateOperationsInput | number
   po?: Prisma.PurchaseOrderUpdateOneRequiredWithoutLinesNestedInput
   goodsReceiptLines?: Prisma.GoodsReceiptLineUpdateManyWithoutPoLineNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUpdateManyWithoutPurchaseOrderLineNestedInput
+  requisitionConversions?: Prisma.PurchaseRequisitionConversionUpdateManyWithoutPurchaseOrderLineNestedInput
 }
 
 export type PurchaseOrderLineUncheckedUpdateWithoutItemInput = {
@@ -785,6 +992,8 @@ export type PurchaseOrderLineUncheckedUpdateWithoutItemInput = {
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   lineNo?: Prisma.IntFieldUpdateOperationsInput | number
   goodsReceiptLines?: Prisma.GoodsReceiptLineUncheckedUpdateManyWithoutPoLineNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedUpdateManyWithoutPurchaseOrderLineNestedInput
+  requisitionConversions?: Prisma.PurchaseRequisitionConversionUncheckedUpdateManyWithoutPurchaseOrderLineNestedInput
 }
 
 export type PurchaseOrderLineUncheckedUpdateManyWithoutItemInput = {
@@ -816,6 +1025,8 @@ export type PurchaseOrderLineUpdateWithoutPoInput = {
   lineNo?: Prisma.IntFieldUpdateOperationsInput | number
   item?: Prisma.ItemUpdateOneRequiredWithoutPurchaseOrderLinesNestedInput
   goodsReceiptLines?: Prisma.GoodsReceiptLineUpdateManyWithoutPoLineNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUpdateManyWithoutPurchaseOrderLineNestedInput
+  requisitionConversions?: Prisma.PurchaseRequisitionConversionUpdateManyWithoutPurchaseOrderLineNestedInput
 }
 
 export type PurchaseOrderLineUncheckedUpdateWithoutPoInput = {
@@ -827,6 +1038,8 @@ export type PurchaseOrderLineUncheckedUpdateWithoutPoInput = {
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   lineNo?: Prisma.IntFieldUpdateOperationsInput | number
   goodsReceiptLines?: Prisma.GoodsReceiptLineUncheckedUpdateManyWithoutPoLineNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedUpdateManyWithoutPurchaseOrderLineNestedInput
+  requisitionConversions?: Prisma.PurchaseRequisitionConversionUncheckedUpdateManyWithoutPurchaseOrderLineNestedInput
 }
 
 export type PurchaseOrderLineUncheckedUpdateManyWithoutPoInput = {
@@ -846,10 +1059,14 @@ export type PurchaseOrderLineUncheckedUpdateManyWithoutPoInput = {
 
 export type PurchaseOrderLineCountOutputType = {
   goodsReceiptLines: number
+  supplierInvoiceLines: number
+  requisitionConversions: number
 }
 
 export type PurchaseOrderLineCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   goodsReceiptLines?: boolean | PurchaseOrderLineCountOutputTypeCountGoodsReceiptLinesArgs
+  supplierInvoiceLines?: boolean | PurchaseOrderLineCountOutputTypeCountSupplierInvoiceLinesArgs
+  requisitionConversions?: boolean | PurchaseOrderLineCountOutputTypeCountRequisitionConversionsArgs
 }
 
 /**
@@ -869,6 +1086,20 @@ export type PurchaseOrderLineCountOutputTypeCountGoodsReceiptLinesArgs<ExtArgs e
   where?: Prisma.GoodsReceiptLineWhereInput
 }
 
+/**
+ * PurchaseOrderLineCountOutputType without action
+ */
+export type PurchaseOrderLineCountOutputTypeCountSupplierInvoiceLinesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SupplierInvoiceLineWhereInput
+}
+
+/**
+ * PurchaseOrderLineCountOutputType without action
+ */
+export type PurchaseOrderLineCountOutputTypeCountRequisitionConversionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PurchaseRequisitionConversionWhereInput
+}
+
 
 export type PurchaseOrderLineSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -883,6 +1114,8 @@ export type PurchaseOrderLineSelect<ExtArgs extends runtime.Types.Extensions.Int
   po?: boolean | Prisma.PurchaseOrderDefaultArgs<ExtArgs>
   item?: boolean | Prisma.ItemDefaultArgs<ExtArgs>
   goodsReceiptLines?: boolean | Prisma.PurchaseOrderLine$goodsReceiptLinesArgs<ExtArgs>
+  supplierInvoiceLines?: boolean | Prisma.PurchaseOrderLine$supplierInvoiceLinesArgs<ExtArgs>
+  requisitionConversions?: boolean | Prisma.PurchaseOrderLine$requisitionConversionsArgs<ExtArgs>
   _count?: boolean | Prisma.PurchaseOrderLineCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["purchaseOrderLine"]>
 
@@ -931,6 +1164,8 @@ export type PurchaseOrderLineInclude<ExtArgs extends runtime.Types.Extensions.In
   po?: boolean | Prisma.PurchaseOrderDefaultArgs<ExtArgs>
   item?: boolean | Prisma.ItemDefaultArgs<ExtArgs>
   goodsReceiptLines?: boolean | Prisma.PurchaseOrderLine$goodsReceiptLinesArgs<ExtArgs>
+  supplierInvoiceLines?: boolean | Prisma.PurchaseOrderLine$supplierInvoiceLinesArgs<ExtArgs>
+  requisitionConversions?: boolean | Prisma.PurchaseOrderLine$requisitionConversionsArgs<ExtArgs>
   _count?: boolean | Prisma.PurchaseOrderLineCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type PurchaseOrderLineIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -948,6 +1183,8 @@ export type $PurchaseOrderLinePayload<ExtArgs extends runtime.Types.Extensions.I
     po: Prisma.$PurchaseOrderPayload<ExtArgs>
     item: Prisma.$ItemPayload<ExtArgs>
     goodsReceiptLines: Prisma.$GoodsReceiptLinePayload<ExtArgs>[]
+    supplierInvoiceLines: Prisma.$SupplierInvoiceLinePayload<ExtArgs>[]
+    requisitionConversions: Prisma.$PurchaseRequisitionConversionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1356,6 +1593,8 @@ export interface Prisma__PurchaseOrderLineClient<T, Null = never, ExtArgs extend
   po<T extends Prisma.PurchaseOrderDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PurchaseOrderDefaultArgs<ExtArgs>>): Prisma.Prisma__PurchaseOrderClient<runtime.Types.Result.GetResult<Prisma.$PurchaseOrderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   item<T extends Prisma.ItemDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ItemDefaultArgs<ExtArgs>>): Prisma.Prisma__ItemClient<runtime.Types.Result.GetResult<Prisma.$ItemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   goodsReceiptLines<T extends Prisma.PurchaseOrderLine$goodsReceiptLinesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PurchaseOrderLine$goodsReceiptLinesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GoodsReceiptLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  supplierInvoiceLines<T extends Prisma.PurchaseOrderLine$supplierInvoiceLinesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PurchaseOrderLine$supplierInvoiceLinesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SupplierInvoiceLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  requisitionConversions<T extends Prisma.PurchaseOrderLine$requisitionConversionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PurchaseOrderLine$requisitionConversionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PurchaseRequisitionConversionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1816,6 +2055,54 @@ export type PurchaseOrderLine$goodsReceiptLinesArgs<ExtArgs extends runtime.Type
   take?: number
   skip?: number
   distinct?: Prisma.GoodsReceiptLineScalarFieldEnum | Prisma.GoodsReceiptLineScalarFieldEnum[]
+}
+
+/**
+ * PurchaseOrderLine.supplierInvoiceLines
+ */
+export type PurchaseOrderLine$supplierInvoiceLinesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SupplierInvoiceLine
+   */
+  select?: Prisma.SupplierInvoiceLineSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SupplierInvoiceLine
+   */
+  omit?: Prisma.SupplierInvoiceLineOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SupplierInvoiceLineInclude<ExtArgs> | null
+  where?: Prisma.SupplierInvoiceLineWhereInput
+  orderBy?: Prisma.SupplierInvoiceLineOrderByWithRelationInput | Prisma.SupplierInvoiceLineOrderByWithRelationInput[]
+  cursor?: Prisma.SupplierInvoiceLineWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SupplierInvoiceLineScalarFieldEnum | Prisma.SupplierInvoiceLineScalarFieldEnum[]
+}
+
+/**
+ * PurchaseOrderLine.requisitionConversions
+ */
+export type PurchaseOrderLine$requisitionConversionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PurchaseRequisitionConversion
+   */
+  select?: Prisma.PurchaseRequisitionConversionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PurchaseRequisitionConversion
+   */
+  omit?: Prisma.PurchaseRequisitionConversionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PurchaseRequisitionConversionInclude<ExtArgs> | null
+  where?: Prisma.PurchaseRequisitionConversionWhereInput
+  orderBy?: Prisma.PurchaseRequisitionConversionOrderByWithRelationInput | Prisma.PurchaseRequisitionConversionOrderByWithRelationInput[]
+  cursor?: Prisma.PurchaseRequisitionConversionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PurchaseRequisitionConversionScalarFieldEnum | Prisma.PurchaseRequisitionConversionScalarFieldEnum[]
 }
 
 /**

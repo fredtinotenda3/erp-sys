@@ -464,6 +464,11 @@ export type SalesOrderScalarRelationFilter = {
   isNot?: Prisma.SalesOrderWhereInput
 }
 
+export type SalesOrderNullableScalarRelationFilter = {
+  is?: Prisma.SalesOrderWhereInput | null
+  isNot?: Prisma.SalesOrderWhereInput | null
+}
+
 export type SalesOrderCreateNestedManyWithoutBranchInput = {
   create?: Prisma.XOR<Prisma.SalesOrderCreateWithoutBranchInput, Prisma.SalesOrderUncheckedCreateWithoutBranchInput> | Prisma.SalesOrderCreateWithoutBranchInput[] | Prisma.SalesOrderUncheckedCreateWithoutBranchInput[]
   connectOrCreate?: Prisma.SalesOrderCreateOrConnectWithoutBranchInput | Prisma.SalesOrderCreateOrConnectWithoutBranchInput[]
@@ -586,10 +591,12 @@ export type SalesOrderCreateNestedOneWithoutInvoicesInput = {
   connect?: Prisma.SalesOrderWhereUniqueInput
 }
 
-export type SalesOrderUpdateOneRequiredWithoutInvoicesNestedInput = {
+export type SalesOrderUpdateOneWithoutInvoicesNestedInput = {
   create?: Prisma.XOR<Prisma.SalesOrderCreateWithoutInvoicesInput, Prisma.SalesOrderUncheckedCreateWithoutInvoicesInput>
   connectOrCreate?: Prisma.SalesOrderCreateOrConnectWithoutInvoicesInput
   upsert?: Prisma.SalesOrderUpsertWithoutInvoicesInput
+  disconnect?: Prisma.SalesOrderWhereInput | boolean
+  delete?: Prisma.SalesOrderWhereInput | boolean
   connect?: Prisma.SalesOrderWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.SalesOrderUpdateToOneWithWhereWithoutInvoicesInput, Prisma.SalesOrderUpdateWithoutInvoicesInput>, Prisma.SalesOrderUncheckedUpdateWithoutInvoicesInput>
 }

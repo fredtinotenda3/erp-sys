@@ -298,6 +298,7 @@ export type CreditNoteWhereInput = {
   invoice?: Prisma.XOR<Prisma.InvoiceScalarRelationFilter, Prisma.InvoiceWhereInput>
   customer?: Prisma.XOR<Prisma.CustomerScalarRelationFilter, Prisma.CustomerWhereInput>
   currencyRef?: Prisma.XOR<Prisma.CurrencyScalarRelationFilter, Prisma.CurrencyWhereInput>
+  returns?: Prisma.CreditNoteReturnListRelationFilter
   lines?: Prisma.CreditNoteLineListRelationFilter
 }
 
@@ -325,6 +326,7 @@ export type CreditNoteOrderByWithRelationInput = {
   invoice?: Prisma.InvoiceOrderByWithRelationInput
   customer?: Prisma.CustomerOrderByWithRelationInput
   currencyRef?: Prisma.CurrencyOrderByWithRelationInput
+  returns?: Prisma.CreditNoteReturnOrderByRelationAggregateInput
   lines?: Prisma.CreditNoteLineOrderByRelationAggregateInput
 }
 
@@ -358,6 +360,7 @@ export type CreditNoteWhereUniqueInput = Prisma.AtLeast<{
   invoice?: Prisma.XOR<Prisma.InvoiceScalarRelationFilter, Prisma.InvoiceWhereInput>
   customer?: Prisma.XOR<Prisma.CustomerScalarRelationFilter, Prisma.CustomerWhereInput>
   currencyRef?: Prisma.XOR<Prisma.CurrencyScalarRelationFilter, Prisma.CurrencyWhereInput>
+  returns?: Prisma.CreditNoteReturnListRelationFilter
   lines?: Prisma.CreditNoteLineListRelationFilter
 }, "id" | "orgId_creditNoteNumber" | "orgId_id" | "orgId_clientRequestId">
 
@@ -430,6 +433,7 @@ export type CreditNoteCreateInput = {
   invoice: Prisma.InvoiceCreateNestedOneWithoutCreditNotesInput
   customer: Prisma.CustomerCreateNestedOneWithoutCreditNotesInput
   currencyRef: Prisma.CurrencyCreateNestedOneWithoutCreditNotesInput
+  returns?: Prisma.CreditNoteReturnCreateNestedManyWithoutCreditNoteInput
   lines?: Prisma.CreditNoteLineCreateNestedManyWithoutCreditNoteInput
 }
 
@@ -453,6 +457,7 @@ export type CreditNoteUncheckedCreateInput = {
   voidReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  returns?: Prisma.CreditNoteReturnUncheckedCreateNestedManyWithoutCreditNoteInput
   lines?: Prisma.CreditNoteLineUncheckedCreateNestedManyWithoutCreditNoteInput
 }
 
@@ -475,6 +480,7 @@ export type CreditNoteUpdateInput = {
   invoice?: Prisma.InvoiceUpdateOneRequiredWithoutCreditNotesNestedInput
   customer?: Prisma.CustomerUpdateOneRequiredWithoutCreditNotesNestedInput
   currencyRef?: Prisma.CurrencyUpdateOneRequiredWithoutCreditNotesNestedInput
+  returns?: Prisma.CreditNoteReturnUpdateManyWithoutCreditNoteNestedInput
   lines?: Prisma.CreditNoteLineUpdateManyWithoutCreditNoteNestedInput
 }
 
@@ -498,6 +504,7 @@ export type CreditNoteUncheckedUpdateInput = {
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  returns?: Prisma.CreditNoteReturnUncheckedUpdateManyWithoutCreditNoteNestedInput
   lines?: Prisma.CreditNoteLineUncheckedUpdateManyWithoutCreditNoteNestedInput
 }
 
@@ -844,6 +851,20 @@ export type CreditNoteUpdateOneRequiredWithoutLinesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CreditNoteUpdateToOneWithWhereWithoutLinesInput, Prisma.CreditNoteUpdateWithoutLinesInput>, Prisma.CreditNoteUncheckedUpdateWithoutLinesInput>
 }
 
+export type CreditNoteCreateNestedOneWithoutReturnsInput = {
+  create?: Prisma.XOR<Prisma.CreditNoteCreateWithoutReturnsInput, Prisma.CreditNoteUncheckedCreateWithoutReturnsInput>
+  connectOrCreate?: Prisma.CreditNoteCreateOrConnectWithoutReturnsInput
+  connect?: Prisma.CreditNoteWhereUniqueInput
+}
+
+export type CreditNoteUpdateOneRequiredWithoutReturnsNestedInput = {
+  create?: Prisma.XOR<Prisma.CreditNoteCreateWithoutReturnsInput, Prisma.CreditNoteUncheckedCreateWithoutReturnsInput>
+  connectOrCreate?: Prisma.CreditNoteCreateOrConnectWithoutReturnsInput
+  upsert?: Prisma.CreditNoteUpsertWithoutReturnsInput
+  connect?: Prisma.CreditNoteWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CreditNoteUpdateToOneWithWhereWithoutReturnsInput, Prisma.CreditNoteUpdateWithoutReturnsInput>, Prisma.CreditNoteUncheckedUpdateWithoutReturnsInput>
+}
+
 export type CreditNoteCreateWithoutBranchInput = {
   id?: string
   creditNoteNumber?: string | null
@@ -862,6 +883,7 @@ export type CreditNoteCreateWithoutBranchInput = {
   invoice: Prisma.InvoiceCreateNestedOneWithoutCreditNotesInput
   customer: Prisma.CustomerCreateNestedOneWithoutCreditNotesInput
   currencyRef: Prisma.CurrencyCreateNestedOneWithoutCreditNotesInput
+  returns?: Prisma.CreditNoteReturnCreateNestedManyWithoutCreditNoteInput
   lines?: Prisma.CreditNoteLineCreateNestedManyWithoutCreditNoteInput
 }
 
@@ -883,6 +905,7 @@ export type CreditNoteUncheckedCreateWithoutBranchInput = {
   voidReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  returns?: Prisma.CreditNoteReturnUncheckedCreateNestedManyWithoutCreditNoteInput
   lines?: Prisma.CreditNoteLineUncheckedCreateNestedManyWithoutCreditNoteInput
 }
 
@@ -955,6 +978,7 @@ export type CreditNoteCreateWithoutCurrencyRefInput = {
   branch: Prisma.BranchCreateNestedOneWithoutCreditNotesInput
   invoice: Prisma.InvoiceCreateNestedOneWithoutCreditNotesInput
   customer: Prisma.CustomerCreateNestedOneWithoutCreditNotesInput
+  returns?: Prisma.CreditNoteReturnCreateNestedManyWithoutCreditNoteInput
   lines?: Prisma.CreditNoteLineCreateNestedManyWithoutCreditNoteInput
 }
 
@@ -977,6 +1001,7 @@ export type CreditNoteUncheckedCreateWithoutCurrencyRefInput = {
   voidReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  returns?: Prisma.CreditNoteReturnUncheckedCreateNestedManyWithoutCreditNoteInput
   lines?: Prisma.CreditNoteLineUncheckedCreateNestedManyWithoutCreditNoteInput
 }
 
@@ -1024,6 +1049,7 @@ export type CreditNoteCreateWithoutCustomerInput = {
   branch: Prisma.BranchCreateNestedOneWithoutCreditNotesInput
   invoice: Prisma.InvoiceCreateNestedOneWithoutCreditNotesInput
   currencyRef: Prisma.CurrencyCreateNestedOneWithoutCreditNotesInput
+  returns?: Prisma.CreditNoteReturnCreateNestedManyWithoutCreditNoteInput
   lines?: Prisma.CreditNoteLineCreateNestedManyWithoutCreditNoteInput
 }
 
@@ -1045,6 +1071,7 @@ export type CreditNoteUncheckedCreateWithoutCustomerInput = {
   voidReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  returns?: Prisma.CreditNoteReturnUncheckedCreateNestedManyWithoutCreditNoteInput
   lines?: Prisma.CreditNoteLineUncheckedCreateNestedManyWithoutCreditNoteInput
 }
 
@@ -1092,6 +1119,7 @@ export type CreditNoteCreateWithoutInvoiceInput = {
   branch: Prisma.BranchCreateNestedOneWithoutCreditNotesInput
   customer: Prisma.CustomerCreateNestedOneWithoutCreditNotesInput
   currencyRef: Prisma.CurrencyCreateNestedOneWithoutCreditNotesInput
+  returns?: Prisma.CreditNoteReturnCreateNestedManyWithoutCreditNoteInput
   lines?: Prisma.CreditNoteLineCreateNestedManyWithoutCreditNoteInput
 }
 
@@ -1113,6 +1141,7 @@ export type CreditNoteUncheckedCreateWithoutInvoiceInput = {
   voidReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  returns?: Prisma.CreditNoteReturnUncheckedCreateNestedManyWithoutCreditNoteInput
   lines?: Prisma.CreditNoteLineUncheckedCreateNestedManyWithoutCreditNoteInput
 }
 
@@ -1161,6 +1190,7 @@ export type CreditNoteCreateWithoutLinesInput = {
   invoice: Prisma.InvoiceCreateNestedOneWithoutCreditNotesInput
   customer: Prisma.CustomerCreateNestedOneWithoutCreditNotesInput
   currencyRef: Prisma.CurrencyCreateNestedOneWithoutCreditNotesInput
+  returns?: Prisma.CreditNoteReturnCreateNestedManyWithoutCreditNoteInput
 }
 
 export type CreditNoteUncheckedCreateWithoutLinesInput = {
@@ -1183,6 +1213,7 @@ export type CreditNoteUncheckedCreateWithoutLinesInput = {
   voidReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  returns?: Prisma.CreditNoteReturnUncheckedCreateNestedManyWithoutCreditNoteInput
 }
 
 export type CreditNoteCreateOrConnectWithoutLinesInput = {
@@ -1220,6 +1251,7 @@ export type CreditNoteUpdateWithoutLinesInput = {
   invoice?: Prisma.InvoiceUpdateOneRequiredWithoutCreditNotesNestedInput
   customer?: Prisma.CustomerUpdateOneRequiredWithoutCreditNotesNestedInput
   currencyRef?: Prisma.CurrencyUpdateOneRequiredWithoutCreditNotesNestedInput
+  returns?: Prisma.CreditNoteReturnUpdateManyWithoutCreditNoteNestedInput
 }
 
 export type CreditNoteUncheckedUpdateWithoutLinesInput = {
@@ -1242,6 +1274,113 @@ export type CreditNoteUncheckedUpdateWithoutLinesInput = {
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  returns?: Prisma.CreditNoteReturnUncheckedUpdateManyWithoutCreditNoteNestedInput
+}
+
+export type CreditNoteCreateWithoutReturnsInput = {
+  id?: string
+  creditNoteNumber?: string | null
+  status?: $Enums.CreditNoteStatus
+  reason: string
+  issueDate?: Date | string | null
+  clientRequestId: string
+  createdById?: string | null
+  issuedAt?: Date | string | null
+  issuedById?: string | null
+  voidedAt?: Date | string | null
+  voidedById?: string | null
+  voidReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branch: Prisma.BranchCreateNestedOneWithoutCreditNotesInput
+  invoice: Prisma.InvoiceCreateNestedOneWithoutCreditNotesInput
+  customer: Prisma.CustomerCreateNestedOneWithoutCreditNotesInput
+  currencyRef: Prisma.CurrencyCreateNestedOneWithoutCreditNotesInput
+  lines?: Prisma.CreditNoteLineCreateNestedManyWithoutCreditNoteInput
+}
+
+export type CreditNoteUncheckedCreateWithoutReturnsInput = {
+  id?: string
+  orgId: string
+  branchId: string
+  creditNoteNumber?: string | null
+  invoiceId: string
+  customerId: string
+  status?: $Enums.CreditNoteStatus
+  currency: string
+  reason: string
+  issueDate?: Date | string | null
+  clientRequestId: string
+  createdById?: string | null
+  issuedAt?: Date | string | null
+  issuedById?: string | null
+  voidedAt?: Date | string | null
+  voidedById?: string | null
+  voidReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lines?: Prisma.CreditNoteLineUncheckedCreateNestedManyWithoutCreditNoteInput
+}
+
+export type CreditNoteCreateOrConnectWithoutReturnsInput = {
+  where: Prisma.CreditNoteWhereUniqueInput
+  create: Prisma.XOR<Prisma.CreditNoteCreateWithoutReturnsInput, Prisma.CreditNoteUncheckedCreateWithoutReturnsInput>
+}
+
+export type CreditNoteUpsertWithoutReturnsInput = {
+  update: Prisma.XOR<Prisma.CreditNoteUpdateWithoutReturnsInput, Prisma.CreditNoteUncheckedUpdateWithoutReturnsInput>
+  create: Prisma.XOR<Prisma.CreditNoteCreateWithoutReturnsInput, Prisma.CreditNoteUncheckedCreateWithoutReturnsInput>
+  where?: Prisma.CreditNoteWhereInput
+}
+
+export type CreditNoteUpdateToOneWithWhereWithoutReturnsInput = {
+  where?: Prisma.CreditNoteWhereInput
+  data: Prisma.XOR<Prisma.CreditNoteUpdateWithoutReturnsInput, Prisma.CreditNoteUncheckedUpdateWithoutReturnsInput>
+}
+
+export type CreditNoteUpdateWithoutReturnsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  creditNoteNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumCreditNoteStatusFieldUpdateOperationsInput | $Enums.CreditNoteStatus
+  reason?: Prisma.StringFieldUpdateOperationsInput | string
+  issueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  clientRequestId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  issuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  issuedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branch?: Prisma.BranchUpdateOneRequiredWithoutCreditNotesNestedInput
+  invoice?: Prisma.InvoiceUpdateOneRequiredWithoutCreditNotesNestedInput
+  customer?: Prisma.CustomerUpdateOneRequiredWithoutCreditNotesNestedInput
+  currencyRef?: Prisma.CurrencyUpdateOneRequiredWithoutCreditNotesNestedInput
+  lines?: Prisma.CreditNoteLineUpdateManyWithoutCreditNoteNestedInput
+}
+
+export type CreditNoteUncheckedUpdateWithoutReturnsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orgId?: Prisma.StringFieldUpdateOperationsInput | string
+  branchId?: Prisma.StringFieldUpdateOperationsInput | string
+  creditNoteNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceId?: Prisma.StringFieldUpdateOperationsInput | string
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumCreditNoteStatusFieldUpdateOperationsInput | $Enums.CreditNoteStatus
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  reason?: Prisma.StringFieldUpdateOperationsInput | string
+  issueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  clientRequestId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  issuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  issuedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lines?: Prisma.CreditNoteLineUncheckedUpdateManyWithoutCreditNoteNestedInput
 }
 
 export type CreditNoteCreateManyBranchInput = {
@@ -1282,6 +1421,7 @@ export type CreditNoteUpdateWithoutBranchInput = {
   invoice?: Prisma.InvoiceUpdateOneRequiredWithoutCreditNotesNestedInput
   customer?: Prisma.CustomerUpdateOneRequiredWithoutCreditNotesNestedInput
   currencyRef?: Prisma.CurrencyUpdateOneRequiredWithoutCreditNotesNestedInput
+  returns?: Prisma.CreditNoteReturnUpdateManyWithoutCreditNoteNestedInput
   lines?: Prisma.CreditNoteLineUpdateManyWithoutCreditNoteNestedInput
 }
 
@@ -1303,6 +1443,7 @@ export type CreditNoteUncheckedUpdateWithoutBranchInput = {
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  returns?: Prisma.CreditNoteReturnUncheckedUpdateManyWithoutCreditNoteNestedInput
   lines?: Prisma.CreditNoteLineUncheckedUpdateManyWithoutCreditNoteNestedInput
 }
 
@@ -1365,6 +1506,7 @@ export type CreditNoteUpdateWithoutCurrencyRefInput = {
   branch?: Prisma.BranchUpdateOneRequiredWithoutCreditNotesNestedInput
   invoice?: Prisma.InvoiceUpdateOneRequiredWithoutCreditNotesNestedInput
   customer?: Prisma.CustomerUpdateOneRequiredWithoutCreditNotesNestedInput
+  returns?: Prisma.CreditNoteReturnUpdateManyWithoutCreditNoteNestedInput
   lines?: Prisma.CreditNoteLineUpdateManyWithoutCreditNoteNestedInput
 }
 
@@ -1387,6 +1529,7 @@ export type CreditNoteUncheckedUpdateWithoutCurrencyRefInput = {
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  returns?: Prisma.CreditNoteReturnUncheckedUpdateManyWithoutCreditNoteNestedInput
   lines?: Prisma.CreditNoteLineUncheckedUpdateManyWithoutCreditNoteNestedInput
 }
 
@@ -1449,6 +1592,7 @@ export type CreditNoteUpdateWithoutCustomerInput = {
   branch?: Prisma.BranchUpdateOneRequiredWithoutCreditNotesNestedInput
   invoice?: Prisma.InvoiceUpdateOneRequiredWithoutCreditNotesNestedInput
   currencyRef?: Prisma.CurrencyUpdateOneRequiredWithoutCreditNotesNestedInput
+  returns?: Prisma.CreditNoteReturnUpdateManyWithoutCreditNoteNestedInput
   lines?: Prisma.CreditNoteLineUpdateManyWithoutCreditNoteNestedInput
 }
 
@@ -1470,6 +1614,7 @@ export type CreditNoteUncheckedUpdateWithoutCustomerInput = {
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  returns?: Prisma.CreditNoteReturnUncheckedUpdateManyWithoutCreditNoteNestedInput
   lines?: Prisma.CreditNoteLineUncheckedUpdateManyWithoutCreditNoteNestedInput
 }
 
@@ -1531,6 +1676,7 @@ export type CreditNoteUpdateWithoutInvoiceInput = {
   branch?: Prisma.BranchUpdateOneRequiredWithoutCreditNotesNestedInput
   customer?: Prisma.CustomerUpdateOneRequiredWithoutCreditNotesNestedInput
   currencyRef?: Prisma.CurrencyUpdateOneRequiredWithoutCreditNotesNestedInput
+  returns?: Prisma.CreditNoteReturnUpdateManyWithoutCreditNoteNestedInput
   lines?: Prisma.CreditNoteLineUpdateManyWithoutCreditNoteNestedInput
 }
 
@@ -1552,6 +1698,7 @@ export type CreditNoteUncheckedUpdateWithoutInvoiceInput = {
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  returns?: Prisma.CreditNoteReturnUncheckedUpdateManyWithoutCreditNoteNestedInput
   lines?: Prisma.CreditNoteLineUncheckedUpdateManyWithoutCreditNoteNestedInput
 }
 
@@ -1581,10 +1728,12 @@ export type CreditNoteUncheckedUpdateManyWithoutInvoiceInput = {
  */
 
 export type CreditNoteCountOutputType = {
+  returns: number
   lines: number
 }
 
 export type CreditNoteCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  returns?: boolean | CreditNoteCountOutputTypeCountReturnsArgs
   lines?: boolean | CreditNoteCountOutputTypeCountLinesArgs
 }
 
@@ -1596,6 +1745,13 @@ export type CreditNoteCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.E
    * Select specific fields to fetch from the CreditNoteCountOutputType
    */
   select?: Prisma.CreditNoteCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * CreditNoteCountOutputType without action
+ */
+export type CreditNoteCountOutputTypeCountReturnsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CreditNoteReturnWhereInput
 }
 
 /**
@@ -1630,6 +1786,7 @@ export type CreditNoteSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   invoice?: boolean | Prisma.InvoiceDefaultArgs<ExtArgs>
   customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
   currencyRef?: boolean | Prisma.CurrencyDefaultArgs<ExtArgs>
+  returns?: boolean | Prisma.CreditNote$returnsArgs<ExtArgs>
   lines?: boolean | Prisma.CreditNote$linesArgs<ExtArgs>
   _count?: boolean | Prisma.CreditNoteCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["creditNote"]>
@@ -1714,6 +1871,7 @@ export type CreditNoteInclude<ExtArgs extends runtime.Types.Extensions.InternalA
   invoice?: boolean | Prisma.InvoiceDefaultArgs<ExtArgs>
   customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
   currencyRef?: boolean | Prisma.CurrencyDefaultArgs<ExtArgs>
+  returns?: boolean | Prisma.CreditNote$returnsArgs<ExtArgs>
   lines?: boolean | Prisma.CreditNote$linesArgs<ExtArgs>
   _count?: boolean | Prisma.CreditNoteCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -1737,6 +1895,7 @@ export type $CreditNotePayload<ExtArgs extends runtime.Types.Extensions.Internal
     invoice: Prisma.$InvoicePayload<ExtArgs>
     customer: Prisma.$CustomerPayload<ExtArgs>
     currencyRef: Prisma.$CurrencyPayload<ExtArgs>
+    returns: Prisma.$CreditNoteReturnPayload<ExtArgs>[]
     lines: Prisma.$CreditNoteLinePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -2157,6 +2316,7 @@ export interface Prisma__CreditNoteClient<T, Null = never, ExtArgs extends runti
   invoice<T extends Prisma.InvoiceDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InvoiceDefaultArgs<ExtArgs>>): Prisma.Prisma__InvoiceClient<runtime.Types.Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   customer<T extends Prisma.CustomerDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CustomerDefaultArgs<ExtArgs>>): Prisma.Prisma__CustomerClient<runtime.Types.Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   currencyRef<T extends Prisma.CurrencyDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CurrencyDefaultArgs<ExtArgs>>): Prisma.Prisma__CurrencyClient<runtime.Types.Result.GetResult<Prisma.$CurrencyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  returns<T extends Prisma.CreditNote$returnsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CreditNote$returnsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CreditNoteReturnPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   lines<T extends Prisma.CreditNote$linesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CreditNote$linesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CreditNoteLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -2604,6 +2764,30 @@ export type CreditNoteDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * Limit how many CreditNotes to delete.
    */
   limit?: number
+}
+
+/**
+ * CreditNote.returns
+ */
+export type CreditNote$returnsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CreditNoteReturn
+   */
+  select?: Prisma.CreditNoteReturnSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CreditNoteReturn
+   */
+  omit?: Prisma.CreditNoteReturnOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CreditNoteReturnInclude<ExtArgs> | null
+  where?: Prisma.CreditNoteReturnWhereInput
+  orderBy?: Prisma.CreditNoteReturnOrderByWithRelationInput | Prisma.CreditNoteReturnOrderByWithRelationInput[]
+  cursor?: Prisma.CreditNoteReturnWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CreditNoteReturnScalarFieldEnum | Prisma.CreditNoteReturnScalarFieldEnum[]
 }
 
 /**

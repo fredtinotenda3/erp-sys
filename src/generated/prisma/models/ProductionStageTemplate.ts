@@ -486,14 +486,6 @@ export type ProductionStageTemplateUncheckedUpdateManyWithoutProductNestedInput 
   deleteMany?: Prisma.ProductionStageTemplateScalarWhereInput | Prisma.ProductionStageTemplateScalarWhereInput[]
 }
 
-export type NullableIntFieldUpdateOperationsInput = {
-  set?: number | null
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type ProductionStageTemplateCreateNestedManyWithoutWorkCentreInput = {
   create?: Prisma.XOR<Prisma.ProductionStageTemplateCreateWithoutWorkCentreInput, Prisma.ProductionStageTemplateUncheckedCreateWithoutWorkCentreInput> | Prisma.ProductionStageTemplateCreateWithoutWorkCentreInput[] | Prisma.ProductionStageTemplateUncheckedCreateWithoutWorkCentreInput[]
   connectOrCreate?: Prisma.ProductionStageTemplateCreateOrConnectWithoutWorkCentreInput | Prisma.ProductionStageTemplateCreateOrConnectWithoutWorkCentreInput[]

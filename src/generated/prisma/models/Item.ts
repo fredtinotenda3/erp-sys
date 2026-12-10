@@ -30,12 +30,14 @@ export type ItemAvgAggregateOutputType = {
   sellingPrice: runtime.Decimal | null
   standardCost: runtime.Decimal | null
   reorderThreshold: runtime.Decimal | null
+  leadTimeDays: number | null
 }
 
 export type ItemSumAggregateOutputType = {
   sellingPrice: runtime.Decimal | null
   standardCost: runtime.Decimal | null
   reorderThreshold: runtime.Decimal | null
+  leadTimeDays: number | null
 }
 
 export type ItemMinAggregateOutputType = {
@@ -55,6 +57,7 @@ export type ItemMinAggregateOutputType = {
   isActive: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
+  leadTimeDays: number | null
 }
 
 export type ItemMaxAggregateOutputType = {
@@ -74,6 +77,7 @@ export type ItemMaxAggregateOutputType = {
   isActive: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
+  leadTimeDays: number | null
 }
 
 export type ItemCountAggregateOutputType = {
@@ -93,6 +97,7 @@ export type ItemCountAggregateOutputType = {
   isActive: number
   createdAt: number
   updatedAt: number
+  leadTimeDays: number
   _all: number
 }
 
@@ -101,12 +106,14 @@ export type ItemAvgAggregateInputType = {
   sellingPrice?: true
   standardCost?: true
   reorderThreshold?: true
+  leadTimeDays?: true
 }
 
 export type ItemSumAggregateInputType = {
   sellingPrice?: true
   standardCost?: true
   reorderThreshold?: true
+  leadTimeDays?: true
 }
 
 export type ItemMinAggregateInputType = {
@@ -126,6 +133,7 @@ export type ItemMinAggregateInputType = {
   isActive?: true
   createdAt?: true
   updatedAt?: true
+  leadTimeDays?: true
 }
 
 export type ItemMaxAggregateInputType = {
@@ -145,6 +153,7 @@ export type ItemMaxAggregateInputType = {
   isActive?: true
   createdAt?: true
   updatedAt?: true
+  leadTimeDays?: true
 }
 
 export type ItemCountAggregateInputType = {
@@ -164,6 +173,7 @@ export type ItemCountAggregateInputType = {
   isActive?: true
   createdAt?: true
   updatedAt?: true
+  leadTimeDays?: true
   _all?: true
 }
 
@@ -270,6 +280,7 @@ export type ItemGroupByOutputType = {
   isActive: boolean
   createdAt: Date
   updatedAt: Date
+  leadTimeDays: number | null
   _count: ItemCountAggregateOutputType | null
   _avg: ItemAvgAggregateOutputType | null
   _sum: ItemSumAggregateOutputType | null
@@ -312,6 +323,7 @@ export type ItemWhereInput = {
   isActive?: Prisma.BoolFilter<"Item"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Item"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Item"> | Date | string
+  leadTimeDays?: Prisma.IntNullableFilter<"Item"> | number | null
   org?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   bomsAsProduct?: Prisma.BillOfMaterialListRelationFilter
   bomLinesAsMaterial?: Prisma.BomLineListRelationFilter
@@ -333,6 +345,8 @@ export type ItemWhereInput = {
   plasticsMaterialAttributes?: Prisma.XOR<Prisma.PlasticsMaterialAttributesNullableScalarRelationFilter, Prisma.PlasticsMaterialAttributesWhereInput> | null
   plasticsProductSpec?: Prisma.XOR<Prisma.PlasticsProductSpecNullableScalarRelationFilter, Prisma.PlasticsProductSpecWhereInput> | null
   compatibleMoulds?: Prisma.MouldListRelationFilter
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineListRelationFilter
+  requisitionLines?: Prisma.PurchaseRequisitionLineListRelationFilter
 }
 
 export type ItemOrderByWithRelationInput = {
@@ -352,6 +366,7 @@ export type ItemOrderByWithRelationInput = {
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  leadTimeDays?: Prisma.SortOrderInput | Prisma.SortOrder
   org?: Prisma.OrganizationOrderByWithRelationInput
   bomsAsProduct?: Prisma.BillOfMaterialOrderByRelationAggregateInput
   bomLinesAsMaterial?: Prisma.BomLineOrderByRelationAggregateInput
@@ -373,6 +388,8 @@ export type ItemOrderByWithRelationInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesOrderByWithRelationInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecOrderByWithRelationInput
   compatibleMoulds?: Prisma.MouldOrderByRelationAggregateInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineOrderByRelationAggregateInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineOrderByRelationAggregateInput
 }
 
 export type ItemWhereUniqueInput = Prisma.AtLeast<{
@@ -397,6 +414,7 @@ export type ItemWhereUniqueInput = Prisma.AtLeast<{
   isActive?: Prisma.BoolFilter<"Item"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Item"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Item"> | Date | string
+  leadTimeDays?: Prisma.IntNullableFilter<"Item"> | number | null
   org?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   bomsAsProduct?: Prisma.BillOfMaterialListRelationFilter
   bomLinesAsMaterial?: Prisma.BomLineListRelationFilter
@@ -418,6 +436,8 @@ export type ItemWhereUniqueInput = Prisma.AtLeast<{
   plasticsMaterialAttributes?: Prisma.XOR<Prisma.PlasticsMaterialAttributesNullableScalarRelationFilter, Prisma.PlasticsMaterialAttributesWhereInput> | null
   plasticsProductSpec?: Prisma.XOR<Prisma.PlasticsProductSpecNullableScalarRelationFilter, Prisma.PlasticsProductSpecWhereInput> | null
   compatibleMoulds?: Prisma.MouldListRelationFilter
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineListRelationFilter
+  requisitionLines?: Prisma.PurchaseRequisitionLineListRelationFilter
 }, "id" | "orgId_sku" | "orgId_id">
 
 export type ItemOrderByWithAggregationInput = {
@@ -437,6 +457,7 @@ export type ItemOrderByWithAggregationInput = {
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  leadTimeDays?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.ItemCountOrderByAggregateInput
   _avg?: Prisma.ItemAvgOrderByAggregateInput
   _max?: Prisma.ItemMaxOrderByAggregateInput
@@ -464,6 +485,7 @@ export type ItemScalarWhereWithAggregatesInput = {
   isActive?: Prisma.BoolWithAggregatesFilter<"Item"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Item"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Item"> | Date | string
+  leadTimeDays?: Prisma.IntNullableWithAggregatesFilter<"Item"> | number | null
 }
 
 export type ItemCreateInput = {
@@ -482,6 +504,7 @@ export type ItemCreateInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  leadTimeDays?: number | null
   org: Prisma.OrganizationCreateNestedOneWithoutItemsInput
   bomsAsProduct?: Prisma.BillOfMaterialCreateNestedManyWithoutProductItemInput
   bomLinesAsMaterial?: Prisma.BomLineCreateNestedManyWithoutMaterialItemInput
@@ -503,6 +526,8 @@ export type ItemCreateInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesCreateNestedOneWithoutItemInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecCreateNestedOneWithoutItemInput
   compatibleMoulds?: Prisma.MouldCreateNestedManyWithoutCompatibleProductItemInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineCreateNestedManyWithoutItemInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineCreateNestedManyWithoutItemInput
 }
 
 export type ItemUncheckedCreateInput = {
@@ -522,6 +547,7 @@ export type ItemUncheckedCreateInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  leadTimeDays?: number | null
   bomsAsProduct?: Prisma.BillOfMaterialUncheckedCreateNestedManyWithoutProductItemInput
   bomLinesAsMaterial?: Prisma.BomLineUncheckedCreateNestedManyWithoutMaterialItemInput
   salesOrderLines?: Prisma.SalesOrderLineUncheckedCreateNestedManyWithoutItemInput
@@ -542,6 +568,8 @@ export type ItemUncheckedCreateInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUncheckedCreateNestedOneWithoutItemInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUncheckedCreateNestedOneWithoutItemInput
   compatibleMoulds?: Prisma.MouldUncheckedCreateNestedManyWithoutCompatibleProductItemInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedCreateNestedManyWithoutItemInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUncheckedCreateNestedManyWithoutItemInput
 }
 
 export type ItemUpdateInput = {
@@ -560,6 +588,7 @@ export type ItemUpdateInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadTimeDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   org?: Prisma.OrganizationUpdateOneRequiredWithoutItemsNestedInput
   bomsAsProduct?: Prisma.BillOfMaterialUpdateManyWithoutProductItemNestedInput
   bomLinesAsMaterial?: Prisma.BomLineUpdateManyWithoutMaterialItemNestedInput
@@ -581,6 +610,8 @@ export type ItemUpdateInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUpdateOneWithoutItemNestedInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUpdateOneWithoutItemNestedInput
   compatibleMoulds?: Prisma.MouldUpdateManyWithoutCompatibleProductItemNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUpdateManyWithoutItemNestedInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUpdateManyWithoutItemNestedInput
 }
 
 export type ItemUncheckedUpdateInput = {
@@ -600,6 +631,7 @@ export type ItemUncheckedUpdateInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadTimeDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   bomsAsProduct?: Prisma.BillOfMaterialUncheckedUpdateManyWithoutProductItemNestedInput
   bomLinesAsMaterial?: Prisma.BomLineUncheckedUpdateManyWithoutMaterialItemNestedInput
   salesOrderLines?: Prisma.SalesOrderLineUncheckedUpdateManyWithoutItemNestedInput
@@ -620,6 +652,8 @@ export type ItemUncheckedUpdateInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUncheckedUpdateOneWithoutItemNestedInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUncheckedUpdateOneWithoutItemNestedInput
   compatibleMoulds?: Prisma.MouldUncheckedUpdateManyWithoutCompatibleProductItemNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedUpdateManyWithoutItemNestedInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUncheckedUpdateManyWithoutItemNestedInput
 }
 
 export type ItemCreateManyInput = {
@@ -639,6 +673,7 @@ export type ItemCreateManyInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  leadTimeDays?: number | null
 }
 
 export type ItemUpdateManyMutationInput = {
@@ -657,6 +692,7 @@ export type ItemUpdateManyMutationInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadTimeDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type ItemUncheckedUpdateManyInput = {
@@ -676,6 +712,7 @@ export type ItemUncheckedUpdateManyInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadTimeDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type ItemListRelationFilter = {
@@ -715,12 +752,14 @@ export type ItemCountOrderByAggregateInput = {
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  leadTimeDays?: Prisma.SortOrder
 }
 
 export type ItemAvgOrderByAggregateInput = {
   sellingPrice?: Prisma.SortOrder
   standardCost?: Prisma.SortOrder
   reorderThreshold?: Prisma.SortOrder
+  leadTimeDays?: Prisma.SortOrder
 }
 
 export type ItemMaxOrderByAggregateInput = {
@@ -740,6 +779,7 @@ export type ItemMaxOrderByAggregateInput = {
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  leadTimeDays?: Prisma.SortOrder
 }
 
 export type ItemMinOrderByAggregateInput = {
@@ -759,12 +799,14 @@ export type ItemMinOrderByAggregateInput = {
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  leadTimeDays?: Prisma.SortOrder
 }
 
 export type ItemSumOrderByAggregateInput = {
   sellingPrice?: Prisma.SortOrder
   standardCost?: Prisma.SortOrder
   reorderThreshold?: Prisma.SortOrder
+  leadTimeDays?: Prisma.SortOrder
 }
 
 export type ItemScalarRelationFilter = {
@@ -829,6 +871,14 @@ export type NullableDecimalFieldUpdateOperationsInput = {
   decrement?: runtime.Decimal | runtime.DecimalJsLike | number | string
   multiply?: runtime.Decimal | runtime.DecimalJsLike | number | string
   divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
+}
+
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
 }
 
 export type ItemCreateNestedOneWithoutBomsAsProductInput = {
@@ -1079,10 +1129,12 @@ export type ItemCreateNestedOneWithoutInvoiceLinesInput = {
   connect?: Prisma.ItemWhereUniqueInput
 }
 
-export type ItemUpdateOneRequiredWithoutInvoiceLinesNestedInput = {
+export type ItemUpdateOneWithoutInvoiceLinesNestedInput = {
   create?: Prisma.XOR<Prisma.ItemCreateWithoutInvoiceLinesInput, Prisma.ItemUncheckedCreateWithoutInvoiceLinesInput>
   connectOrCreate?: Prisma.ItemCreateOrConnectWithoutInvoiceLinesInput
   upsert?: Prisma.ItemUpsertWithoutInvoiceLinesInput
+  disconnect?: Prisma.ItemWhereInput | boolean
+  delete?: Prisma.ItemWhereInput | boolean
   connect?: Prisma.ItemWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.ItemUpdateToOneWithWhereWithoutInvoiceLinesInput, Prisma.ItemUpdateWithoutInvoiceLinesInput>, Prisma.ItemUncheckedUpdateWithoutInvoiceLinesInput>
 }
@@ -1115,6 +1167,36 @@ export type ItemUpdateOneRequiredWithoutStockReservationsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ItemUpdateToOneWithWhereWithoutStockReservationsInput, Prisma.ItemUpdateWithoutStockReservationsInput>, Prisma.ItemUncheckedUpdateWithoutStockReservationsInput>
 }
 
+export type ItemCreateNestedOneWithoutSupplierInvoiceLinesInput = {
+  create?: Prisma.XOR<Prisma.ItemCreateWithoutSupplierInvoiceLinesInput, Prisma.ItemUncheckedCreateWithoutSupplierInvoiceLinesInput>
+  connectOrCreate?: Prisma.ItemCreateOrConnectWithoutSupplierInvoiceLinesInput
+  connect?: Prisma.ItemWhereUniqueInput
+}
+
+export type ItemUpdateOneWithoutSupplierInvoiceLinesNestedInput = {
+  create?: Prisma.XOR<Prisma.ItemCreateWithoutSupplierInvoiceLinesInput, Prisma.ItemUncheckedCreateWithoutSupplierInvoiceLinesInput>
+  connectOrCreate?: Prisma.ItemCreateOrConnectWithoutSupplierInvoiceLinesInput
+  upsert?: Prisma.ItemUpsertWithoutSupplierInvoiceLinesInput
+  disconnect?: Prisma.ItemWhereInput | boolean
+  delete?: Prisma.ItemWhereInput | boolean
+  connect?: Prisma.ItemWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ItemUpdateToOneWithWhereWithoutSupplierInvoiceLinesInput, Prisma.ItemUpdateWithoutSupplierInvoiceLinesInput>, Prisma.ItemUncheckedUpdateWithoutSupplierInvoiceLinesInput>
+}
+
+export type ItemCreateNestedOneWithoutRequisitionLinesInput = {
+  create?: Prisma.XOR<Prisma.ItemCreateWithoutRequisitionLinesInput, Prisma.ItemUncheckedCreateWithoutRequisitionLinesInput>
+  connectOrCreate?: Prisma.ItemCreateOrConnectWithoutRequisitionLinesInput
+  connect?: Prisma.ItemWhereUniqueInput
+}
+
+export type ItemUpdateOneRequiredWithoutRequisitionLinesNestedInput = {
+  create?: Prisma.XOR<Prisma.ItemCreateWithoutRequisitionLinesInput, Prisma.ItemUncheckedCreateWithoutRequisitionLinesInput>
+  connectOrCreate?: Prisma.ItemCreateOrConnectWithoutRequisitionLinesInput
+  upsert?: Prisma.ItemUpsertWithoutRequisitionLinesInput
+  connect?: Prisma.ItemWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ItemUpdateToOneWithWhereWithoutRequisitionLinesInput, Prisma.ItemUpdateWithoutRequisitionLinesInput>, Prisma.ItemUncheckedUpdateWithoutRequisitionLinesInput>
+}
+
 export type ItemCreateWithoutOrgInput = {
   id?: string
   sku: string
@@ -1131,6 +1213,7 @@ export type ItemCreateWithoutOrgInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  leadTimeDays?: number | null
   bomsAsProduct?: Prisma.BillOfMaterialCreateNestedManyWithoutProductItemInput
   bomLinesAsMaterial?: Prisma.BomLineCreateNestedManyWithoutMaterialItemInput
   salesOrderLines?: Prisma.SalesOrderLineCreateNestedManyWithoutItemInput
@@ -1151,6 +1234,8 @@ export type ItemCreateWithoutOrgInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesCreateNestedOneWithoutItemInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecCreateNestedOneWithoutItemInput
   compatibleMoulds?: Prisma.MouldCreateNestedManyWithoutCompatibleProductItemInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineCreateNestedManyWithoutItemInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineCreateNestedManyWithoutItemInput
 }
 
 export type ItemUncheckedCreateWithoutOrgInput = {
@@ -1169,6 +1254,7 @@ export type ItemUncheckedCreateWithoutOrgInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  leadTimeDays?: number | null
   bomsAsProduct?: Prisma.BillOfMaterialUncheckedCreateNestedManyWithoutProductItemInput
   bomLinesAsMaterial?: Prisma.BomLineUncheckedCreateNestedManyWithoutMaterialItemInput
   salesOrderLines?: Prisma.SalesOrderLineUncheckedCreateNestedManyWithoutItemInput
@@ -1189,6 +1275,8 @@ export type ItemUncheckedCreateWithoutOrgInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUncheckedCreateNestedOneWithoutItemInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUncheckedCreateNestedOneWithoutItemInput
   compatibleMoulds?: Prisma.MouldUncheckedCreateNestedManyWithoutCompatibleProductItemInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedCreateNestedManyWithoutItemInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUncheckedCreateNestedManyWithoutItemInput
 }
 
 export type ItemCreateOrConnectWithoutOrgInput = {
@@ -1237,6 +1325,7 @@ export type ItemScalarWhereInput = {
   isActive?: Prisma.BoolFilter<"Item"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Item"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Item"> | Date | string
+  leadTimeDays?: Prisma.IntNullableFilter<"Item"> | number | null
 }
 
 export type ItemCreateWithoutBomsAsProductInput = {
@@ -1255,6 +1344,7 @@ export type ItemCreateWithoutBomsAsProductInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  leadTimeDays?: number | null
   org: Prisma.OrganizationCreateNestedOneWithoutItemsInput
   bomLinesAsMaterial?: Prisma.BomLineCreateNestedManyWithoutMaterialItemInput
   salesOrderLines?: Prisma.SalesOrderLineCreateNestedManyWithoutItemInput
@@ -1275,6 +1365,8 @@ export type ItemCreateWithoutBomsAsProductInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesCreateNestedOneWithoutItemInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecCreateNestedOneWithoutItemInput
   compatibleMoulds?: Prisma.MouldCreateNestedManyWithoutCompatibleProductItemInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineCreateNestedManyWithoutItemInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineCreateNestedManyWithoutItemInput
 }
 
 export type ItemUncheckedCreateWithoutBomsAsProductInput = {
@@ -1294,6 +1386,7 @@ export type ItemUncheckedCreateWithoutBomsAsProductInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  leadTimeDays?: number | null
   bomLinesAsMaterial?: Prisma.BomLineUncheckedCreateNestedManyWithoutMaterialItemInput
   salesOrderLines?: Prisma.SalesOrderLineUncheckedCreateNestedManyWithoutItemInput
   invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutItemInput
@@ -1313,6 +1406,8 @@ export type ItemUncheckedCreateWithoutBomsAsProductInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUncheckedCreateNestedOneWithoutItemInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUncheckedCreateNestedOneWithoutItemInput
   compatibleMoulds?: Prisma.MouldUncheckedCreateNestedManyWithoutCompatibleProductItemInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedCreateNestedManyWithoutItemInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUncheckedCreateNestedManyWithoutItemInput
 }
 
 export type ItemCreateOrConnectWithoutBomsAsProductInput = {
@@ -1347,6 +1442,7 @@ export type ItemUpdateWithoutBomsAsProductInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadTimeDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   org?: Prisma.OrganizationUpdateOneRequiredWithoutItemsNestedInput
   bomLinesAsMaterial?: Prisma.BomLineUpdateManyWithoutMaterialItemNestedInput
   salesOrderLines?: Prisma.SalesOrderLineUpdateManyWithoutItemNestedInput
@@ -1367,6 +1463,8 @@ export type ItemUpdateWithoutBomsAsProductInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUpdateOneWithoutItemNestedInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUpdateOneWithoutItemNestedInput
   compatibleMoulds?: Prisma.MouldUpdateManyWithoutCompatibleProductItemNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUpdateManyWithoutItemNestedInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUpdateManyWithoutItemNestedInput
 }
 
 export type ItemUncheckedUpdateWithoutBomsAsProductInput = {
@@ -1386,6 +1484,7 @@ export type ItemUncheckedUpdateWithoutBomsAsProductInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadTimeDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   bomLinesAsMaterial?: Prisma.BomLineUncheckedUpdateManyWithoutMaterialItemNestedInput
   salesOrderLines?: Prisma.SalesOrderLineUncheckedUpdateManyWithoutItemNestedInput
   invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutItemNestedInput
@@ -1405,6 +1504,8 @@ export type ItemUncheckedUpdateWithoutBomsAsProductInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUncheckedUpdateOneWithoutItemNestedInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUncheckedUpdateOneWithoutItemNestedInput
   compatibleMoulds?: Prisma.MouldUncheckedUpdateManyWithoutCompatibleProductItemNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedUpdateManyWithoutItemNestedInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUncheckedUpdateManyWithoutItemNestedInput
 }
 
 export type ItemCreateWithoutBomLinesAsMaterialInput = {
@@ -1423,6 +1524,7 @@ export type ItemCreateWithoutBomLinesAsMaterialInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  leadTimeDays?: number | null
   org: Prisma.OrganizationCreateNestedOneWithoutItemsInput
   bomsAsProduct?: Prisma.BillOfMaterialCreateNestedManyWithoutProductItemInput
   salesOrderLines?: Prisma.SalesOrderLineCreateNestedManyWithoutItemInput
@@ -1443,6 +1545,8 @@ export type ItemCreateWithoutBomLinesAsMaterialInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesCreateNestedOneWithoutItemInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecCreateNestedOneWithoutItemInput
   compatibleMoulds?: Prisma.MouldCreateNestedManyWithoutCompatibleProductItemInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineCreateNestedManyWithoutItemInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineCreateNestedManyWithoutItemInput
 }
 
 export type ItemUncheckedCreateWithoutBomLinesAsMaterialInput = {
@@ -1462,6 +1566,7 @@ export type ItemUncheckedCreateWithoutBomLinesAsMaterialInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  leadTimeDays?: number | null
   bomsAsProduct?: Prisma.BillOfMaterialUncheckedCreateNestedManyWithoutProductItemInput
   salesOrderLines?: Prisma.SalesOrderLineUncheckedCreateNestedManyWithoutItemInput
   invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutItemInput
@@ -1481,6 +1586,8 @@ export type ItemUncheckedCreateWithoutBomLinesAsMaterialInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUncheckedCreateNestedOneWithoutItemInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUncheckedCreateNestedOneWithoutItemInput
   compatibleMoulds?: Prisma.MouldUncheckedCreateNestedManyWithoutCompatibleProductItemInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedCreateNestedManyWithoutItemInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUncheckedCreateNestedManyWithoutItemInput
 }
 
 export type ItemCreateOrConnectWithoutBomLinesAsMaterialInput = {
@@ -1515,6 +1622,7 @@ export type ItemUpdateWithoutBomLinesAsMaterialInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadTimeDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   org?: Prisma.OrganizationUpdateOneRequiredWithoutItemsNestedInput
   bomsAsProduct?: Prisma.BillOfMaterialUpdateManyWithoutProductItemNestedInput
   salesOrderLines?: Prisma.SalesOrderLineUpdateManyWithoutItemNestedInput
@@ -1535,6 +1643,8 @@ export type ItemUpdateWithoutBomLinesAsMaterialInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUpdateOneWithoutItemNestedInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUpdateOneWithoutItemNestedInput
   compatibleMoulds?: Prisma.MouldUpdateManyWithoutCompatibleProductItemNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUpdateManyWithoutItemNestedInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUpdateManyWithoutItemNestedInput
 }
 
 export type ItemUncheckedUpdateWithoutBomLinesAsMaterialInput = {
@@ -1554,6 +1664,7 @@ export type ItemUncheckedUpdateWithoutBomLinesAsMaterialInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadTimeDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   bomsAsProduct?: Prisma.BillOfMaterialUncheckedUpdateManyWithoutProductItemNestedInput
   salesOrderLines?: Prisma.SalesOrderLineUncheckedUpdateManyWithoutItemNestedInput
   invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutItemNestedInput
@@ -1573,6 +1684,8 @@ export type ItemUncheckedUpdateWithoutBomLinesAsMaterialInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUncheckedUpdateOneWithoutItemNestedInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUncheckedUpdateOneWithoutItemNestedInput
   compatibleMoulds?: Prisma.MouldUncheckedUpdateManyWithoutCompatibleProductItemNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedUpdateManyWithoutItemNestedInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUncheckedUpdateManyWithoutItemNestedInput
 }
 
 export type ItemCreateWithoutPurchaseOrderLinesInput = {
@@ -1591,6 +1704,7 @@ export type ItemCreateWithoutPurchaseOrderLinesInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  leadTimeDays?: number | null
   org: Prisma.OrganizationCreateNestedOneWithoutItemsInput
   bomsAsProduct?: Prisma.BillOfMaterialCreateNestedManyWithoutProductItemInput
   bomLinesAsMaterial?: Prisma.BomLineCreateNestedManyWithoutMaterialItemInput
@@ -1611,6 +1725,8 @@ export type ItemCreateWithoutPurchaseOrderLinesInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesCreateNestedOneWithoutItemInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecCreateNestedOneWithoutItemInput
   compatibleMoulds?: Prisma.MouldCreateNestedManyWithoutCompatibleProductItemInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineCreateNestedManyWithoutItemInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineCreateNestedManyWithoutItemInput
 }
 
 export type ItemUncheckedCreateWithoutPurchaseOrderLinesInput = {
@@ -1630,6 +1746,7 @@ export type ItemUncheckedCreateWithoutPurchaseOrderLinesInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  leadTimeDays?: number | null
   bomsAsProduct?: Prisma.BillOfMaterialUncheckedCreateNestedManyWithoutProductItemInput
   bomLinesAsMaterial?: Prisma.BomLineUncheckedCreateNestedManyWithoutMaterialItemInput
   salesOrderLines?: Prisma.SalesOrderLineUncheckedCreateNestedManyWithoutItemInput
@@ -1649,6 +1766,8 @@ export type ItemUncheckedCreateWithoutPurchaseOrderLinesInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUncheckedCreateNestedOneWithoutItemInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUncheckedCreateNestedOneWithoutItemInput
   compatibleMoulds?: Prisma.MouldUncheckedCreateNestedManyWithoutCompatibleProductItemInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedCreateNestedManyWithoutItemInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUncheckedCreateNestedManyWithoutItemInput
 }
 
 export type ItemCreateOrConnectWithoutPurchaseOrderLinesInput = {
@@ -1683,6 +1802,7 @@ export type ItemUpdateWithoutPurchaseOrderLinesInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadTimeDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   org?: Prisma.OrganizationUpdateOneRequiredWithoutItemsNestedInput
   bomsAsProduct?: Prisma.BillOfMaterialUpdateManyWithoutProductItemNestedInput
   bomLinesAsMaterial?: Prisma.BomLineUpdateManyWithoutMaterialItemNestedInput
@@ -1703,6 +1823,8 @@ export type ItemUpdateWithoutPurchaseOrderLinesInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUpdateOneWithoutItemNestedInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUpdateOneWithoutItemNestedInput
   compatibleMoulds?: Prisma.MouldUpdateManyWithoutCompatibleProductItemNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUpdateManyWithoutItemNestedInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUpdateManyWithoutItemNestedInput
 }
 
 export type ItemUncheckedUpdateWithoutPurchaseOrderLinesInput = {
@@ -1722,6 +1844,7 @@ export type ItemUncheckedUpdateWithoutPurchaseOrderLinesInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadTimeDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   bomsAsProduct?: Prisma.BillOfMaterialUncheckedUpdateManyWithoutProductItemNestedInput
   bomLinesAsMaterial?: Prisma.BomLineUncheckedUpdateManyWithoutMaterialItemNestedInput
   salesOrderLines?: Prisma.SalesOrderLineUncheckedUpdateManyWithoutItemNestedInput
@@ -1741,6 +1864,8 @@ export type ItemUncheckedUpdateWithoutPurchaseOrderLinesInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUncheckedUpdateOneWithoutItemNestedInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUncheckedUpdateOneWithoutItemNestedInput
   compatibleMoulds?: Prisma.MouldUncheckedUpdateManyWithoutCompatibleProductItemNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedUpdateManyWithoutItemNestedInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUncheckedUpdateManyWithoutItemNestedInput
 }
 
 export type ItemCreateWithoutGoodsReceiptLinesInput = {
@@ -1759,6 +1884,7 @@ export type ItemCreateWithoutGoodsReceiptLinesInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  leadTimeDays?: number | null
   org: Prisma.OrganizationCreateNestedOneWithoutItemsInput
   bomsAsProduct?: Prisma.BillOfMaterialCreateNestedManyWithoutProductItemInput
   bomLinesAsMaterial?: Prisma.BomLineCreateNestedManyWithoutMaterialItemInput
@@ -1779,6 +1905,8 @@ export type ItemCreateWithoutGoodsReceiptLinesInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesCreateNestedOneWithoutItemInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecCreateNestedOneWithoutItemInput
   compatibleMoulds?: Prisma.MouldCreateNestedManyWithoutCompatibleProductItemInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineCreateNestedManyWithoutItemInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineCreateNestedManyWithoutItemInput
 }
 
 export type ItemUncheckedCreateWithoutGoodsReceiptLinesInput = {
@@ -1798,6 +1926,7 @@ export type ItemUncheckedCreateWithoutGoodsReceiptLinesInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  leadTimeDays?: number | null
   bomsAsProduct?: Prisma.BillOfMaterialUncheckedCreateNestedManyWithoutProductItemInput
   bomLinesAsMaterial?: Prisma.BomLineUncheckedCreateNestedManyWithoutMaterialItemInput
   salesOrderLines?: Prisma.SalesOrderLineUncheckedCreateNestedManyWithoutItemInput
@@ -1817,6 +1946,8 @@ export type ItemUncheckedCreateWithoutGoodsReceiptLinesInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUncheckedCreateNestedOneWithoutItemInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUncheckedCreateNestedOneWithoutItemInput
   compatibleMoulds?: Prisma.MouldUncheckedCreateNestedManyWithoutCompatibleProductItemInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedCreateNestedManyWithoutItemInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUncheckedCreateNestedManyWithoutItemInput
 }
 
 export type ItemCreateOrConnectWithoutGoodsReceiptLinesInput = {
@@ -1851,6 +1982,7 @@ export type ItemUpdateWithoutGoodsReceiptLinesInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadTimeDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   org?: Prisma.OrganizationUpdateOneRequiredWithoutItemsNestedInput
   bomsAsProduct?: Prisma.BillOfMaterialUpdateManyWithoutProductItemNestedInput
   bomLinesAsMaterial?: Prisma.BomLineUpdateManyWithoutMaterialItemNestedInput
@@ -1871,6 +2003,8 @@ export type ItemUpdateWithoutGoodsReceiptLinesInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUpdateOneWithoutItemNestedInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUpdateOneWithoutItemNestedInput
   compatibleMoulds?: Prisma.MouldUpdateManyWithoutCompatibleProductItemNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUpdateManyWithoutItemNestedInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUpdateManyWithoutItemNestedInput
 }
 
 export type ItemUncheckedUpdateWithoutGoodsReceiptLinesInput = {
@@ -1890,6 +2024,7 @@ export type ItemUncheckedUpdateWithoutGoodsReceiptLinesInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadTimeDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   bomsAsProduct?: Prisma.BillOfMaterialUncheckedUpdateManyWithoutProductItemNestedInput
   bomLinesAsMaterial?: Prisma.BomLineUncheckedUpdateManyWithoutMaterialItemNestedInput
   salesOrderLines?: Prisma.SalesOrderLineUncheckedUpdateManyWithoutItemNestedInput
@@ -1909,6 +2044,8 @@ export type ItemUncheckedUpdateWithoutGoodsReceiptLinesInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUncheckedUpdateOneWithoutItemNestedInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUncheckedUpdateOneWithoutItemNestedInput
   compatibleMoulds?: Prisma.MouldUncheckedUpdateManyWithoutCompatibleProductItemNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedUpdateManyWithoutItemNestedInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUncheckedUpdateManyWithoutItemNestedInput
 }
 
 export type ItemCreateWithoutMaterialLotsInput = {
@@ -1927,6 +2064,7 @@ export type ItemCreateWithoutMaterialLotsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  leadTimeDays?: number | null
   org: Prisma.OrganizationCreateNestedOneWithoutItemsInput
   bomsAsProduct?: Prisma.BillOfMaterialCreateNestedManyWithoutProductItemInput
   bomLinesAsMaterial?: Prisma.BomLineCreateNestedManyWithoutMaterialItemInput
@@ -1947,6 +2085,8 @@ export type ItemCreateWithoutMaterialLotsInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesCreateNestedOneWithoutItemInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecCreateNestedOneWithoutItemInput
   compatibleMoulds?: Prisma.MouldCreateNestedManyWithoutCompatibleProductItemInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineCreateNestedManyWithoutItemInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineCreateNestedManyWithoutItemInput
 }
 
 export type ItemUncheckedCreateWithoutMaterialLotsInput = {
@@ -1966,6 +2106,7 @@ export type ItemUncheckedCreateWithoutMaterialLotsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  leadTimeDays?: number | null
   bomsAsProduct?: Prisma.BillOfMaterialUncheckedCreateNestedManyWithoutProductItemInput
   bomLinesAsMaterial?: Prisma.BomLineUncheckedCreateNestedManyWithoutMaterialItemInput
   salesOrderLines?: Prisma.SalesOrderLineUncheckedCreateNestedManyWithoutItemInput
@@ -1985,6 +2126,8 @@ export type ItemUncheckedCreateWithoutMaterialLotsInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUncheckedCreateNestedOneWithoutItemInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUncheckedCreateNestedOneWithoutItemInput
   compatibleMoulds?: Prisma.MouldUncheckedCreateNestedManyWithoutCompatibleProductItemInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedCreateNestedManyWithoutItemInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUncheckedCreateNestedManyWithoutItemInput
 }
 
 export type ItemCreateOrConnectWithoutMaterialLotsInput = {
@@ -2019,6 +2162,7 @@ export type ItemUpdateWithoutMaterialLotsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadTimeDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   org?: Prisma.OrganizationUpdateOneRequiredWithoutItemsNestedInput
   bomsAsProduct?: Prisma.BillOfMaterialUpdateManyWithoutProductItemNestedInput
   bomLinesAsMaterial?: Prisma.BomLineUpdateManyWithoutMaterialItemNestedInput
@@ -2039,6 +2183,8 @@ export type ItemUpdateWithoutMaterialLotsInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUpdateOneWithoutItemNestedInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUpdateOneWithoutItemNestedInput
   compatibleMoulds?: Prisma.MouldUpdateManyWithoutCompatibleProductItemNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUpdateManyWithoutItemNestedInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUpdateManyWithoutItemNestedInput
 }
 
 export type ItemUncheckedUpdateWithoutMaterialLotsInput = {
@@ -2058,6 +2204,7 @@ export type ItemUncheckedUpdateWithoutMaterialLotsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadTimeDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   bomsAsProduct?: Prisma.BillOfMaterialUncheckedUpdateManyWithoutProductItemNestedInput
   bomLinesAsMaterial?: Prisma.BomLineUncheckedUpdateManyWithoutMaterialItemNestedInput
   salesOrderLines?: Prisma.SalesOrderLineUncheckedUpdateManyWithoutItemNestedInput
@@ -2077,6 +2224,8 @@ export type ItemUncheckedUpdateWithoutMaterialLotsInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUncheckedUpdateOneWithoutItemNestedInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUncheckedUpdateOneWithoutItemNestedInput
   compatibleMoulds?: Prisma.MouldUncheckedUpdateManyWithoutCompatibleProductItemNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedUpdateManyWithoutItemNestedInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUncheckedUpdateManyWithoutItemNestedInput
 }
 
 export type ItemCreateWithoutFinishedGoodsBatchesInput = {
@@ -2095,6 +2244,7 @@ export type ItemCreateWithoutFinishedGoodsBatchesInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  leadTimeDays?: number | null
   org: Prisma.OrganizationCreateNestedOneWithoutItemsInput
   bomsAsProduct?: Prisma.BillOfMaterialCreateNestedManyWithoutProductItemInput
   bomLinesAsMaterial?: Prisma.BomLineCreateNestedManyWithoutMaterialItemInput
@@ -2115,6 +2265,8 @@ export type ItemCreateWithoutFinishedGoodsBatchesInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesCreateNestedOneWithoutItemInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecCreateNestedOneWithoutItemInput
   compatibleMoulds?: Prisma.MouldCreateNestedManyWithoutCompatibleProductItemInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineCreateNestedManyWithoutItemInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineCreateNestedManyWithoutItemInput
 }
 
 export type ItemUncheckedCreateWithoutFinishedGoodsBatchesInput = {
@@ -2134,6 +2286,7 @@ export type ItemUncheckedCreateWithoutFinishedGoodsBatchesInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  leadTimeDays?: number | null
   bomsAsProduct?: Prisma.BillOfMaterialUncheckedCreateNestedManyWithoutProductItemInput
   bomLinesAsMaterial?: Prisma.BomLineUncheckedCreateNestedManyWithoutMaterialItemInput
   salesOrderLines?: Prisma.SalesOrderLineUncheckedCreateNestedManyWithoutItemInput
@@ -2153,6 +2306,8 @@ export type ItemUncheckedCreateWithoutFinishedGoodsBatchesInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUncheckedCreateNestedOneWithoutItemInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUncheckedCreateNestedOneWithoutItemInput
   compatibleMoulds?: Prisma.MouldUncheckedCreateNestedManyWithoutCompatibleProductItemInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedCreateNestedManyWithoutItemInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUncheckedCreateNestedManyWithoutItemInput
 }
 
 export type ItemCreateOrConnectWithoutFinishedGoodsBatchesInput = {
@@ -2187,6 +2342,7 @@ export type ItemUpdateWithoutFinishedGoodsBatchesInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadTimeDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   org?: Prisma.OrganizationUpdateOneRequiredWithoutItemsNestedInput
   bomsAsProduct?: Prisma.BillOfMaterialUpdateManyWithoutProductItemNestedInput
   bomLinesAsMaterial?: Prisma.BomLineUpdateManyWithoutMaterialItemNestedInput
@@ -2207,6 +2363,8 @@ export type ItemUpdateWithoutFinishedGoodsBatchesInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUpdateOneWithoutItemNestedInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUpdateOneWithoutItemNestedInput
   compatibleMoulds?: Prisma.MouldUpdateManyWithoutCompatibleProductItemNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUpdateManyWithoutItemNestedInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUpdateManyWithoutItemNestedInput
 }
 
 export type ItemUncheckedUpdateWithoutFinishedGoodsBatchesInput = {
@@ -2226,6 +2384,7 @@ export type ItemUncheckedUpdateWithoutFinishedGoodsBatchesInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadTimeDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   bomsAsProduct?: Prisma.BillOfMaterialUncheckedUpdateManyWithoutProductItemNestedInput
   bomLinesAsMaterial?: Prisma.BomLineUncheckedUpdateManyWithoutMaterialItemNestedInput
   salesOrderLines?: Prisma.SalesOrderLineUncheckedUpdateManyWithoutItemNestedInput
@@ -2245,6 +2404,8 @@ export type ItemUncheckedUpdateWithoutFinishedGoodsBatchesInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUncheckedUpdateOneWithoutItemNestedInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUncheckedUpdateOneWithoutItemNestedInput
   compatibleMoulds?: Prisma.MouldUncheckedUpdateManyWithoutCompatibleProductItemNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedUpdateManyWithoutItemNestedInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUncheckedUpdateManyWithoutItemNestedInput
 }
 
 export type ItemCreateWithoutFgBatchMaterialLinesInput = {
@@ -2263,6 +2424,7 @@ export type ItemCreateWithoutFgBatchMaterialLinesInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  leadTimeDays?: number | null
   org: Prisma.OrganizationCreateNestedOneWithoutItemsInput
   bomsAsProduct?: Prisma.BillOfMaterialCreateNestedManyWithoutProductItemInput
   bomLinesAsMaterial?: Prisma.BomLineCreateNestedManyWithoutMaterialItemInput
@@ -2283,6 +2445,8 @@ export type ItemCreateWithoutFgBatchMaterialLinesInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesCreateNestedOneWithoutItemInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecCreateNestedOneWithoutItemInput
   compatibleMoulds?: Prisma.MouldCreateNestedManyWithoutCompatibleProductItemInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineCreateNestedManyWithoutItemInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineCreateNestedManyWithoutItemInput
 }
 
 export type ItemUncheckedCreateWithoutFgBatchMaterialLinesInput = {
@@ -2302,6 +2466,7 @@ export type ItemUncheckedCreateWithoutFgBatchMaterialLinesInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  leadTimeDays?: number | null
   bomsAsProduct?: Prisma.BillOfMaterialUncheckedCreateNestedManyWithoutProductItemInput
   bomLinesAsMaterial?: Prisma.BomLineUncheckedCreateNestedManyWithoutMaterialItemInput
   salesOrderLines?: Prisma.SalesOrderLineUncheckedCreateNestedManyWithoutItemInput
@@ -2321,6 +2486,8 @@ export type ItemUncheckedCreateWithoutFgBatchMaterialLinesInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUncheckedCreateNestedOneWithoutItemInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUncheckedCreateNestedOneWithoutItemInput
   compatibleMoulds?: Prisma.MouldUncheckedCreateNestedManyWithoutCompatibleProductItemInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedCreateNestedManyWithoutItemInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUncheckedCreateNestedManyWithoutItemInput
 }
 
 export type ItemCreateOrConnectWithoutFgBatchMaterialLinesInput = {
@@ -2355,6 +2522,7 @@ export type ItemUpdateWithoutFgBatchMaterialLinesInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadTimeDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   org?: Prisma.OrganizationUpdateOneRequiredWithoutItemsNestedInput
   bomsAsProduct?: Prisma.BillOfMaterialUpdateManyWithoutProductItemNestedInput
   bomLinesAsMaterial?: Prisma.BomLineUpdateManyWithoutMaterialItemNestedInput
@@ -2375,6 +2543,8 @@ export type ItemUpdateWithoutFgBatchMaterialLinesInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUpdateOneWithoutItemNestedInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUpdateOneWithoutItemNestedInput
   compatibleMoulds?: Prisma.MouldUpdateManyWithoutCompatibleProductItemNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUpdateManyWithoutItemNestedInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUpdateManyWithoutItemNestedInput
 }
 
 export type ItemUncheckedUpdateWithoutFgBatchMaterialLinesInput = {
@@ -2394,6 +2564,7 @@ export type ItemUncheckedUpdateWithoutFgBatchMaterialLinesInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadTimeDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   bomsAsProduct?: Prisma.BillOfMaterialUncheckedUpdateManyWithoutProductItemNestedInput
   bomLinesAsMaterial?: Prisma.BomLineUncheckedUpdateManyWithoutMaterialItemNestedInput
   salesOrderLines?: Prisma.SalesOrderLineUncheckedUpdateManyWithoutItemNestedInput
@@ -2413,6 +2584,8 @@ export type ItemUncheckedUpdateWithoutFgBatchMaterialLinesInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUncheckedUpdateOneWithoutItemNestedInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUncheckedUpdateOneWithoutItemNestedInput
   compatibleMoulds?: Prisma.MouldUncheckedUpdateManyWithoutCompatibleProductItemNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedUpdateManyWithoutItemNestedInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUncheckedUpdateManyWithoutItemNestedInput
 }
 
 export type ItemCreateWithoutSalesOrderLinesInput = {
@@ -2431,6 +2604,7 @@ export type ItemCreateWithoutSalesOrderLinesInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  leadTimeDays?: number | null
   org: Prisma.OrganizationCreateNestedOneWithoutItemsInput
   bomsAsProduct?: Prisma.BillOfMaterialCreateNestedManyWithoutProductItemInput
   bomLinesAsMaterial?: Prisma.BomLineCreateNestedManyWithoutMaterialItemInput
@@ -2451,6 +2625,8 @@ export type ItemCreateWithoutSalesOrderLinesInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesCreateNestedOneWithoutItemInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecCreateNestedOneWithoutItemInput
   compatibleMoulds?: Prisma.MouldCreateNestedManyWithoutCompatibleProductItemInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineCreateNestedManyWithoutItemInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineCreateNestedManyWithoutItemInput
 }
 
 export type ItemUncheckedCreateWithoutSalesOrderLinesInput = {
@@ -2470,6 +2646,7 @@ export type ItemUncheckedCreateWithoutSalesOrderLinesInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  leadTimeDays?: number | null
   bomsAsProduct?: Prisma.BillOfMaterialUncheckedCreateNestedManyWithoutProductItemInput
   bomLinesAsMaterial?: Prisma.BomLineUncheckedCreateNestedManyWithoutMaterialItemInput
   invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutItemInput
@@ -2489,6 +2666,8 @@ export type ItemUncheckedCreateWithoutSalesOrderLinesInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUncheckedCreateNestedOneWithoutItemInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUncheckedCreateNestedOneWithoutItemInput
   compatibleMoulds?: Prisma.MouldUncheckedCreateNestedManyWithoutCompatibleProductItemInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedCreateNestedManyWithoutItemInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUncheckedCreateNestedManyWithoutItemInput
 }
 
 export type ItemCreateOrConnectWithoutSalesOrderLinesInput = {
@@ -2523,6 +2702,7 @@ export type ItemUpdateWithoutSalesOrderLinesInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadTimeDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   org?: Prisma.OrganizationUpdateOneRequiredWithoutItemsNestedInput
   bomsAsProduct?: Prisma.BillOfMaterialUpdateManyWithoutProductItemNestedInput
   bomLinesAsMaterial?: Prisma.BomLineUpdateManyWithoutMaterialItemNestedInput
@@ -2543,6 +2723,8 @@ export type ItemUpdateWithoutSalesOrderLinesInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUpdateOneWithoutItemNestedInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUpdateOneWithoutItemNestedInput
   compatibleMoulds?: Prisma.MouldUpdateManyWithoutCompatibleProductItemNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUpdateManyWithoutItemNestedInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUpdateManyWithoutItemNestedInput
 }
 
 export type ItemUncheckedUpdateWithoutSalesOrderLinesInput = {
@@ -2562,6 +2744,7 @@ export type ItemUncheckedUpdateWithoutSalesOrderLinesInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadTimeDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   bomsAsProduct?: Prisma.BillOfMaterialUncheckedUpdateManyWithoutProductItemNestedInput
   bomLinesAsMaterial?: Prisma.BomLineUncheckedUpdateManyWithoutMaterialItemNestedInput
   invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutItemNestedInput
@@ -2581,6 +2764,8 @@ export type ItemUncheckedUpdateWithoutSalesOrderLinesInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUncheckedUpdateOneWithoutItemNestedInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUncheckedUpdateOneWithoutItemNestedInput
   compatibleMoulds?: Prisma.MouldUncheckedUpdateManyWithoutCompatibleProductItemNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedUpdateManyWithoutItemNestedInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUncheckedUpdateManyWithoutItemNestedInput
 }
 
 export type ItemCreateWithoutProductionJobsInput = {
@@ -2599,6 +2784,7 @@ export type ItemCreateWithoutProductionJobsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  leadTimeDays?: number | null
   org: Prisma.OrganizationCreateNestedOneWithoutItemsInput
   bomsAsProduct?: Prisma.BillOfMaterialCreateNestedManyWithoutProductItemInput
   bomLinesAsMaterial?: Prisma.BomLineCreateNestedManyWithoutMaterialItemInput
@@ -2619,6 +2805,8 @@ export type ItemCreateWithoutProductionJobsInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesCreateNestedOneWithoutItemInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecCreateNestedOneWithoutItemInput
   compatibleMoulds?: Prisma.MouldCreateNestedManyWithoutCompatibleProductItemInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineCreateNestedManyWithoutItemInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineCreateNestedManyWithoutItemInput
 }
 
 export type ItemUncheckedCreateWithoutProductionJobsInput = {
@@ -2638,6 +2826,7 @@ export type ItemUncheckedCreateWithoutProductionJobsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  leadTimeDays?: number | null
   bomsAsProduct?: Prisma.BillOfMaterialUncheckedCreateNestedManyWithoutProductItemInput
   bomLinesAsMaterial?: Prisma.BomLineUncheckedCreateNestedManyWithoutMaterialItemInput
   salesOrderLines?: Prisma.SalesOrderLineUncheckedCreateNestedManyWithoutItemInput
@@ -2657,6 +2846,8 @@ export type ItemUncheckedCreateWithoutProductionJobsInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUncheckedCreateNestedOneWithoutItemInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUncheckedCreateNestedOneWithoutItemInput
   compatibleMoulds?: Prisma.MouldUncheckedCreateNestedManyWithoutCompatibleProductItemInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedCreateNestedManyWithoutItemInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUncheckedCreateNestedManyWithoutItemInput
 }
 
 export type ItemCreateOrConnectWithoutProductionJobsInput = {
@@ -2691,6 +2882,7 @@ export type ItemUpdateWithoutProductionJobsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadTimeDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   org?: Prisma.OrganizationUpdateOneRequiredWithoutItemsNestedInput
   bomsAsProduct?: Prisma.BillOfMaterialUpdateManyWithoutProductItemNestedInput
   bomLinesAsMaterial?: Prisma.BomLineUpdateManyWithoutMaterialItemNestedInput
@@ -2711,6 +2903,8 @@ export type ItemUpdateWithoutProductionJobsInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUpdateOneWithoutItemNestedInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUpdateOneWithoutItemNestedInput
   compatibleMoulds?: Prisma.MouldUpdateManyWithoutCompatibleProductItemNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUpdateManyWithoutItemNestedInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUpdateManyWithoutItemNestedInput
 }
 
 export type ItemUncheckedUpdateWithoutProductionJobsInput = {
@@ -2730,6 +2924,7 @@ export type ItemUncheckedUpdateWithoutProductionJobsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadTimeDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   bomsAsProduct?: Prisma.BillOfMaterialUncheckedUpdateManyWithoutProductItemNestedInput
   bomLinesAsMaterial?: Prisma.BomLineUncheckedUpdateManyWithoutMaterialItemNestedInput
   salesOrderLines?: Prisma.SalesOrderLineUncheckedUpdateManyWithoutItemNestedInput
@@ -2749,6 +2944,8 @@ export type ItemUncheckedUpdateWithoutProductionJobsInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUncheckedUpdateOneWithoutItemNestedInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUncheckedUpdateOneWithoutItemNestedInput
   compatibleMoulds?: Prisma.MouldUncheckedUpdateManyWithoutCompatibleProductItemNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedUpdateManyWithoutItemNestedInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUncheckedUpdateManyWithoutItemNestedInput
 }
 
 export type ItemCreateWithoutMaterialRequirementsInput = {
@@ -2767,6 +2964,7 @@ export type ItemCreateWithoutMaterialRequirementsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  leadTimeDays?: number | null
   org: Prisma.OrganizationCreateNestedOneWithoutItemsInput
   bomsAsProduct?: Prisma.BillOfMaterialCreateNestedManyWithoutProductItemInput
   bomLinesAsMaterial?: Prisma.BomLineCreateNestedManyWithoutMaterialItemInput
@@ -2787,6 +2985,8 @@ export type ItemCreateWithoutMaterialRequirementsInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesCreateNestedOneWithoutItemInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecCreateNestedOneWithoutItemInput
   compatibleMoulds?: Prisma.MouldCreateNestedManyWithoutCompatibleProductItemInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineCreateNestedManyWithoutItemInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineCreateNestedManyWithoutItemInput
 }
 
 export type ItemUncheckedCreateWithoutMaterialRequirementsInput = {
@@ -2806,6 +3006,7 @@ export type ItemUncheckedCreateWithoutMaterialRequirementsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  leadTimeDays?: number | null
   bomsAsProduct?: Prisma.BillOfMaterialUncheckedCreateNestedManyWithoutProductItemInput
   bomLinesAsMaterial?: Prisma.BomLineUncheckedCreateNestedManyWithoutMaterialItemInput
   salesOrderLines?: Prisma.SalesOrderLineUncheckedCreateNestedManyWithoutItemInput
@@ -2825,6 +3026,8 @@ export type ItemUncheckedCreateWithoutMaterialRequirementsInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUncheckedCreateNestedOneWithoutItemInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUncheckedCreateNestedOneWithoutItemInput
   compatibleMoulds?: Prisma.MouldUncheckedCreateNestedManyWithoutCompatibleProductItemInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedCreateNestedManyWithoutItemInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUncheckedCreateNestedManyWithoutItemInput
 }
 
 export type ItemCreateOrConnectWithoutMaterialRequirementsInput = {
@@ -2859,6 +3062,7 @@ export type ItemUpdateWithoutMaterialRequirementsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadTimeDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   org?: Prisma.OrganizationUpdateOneRequiredWithoutItemsNestedInput
   bomsAsProduct?: Prisma.BillOfMaterialUpdateManyWithoutProductItemNestedInput
   bomLinesAsMaterial?: Prisma.BomLineUpdateManyWithoutMaterialItemNestedInput
@@ -2879,6 +3083,8 @@ export type ItemUpdateWithoutMaterialRequirementsInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUpdateOneWithoutItemNestedInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUpdateOneWithoutItemNestedInput
   compatibleMoulds?: Prisma.MouldUpdateManyWithoutCompatibleProductItemNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUpdateManyWithoutItemNestedInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUpdateManyWithoutItemNestedInput
 }
 
 export type ItemUncheckedUpdateWithoutMaterialRequirementsInput = {
@@ -2898,6 +3104,7 @@ export type ItemUncheckedUpdateWithoutMaterialRequirementsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadTimeDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   bomsAsProduct?: Prisma.BillOfMaterialUncheckedUpdateManyWithoutProductItemNestedInput
   bomLinesAsMaterial?: Prisma.BomLineUncheckedUpdateManyWithoutMaterialItemNestedInput
   salesOrderLines?: Prisma.SalesOrderLineUncheckedUpdateManyWithoutItemNestedInput
@@ -2917,6 +3124,8 @@ export type ItemUncheckedUpdateWithoutMaterialRequirementsInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUncheckedUpdateOneWithoutItemNestedInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUncheckedUpdateOneWithoutItemNestedInput
   compatibleMoulds?: Prisma.MouldUncheckedUpdateManyWithoutCompatibleProductItemNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedUpdateManyWithoutItemNestedInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUncheckedUpdateManyWithoutItemNestedInput
 }
 
 export type ItemCreateWithoutStageTemplatesInput = {
@@ -2935,6 +3144,7 @@ export type ItemCreateWithoutStageTemplatesInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  leadTimeDays?: number | null
   org: Prisma.OrganizationCreateNestedOneWithoutItemsInput
   bomsAsProduct?: Prisma.BillOfMaterialCreateNestedManyWithoutProductItemInput
   bomLinesAsMaterial?: Prisma.BomLineCreateNestedManyWithoutMaterialItemInput
@@ -2955,6 +3165,8 @@ export type ItemCreateWithoutStageTemplatesInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesCreateNestedOneWithoutItemInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecCreateNestedOneWithoutItemInput
   compatibleMoulds?: Prisma.MouldCreateNestedManyWithoutCompatibleProductItemInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineCreateNestedManyWithoutItemInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineCreateNestedManyWithoutItemInput
 }
 
 export type ItemUncheckedCreateWithoutStageTemplatesInput = {
@@ -2974,6 +3186,7 @@ export type ItemUncheckedCreateWithoutStageTemplatesInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  leadTimeDays?: number | null
   bomsAsProduct?: Prisma.BillOfMaterialUncheckedCreateNestedManyWithoutProductItemInput
   bomLinesAsMaterial?: Prisma.BomLineUncheckedCreateNestedManyWithoutMaterialItemInput
   salesOrderLines?: Prisma.SalesOrderLineUncheckedCreateNestedManyWithoutItemInput
@@ -2993,6 +3206,8 @@ export type ItemUncheckedCreateWithoutStageTemplatesInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUncheckedCreateNestedOneWithoutItemInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUncheckedCreateNestedOneWithoutItemInput
   compatibleMoulds?: Prisma.MouldUncheckedCreateNestedManyWithoutCompatibleProductItemInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedCreateNestedManyWithoutItemInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUncheckedCreateNestedManyWithoutItemInput
 }
 
 export type ItemCreateOrConnectWithoutStageTemplatesInput = {
@@ -3027,6 +3242,7 @@ export type ItemUpdateWithoutStageTemplatesInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadTimeDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   org?: Prisma.OrganizationUpdateOneRequiredWithoutItemsNestedInput
   bomsAsProduct?: Prisma.BillOfMaterialUpdateManyWithoutProductItemNestedInput
   bomLinesAsMaterial?: Prisma.BomLineUpdateManyWithoutMaterialItemNestedInput
@@ -3047,6 +3263,8 @@ export type ItemUpdateWithoutStageTemplatesInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUpdateOneWithoutItemNestedInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUpdateOneWithoutItemNestedInput
   compatibleMoulds?: Prisma.MouldUpdateManyWithoutCompatibleProductItemNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUpdateManyWithoutItemNestedInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUpdateManyWithoutItemNestedInput
 }
 
 export type ItemUncheckedUpdateWithoutStageTemplatesInput = {
@@ -3066,6 +3284,7 @@ export type ItemUncheckedUpdateWithoutStageTemplatesInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadTimeDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   bomsAsProduct?: Prisma.BillOfMaterialUncheckedUpdateManyWithoutProductItemNestedInput
   bomLinesAsMaterial?: Prisma.BomLineUncheckedUpdateManyWithoutMaterialItemNestedInput
   salesOrderLines?: Prisma.SalesOrderLineUncheckedUpdateManyWithoutItemNestedInput
@@ -3085,6 +3304,8 @@ export type ItemUncheckedUpdateWithoutStageTemplatesInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUncheckedUpdateOneWithoutItemNestedInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUncheckedUpdateOneWithoutItemNestedInput
   compatibleMoulds?: Prisma.MouldUncheckedUpdateManyWithoutCompatibleProductItemNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedUpdateManyWithoutItemNestedInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUncheckedUpdateManyWithoutItemNestedInput
 }
 
 export type ItemCreateWithoutStockMovementsInput = {
@@ -3103,6 +3324,7 @@ export type ItemCreateWithoutStockMovementsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  leadTimeDays?: number | null
   org: Prisma.OrganizationCreateNestedOneWithoutItemsInput
   bomsAsProduct?: Prisma.BillOfMaterialCreateNestedManyWithoutProductItemInput
   bomLinesAsMaterial?: Prisma.BomLineCreateNestedManyWithoutMaterialItemInput
@@ -3123,6 +3345,8 @@ export type ItemCreateWithoutStockMovementsInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesCreateNestedOneWithoutItemInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecCreateNestedOneWithoutItemInput
   compatibleMoulds?: Prisma.MouldCreateNestedManyWithoutCompatibleProductItemInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineCreateNestedManyWithoutItemInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineCreateNestedManyWithoutItemInput
 }
 
 export type ItemUncheckedCreateWithoutStockMovementsInput = {
@@ -3142,6 +3366,7 @@ export type ItemUncheckedCreateWithoutStockMovementsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  leadTimeDays?: number | null
   bomsAsProduct?: Prisma.BillOfMaterialUncheckedCreateNestedManyWithoutProductItemInput
   bomLinesAsMaterial?: Prisma.BomLineUncheckedCreateNestedManyWithoutMaterialItemInput
   salesOrderLines?: Prisma.SalesOrderLineUncheckedCreateNestedManyWithoutItemInput
@@ -3161,6 +3386,8 @@ export type ItemUncheckedCreateWithoutStockMovementsInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUncheckedCreateNestedOneWithoutItemInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUncheckedCreateNestedOneWithoutItemInput
   compatibleMoulds?: Prisma.MouldUncheckedCreateNestedManyWithoutCompatibleProductItemInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedCreateNestedManyWithoutItemInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUncheckedCreateNestedManyWithoutItemInput
 }
 
 export type ItemCreateOrConnectWithoutStockMovementsInput = {
@@ -3195,6 +3422,7 @@ export type ItemUpdateWithoutStockMovementsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadTimeDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   org?: Prisma.OrganizationUpdateOneRequiredWithoutItemsNestedInput
   bomsAsProduct?: Prisma.BillOfMaterialUpdateManyWithoutProductItemNestedInput
   bomLinesAsMaterial?: Prisma.BomLineUpdateManyWithoutMaterialItemNestedInput
@@ -3215,6 +3443,8 @@ export type ItemUpdateWithoutStockMovementsInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUpdateOneWithoutItemNestedInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUpdateOneWithoutItemNestedInput
   compatibleMoulds?: Prisma.MouldUpdateManyWithoutCompatibleProductItemNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUpdateManyWithoutItemNestedInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUpdateManyWithoutItemNestedInput
 }
 
 export type ItemUncheckedUpdateWithoutStockMovementsInput = {
@@ -3234,6 +3464,7 @@ export type ItemUncheckedUpdateWithoutStockMovementsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadTimeDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   bomsAsProduct?: Prisma.BillOfMaterialUncheckedUpdateManyWithoutProductItemNestedInput
   bomLinesAsMaterial?: Prisma.BomLineUncheckedUpdateManyWithoutMaterialItemNestedInput
   salesOrderLines?: Prisma.SalesOrderLineUncheckedUpdateManyWithoutItemNestedInput
@@ -3253,6 +3484,8 @@ export type ItemUncheckedUpdateWithoutStockMovementsInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUncheckedUpdateOneWithoutItemNestedInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUncheckedUpdateOneWithoutItemNestedInput
   compatibleMoulds?: Prisma.MouldUncheckedUpdateManyWithoutCompatibleProductItemNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedUpdateManyWithoutItemNestedInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUncheckedUpdateManyWithoutItemNestedInput
 }
 
 export type ItemCreateWithoutStockBalancesInput = {
@@ -3271,6 +3504,7 @@ export type ItemCreateWithoutStockBalancesInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  leadTimeDays?: number | null
   org: Prisma.OrganizationCreateNestedOneWithoutItemsInput
   bomsAsProduct?: Prisma.BillOfMaterialCreateNestedManyWithoutProductItemInput
   bomLinesAsMaterial?: Prisma.BomLineCreateNestedManyWithoutMaterialItemInput
@@ -3291,6 +3525,8 @@ export type ItemCreateWithoutStockBalancesInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesCreateNestedOneWithoutItemInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecCreateNestedOneWithoutItemInput
   compatibleMoulds?: Prisma.MouldCreateNestedManyWithoutCompatibleProductItemInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineCreateNestedManyWithoutItemInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineCreateNestedManyWithoutItemInput
 }
 
 export type ItemUncheckedCreateWithoutStockBalancesInput = {
@@ -3310,6 +3546,7 @@ export type ItemUncheckedCreateWithoutStockBalancesInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  leadTimeDays?: number | null
   bomsAsProduct?: Prisma.BillOfMaterialUncheckedCreateNestedManyWithoutProductItemInput
   bomLinesAsMaterial?: Prisma.BomLineUncheckedCreateNestedManyWithoutMaterialItemInput
   salesOrderLines?: Prisma.SalesOrderLineUncheckedCreateNestedManyWithoutItemInput
@@ -3329,6 +3566,8 @@ export type ItemUncheckedCreateWithoutStockBalancesInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUncheckedCreateNestedOneWithoutItemInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUncheckedCreateNestedOneWithoutItemInput
   compatibleMoulds?: Prisma.MouldUncheckedCreateNestedManyWithoutCompatibleProductItemInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedCreateNestedManyWithoutItemInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUncheckedCreateNestedManyWithoutItemInput
 }
 
 export type ItemCreateOrConnectWithoutStockBalancesInput = {
@@ -3363,6 +3602,7 @@ export type ItemUpdateWithoutStockBalancesInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadTimeDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   org?: Prisma.OrganizationUpdateOneRequiredWithoutItemsNestedInput
   bomsAsProduct?: Prisma.BillOfMaterialUpdateManyWithoutProductItemNestedInput
   bomLinesAsMaterial?: Prisma.BomLineUpdateManyWithoutMaterialItemNestedInput
@@ -3383,6 +3623,8 @@ export type ItemUpdateWithoutStockBalancesInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUpdateOneWithoutItemNestedInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUpdateOneWithoutItemNestedInput
   compatibleMoulds?: Prisma.MouldUpdateManyWithoutCompatibleProductItemNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUpdateManyWithoutItemNestedInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUpdateManyWithoutItemNestedInput
 }
 
 export type ItemUncheckedUpdateWithoutStockBalancesInput = {
@@ -3402,6 +3644,7 @@ export type ItemUncheckedUpdateWithoutStockBalancesInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadTimeDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   bomsAsProduct?: Prisma.BillOfMaterialUncheckedUpdateManyWithoutProductItemNestedInput
   bomLinesAsMaterial?: Prisma.BomLineUncheckedUpdateManyWithoutMaterialItemNestedInput
   salesOrderLines?: Prisma.SalesOrderLineUncheckedUpdateManyWithoutItemNestedInput
@@ -3421,6 +3664,8 @@ export type ItemUncheckedUpdateWithoutStockBalancesInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUncheckedUpdateOneWithoutItemNestedInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUncheckedUpdateOneWithoutItemNestedInput
   compatibleMoulds?: Prisma.MouldUncheckedUpdateManyWithoutCompatibleProductItemNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedUpdateManyWithoutItemNestedInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUncheckedUpdateManyWithoutItemNestedInput
 }
 
 export type ItemCreateWithoutInspectionPlansInput = {
@@ -3439,6 +3684,7 @@ export type ItemCreateWithoutInspectionPlansInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  leadTimeDays?: number | null
   org: Prisma.OrganizationCreateNestedOneWithoutItemsInput
   bomsAsProduct?: Prisma.BillOfMaterialCreateNestedManyWithoutProductItemInput
   bomLinesAsMaterial?: Prisma.BomLineCreateNestedManyWithoutMaterialItemInput
@@ -3459,6 +3705,8 @@ export type ItemCreateWithoutInspectionPlansInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesCreateNestedOneWithoutItemInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecCreateNestedOneWithoutItemInput
   compatibleMoulds?: Prisma.MouldCreateNestedManyWithoutCompatibleProductItemInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineCreateNestedManyWithoutItemInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineCreateNestedManyWithoutItemInput
 }
 
 export type ItemUncheckedCreateWithoutInspectionPlansInput = {
@@ -3478,6 +3726,7 @@ export type ItemUncheckedCreateWithoutInspectionPlansInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  leadTimeDays?: number | null
   bomsAsProduct?: Prisma.BillOfMaterialUncheckedCreateNestedManyWithoutProductItemInput
   bomLinesAsMaterial?: Prisma.BomLineUncheckedCreateNestedManyWithoutMaterialItemInput
   salesOrderLines?: Prisma.SalesOrderLineUncheckedCreateNestedManyWithoutItemInput
@@ -3497,6 +3746,8 @@ export type ItemUncheckedCreateWithoutInspectionPlansInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUncheckedCreateNestedOneWithoutItemInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUncheckedCreateNestedOneWithoutItemInput
   compatibleMoulds?: Prisma.MouldUncheckedCreateNestedManyWithoutCompatibleProductItemInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedCreateNestedManyWithoutItemInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUncheckedCreateNestedManyWithoutItemInput
 }
 
 export type ItemCreateOrConnectWithoutInspectionPlansInput = {
@@ -3531,6 +3782,7 @@ export type ItemUpdateWithoutInspectionPlansInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadTimeDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   org?: Prisma.OrganizationUpdateOneRequiredWithoutItemsNestedInput
   bomsAsProduct?: Prisma.BillOfMaterialUpdateManyWithoutProductItemNestedInput
   bomLinesAsMaterial?: Prisma.BomLineUpdateManyWithoutMaterialItemNestedInput
@@ -3551,6 +3803,8 @@ export type ItemUpdateWithoutInspectionPlansInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUpdateOneWithoutItemNestedInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUpdateOneWithoutItemNestedInput
   compatibleMoulds?: Prisma.MouldUpdateManyWithoutCompatibleProductItemNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUpdateManyWithoutItemNestedInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUpdateManyWithoutItemNestedInput
 }
 
 export type ItemUncheckedUpdateWithoutInspectionPlansInput = {
@@ -3570,6 +3824,7 @@ export type ItemUncheckedUpdateWithoutInspectionPlansInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadTimeDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   bomsAsProduct?: Prisma.BillOfMaterialUncheckedUpdateManyWithoutProductItemNestedInput
   bomLinesAsMaterial?: Prisma.BomLineUncheckedUpdateManyWithoutMaterialItemNestedInput
   salesOrderLines?: Prisma.SalesOrderLineUncheckedUpdateManyWithoutItemNestedInput
@@ -3589,6 +3844,8 @@ export type ItemUncheckedUpdateWithoutInspectionPlansInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUncheckedUpdateOneWithoutItemNestedInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUncheckedUpdateOneWithoutItemNestedInput
   compatibleMoulds?: Prisma.MouldUncheckedUpdateManyWithoutCompatibleProductItemNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedUpdateManyWithoutItemNestedInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUncheckedUpdateManyWithoutItemNestedInput
 }
 
 export type ItemCreateWithoutCompatibleMouldsInput = {
@@ -3607,6 +3864,7 @@ export type ItemCreateWithoutCompatibleMouldsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  leadTimeDays?: number | null
   org: Prisma.OrganizationCreateNestedOneWithoutItemsInput
   bomsAsProduct?: Prisma.BillOfMaterialCreateNestedManyWithoutProductItemInput
   bomLinesAsMaterial?: Prisma.BomLineCreateNestedManyWithoutMaterialItemInput
@@ -3627,6 +3885,8 @@ export type ItemCreateWithoutCompatibleMouldsInput = {
   inspectionPlans?: Prisma.InspectionPlanCreateNestedManyWithoutItemInput
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesCreateNestedOneWithoutItemInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecCreateNestedOneWithoutItemInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineCreateNestedManyWithoutItemInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineCreateNestedManyWithoutItemInput
 }
 
 export type ItemUncheckedCreateWithoutCompatibleMouldsInput = {
@@ -3646,6 +3906,7 @@ export type ItemUncheckedCreateWithoutCompatibleMouldsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  leadTimeDays?: number | null
   bomsAsProduct?: Prisma.BillOfMaterialUncheckedCreateNestedManyWithoutProductItemInput
   bomLinesAsMaterial?: Prisma.BomLineUncheckedCreateNestedManyWithoutMaterialItemInput
   salesOrderLines?: Prisma.SalesOrderLineUncheckedCreateNestedManyWithoutItemInput
@@ -3665,6 +3926,8 @@ export type ItemUncheckedCreateWithoutCompatibleMouldsInput = {
   inspectionPlans?: Prisma.InspectionPlanUncheckedCreateNestedManyWithoutItemInput
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUncheckedCreateNestedOneWithoutItemInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUncheckedCreateNestedOneWithoutItemInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedCreateNestedManyWithoutItemInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUncheckedCreateNestedManyWithoutItemInput
 }
 
 export type ItemCreateOrConnectWithoutCompatibleMouldsInput = {
@@ -3699,6 +3962,7 @@ export type ItemUpdateWithoutCompatibleMouldsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadTimeDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   org?: Prisma.OrganizationUpdateOneRequiredWithoutItemsNestedInput
   bomsAsProduct?: Prisma.BillOfMaterialUpdateManyWithoutProductItemNestedInput
   bomLinesAsMaterial?: Prisma.BomLineUpdateManyWithoutMaterialItemNestedInput
@@ -3719,6 +3983,8 @@ export type ItemUpdateWithoutCompatibleMouldsInput = {
   inspectionPlans?: Prisma.InspectionPlanUpdateManyWithoutItemNestedInput
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUpdateOneWithoutItemNestedInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUpdateOneWithoutItemNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUpdateManyWithoutItemNestedInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUpdateManyWithoutItemNestedInput
 }
 
 export type ItemUncheckedUpdateWithoutCompatibleMouldsInput = {
@@ -3738,6 +4004,7 @@ export type ItemUncheckedUpdateWithoutCompatibleMouldsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadTimeDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   bomsAsProduct?: Prisma.BillOfMaterialUncheckedUpdateManyWithoutProductItemNestedInput
   bomLinesAsMaterial?: Prisma.BomLineUncheckedUpdateManyWithoutMaterialItemNestedInput
   salesOrderLines?: Prisma.SalesOrderLineUncheckedUpdateManyWithoutItemNestedInput
@@ -3757,6 +4024,8 @@ export type ItemUncheckedUpdateWithoutCompatibleMouldsInput = {
   inspectionPlans?: Prisma.InspectionPlanUncheckedUpdateManyWithoutItemNestedInput
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUncheckedUpdateOneWithoutItemNestedInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUncheckedUpdateOneWithoutItemNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedUpdateManyWithoutItemNestedInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUncheckedUpdateManyWithoutItemNestedInput
 }
 
 export type ItemCreateWithoutPlasticsMaterialAttributesInput = {
@@ -3775,6 +4044,7 @@ export type ItemCreateWithoutPlasticsMaterialAttributesInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  leadTimeDays?: number | null
   org: Prisma.OrganizationCreateNestedOneWithoutItemsInput
   bomsAsProduct?: Prisma.BillOfMaterialCreateNestedManyWithoutProductItemInput
   bomLinesAsMaterial?: Prisma.BomLineCreateNestedManyWithoutMaterialItemInput
@@ -3795,6 +4065,8 @@ export type ItemCreateWithoutPlasticsMaterialAttributesInput = {
   inspectionPlans?: Prisma.InspectionPlanCreateNestedManyWithoutItemInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecCreateNestedOneWithoutItemInput
   compatibleMoulds?: Prisma.MouldCreateNestedManyWithoutCompatibleProductItemInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineCreateNestedManyWithoutItemInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineCreateNestedManyWithoutItemInput
 }
 
 export type ItemUncheckedCreateWithoutPlasticsMaterialAttributesInput = {
@@ -3814,6 +4086,7 @@ export type ItemUncheckedCreateWithoutPlasticsMaterialAttributesInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  leadTimeDays?: number | null
   bomsAsProduct?: Prisma.BillOfMaterialUncheckedCreateNestedManyWithoutProductItemInput
   bomLinesAsMaterial?: Prisma.BomLineUncheckedCreateNestedManyWithoutMaterialItemInput
   salesOrderLines?: Prisma.SalesOrderLineUncheckedCreateNestedManyWithoutItemInput
@@ -3833,6 +4106,8 @@ export type ItemUncheckedCreateWithoutPlasticsMaterialAttributesInput = {
   inspectionPlans?: Prisma.InspectionPlanUncheckedCreateNestedManyWithoutItemInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUncheckedCreateNestedOneWithoutItemInput
   compatibleMoulds?: Prisma.MouldUncheckedCreateNestedManyWithoutCompatibleProductItemInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedCreateNestedManyWithoutItemInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUncheckedCreateNestedManyWithoutItemInput
 }
 
 export type ItemCreateOrConnectWithoutPlasticsMaterialAttributesInput = {
@@ -3867,6 +4142,7 @@ export type ItemUpdateWithoutPlasticsMaterialAttributesInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadTimeDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   org?: Prisma.OrganizationUpdateOneRequiredWithoutItemsNestedInput
   bomsAsProduct?: Prisma.BillOfMaterialUpdateManyWithoutProductItemNestedInput
   bomLinesAsMaterial?: Prisma.BomLineUpdateManyWithoutMaterialItemNestedInput
@@ -3887,6 +4163,8 @@ export type ItemUpdateWithoutPlasticsMaterialAttributesInput = {
   inspectionPlans?: Prisma.InspectionPlanUpdateManyWithoutItemNestedInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUpdateOneWithoutItemNestedInput
   compatibleMoulds?: Prisma.MouldUpdateManyWithoutCompatibleProductItemNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUpdateManyWithoutItemNestedInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUpdateManyWithoutItemNestedInput
 }
 
 export type ItemUncheckedUpdateWithoutPlasticsMaterialAttributesInput = {
@@ -3906,6 +4184,7 @@ export type ItemUncheckedUpdateWithoutPlasticsMaterialAttributesInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadTimeDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   bomsAsProduct?: Prisma.BillOfMaterialUncheckedUpdateManyWithoutProductItemNestedInput
   bomLinesAsMaterial?: Prisma.BomLineUncheckedUpdateManyWithoutMaterialItemNestedInput
   salesOrderLines?: Prisma.SalesOrderLineUncheckedUpdateManyWithoutItemNestedInput
@@ -3925,6 +4204,8 @@ export type ItemUncheckedUpdateWithoutPlasticsMaterialAttributesInput = {
   inspectionPlans?: Prisma.InspectionPlanUncheckedUpdateManyWithoutItemNestedInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUncheckedUpdateOneWithoutItemNestedInput
   compatibleMoulds?: Prisma.MouldUncheckedUpdateManyWithoutCompatibleProductItemNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedUpdateManyWithoutItemNestedInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUncheckedUpdateManyWithoutItemNestedInput
 }
 
 export type ItemCreateWithoutPlasticsProductSpecInput = {
@@ -3943,6 +4224,7 @@ export type ItemCreateWithoutPlasticsProductSpecInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  leadTimeDays?: number | null
   org: Prisma.OrganizationCreateNestedOneWithoutItemsInput
   bomsAsProduct?: Prisma.BillOfMaterialCreateNestedManyWithoutProductItemInput
   bomLinesAsMaterial?: Prisma.BomLineCreateNestedManyWithoutMaterialItemInput
@@ -3963,6 +4245,8 @@ export type ItemCreateWithoutPlasticsProductSpecInput = {
   inspectionPlans?: Prisma.InspectionPlanCreateNestedManyWithoutItemInput
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesCreateNestedOneWithoutItemInput
   compatibleMoulds?: Prisma.MouldCreateNestedManyWithoutCompatibleProductItemInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineCreateNestedManyWithoutItemInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineCreateNestedManyWithoutItemInput
 }
 
 export type ItemUncheckedCreateWithoutPlasticsProductSpecInput = {
@@ -3982,6 +4266,7 @@ export type ItemUncheckedCreateWithoutPlasticsProductSpecInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  leadTimeDays?: number | null
   bomsAsProduct?: Prisma.BillOfMaterialUncheckedCreateNestedManyWithoutProductItemInput
   bomLinesAsMaterial?: Prisma.BomLineUncheckedCreateNestedManyWithoutMaterialItemInput
   salesOrderLines?: Prisma.SalesOrderLineUncheckedCreateNestedManyWithoutItemInput
@@ -4001,6 +4286,8 @@ export type ItemUncheckedCreateWithoutPlasticsProductSpecInput = {
   inspectionPlans?: Prisma.InspectionPlanUncheckedCreateNestedManyWithoutItemInput
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUncheckedCreateNestedOneWithoutItemInput
   compatibleMoulds?: Prisma.MouldUncheckedCreateNestedManyWithoutCompatibleProductItemInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedCreateNestedManyWithoutItemInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUncheckedCreateNestedManyWithoutItemInput
 }
 
 export type ItemCreateOrConnectWithoutPlasticsProductSpecInput = {
@@ -4035,6 +4322,7 @@ export type ItemUpdateWithoutPlasticsProductSpecInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadTimeDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   org?: Prisma.OrganizationUpdateOneRequiredWithoutItemsNestedInput
   bomsAsProduct?: Prisma.BillOfMaterialUpdateManyWithoutProductItemNestedInput
   bomLinesAsMaterial?: Prisma.BomLineUpdateManyWithoutMaterialItemNestedInput
@@ -4055,6 +4343,8 @@ export type ItemUpdateWithoutPlasticsProductSpecInput = {
   inspectionPlans?: Prisma.InspectionPlanUpdateManyWithoutItemNestedInput
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUpdateOneWithoutItemNestedInput
   compatibleMoulds?: Prisma.MouldUpdateManyWithoutCompatibleProductItemNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUpdateManyWithoutItemNestedInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUpdateManyWithoutItemNestedInput
 }
 
 export type ItemUncheckedUpdateWithoutPlasticsProductSpecInput = {
@@ -4074,6 +4364,7 @@ export type ItemUncheckedUpdateWithoutPlasticsProductSpecInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadTimeDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   bomsAsProduct?: Prisma.BillOfMaterialUncheckedUpdateManyWithoutProductItemNestedInput
   bomLinesAsMaterial?: Prisma.BomLineUncheckedUpdateManyWithoutMaterialItemNestedInput
   salesOrderLines?: Prisma.SalesOrderLineUncheckedUpdateManyWithoutItemNestedInput
@@ -4093,6 +4384,8 @@ export type ItemUncheckedUpdateWithoutPlasticsProductSpecInput = {
   inspectionPlans?: Prisma.InspectionPlanUncheckedUpdateManyWithoutItemNestedInput
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUncheckedUpdateOneWithoutItemNestedInput
   compatibleMoulds?: Prisma.MouldUncheckedUpdateManyWithoutCompatibleProductItemNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedUpdateManyWithoutItemNestedInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUncheckedUpdateManyWithoutItemNestedInput
 }
 
 export type ItemCreateWithoutInvoiceLinesInput = {
@@ -4111,6 +4404,7 @@ export type ItemCreateWithoutInvoiceLinesInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  leadTimeDays?: number | null
   org: Prisma.OrganizationCreateNestedOneWithoutItemsInput
   bomsAsProduct?: Prisma.BillOfMaterialCreateNestedManyWithoutProductItemInput
   bomLinesAsMaterial?: Prisma.BomLineCreateNestedManyWithoutMaterialItemInput
@@ -4131,6 +4425,8 @@ export type ItemCreateWithoutInvoiceLinesInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesCreateNestedOneWithoutItemInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecCreateNestedOneWithoutItemInput
   compatibleMoulds?: Prisma.MouldCreateNestedManyWithoutCompatibleProductItemInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineCreateNestedManyWithoutItemInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineCreateNestedManyWithoutItemInput
 }
 
 export type ItemUncheckedCreateWithoutInvoiceLinesInput = {
@@ -4150,6 +4446,7 @@ export type ItemUncheckedCreateWithoutInvoiceLinesInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  leadTimeDays?: number | null
   bomsAsProduct?: Prisma.BillOfMaterialUncheckedCreateNestedManyWithoutProductItemInput
   bomLinesAsMaterial?: Prisma.BomLineUncheckedCreateNestedManyWithoutMaterialItemInput
   salesOrderLines?: Prisma.SalesOrderLineUncheckedCreateNestedManyWithoutItemInput
@@ -4169,6 +4466,8 @@ export type ItemUncheckedCreateWithoutInvoiceLinesInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUncheckedCreateNestedOneWithoutItemInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUncheckedCreateNestedOneWithoutItemInput
   compatibleMoulds?: Prisma.MouldUncheckedCreateNestedManyWithoutCompatibleProductItemInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedCreateNestedManyWithoutItemInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUncheckedCreateNestedManyWithoutItemInput
 }
 
 export type ItemCreateOrConnectWithoutInvoiceLinesInput = {
@@ -4203,6 +4502,7 @@ export type ItemUpdateWithoutInvoiceLinesInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadTimeDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   org?: Prisma.OrganizationUpdateOneRequiredWithoutItemsNestedInput
   bomsAsProduct?: Prisma.BillOfMaterialUpdateManyWithoutProductItemNestedInput
   bomLinesAsMaterial?: Prisma.BomLineUpdateManyWithoutMaterialItemNestedInput
@@ -4223,6 +4523,8 @@ export type ItemUpdateWithoutInvoiceLinesInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUpdateOneWithoutItemNestedInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUpdateOneWithoutItemNestedInput
   compatibleMoulds?: Prisma.MouldUpdateManyWithoutCompatibleProductItemNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUpdateManyWithoutItemNestedInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUpdateManyWithoutItemNestedInput
 }
 
 export type ItemUncheckedUpdateWithoutInvoiceLinesInput = {
@@ -4242,6 +4544,7 @@ export type ItemUncheckedUpdateWithoutInvoiceLinesInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadTimeDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   bomsAsProduct?: Prisma.BillOfMaterialUncheckedUpdateManyWithoutProductItemNestedInput
   bomLinesAsMaterial?: Prisma.BomLineUncheckedUpdateManyWithoutMaterialItemNestedInput
   salesOrderLines?: Prisma.SalesOrderLineUncheckedUpdateManyWithoutItemNestedInput
@@ -4261,6 +4564,8 @@ export type ItemUncheckedUpdateWithoutInvoiceLinesInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUncheckedUpdateOneWithoutItemNestedInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUncheckedUpdateOneWithoutItemNestedInput
   compatibleMoulds?: Prisma.MouldUncheckedUpdateManyWithoutCompatibleProductItemNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedUpdateManyWithoutItemNestedInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUncheckedUpdateManyWithoutItemNestedInput
 }
 
 export type ItemCreateWithoutStocktakeLinesInput = {
@@ -4279,6 +4584,7 @@ export type ItemCreateWithoutStocktakeLinesInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  leadTimeDays?: number | null
   org: Prisma.OrganizationCreateNestedOneWithoutItemsInput
   bomsAsProduct?: Prisma.BillOfMaterialCreateNestedManyWithoutProductItemInput
   bomLinesAsMaterial?: Prisma.BomLineCreateNestedManyWithoutMaterialItemInput
@@ -4299,6 +4605,8 @@ export type ItemCreateWithoutStocktakeLinesInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesCreateNestedOneWithoutItemInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecCreateNestedOneWithoutItemInput
   compatibleMoulds?: Prisma.MouldCreateNestedManyWithoutCompatibleProductItemInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineCreateNestedManyWithoutItemInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineCreateNestedManyWithoutItemInput
 }
 
 export type ItemUncheckedCreateWithoutStocktakeLinesInput = {
@@ -4318,6 +4626,7 @@ export type ItemUncheckedCreateWithoutStocktakeLinesInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  leadTimeDays?: number | null
   bomsAsProduct?: Prisma.BillOfMaterialUncheckedCreateNestedManyWithoutProductItemInput
   bomLinesAsMaterial?: Prisma.BomLineUncheckedCreateNestedManyWithoutMaterialItemInput
   salesOrderLines?: Prisma.SalesOrderLineUncheckedCreateNestedManyWithoutItemInput
@@ -4337,6 +4646,8 @@ export type ItemUncheckedCreateWithoutStocktakeLinesInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUncheckedCreateNestedOneWithoutItemInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUncheckedCreateNestedOneWithoutItemInput
   compatibleMoulds?: Prisma.MouldUncheckedCreateNestedManyWithoutCompatibleProductItemInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedCreateNestedManyWithoutItemInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUncheckedCreateNestedManyWithoutItemInput
 }
 
 export type ItemCreateOrConnectWithoutStocktakeLinesInput = {
@@ -4371,6 +4682,7 @@ export type ItemUpdateWithoutStocktakeLinesInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadTimeDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   org?: Prisma.OrganizationUpdateOneRequiredWithoutItemsNestedInput
   bomsAsProduct?: Prisma.BillOfMaterialUpdateManyWithoutProductItemNestedInput
   bomLinesAsMaterial?: Prisma.BomLineUpdateManyWithoutMaterialItemNestedInput
@@ -4391,6 +4703,8 @@ export type ItemUpdateWithoutStocktakeLinesInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUpdateOneWithoutItemNestedInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUpdateOneWithoutItemNestedInput
   compatibleMoulds?: Prisma.MouldUpdateManyWithoutCompatibleProductItemNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUpdateManyWithoutItemNestedInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUpdateManyWithoutItemNestedInput
 }
 
 export type ItemUncheckedUpdateWithoutStocktakeLinesInput = {
@@ -4410,6 +4724,7 @@ export type ItemUncheckedUpdateWithoutStocktakeLinesInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadTimeDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   bomsAsProduct?: Prisma.BillOfMaterialUncheckedUpdateManyWithoutProductItemNestedInput
   bomLinesAsMaterial?: Prisma.BomLineUncheckedUpdateManyWithoutMaterialItemNestedInput
   salesOrderLines?: Prisma.SalesOrderLineUncheckedUpdateManyWithoutItemNestedInput
@@ -4429,6 +4744,8 @@ export type ItemUncheckedUpdateWithoutStocktakeLinesInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUncheckedUpdateOneWithoutItemNestedInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUncheckedUpdateOneWithoutItemNestedInput
   compatibleMoulds?: Prisma.MouldUncheckedUpdateManyWithoutCompatibleProductItemNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedUpdateManyWithoutItemNestedInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUncheckedUpdateManyWithoutItemNestedInput
 }
 
 export type ItemCreateWithoutStockReservationsInput = {
@@ -4447,6 +4764,7 @@ export type ItemCreateWithoutStockReservationsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  leadTimeDays?: number | null
   org: Prisma.OrganizationCreateNestedOneWithoutItemsInput
   bomsAsProduct?: Prisma.BillOfMaterialCreateNestedManyWithoutProductItemInput
   bomLinesAsMaterial?: Prisma.BomLineCreateNestedManyWithoutMaterialItemInput
@@ -4467,6 +4785,8 @@ export type ItemCreateWithoutStockReservationsInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesCreateNestedOneWithoutItemInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecCreateNestedOneWithoutItemInput
   compatibleMoulds?: Prisma.MouldCreateNestedManyWithoutCompatibleProductItemInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineCreateNestedManyWithoutItemInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineCreateNestedManyWithoutItemInput
 }
 
 export type ItemUncheckedCreateWithoutStockReservationsInput = {
@@ -4486,6 +4806,7 @@ export type ItemUncheckedCreateWithoutStockReservationsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  leadTimeDays?: number | null
   bomsAsProduct?: Prisma.BillOfMaterialUncheckedCreateNestedManyWithoutProductItemInput
   bomLinesAsMaterial?: Prisma.BomLineUncheckedCreateNestedManyWithoutMaterialItemInput
   salesOrderLines?: Prisma.SalesOrderLineUncheckedCreateNestedManyWithoutItemInput
@@ -4505,6 +4826,8 @@ export type ItemUncheckedCreateWithoutStockReservationsInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUncheckedCreateNestedOneWithoutItemInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUncheckedCreateNestedOneWithoutItemInput
   compatibleMoulds?: Prisma.MouldUncheckedCreateNestedManyWithoutCompatibleProductItemInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedCreateNestedManyWithoutItemInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUncheckedCreateNestedManyWithoutItemInput
 }
 
 export type ItemCreateOrConnectWithoutStockReservationsInput = {
@@ -4539,6 +4862,7 @@ export type ItemUpdateWithoutStockReservationsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadTimeDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   org?: Prisma.OrganizationUpdateOneRequiredWithoutItemsNestedInput
   bomsAsProduct?: Prisma.BillOfMaterialUpdateManyWithoutProductItemNestedInput
   bomLinesAsMaterial?: Prisma.BomLineUpdateManyWithoutMaterialItemNestedInput
@@ -4559,6 +4883,8 @@ export type ItemUpdateWithoutStockReservationsInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUpdateOneWithoutItemNestedInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUpdateOneWithoutItemNestedInput
   compatibleMoulds?: Prisma.MouldUpdateManyWithoutCompatibleProductItemNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUpdateManyWithoutItemNestedInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUpdateManyWithoutItemNestedInput
 }
 
 export type ItemUncheckedUpdateWithoutStockReservationsInput = {
@@ -4578,6 +4904,7 @@ export type ItemUncheckedUpdateWithoutStockReservationsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadTimeDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   bomsAsProduct?: Prisma.BillOfMaterialUncheckedUpdateManyWithoutProductItemNestedInput
   bomLinesAsMaterial?: Prisma.BomLineUncheckedUpdateManyWithoutMaterialItemNestedInput
   salesOrderLines?: Prisma.SalesOrderLineUncheckedUpdateManyWithoutItemNestedInput
@@ -4597,9 +4924,11 @@ export type ItemUncheckedUpdateWithoutStockReservationsInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUncheckedUpdateOneWithoutItemNestedInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUncheckedUpdateOneWithoutItemNestedInput
   compatibleMoulds?: Prisma.MouldUncheckedUpdateManyWithoutCompatibleProductItemNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedUpdateManyWithoutItemNestedInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUncheckedUpdateManyWithoutItemNestedInput
 }
 
-export type ItemCreateManyOrgInput = {
+export type ItemCreateWithoutSupplierInvoiceLinesInput = {
   id?: string
   sku: string
   name: string
@@ -4615,9 +4944,89 @@ export type ItemCreateManyOrgInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  leadTimeDays?: number | null
+  org: Prisma.OrganizationCreateNestedOneWithoutItemsInput
+  bomsAsProduct?: Prisma.BillOfMaterialCreateNestedManyWithoutProductItemInput
+  bomLinesAsMaterial?: Prisma.BomLineCreateNestedManyWithoutMaterialItemInput
+  salesOrderLines?: Prisma.SalesOrderLineCreateNestedManyWithoutItemInput
+  invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutItemInput
+  stocktakeLines?: Prisma.StocktakeLineCreateNestedManyWithoutItemInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutItemInput
+  productionJobs?: Prisma.ProductionJobCreateNestedManyWithoutProductItemInput
+  materialRequirements?: Prisma.MaterialRequirementCreateNestedManyWithoutMaterialItemInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutItemInput
+  stockBalances?: Prisma.StockBalanceCreateNestedManyWithoutItemInput
+  stageTemplates?: Prisma.ProductionStageTemplateCreateNestedManyWithoutProductInput
+  purchaseOrderLines?: Prisma.PurchaseOrderLineCreateNestedManyWithoutItemInput
+  goodsReceiptLines?: Prisma.GoodsReceiptLineCreateNestedManyWithoutItemInput
+  materialLots?: Prisma.MaterialLotCreateNestedManyWithoutItemInput
+  finishedGoodsBatches?: Prisma.FinishedGoodsBatchCreateNestedManyWithoutProductItemInput
+  fgBatchMaterialLines?: Prisma.FgBatchMaterialLotCreateNestedManyWithoutMaterialItemInput
+  inspectionPlans?: Prisma.InspectionPlanCreateNestedManyWithoutItemInput
+  plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesCreateNestedOneWithoutItemInput
+  plasticsProductSpec?: Prisma.PlasticsProductSpecCreateNestedOneWithoutItemInput
+  compatibleMoulds?: Prisma.MouldCreateNestedManyWithoutCompatibleProductItemInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineCreateNestedManyWithoutItemInput
 }
 
-export type ItemUpdateWithoutOrgInput = {
+export type ItemUncheckedCreateWithoutSupplierInvoiceLinesInput = {
+  id?: string
+  orgId: string
+  sku: string
+  name: string
+  description?: string | null
+  uom: string
+  itemType: $Enums.ItemType
+  isSellable?: boolean
+  sellingPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  sellingPriceCurrency?: string | null
+  standardCost?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  standardCostCurrency?: string | null
+  reorderThreshold?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  leadTimeDays?: number | null
+  bomsAsProduct?: Prisma.BillOfMaterialUncheckedCreateNestedManyWithoutProductItemInput
+  bomLinesAsMaterial?: Prisma.BomLineUncheckedCreateNestedManyWithoutMaterialItemInput
+  salesOrderLines?: Prisma.SalesOrderLineUncheckedCreateNestedManyWithoutItemInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutItemInput
+  stocktakeLines?: Prisma.StocktakeLineUncheckedCreateNestedManyWithoutItemInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutItemInput
+  productionJobs?: Prisma.ProductionJobUncheckedCreateNestedManyWithoutProductItemInput
+  materialRequirements?: Prisma.MaterialRequirementUncheckedCreateNestedManyWithoutMaterialItemInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutItemInput
+  stockBalances?: Prisma.StockBalanceUncheckedCreateNestedManyWithoutItemInput
+  stageTemplates?: Prisma.ProductionStageTemplateUncheckedCreateNestedManyWithoutProductInput
+  purchaseOrderLines?: Prisma.PurchaseOrderLineUncheckedCreateNestedManyWithoutItemInput
+  goodsReceiptLines?: Prisma.GoodsReceiptLineUncheckedCreateNestedManyWithoutItemInput
+  materialLots?: Prisma.MaterialLotUncheckedCreateNestedManyWithoutItemInput
+  finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedCreateNestedManyWithoutProductItemInput
+  fgBatchMaterialLines?: Prisma.FgBatchMaterialLotUncheckedCreateNestedManyWithoutMaterialItemInput
+  inspectionPlans?: Prisma.InspectionPlanUncheckedCreateNestedManyWithoutItemInput
+  plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUncheckedCreateNestedOneWithoutItemInput
+  plasticsProductSpec?: Prisma.PlasticsProductSpecUncheckedCreateNestedOneWithoutItemInput
+  compatibleMoulds?: Prisma.MouldUncheckedCreateNestedManyWithoutCompatibleProductItemInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUncheckedCreateNestedManyWithoutItemInput
+}
+
+export type ItemCreateOrConnectWithoutSupplierInvoiceLinesInput = {
+  where: Prisma.ItemWhereUniqueInput
+  create: Prisma.XOR<Prisma.ItemCreateWithoutSupplierInvoiceLinesInput, Prisma.ItemUncheckedCreateWithoutSupplierInvoiceLinesInput>
+}
+
+export type ItemUpsertWithoutSupplierInvoiceLinesInput = {
+  update: Prisma.XOR<Prisma.ItemUpdateWithoutSupplierInvoiceLinesInput, Prisma.ItemUncheckedUpdateWithoutSupplierInvoiceLinesInput>
+  create: Prisma.XOR<Prisma.ItemCreateWithoutSupplierInvoiceLinesInput, Prisma.ItemUncheckedCreateWithoutSupplierInvoiceLinesInput>
+  where?: Prisma.ItemWhereInput
+}
+
+export type ItemUpdateToOneWithWhereWithoutSupplierInvoiceLinesInput = {
+  where?: Prisma.ItemWhereInput
+  data: Prisma.XOR<Prisma.ItemUpdateWithoutSupplierInvoiceLinesInput, Prisma.ItemUncheckedUpdateWithoutSupplierInvoiceLinesInput>
+}
+
+export type ItemUpdateWithoutSupplierInvoiceLinesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -4633,6 +5042,8 @@ export type ItemUpdateWithoutOrgInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadTimeDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  org?: Prisma.OrganizationUpdateOneRequiredWithoutItemsNestedInput
   bomsAsProduct?: Prisma.BillOfMaterialUpdateManyWithoutProductItemNestedInput
   bomLinesAsMaterial?: Prisma.BomLineUpdateManyWithoutMaterialItemNestedInput
   salesOrderLines?: Prisma.SalesOrderLineUpdateManyWithoutItemNestedInput
@@ -4653,10 +5064,12 @@ export type ItemUpdateWithoutOrgInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUpdateOneWithoutItemNestedInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUpdateOneWithoutItemNestedInput
   compatibleMoulds?: Prisma.MouldUpdateManyWithoutCompatibleProductItemNestedInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUpdateManyWithoutItemNestedInput
 }
 
-export type ItemUncheckedUpdateWithoutOrgInput = {
+export type ItemUncheckedUpdateWithoutSupplierInvoiceLinesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  orgId?: Prisma.StringFieldUpdateOperationsInput | string
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4671,6 +5084,7 @@ export type ItemUncheckedUpdateWithoutOrgInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadTimeDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   bomsAsProduct?: Prisma.BillOfMaterialUncheckedUpdateManyWithoutProductItemNestedInput
   bomLinesAsMaterial?: Prisma.BomLineUncheckedUpdateManyWithoutMaterialItemNestedInput
   salesOrderLines?: Prisma.SalesOrderLineUncheckedUpdateManyWithoutItemNestedInput
@@ -4691,6 +5105,288 @@ export type ItemUncheckedUpdateWithoutOrgInput = {
   plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUncheckedUpdateOneWithoutItemNestedInput
   plasticsProductSpec?: Prisma.PlasticsProductSpecUncheckedUpdateOneWithoutItemNestedInput
   compatibleMoulds?: Prisma.MouldUncheckedUpdateManyWithoutCompatibleProductItemNestedInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUncheckedUpdateManyWithoutItemNestedInput
+}
+
+export type ItemCreateWithoutRequisitionLinesInput = {
+  id?: string
+  sku: string
+  name: string
+  description?: string | null
+  uom: string
+  itemType: $Enums.ItemType
+  isSellable?: boolean
+  sellingPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  sellingPriceCurrency?: string | null
+  standardCost?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  standardCostCurrency?: string | null
+  reorderThreshold?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  leadTimeDays?: number | null
+  org: Prisma.OrganizationCreateNestedOneWithoutItemsInput
+  bomsAsProduct?: Prisma.BillOfMaterialCreateNestedManyWithoutProductItemInput
+  bomLinesAsMaterial?: Prisma.BomLineCreateNestedManyWithoutMaterialItemInput
+  salesOrderLines?: Prisma.SalesOrderLineCreateNestedManyWithoutItemInput
+  invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutItemInput
+  stocktakeLines?: Prisma.StocktakeLineCreateNestedManyWithoutItemInput
+  stockReservations?: Prisma.StockReservationCreateNestedManyWithoutItemInput
+  productionJobs?: Prisma.ProductionJobCreateNestedManyWithoutProductItemInput
+  materialRequirements?: Prisma.MaterialRequirementCreateNestedManyWithoutMaterialItemInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutItemInput
+  stockBalances?: Prisma.StockBalanceCreateNestedManyWithoutItemInput
+  stageTemplates?: Prisma.ProductionStageTemplateCreateNestedManyWithoutProductInput
+  purchaseOrderLines?: Prisma.PurchaseOrderLineCreateNestedManyWithoutItemInput
+  goodsReceiptLines?: Prisma.GoodsReceiptLineCreateNestedManyWithoutItemInput
+  materialLots?: Prisma.MaterialLotCreateNestedManyWithoutItemInput
+  finishedGoodsBatches?: Prisma.FinishedGoodsBatchCreateNestedManyWithoutProductItemInput
+  fgBatchMaterialLines?: Prisma.FgBatchMaterialLotCreateNestedManyWithoutMaterialItemInput
+  inspectionPlans?: Prisma.InspectionPlanCreateNestedManyWithoutItemInput
+  plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesCreateNestedOneWithoutItemInput
+  plasticsProductSpec?: Prisma.PlasticsProductSpecCreateNestedOneWithoutItemInput
+  compatibleMoulds?: Prisma.MouldCreateNestedManyWithoutCompatibleProductItemInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineCreateNestedManyWithoutItemInput
+}
+
+export type ItemUncheckedCreateWithoutRequisitionLinesInput = {
+  id?: string
+  orgId: string
+  sku: string
+  name: string
+  description?: string | null
+  uom: string
+  itemType: $Enums.ItemType
+  isSellable?: boolean
+  sellingPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  sellingPriceCurrency?: string | null
+  standardCost?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  standardCostCurrency?: string | null
+  reorderThreshold?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  leadTimeDays?: number | null
+  bomsAsProduct?: Prisma.BillOfMaterialUncheckedCreateNestedManyWithoutProductItemInput
+  bomLinesAsMaterial?: Prisma.BomLineUncheckedCreateNestedManyWithoutMaterialItemInput
+  salesOrderLines?: Prisma.SalesOrderLineUncheckedCreateNestedManyWithoutItemInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutItemInput
+  stocktakeLines?: Prisma.StocktakeLineUncheckedCreateNestedManyWithoutItemInput
+  stockReservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutItemInput
+  productionJobs?: Prisma.ProductionJobUncheckedCreateNestedManyWithoutProductItemInput
+  materialRequirements?: Prisma.MaterialRequirementUncheckedCreateNestedManyWithoutMaterialItemInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutItemInput
+  stockBalances?: Prisma.StockBalanceUncheckedCreateNestedManyWithoutItemInput
+  stageTemplates?: Prisma.ProductionStageTemplateUncheckedCreateNestedManyWithoutProductInput
+  purchaseOrderLines?: Prisma.PurchaseOrderLineUncheckedCreateNestedManyWithoutItemInput
+  goodsReceiptLines?: Prisma.GoodsReceiptLineUncheckedCreateNestedManyWithoutItemInput
+  materialLots?: Prisma.MaterialLotUncheckedCreateNestedManyWithoutItemInput
+  finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedCreateNestedManyWithoutProductItemInput
+  fgBatchMaterialLines?: Prisma.FgBatchMaterialLotUncheckedCreateNestedManyWithoutMaterialItemInput
+  inspectionPlans?: Prisma.InspectionPlanUncheckedCreateNestedManyWithoutItemInput
+  plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUncheckedCreateNestedOneWithoutItemInput
+  plasticsProductSpec?: Prisma.PlasticsProductSpecUncheckedCreateNestedOneWithoutItemInput
+  compatibleMoulds?: Prisma.MouldUncheckedCreateNestedManyWithoutCompatibleProductItemInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedCreateNestedManyWithoutItemInput
+}
+
+export type ItemCreateOrConnectWithoutRequisitionLinesInput = {
+  where: Prisma.ItemWhereUniqueInput
+  create: Prisma.XOR<Prisma.ItemCreateWithoutRequisitionLinesInput, Prisma.ItemUncheckedCreateWithoutRequisitionLinesInput>
+}
+
+export type ItemUpsertWithoutRequisitionLinesInput = {
+  update: Prisma.XOR<Prisma.ItemUpdateWithoutRequisitionLinesInput, Prisma.ItemUncheckedUpdateWithoutRequisitionLinesInput>
+  create: Prisma.XOR<Prisma.ItemCreateWithoutRequisitionLinesInput, Prisma.ItemUncheckedCreateWithoutRequisitionLinesInput>
+  where?: Prisma.ItemWhereInput
+}
+
+export type ItemUpdateToOneWithWhereWithoutRequisitionLinesInput = {
+  where?: Prisma.ItemWhereInput
+  data: Prisma.XOR<Prisma.ItemUpdateWithoutRequisitionLinesInput, Prisma.ItemUncheckedUpdateWithoutRequisitionLinesInput>
+}
+
+export type ItemUpdateWithoutRequisitionLinesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  sku?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  uom?: Prisma.StringFieldUpdateOperationsInput | string
+  itemType?: Prisma.EnumItemTypeFieldUpdateOperationsInput | $Enums.ItemType
+  isSellable?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sellingPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  sellingPriceCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  standardCost?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  standardCostCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reorderThreshold?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadTimeDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  org?: Prisma.OrganizationUpdateOneRequiredWithoutItemsNestedInput
+  bomsAsProduct?: Prisma.BillOfMaterialUpdateManyWithoutProductItemNestedInput
+  bomLinesAsMaterial?: Prisma.BomLineUpdateManyWithoutMaterialItemNestedInput
+  salesOrderLines?: Prisma.SalesOrderLineUpdateManyWithoutItemNestedInput
+  invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutItemNestedInput
+  stocktakeLines?: Prisma.StocktakeLineUpdateManyWithoutItemNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutItemNestedInput
+  productionJobs?: Prisma.ProductionJobUpdateManyWithoutProductItemNestedInput
+  materialRequirements?: Prisma.MaterialRequirementUpdateManyWithoutMaterialItemNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutItemNestedInput
+  stockBalances?: Prisma.StockBalanceUpdateManyWithoutItemNestedInput
+  stageTemplates?: Prisma.ProductionStageTemplateUpdateManyWithoutProductNestedInput
+  purchaseOrderLines?: Prisma.PurchaseOrderLineUpdateManyWithoutItemNestedInput
+  goodsReceiptLines?: Prisma.GoodsReceiptLineUpdateManyWithoutItemNestedInput
+  materialLots?: Prisma.MaterialLotUpdateManyWithoutItemNestedInput
+  finishedGoodsBatches?: Prisma.FinishedGoodsBatchUpdateManyWithoutProductItemNestedInput
+  fgBatchMaterialLines?: Prisma.FgBatchMaterialLotUpdateManyWithoutMaterialItemNestedInput
+  inspectionPlans?: Prisma.InspectionPlanUpdateManyWithoutItemNestedInput
+  plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUpdateOneWithoutItemNestedInput
+  plasticsProductSpec?: Prisma.PlasticsProductSpecUpdateOneWithoutItemNestedInput
+  compatibleMoulds?: Prisma.MouldUpdateManyWithoutCompatibleProductItemNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUpdateManyWithoutItemNestedInput
+}
+
+export type ItemUncheckedUpdateWithoutRequisitionLinesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orgId?: Prisma.StringFieldUpdateOperationsInput | string
+  sku?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  uom?: Prisma.StringFieldUpdateOperationsInput | string
+  itemType?: Prisma.EnumItemTypeFieldUpdateOperationsInput | $Enums.ItemType
+  isSellable?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sellingPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  sellingPriceCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  standardCost?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  standardCostCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reorderThreshold?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadTimeDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bomsAsProduct?: Prisma.BillOfMaterialUncheckedUpdateManyWithoutProductItemNestedInput
+  bomLinesAsMaterial?: Prisma.BomLineUncheckedUpdateManyWithoutMaterialItemNestedInput
+  salesOrderLines?: Prisma.SalesOrderLineUncheckedUpdateManyWithoutItemNestedInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutItemNestedInput
+  stocktakeLines?: Prisma.StocktakeLineUncheckedUpdateManyWithoutItemNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutItemNestedInput
+  productionJobs?: Prisma.ProductionJobUncheckedUpdateManyWithoutProductItemNestedInput
+  materialRequirements?: Prisma.MaterialRequirementUncheckedUpdateManyWithoutMaterialItemNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutItemNestedInput
+  stockBalances?: Prisma.StockBalanceUncheckedUpdateManyWithoutItemNestedInput
+  stageTemplates?: Prisma.ProductionStageTemplateUncheckedUpdateManyWithoutProductNestedInput
+  purchaseOrderLines?: Prisma.PurchaseOrderLineUncheckedUpdateManyWithoutItemNestedInput
+  goodsReceiptLines?: Prisma.GoodsReceiptLineUncheckedUpdateManyWithoutItemNestedInput
+  materialLots?: Prisma.MaterialLotUncheckedUpdateManyWithoutItemNestedInput
+  finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedUpdateManyWithoutProductItemNestedInput
+  fgBatchMaterialLines?: Prisma.FgBatchMaterialLotUncheckedUpdateManyWithoutMaterialItemNestedInput
+  inspectionPlans?: Prisma.InspectionPlanUncheckedUpdateManyWithoutItemNestedInput
+  plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUncheckedUpdateOneWithoutItemNestedInput
+  plasticsProductSpec?: Prisma.PlasticsProductSpecUncheckedUpdateOneWithoutItemNestedInput
+  compatibleMoulds?: Prisma.MouldUncheckedUpdateManyWithoutCompatibleProductItemNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedUpdateManyWithoutItemNestedInput
+}
+
+export type ItemCreateManyOrgInput = {
+  id?: string
+  sku: string
+  name: string
+  description?: string | null
+  uom: string
+  itemType: $Enums.ItemType
+  isSellable?: boolean
+  sellingPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  sellingPriceCurrency?: string | null
+  standardCost?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  standardCostCurrency?: string | null
+  reorderThreshold?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  leadTimeDays?: number | null
+}
+
+export type ItemUpdateWithoutOrgInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  sku?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  uom?: Prisma.StringFieldUpdateOperationsInput | string
+  itemType?: Prisma.EnumItemTypeFieldUpdateOperationsInput | $Enums.ItemType
+  isSellable?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sellingPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  sellingPriceCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  standardCost?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  standardCostCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reorderThreshold?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadTimeDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bomsAsProduct?: Prisma.BillOfMaterialUpdateManyWithoutProductItemNestedInput
+  bomLinesAsMaterial?: Prisma.BomLineUpdateManyWithoutMaterialItemNestedInput
+  salesOrderLines?: Prisma.SalesOrderLineUpdateManyWithoutItemNestedInput
+  invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutItemNestedInput
+  stocktakeLines?: Prisma.StocktakeLineUpdateManyWithoutItemNestedInput
+  stockReservations?: Prisma.StockReservationUpdateManyWithoutItemNestedInput
+  productionJobs?: Prisma.ProductionJobUpdateManyWithoutProductItemNestedInput
+  materialRequirements?: Prisma.MaterialRequirementUpdateManyWithoutMaterialItemNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutItemNestedInput
+  stockBalances?: Prisma.StockBalanceUpdateManyWithoutItemNestedInput
+  stageTemplates?: Prisma.ProductionStageTemplateUpdateManyWithoutProductNestedInput
+  purchaseOrderLines?: Prisma.PurchaseOrderLineUpdateManyWithoutItemNestedInput
+  goodsReceiptLines?: Prisma.GoodsReceiptLineUpdateManyWithoutItemNestedInput
+  materialLots?: Prisma.MaterialLotUpdateManyWithoutItemNestedInput
+  finishedGoodsBatches?: Prisma.FinishedGoodsBatchUpdateManyWithoutProductItemNestedInput
+  fgBatchMaterialLines?: Prisma.FgBatchMaterialLotUpdateManyWithoutMaterialItemNestedInput
+  inspectionPlans?: Prisma.InspectionPlanUpdateManyWithoutItemNestedInput
+  plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUpdateOneWithoutItemNestedInput
+  plasticsProductSpec?: Prisma.PlasticsProductSpecUpdateOneWithoutItemNestedInput
+  compatibleMoulds?: Prisma.MouldUpdateManyWithoutCompatibleProductItemNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUpdateManyWithoutItemNestedInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUpdateManyWithoutItemNestedInput
+}
+
+export type ItemUncheckedUpdateWithoutOrgInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  sku?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  uom?: Prisma.StringFieldUpdateOperationsInput | string
+  itemType?: Prisma.EnumItemTypeFieldUpdateOperationsInput | $Enums.ItemType
+  isSellable?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sellingPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  sellingPriceCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  standardCost?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  standardCostCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reorderThreshold?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadTimeDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bomsAsProduct?: Prisma.BillOfMaterialUncheckedUpdateManyWithoutProductItemNestedInput
+  bomLinesAsMaterial?: Prisma.BomLineUncheckedUpdateManyWithoutMaterialItemNestedInput
+  salesOrderLines?: Prisma.SalesOrderLineUncheckedUpdateManyWithoutItemNestedInput
+  invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutItemNestedInput
+  stocktakeLines?: Prisma.StocktakeLineUncheckedUpdateManyWithoutItemNestedInput
+  stockReservations?: Prisma.StockReservationUncheckedUpdateManyWithoutItemNestedInput
+  productionJobs?: Prisma.ProductionJobUncheckedUpdateManyWithoutProductItemNestedInput
+  materialRequirements?: Prisma.MaterialRequirementUncheckedUpdateManyWithoutMaterialItemNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutItemNestedInput
+  stockBalances?: Prisma.StockBalanceUncheckedUpdateManyWithoutItemNestedInput
+  stageTemplates?: Prisma.ProductionStageTemplateUncheckedUpdateManyWithoutProductNestedInput
+  purchaseOrderLines?: Prisma.PurchaseOrderLineUncheckedUpdateManyWithoutItemNestedInput
+  goodsReceiptLines?: Prisma.GoodsReceiptLineUncheckedUpdateManyWithoutItemNestedInput
+  materialLots?: Prisma.MaterialLotUncheckedUpdateManyWithoutItemNestedInput
+  finishedGoodsBatches?: Prisma.FinishedGoodsBatchUncheckedUpdateManyWithoutProductItemNestedInput
+  fgBatchMaterialLines?: Prisma.FgBatchMaterialLotUncheckedUpdateManyWithoutMaterialItemNestedInput
+  inspectionPlans?: Prisma.InspectionPlanUncheckedUpdateManyWithoutItemNestedInput
+  plasticsMaterialAttributes?: Prisma.PlasticsMaterialAttributesUncheckedUpdateOneWithoutItemNestedInput
+  plasticsProductSpec?: Prisma.PlasticsProductSpecUncheckedUpdateOneWithoutItemNestedInput
+  compatibleMoulds?: Prisma.MouldUncheckedUpdateManyWithoutCompatibleProductItemNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedUpdateManyWithoutItemNestedInput
+  requisitionLines?: Prisma.PurchaseRequisitionLineUncheckedUpdateManyWithoutItemNestedInput
 }
 
 export type ItemUncheckedUpdateManyWithoutOrgInput = {
@@ -4709,6 +5405,7 @@ export type ItemUncheckedUpdateManyWithoutOrgInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadTimeDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 
@@ -4735,6 +5432,8 @@ export type ItemCountOutputType = {
   fgBatchMaterialLines: number
   inspectionPlans: number
   compatibleMoulds: number
+  supplierInvoiceLines: number
+  requisitionLines: number
 }
 
 export type ItemCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -4756,6 +5455,8 @@ export type ItemCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   fgBatchMaterialLines?: boolean | ItemCountOutputTypeCountFgBatchMaterialLinesArgs
   inspectionPlans?: boolean | ItemCountOutputTypeCountInspectionPlansArgs
   compatibleMoulds?: boolean | ItemCountOutputTypeCountCompatibleMouldsArgs
+  supplierInvoiceLines?: boolean | ItemCountOutputTypeCountSupplierInvoiceLinesArgs
+  requisitionLines?: boolean | ItemCountOutputTypeCountRequisitionLinesArgs
 }
 
 /**
@@ -4894,6 +5595,20 @@ export type ItemCountOutputTypeCountCompatibleMouldsArgs<ExtArgs extends runtime
   where?: Prisma.MouldWhereInput
 }
 
+/**
+ * ItemCountOutputType without action
+ */
+export type ItemCountOutputTypeCountSupplierInvoiceLinesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SupplierInvoiceLineWhereInput
+}
+
+/**
+ * ItemCountOutputType without action
+ */
+export type ItemCountOutputTypeCountRequisitionLinesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PurchaseRequisitionLineWhereInput
+}
+
 
 export type ItemSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -4912,6 +5627,7 @@ export type ItemSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  leadTimeDays?: boolean
   org?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   bomsAsProduct?: boolean | Prisma.Item$bomsAsProductArgs<ExtArgs>
   bomLinesAsMaterial?: boolean | Prisma.Item$bomLinesAsMaterialArgs<ExtArgs>
@@ -4933,6 +5649,8 @@ export type ItemSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   plasticsMaterialAttributes?: boolean | Prisma.Item$plasticsMaterialAttributesArgs<ExtArgs>
   plasticsProductSpec?: boolean | Prisma.Item$plasticsProductSpecArgs<ExtArgs>
   compatibleMoulds?: boolean | Prisma.Item$compatibleMouldsArgs<ExtArgs>
+  supplierInvoiceLines?: boolean | Prisma.Item$supplierInvoiceLinesArgs<ExtArgs>
+  requisitionLines?: boolean | Prisma.Item$requisitionLinesArgs<ExtArgs>
   _count?: boolean | Prisma.ItemCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["item"]>
 
@@ -4953,6 +5671,7 @@ export type ItemSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  leadTimeDays?: boolean
   org?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["item"]>
 
@@ -4973,6 +5692,7 @@ export type ItemSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  leadTimeDays?: boolean
   org?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["item"]>
 
@@ -4993,9 +5713,10 @@ export type ItemSelectScalar = {
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  leadTimeDays?: boolean
 }
 
-export type ItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "orgId" | "sku" | "name" | "description" | "uom" | "itemType" | "isSellable" | "sellingPrice" | "sellingPriceCurrency" | "standardCost" | "standardCostCurrency" | "reorderThreshold" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["item"]>
+export type ItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "orgId" | "sku" | "name" | "description" | "uom" | "itemType" | "isSellable" | "sellingPrice" | "sellingPriceCurrency" | "standardCost" | "standardCostCurrency" | "reorderThreshold" | "isActive" | "createdAt" | "updatedAt" | "leadTimeDays", ExtArgs["result"]["item"]>
 export type ItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   org?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   bomsAsProduct?: boolean | Prisma.Item$bomsAsProductArgs<ExtArgs>
@@ -5018,6 +5739,8 @@ export type ItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   plasticsMaterialAttributes?: boolean | Prisma.Item$plasticsMaterialAttributesArgs<ExtArgs>
   plasticsProductSpec?: boolean | Prisma.Item$plasticsProductSpecArgs<ExtArgs>
   compatibleMoulds?: boolean | Prisma.Item$compatibleMouldsArgs<ExtArgs>
+  supplierInvoiceLines?: boolean | Prisma.Item$supplierInvoiceLinesArgs<ExtArgs>
+  requisitionLines?: boolean | Prisma.Item$requisitionLinesArgs<ExtArgs>
   _count?: boolean | Prisma.ItemCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ItemIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -5051,6 +5774,8 @@ export type $ItemPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     plasticsMaterialAttributes: Prisma.$PlasticsMaterialAttributesPayload<ExtArgs> | null
     plasticsProductSpec: Prisma.$PlasticsProductSpecPayload<ExtArgs> | null
     compatibleMoulds: Prisma.$MouldPayload<ExtArgs>[]
+    supplierInvoiceLines: Prisma.$SupplierInvoiceLinePayload<ExtArgs>[]
+    requisitionLines: Prisma.$PurchaseRequisitionLinePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -5069,6 +5794,10 @@ export type $ItemPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     isActive: boolean
     createdAt: Date
     updatedAt: Date
+    /**
+     * Days from releasing an order to having the goods; null = unknown (MRP never assumes 0).
+     */
+    leadTimeDays: number | null
   }, ExtArgs["result"]["item"]>
   composites: {}
 }
@@ -5484,6 +6213,8 @@ export interface Prisma__ItemClient<T, Null = never, ExtArgs extends runtime.Typ
   plasticsMaterialAttributes<T extends Prisma.Item$plasticsMaterialAttributesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Item$plasticsMaterialAttributesArgs<ExtArgs>>): Prisma.Prisma__PlasticsMaterialAttributesClient<runtime.Types.Result.GetResult<Prisma.$PlasticsMaterialAttributesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   plasticsProductSpec<T extends Prisma.Item$plasticsProductSpecArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Item$plasticsProductSpecArgs<ExtArgs>>): Prisma.Prisma__PlasticsProductSpecClient<runtime.Types.Result.GetResult<Prisma.$PlasticsProductSpecPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   compatibleMoulds<T extends Prisma.Item$compatibleMouldsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Item$compatibleMouldsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MouldPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  supplierInvoiceLines<T extends Prisma.Item$supplierInvoiceLinesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Item$supplierInvoiceLinesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SupplierInvoiceLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  requisitionLines<T extends Prisma.Item$requisitionLinesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Item$requisitionLinesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PurchaseRequisitionLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -5529,6 +6260,7 @@ export interface ItemFieldRefs {
   readonly isActive: Prisma.FieldRef<"Item", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Item", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Item", 'DateTime'>
+  readonly leadTimeDays: Prisma.FieldRef<"Item", 'Int'>
 }
     
 
@@ -6397,6 +7129,54 @@ export type Item$compatibleMouldsArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   distinct?: Prisma.MouldScalarFieldEnum | Prisma.MouldScalarFieldEnum[]
+}
+
+/**
+ * Item.supplierInvoiceLines
+ */
+export type Item$supplierInvoiceLinesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SupplierInvoiceLine
+   */
+  select?: Prisma.SupplierInvoiceLineSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SupplierInvoiceLine
+   */
+  omit?: Prisma.SupplierInvoiceLineOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SupplierInvoiceLineInclude<ExtArgs> | null
+  where?: Prisma.SupplierInvoiceLineWhereInput
+  orderBy?: Prisma.SupplierInvoiceLineOrderByWithRelationInput | Prisma.SupplierInvoiceLineOrderByWithRelationInput[]
+  cursor?: Prisma.SupplierInvoiceLineWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SupplierInvoiceLineScalarFieldEnum | Prisma.SupplierInvoiceLineScalarFieldEnum[]
+}
+
+/**
+ * Item.requisitionLines
+ */
+export type Item$requisitionLinesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PurchaseRequisitionLine
+   */
+  select?: Prisma.PurchaseRequisitionLineSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PurchaseRequisitionLine
+   */
+  omit?: Prisma.PurchaseRequisitionLineOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PurchaseRequisitionLineInclude<ExtArgs> | null
+  where?: Prisma.PurchaseRequisitionLineWhereInput
+  orderBy?: Prisma.PurchaseRequisitionLineOrderByWithRelationInput | Prisma.PurchaseRequisitionLineOrderByWithRelationInput[]
+  cursor?: Prisma.PurchaseRequisitionLineWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PurchaseRequisitionLineScalarFieldEnum | Prisma.PurchaseRequisitionLineScalarFieldEnum[]
 }
 
 /**

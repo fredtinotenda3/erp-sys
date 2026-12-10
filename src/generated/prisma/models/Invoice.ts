@@ -30,9 +30,11 @@ export type InvoiceMinAggregateOutputType = {
   branchId: string | null
   invoiceNumber: string | null
   customerId: string | null
+  isOpeningBalance: boolean | null
   salesOrderId: string | null
   status: $Enums.InvoiceStatus | null
   currency: string | null
+  pricesIncludeTax: boolean | null
   issueDate: Date | null
   dueDate: Date | null
   customerReference: string | null
@@ -54,9 +56,11 @@ export type InvoiceMaxAggregateOutputType = {
   branchId: string | null
   invoiceNumber: string | null
   customerId: string | null
+  isOpeningBalance: boolean | null
   salesOrderId: string | null
   status: $Enums.InvoiceStatus | null
   currency: string | null
+  pricesIncludeTax: boolean | null
   issueDate: Date | null
   dueDate: Date | null
   customerReference: string | null
@@ -78,9 +82,11 @@ export type InvoiceCountAggregateOutputType = {
   branchId: number
   invoiceNumber: number
   customerId: number
+  isOpeningBalance: number
   salesOrderId: number
   status: number
   currency: number
+  pricesIncludeTax: number
   issueDate: number
   dueDate: number
   customerReference: number
@@ -104,9 +110,11 @@ export type InvoiceMinAggregateInputType = {
   branchId?: true
   invoiceNumber?: true
   customerId?: true
+  isOpeningBalance?: true
   salesOrderId?: true
   status?: true
   currency?: true
+  pricesIncludeTax?: true
   issueDate?: true
   dueDate?: true
   customerReference?: true
@@ -128,9 +136,11 @@ export type InvoiceMaxAggregateInputType = {
   branchId?: true
   invoiceNumber?: true
   customerId?: true
+  isOpeningBalance?: true
   salesOrderId?: true
   status?: true
   currency?: true
+  pricesIncludeTax?: true
   issueDate?: true
   dueDate?: true
   customerReference?: true
@@ -152,9 +162,11 @@ export type InvoiceCountAggregateInputType = {
   branchId?: true
   invoiceNumber?: true
   customerId?: true
+  isOpeningBalance?: true
   salesOrderId?: true
   status?: true
   currency?: true
+  pricesIncludeTax?: true
   issueDate?: true
   dueDate?: true
   customerReference?: true
@@ -249,9 +261,11 @@ export type InvoiceGroupByOutputType = {
   branchId: string
   invoiceNumber: string | null
   customerId: string
-  salesOrderId: string
+  isOpeningBalance: boolean
+  salesOrderId: string | null
   status: $Enums.InvoiceStatus
   currency: string
+  pricesIncludeTax: boolean
   issueDate: Date | null
   dueDate: Date | null
   customerReference: string | null
@@ -294,9 +308,11 @@ export type InvoiceWhereInput = {
   branchId?: Prisma.UuidFilter<"Invoice"> | string
   invoiceNumber?: Prisma.StringNullableFilter<"Invoice"> | string | null
   customerId?: Prisma.UuidFilter<"Invoice"> | string
-  salesOrderId?: Prisma.UuidFilter<"Invoice"> | string
+  isOpeningBalance?: Prisma.BoolFilter<"Invoice"> | boolean
+  salesOrderId?: Prisma.UuidNullableFilter<"Invoice"> | string | null
   status?: Prisma.EnumInvoiceStatusFilter<"Invoice"> | $Enums.InvoiceStatus
   currency?: Prisma.StringFilter<"Invoice"> | string
+  pricesIncludeTax?: Prisma.BoolFilter<"Invoice"> | boolean
   issueDate?: Prisma.DateTimeNullableFilter<"Invoice"> | Date | string | null
   dueDate?: Prisma.DateTimeNullableFilter<"Invoice"> | Date | string | null
   customerReference?: Prisma.StringNullableFilter<"Invoice"> | string | null
@@ -312,11 +328,14 @@ export type InvoiceWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Invoice"> | Date | string
   branch?: Prisma.XOR<Prisma.BranchScalarRelationFilter, Prisma.BranchWhereInput>
   customer?: Prisma.XOR<Prisma.CustomerScalarRelationFilter, Prisma.CustomerWhereInput>
-  salesOrder?: Prisma.XOR<Prisma.SalesOrderScalarRelationFilter, Prisma.SalesOrderWhereInput>
+  salesOrder?: Prisma.XOR<Prisma.SalesOrderNullableScalarRelationFilter, Prisma.SalesOrderWhereInput> | null
   currencyRef?: Prisma.XOR<Prisma.CurrencyScalarRelationFilter, Prisma.CurrencyWhereInput>
   lines?: Prisma.InvoiceLineListRelationFilter
   allocations?: Prisma.PaymentAllocationListRelationFilter
   creditNotes?: Prisma.CreditNoteListRelationFilter
+  creditAppliedOut?: Prisma.CreditApplicationListRelationFilter
+  creditAppliedIn?: Prisma.CreditApplicationListRelationFilter
+  refunds?: Prisma.CustomerRefundListRelationFilter
 }
 
 export type InvoiceOrderByWithRelationInput = {
@@ -325,9 +344,11 @@ export type InvoiceOrderByWithRelationInput = {
   branchId?: Prisma.SortOrder
   invoiceNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   customerId?: Prisma.SortOrder
-  salesOrderId?: Prisma.SortOrder
+  isOpeningBalance?: Prisma.SortOrder
+  salesOrderId?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   currency?: Prisma.SortOrder
+  pricesIncludeTax?: Prisma.SortOrder
   issueDate?: Prisma.SortOrderInput | Prisma.SortOrder
   dueDate?: Prisma.SortOrderInput | Prisma.SortOrder
   customerReference?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -348,6 +369,9 @@ export type InvoiceOrderByWithRelationInput = {
   lines?: Prisma.InvoiceLineOrderByRelationAggregateInput
   allocations?: Prisma.PaymentAllocationOrderByRelationAggregateInput
   creditNotes?: Prisma.CreditNoteOrderByRelationAggregateInput
+  creditAppliedOut?: Prisma.CreditApplicationOrderByRelationAggregateInput
+  creditAppliedIn?: Prisma.CreditApplicationOrderByRelationAggregateInput
+  refunds?: Prisma.CustomerRefundOrderByRelationAggregateInput
 }
 
 export type InvoiceWhereUniqueInput = Prisma.AtLeast<{
@@ -362,9 +386,11 @@ export type InvoiceWhereUniqueInput = Prisma.AtLeast<{
   branchId?: Prisma.UuidFilter<"Invoice"> | string
   invoiceNumber?: Prisma.StringNullableFilter<"Invoice"> | string | null
   customerId?: Prisma.UuidFilter<"Invoice"> | string
-  salesOrderId?: Prisma.UuidFilter<"Invoice"> | string
+  isOpeningBalance?: Prisma.BoolFilter<"Invoice"> | boolean
+  salesOrderId?: Prisma.UuidNullableFilter<"Invoice"> | string | null
   status?: Prisma.EnumInvoiceStatusFilter<"Invoice"> | $Enums.InvoiceStatus
   currency?: Prisma.StringFilter<"Invoice"> | string
+  pricesIncludeTax?: Prisma.BoolFilter<"Invoice"> | boolean
   issueDate?: Prisma.DateTimeNullableFilter<"Invoice"> | Date | string | null
   dueDate?: Prisma.DateTimeNullableFilter<"Invoice"> | Date | string | null
   customerReference?: Prisma.StringNullableFilter<"Invoice"> | string | null
@@ -380,11 +406,14 @@ export type InvoiceWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Invoice"> | Date | string
   branch?: Prisma.XOR<Prisma.BranchScalarRelationFilter, Prisma.BranchWhereInput>
   customer?: Prisma.XOR<Prisma.CustomerScalarRelationFilter, Prisma.CustomerWhereInput>
-  salesOrder?: Prisma.XOR<Prisma.SalesOrderScalarRelationFilter, Prisma.SalesOrderWhereInput>
+  salesOrder?: Prisma.XOR<Prisma.SalesOrderNullableScalarRelationFilter, Prisma.SalesOrderWhereInput> | null
   currencyRef?: Prisma.XOR<Prisma.CurrencyScalarRelationFilter, Prisma.CurrencyWhereInput>
   lines?: Prisma.InvoiceLineListRelationFilter
   allocations?: Prisma.PaymentAllocationListRelationFilter
   creditNotes?: Prisma.CreditNoteListRelationFilter
+  creditAppliedOut?: Prisma.CreditApplicationListRelationFilter
+  creditAppliedIn?: Prisma.CreditApplicationListRelationFilter
+  refunds?: Prisma.CustomerRefundListRelationFilter
 }, "id" | "orgId_invoiceNumber" | "orgId_id" | "orgId_clientRequestId">
 
 export type InvoiceOrderByWithAggregationInput = {
@@ -393,9 +422,11 @@ export type InvoiceOrderByWithAggregationInput = {
   branchId?: Prisma.SortOrder
   invoiceNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   customerId?: Prisma.SortOrder
-  salesOrderId?: Prisma.SortOrder
+  isOpeningBalance?: Prisma.SortOrder
+  salesOrderId?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   currency?: Prisma.SortOrder
+  pricesIncludeTax?: Prisma.SortOrder
   issueDate?: Prisma.SortOrderInput | Prisma.SortOrder
   dueDate?: Prisma.SortOrderInput | Prisma.SortOrder
   customerReference?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -423,9 +454,11 @@ export type InvoiceScalarWhereWithAggregatesInput = {
   branchId?: Prisma.UuidWithAggregatesFilter<"Invoice"> | string
   invoiceNumber?: Prisma.StringNullableWithAggregatesFilter<"Invoice"> | string | null
   customerId?: Prisma.UuidWithAggregatesFilter<"Invoice"> | string
-  salesOrderId?: Prisma.UuidWithAggregatesFilter<"Invoice"> | string
+  isOpeningBalance?: Prisma.BoolWithAggregatesFilter<"Invoice"> | boolean
+  salesOrderId?: Prisma.UuidNullableWithAggregatesFilter<"Invoice"> | string | null
   status?: Prisma.EnumInvoiceStatusWithAggregatesFilter<"Invoice"> | $Enums.InvoiceStatus
   currency?: Prisma.StringWithAggregatesFilter<"Invoice"> | string
+  pricesIncludeTax?: Prisma.BoolWithAggregatesFilter<"Invoice"> | boolean
   issueDate?: Prisma.DateTimeNullableWithAggregatesFilter<"Invoice"> | Date | string | null
   dueDate?: Prisma.DateTimeNullableWithAggregatesFilter<"Invoice"> | Date | string | null
   customerReference?: Prisma.StringNullableWithAggregatesFilter<"Invoice"> | string | null
@@ -444,7 +477,9 @@ export type InvoiceScalarWhereWithAggregatesInput = {
 export type InvoiceCreateInput = {
   id?: string
   invoiceNumber?: string | null
+  isOpeningBalance?: boolean
   status?: $Enums.InvoiceStatus
+  pricesIncludeTax?: boolean
   issueDate?: Date | string | null
   dueDate?: Date | string | null
   customerReference?: string | null
@@ -460,11 +495,14 @@ export type InvoiceCreateInput = {
   updatedAt?: Date | string
   branch: Prisma.BranchCreateNestedOneWithoutInvoicesInput
   customer: Prisma.CustomerCreateNestedOneWithoutInvoicesInput
-  salesOrder: Prisma.SalesOrderCreateNestedOneWithoutInvoicesInput
+  salesOrder?: Prisma.SalesOrderCreateNestedOneWithoutInvoicesInput
   currencyRef: Prisma.CurrencyCreateNestedOneWithoutInvoicesInput
   lines?: Prisma.InvoiceLineCreateNestedManyWithoutInvoiceInput
   allocations?: Prisma.PaymentAllocationCreateNestedManyWithoutInvoiceInput
   creditNotes?: Prisma.CreditNoteCreateNestedManyWithoutInvoiceInput
+  creditAppliedOut?: Prisma.CreditApplicationCreateNestedManyWithoutSourceInvoiceInput
+  creditAppliedIn?: Prisma.CreditApplicationCreateNestedManyWithoutTargetInvoiceInput
+  refunds?: Prisma.CustomerRefundCreateNestedManyWithoutSourceInvoiceInput
 }
 
 export type InvoiceUncheckedCreateInput = {
@@ -473,9 +511,11 @@ export type InvoiceUncheckedCreateInput = {
   branchId: string
   invoiceNumber?: string | null
   customerId: string
-  salesOrderId: string
+  isOpeningBalance?: boolean
+  salesOrderId?: string | null
   status?: $Enums.InvoiceStatus
   currency: string
+  pricesIncludeTax?: boolean
   issueDate?: Date | string | null
   dueDate?: Date | string | null
   customerReference?: string | null
@@ -492,12 +532,17 @@ export type InvoiceUncheckedCreateInput = {
   lines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutInvoiceInput
   allocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutInvoiceInput
   creditNotes?: Prisma.CreditNoteUncheckedCreateNestedManyWithoutInvoiceInput
+  creditAppliedOut?: Prisma.CreditApplicationUncheckedCreateNestedManyWithoutSourceInvoiceInput
+  creditAppliedIn?: Prisma.CreditApplicationUncheckedCreateNestedManyWithoutTargetInvoiceInput
+  refunds?: Prisma.CustomerRefundUncheckedCreateNestedManyWithoutSourceInvoiceInput
 }
 
 export type InvoiceUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isOpeningBalance?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
+  pricesIncludeTax?: Prisma.BoolFieldUpdateOperationsInput | boolean
   issueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   customerReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -513,11 +558,14 @@ export type InvoiceUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branch?: Prisma.BranchUpdateOneRequiredWithoutInvoicesNestedInput
   customer?: Prisma.CustomerUpdateOneRequiredWithoutInvoicesNestedInput
-  salesOrder?: Prisma.SalesOrderUpdateOneRequiredWithoutInvoicesNestedInput
+  salesOrder?: Prisma.SalesOrderUpdateOneWithoutInvoicesNestedInput
   currencyRef?: Prisma.CurrencyUpdateOneRequiredWithoutInvoicesNestedInput
   lines?: Prisma.InvoiceLineUpdateManyWithoutInvoiceNestedInput
   allocations?: Prisma.PaymentAllocationUpdateManyWithoutInvoiceNestedInput
   creditNotes?: Prisma.CreditNoteUpdateManyWithoutInvoiceNestedInput
+  creditAppliedOut?: Prisma.CreditApplicationUpdateManyWithoutSourceInvoiceNestedInput
+  creditAppliedIn?: Prisma.CreditApplicationUpdateManyWithoutTargetInvoiceNestedInput
+  refunds?: Prisma.CustomerRefundUpdateManyWithoutSourceInvoiceNestedInput
 }
 
 export type InvoiceUncheckedUpdateInput = {
@@ -526,9 +574,11 @@ export type InvoiceUncheckedUpdateInput = {
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
-  salesOrderId?: Prisma.StringFieldUpdateOperationsInput | string
+  isOpeningBalance?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  salesOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
   currency?: Prisma.StringFieldUpdateOperationsInput | string
+  pricesIncludeTax?: Prisma.BoolFieldUpdateOperationsInput | boolean
   issueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   customerReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -545,6 +595,9 @@ export type InvoiceUncheckedUpdateInput = {
   lines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutInvoiceNestedInput
   allocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutInvoiceNestedInput
   creditNotes?: Prisma.CreditNoteUncheckedUpdateManyWithoutInvoiceNestedInput
+  creditAppliedOut?: Prisma.CreditApplicationUncheckedUpdateManyWithoutSourceInvoiceNestedInput
+  creditAppliedIn?: Prisma.CreditApplicationUncheckedUpdateManyWithoutTargetInvoiceNestedInput
+  refunds?: Prisma.CustomerRefundUncheckedUpdateManyWithoutSourceInvoiceNestedInput
 }
 
 export type InvoiceCreateManyInput = {
@@ -553,9 +606,11 @@ export type InvoiceCreateManyInput = {
   branchId: string
   invoiceNumber?: string | null
   customerId: string
-  salesOrderId: string
+  isOpeningBalance?: boolean
+  salesOrderId?: string | null
   status?: $Enums.InvoiceStatus
   currency: string
+  pricesIncludeTax?: boolean
   issueDate?: Date | string | null
   dueDate?: Date | string | null
   customerReference?: string | null
@@ -574,7 +629,9 @@ export type InvoiceCreateManyInput = {
 export type InvoiceUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isOpeningBalance?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
+  pricesIncludeTax?: Prisma.BoolFieldUpdateOperationsInput | boolean
   issueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   customerReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -596,9 +653,11 @@ export type InvoiceUncheckedUpdateManyInput = {
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
-  salesOrderId?: Prisma.StringFieldUpdateOperationsInput | string
+  isOpeningBalance?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  salesOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
   currency?: Prisma.StringFieldUpdateOperationsInput | string
+  pricesIncludeTax?: Prisma.BoolFieldUpdateOperationsInput | boolean
   issueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   customerReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -645,9 +704,11 @@ export type InvoiceCountOrderByAggregateInput = {
   branchId?: Prisma.SortOrder
   invoiceNumber?: Prisma.SortOrder
   customerId?: Prisma.SortOrder
+  isOpeningBalance?: Prisma.SortOrder
   salesOrderId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   currency?: Prisma.SortOrder
+  pricesIncludeTax?: Prisma.SortOrder
   issueDate?: Prisma.SortOrder
   dueDate?: Prisma.SortOrder
   customerReference?: Prisma.SortOrder
@@ -669,9 +730,11 @@ export type InvoiceMaxOrderByAggregateInput = {
   branchId?: Prisma.SortOrder
   invoiceNumber?: Prisma.SortOrder
   customerId?: Prisma.SortOrder
+  isOpeningBalance?: Prisma.SortOrder
   salesOrderId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   currency?: Prisma.SortOrder
+  pricesIncludeTax?: Prisma.SortOrder
   issueDate?: Prisma.SortOrder
   dueDate?: Prisma.SortOrder
   customerReference?: Prisma.SortOrder
@@ -693,9 +756,11 @@ export type InvoiceMinOrderByAggregateInput = {
   branchId?: Prisma.SortOrder
   invoiceNumber?: Prisma.SortOrder
   customerId?: Prisma.SortOrder
+  isOpeningBalance?: Prisma.SortOrder
   salesOrderId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   currency?: Prisma.SortOrder
+  pricesIncludeTax?: Prisma.SortOrder
   issueDate?: Prisma.SortOrder
   dueDate?: Prisma.SortOrder
   customerReference?: Prisma.SortOrder
@@ -714,6 +779,11 @@ export type InvoiceMinOrderByAggregateInput = {
 export type InvoiceScalarRelationFilter = {
   is?: Prisma.InvoiceWhereInput
   isNot?: Prisma.InvoiceWhereInput
+}
+
+export type InvoiceNullableScalarRelationFilter = {
+  is?: Prisma.InvoiceWhereInput | null
+  isNot?: Prisma.InvoiceWhereInput | null
 }
 
 export type InvoiceCreateNestedManyWithoutBranchInput = {
@@ -930,10 +1000,56 @@ export type InvoiceUpdateOneRequiredWithoutCreditNotesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.InvoiceUpdateToOneWithWhereWithoutCreditNotesInput, Prisma.InvoiceUpdateWithoutCreditNotesInput>, Prisma.InvoiceUncheckedUpdateWithoutCreditNotesInput>
 }
 
+export type InvoiceCreateNestedOneWithoutCreditAppliedOutInput = {
+  create?: Prisma.XOR<Prisma.InvoiceCreateWithoutCreditAppliedOutInput, Prisma.InvoiceUncheckedCreateWithoutCreditAppliedOutInput>
+  connectOrCreate?: Prisma.InvoiceCreateOrConnectWithoutCreditAppliedOutInput
+  connect?: Prisma.InvoiceWhereUniqueInput
+}
+
+export type InvoiceCreateNestedOneWithoutCreditAppliedInInput = {
+  create?: Prisma.XOR<Prisma.InvoiceCreateWithoutCreditAppliedInInput, Prisma.InvoiceUncheckedCreateWithoutCreditAppliedInInput>
+  connectOrCreate?: Prisma.InvoiceCreateOrConnectWithoutCreditAppliedInInput
+  connect?: Prisma.InvoiceWhereUniqueInput
+}
+
+export type InvoiceUpdateOneRequiredWithoutCreditAppliedOutNestedInput = {
+  create?: Prisma.XOR<Prisma.InvoiceCreateWithoutCreditAppliedOutInput, Prisma.InvoiceUncheckedCreateWithoutCreditAppliedOutInput>
+  connectOrCreate?: Prisma.InvoiceCreateOrConnectWithoutCreditAppliedOutInput
+  upsert?: Prisma.InvoiceUpsertWithoutCreditAppliedOutInput
+  connect?: Prisma.InvoiceWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.InvoiceUpdateToOneWithWhereWithoutCreditAppliedOutInput, Prisma.InvoiceUpdateWithoutCreditAppliedOutInput>, Prisma.InvoiceUncheckedUpdateWithoutCreditAppliedOutInput>
+}
+
+export type InvoiceUpdateOneRequiredWithoutCreditAppliedInNestedInput = {
+  create?: Prisma.XOR<Prisma.InvoiceCreateWithoutCreditAppliedInInput, Prisma.InvoiceUncheckedCreateWithoutCreditAppliedInInput>
+  connectOrCreate?: Prisma.InvoiceCreateOrConnectWithoutCreditAppliedInInput
+  upsert?: Prisma.InvoiceUpsertWithoutCreditAppliedInInput
+  connect?: Prisma.InvoiceWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.InvoiceUpdateToOneWithWhereWithoutCreditAppliedInInput, Prisma.InvoiceUpdateWithoutCreditAppliedInInput>, Prisma.InvoiceUncheckedUpdateWithoutCreditAppliedInInput>
+}
+
+export type InvoiceCreateNestedOneWithoutRefundsInput = {
+  create?: Prisma.XOR<Prisma.InvoiceCreateWithoutRefundsInput, Prisma.InvoiceUncheckedCreateWithoutRefundsInput>
+  connectOrCreate?: Prisma.InvoiceCreateOrConnectWithoutRefundsInput
+  connect?: Prisma.InvoiceWhereUniqueInput
+}
+
+export type InvoiceUpdateOneWithoutRefundsNestedInput = {
+  create?: Prisma.XOR<Prisma.InvoiceCreateWithoutRefundsInput, Prisma.InvoiceUncheckedCreateWithoutRefundsInput>
+  connectOrCreate?: Prisma.InvoiceCreateOrConnectWithoutRefundsInput
+  upsert?: Prisma.InvoiceUpsertWithoutRefundsInput
+  disconnect?: Prisma.InvoiceWhereInput | boolean
+  delete?: Prisma.InvoiceWhereInput | boolean
+  connect?: Prisma.InvoiceWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.InvoiceUpdateToOneWithWhereWithoutRefundsInput, Prisma.InvoiceUpdateWithoutRefundsInput>, Prisma.InvoiceUncheckedUpdateWithoutRefundsInput>
+}
+
 export type InvoiceCreateWithoutBranchInput = {
   id?: string
   invoiceNumber?: string | null
+  isOpeningBalance?: boolean
   status?: $Enums.InvoiceStatus
+  pricesIncludeTax?: boolean
   issueDate?: Date | string | null
   dueDate?: Date | string | null
   customerReference?: string | null
@@ -948,20 +1064,25 @@ export type InvoiceCreateWithoutBranchInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   customer: Prisma.CustomerCreateNestedOneWithoutInvoicesInput
-  salesOrder: Prisma.SalesOrderCreateNestedOneWithoutInvoicesInput
+  salesOrder?: Prisma.SalesOrderCreateNestedOneWithoutInvoicesInput
   currencyRef: Prisma.CurrencyCreateNestedOneWithoutInvoicesInput
   lines?: Prisma.InvoiceLineCreateNestedManyWithoutInvoiceInput
   allocations?: Prisma.PaymentAllocationCreateNestedManyWithoutInvoiceInput
   creditNotes?: Prisma.CreditNoteCreateNestedManyWithoutInvoiceInput
+  creditAppliedOut?: Prisma.CreditApplicationCreateNestedManyWithoutSourceInvoiceInput
+  creditAppliedIn?: Prisma.CreditApplicationCreateNestedManyWithoutTargetInvoiceInput
+  refunds?: Prisma.CustomerRefundCreateNestedManyWithoutSourceInvoiceInput
 }
 
 export type InvoiceUncheckedCreateWithoutBranchInput = {
   id?: string
   invoiceNumber?: string | null
   customerId: string
-  salesOrderId: string
+  isOpeningBalance?: boolean
+  salesOrderId?: string | null
   status?: $Enums.InvoiceStatus
   currency: string
+  pricesIncludeTax?: boolean
   issueDate?: Date | string | null
   dueDate?: Date | string | null
   customerReference?: string | null
@@ -978,6 +1099,9 @@ export type InvoiceUncheckedCreateWithoutBranchInput = {
   lines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutInvoiceInput
   allocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutInvoiceInput
   creditNotes?: Prisma.CreditNoteUncheckedCreateNestedManyWithoutInvoiceInput
+  creditAppliedOut?: Prisma.CreditApplicationUncheckedCreateNestedManyWithoutSourceInvoiceInput
+  creditAppliedIn?: Prisma.CreditApplicationUncheckedCreateNestedManyWithoutTargetInvoiceInput
+  refunds?: Prisma.CustomerRefundUncheckedCreateNestedManyWithoutSourceInvoiceInput
 }
 
 export type InvoiceCreateOrConnectWithoutBranchInput = {
@@ -1015,9 +1139,11 @@ export type InvoiceScalarWhereInput = {
   branchId?: Prisma.UuidFilter<"Invoice"> | string
   invoiceNumber?: Prisma.StringNullableFilter<"Invoice"> | string | null
   customerId?: Prisma.UuidFilter<"Invoice"> | string
-  salesOrderId?: Prisma.UuidFilter<"Invoice"> | string
+  isOpeningBalance?: Prisma.BoolFilter<"Invoice"> | boolean
+  salesOrderId?: Prisma.UuidNullableFilter<"Invoice"> | string | null
   status?: Prisma.EnumInvoiceStatusFilter<"Invoice"> | $Enums.InvoiceStatus
   currency?: Prisma.StringFilter<"Invoice"> | string
+  pricesIncludeTax?: Prisma.BoolFilter<"Invoice"> | boolean
   issueDate?: Prisma.DateTimeNullableFilter<"Invoice"> | Date | string | null
   dueDate?: Prisma.DateTimeNullableFilter<"Invoice"> | Date | string | null
   customerReference?: Prisma.StringNullableFilter<"Invoice"> | string | null
@@ -1036,7 +1162,9 @@ export type InvoiceScalarWhereInput = {
 export type InvoiceCreateWithoutCurrencyRefInput = {
   id?: string
   invoiceNumber?: string | null
+  isOpeningBalance?: boolean
   status?: $Enums.InvoiceStatus
+  pricesIncludeTax?: boolean
   issueDate?: Date | string | null
   dueDate?: Date | string | null
   customerReference?: string | null
@@ -1052,10 +1180,13 @@ export type InvoiceCreateWithoutCurrencyRefInput = {
   updatedAt?: Date | string
   branch: Prisma.BranchCreateNestedOneWithoutInvoicesInput
   customer: Prisma.CustomerCreateNestedOneWithoutInvoicesInput
-  salesOrder: Prisma.SalesOrderCreateNestedOneWithoutInvoicesInput
+  salesOrder?: Prisma.SalesOrderCreateNestedOneWithoutInvoicesInput
   lines?: Prisma.InvoiceLineCreateNestedManyWithoutInvoiceInput
   allocations?: Prisma.PaymentAllocationCreateNestedManyWithoutInvoiceInput
   creditNotes?: Prisma.CreditNoteCreateNestedManyWithoutInvoiceInput
+  creditAppliedOut?: Prisma.CreditApplicationCreateNestedManyWithoutSourceInvoiceInput
+  creditAppliedIn?: Prisma.CreditApplicationCreateNestedManyWithoutTargetInvoiceInput
+  refunds?: Prisma.CustomerRefundCreateNestedManyWithoutSourceInvoiceInput
 }
 
 export type InvoiceUncheckedCreateWithoutCurrencyRefInput = {
@@ -1064,8 +1195,10 @@ export type InvoiceUncheckedCreateWithoutCurrencyRefInput = {
   branchId: string
   invoiceNumber?: string | null
   customerId: string
-  salesOrderId: string
+  isOpeningBalance?: boolean
+  salesOrderId?: string | null
   status?: $Enums.InvoiceStatus
+  pricesIncludeTax?: boolean
   issueDate?: Date | string | null
   dueDate?: Date | string | null
   customerReference?: string | null
@@ -1082,6 +1215,9 @@ export type InvoiceUncheckedCreateWithoutCurrencyRefInput = {
   lines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutInvoiceInput
   allocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutInvoiceInput
   creditNotes?: Prisma.CreditNoteUncheckedCreateNestedManyWithoutInvoiceInput
+  creditAppliedOut?: Prisma.CreditApplicationUncheckedCreateNestedManyWithoutSourceInvoiceInput
+  creditAppliedIn?: Prisma.CreditApplicationUncheckedCreateNestedManyWithoutTargetInvoiceInput
+  refunds?: Prisma.CustomerRefundUncheckedCreateNestedManyWithoutSourceInvoiceInput
 }
 
 export type InvoiceCreateOrConnectWithoutCurrencyRefInput = {
@@ -1113,7 +1249,9 @@ export type InvoiceUpdateManyWithWhereWithoutCurrencyRefInput = {
 export type InvoiceCreateWithoutCustomerInput = {
   id?: string
   invoiceNumber?: string | null
+  isOpeningBalance?: boolean
   status?: $Enums.InvoiceStatus
+  pricesIncludeTax?: boolean
   issueDate?: Date | string | null
   dueDate?: Date | string | null
   customerReference?: string | null
@@ -1128,20 +1266,25 @@ export type InvoiceCreateWithoutCustomerInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   branch: Prisma.BranchCreateNestedOneWithoutInvoicesInput
-  salesOrder: Prisma.SalesOrderCreateNestedOneWithoutInvoicesInput
+  salesOrder?: Prisma.SalesOrderCreateNestedOneWithoutInvoicesInput
   currencyRef: Prisma.CurrencyCreateNestedOneWithoutInvoicesInput
   lines?: Prisma.InvoiceLineCreateNestedManyWithoutInvoiceInput
   allocations?: Prisma.PaymentAllocationCreateNestedManyWithoutInvoiceInput
   creditNotes?: Prisma.CreditNoteCreateNestedManyWithoutInvoiceInput
+  creditAppliedOut?: Prisma.CreditApplicationCreateNestedManyWithoutSourceInvoiceInput
+  creditAppliedIn?: Prisma.CreditApplicationCreateNestedManyWithoutTargetInvoiceInput
+  refunds?: Prisma.CustomerRefundCreateNestedManyWithoutSourceInvoiceInput
 }
 
 export type InvoiceUncheckedCreateWithoutCustomerInput = {
   id?: string
   branchId: string
   invoiceNumber?: string | null
-  salesOrderId: string
+  isOpeningBalance?: boolean
+  salesOrderId?: string | null
   status?: $Enums.InvoiceStatus
   currency: string
+  pricesIncludeTax?: boolean
   issueDate?: Date | string | null
   dueDate?: Date | string | null
   customerReference?: string | null
@@ -1158,6 +1301,9 @@ export type InvoiceUncheckedCreateWithoutCustomerInput = {
   lines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutInvoiceInput
   allocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutInvoiceInput
   creditNotes?: Prisma.CreditNoteUncheckedCreateNestedManyWithoutInvoiceInput
+  creditAppliedOut?: Prisma.CreditApplicationUncheckedCreateNestedManyWithoutSourceInvoiceInput
+  creditAppliedIn?: Prisma.CreditApplicationUncheckedCreateNestedManyWithoutTargetInvoiceInput
+  refunds?: Prisma.CustomerRefundUncheckedCreateNestedManyWithoutSourceInvoiceInput
 }
 
 export type InvoiceCreateOrConnectWithoutCustomerInput = {
@@ -1189,7 +1335,9 @@ export type InvoiceUpdateManyWithWhereWithoutCustomerInput = {
 export type InvoiceCreateWithoutSalesOrderInput = {
   id?: string
   invoiceNumber?: string | null
+  isOpeningBalance?: boolean
   status?: $Enums.InvoiceStatus
+  pricesIncludeTax?: boolean
   issueDate?: Date | string | null
   dueDate?: Date | string | null
   customerReference?: string | null
@@ -1209,6 +1357,9 @@ export type InvoiceCreateWithoutSalesOrderInput = {
   lines?: Prisma.InvoiceLineCreateNestedManyWithoutInvoiceInput
   allocations?: Prisma.PaymentAllocationCreateNestedManyWithoutInvoiceInput
   creditNotes?: Prisma.CreditNoteCreateNestedManyWithoutInvoiceInput
+  creditAppliedOut?: Prisma.CreditApplicationCreateNestedManyWithoutSourceInvoiceInput
+  creditAppliedIn?: Prisma.CreditApplicationCreateNestedManyWithoutTargetInvoiceInput
+  refunds?: Prisma.CustomerRefundCreateNestedManyWithoutSourceInvoiceInput
 }
 
 export type InvoiceUncheckedCreateWithoutSalesOrderInput = {
@@ -1216,8 +1367,10 @@ export type InvoiceUncheckedCreateWithoutSalesOrderInput = {
   branchId: string
   invoiceNumber?: string | null
   customerId: string
+  isOpeningBalance?: boolean
   status?: $Enums.InvoiceStatus
   currency: string
+  pricesIncludeTax?: boolean
   issueDate?: Date | string | null
   dueDate?: Date | string | null
   customerReference?: string | null
@@ -1234,6 +1387,9 @@ export type InvoiceUncheckedCreateWithoutSalesOrderInput = {
   lines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutInvoiceInput
   allocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutInvoiceInput
   creditNotes?: Prisma.CreditNoteUncheckedCreateNestedManyWithoutInvoiceInput
+  creditAppliedOut?: Prisma.CreditApplicationUncheckedCreateNestedManyWithoutSourceInvoiceInput
+  creditAppliedIn?: Prisma.CreditApplicationUncheckedCreateNestedManyWithoutTargetInvoiceInput
+  refunds?: Prisma.CustomerRefundUncheckedCreateNestedManyWithoutSourceInvoiceInput
 }
 
 export type InvoiceCreateOrConnectWithoutSalesOrderInput = {
@@ -1265,7 +1421,9 @@ export type InvoiceUpdateManyWithWhereWithoutSalesOrderInput = {
 export type InvoiceCreateWithoutLinesInput = {
   id?: string
   invoiceNumber?: string | null
+  isOpeningBalance?: boolean
   status?: $Enums.InvoiceStatus
+  pricesIncludeTax?: boolean
   issueDate?: Date | string | null
   dueDate?: Date | string | null
   customerReference?: string | null
@@ -1281,10 +1439,13 @@ export type InvoiceCreateWithoutLinesInput = {
   updatedAt?: Date | string
   branch: Prisma.BranchCreateNestedOneWithoutInvoicesInput
   customer: Prisma.CustomerCreateNestedOneWithoutInvoicesInput
-  salesOrder: Prisma.SalesOrderCreateNestedOneWithoutInvoicesInput
+  salesOrder?: Prisma.SalesOrderCreateNestedOneWithoutInvoicesInput
   currencyRef: Prisma.CurrencyCreateNestedOneWithoutInvoicesInput
   allocations?: Prisma.PaymentAllocationCreateNestedManyWithoutInvoiceInput
   creditNotes?: Prisma.CreditNoteCreateNestedManyWithoutInvoiceInput
+  creditAppliedOut?: Prisma.CreditApplicationCreateNestedManyWithoutSourceInvoiceInput
+  creditAppliedIn?: Prisma.CreditApplicationCreateNestedManyWithoutTargetInvoiceInput
+  refunds?: Prisma.CustomerRefundCreateNestedManyWithoutSourceInvoiceInput
 }
 
 export type InvoiceUncheckedCreateWithoutLinesInput = {
@@ -1293,9 +1454,11 @@ export type InvoiceUncheckedCreateWithoutLinesInput = {
   branchId: string
   invoiceNumber?: string | null
   customerId: string
-  salesOrderId: string
+  isOpeningBalance?: boolean
+  salesOrderId?: string | null
   status?: $Enums.InvoiceStatus
   currency: string
+  pricesIncludeTax?: boolean
   issueDate?: Date | string | null
   dueDate?: Date | string | null
   customerReference?: string | null
@@ -1311,6 +1474,9 @@ export type InvoiceUncheckedCreateWithoutLinesInput = {
   updatedAt?: Date | string
   allocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutInvoiceInput
   creditNotes?: Prisma.CreditNoteUncheckedCreateNestedManyWithoutInvoiceInput
+  creditAppliedOut?: Prisma.CreditApplicationUncheckedCreateNestedManyWithoutSourceInvoiceInput
+  creditAppliedIn?: Prisma.CreditApplicationUncheckedCreateNestedManyWithoutTargetInvoiceInput
+  refunds?: Prisma.CustomerRefundUncheckedCreateNestedManyWithoutSourceInvoiceInput
 }
 
 export type InvoiceCreateOrConnectWithoutLinesInput = {
@@ -1332,7 +1498,9 @@ export type InvoiceUpdateToOneWithWhereWithoutLinesInput = {
 export type InvoiceUpdateWithoutLinesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isOpeningBalance?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
+  pricesIncludeTax?: Prisma.BoolFieldUpdateOperationsInput | boolean
   issueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   customerReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1348,10 +1516,13 @@ export type InvoiceUpdateWithoutLinesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branch?: Prisma.BranchUpdateOneRequiredWithoutInvoicesNestedInput
   customer?: Prisma.CustomerUpdateOneRequiredWithoutInvoicesNestedInput
-  salesOrder?: Prisma.SalesOrderUpdateOneRequiredWithoutInvoicesNestedInput
+  salesOrder?: Prisma.SalesOrderUpdateOneWithoutInvoicesNestedInput
   currencyRef?: Prisma.CurrencyUpdateOneRequiredWithoutInvoicesNestedInput
   allocations?: Prisma.PaymentAllocationUpdateManyWithoutInvoiceNestedInput
   creditNotes?: Prisma.CreditNoteUpdateManyWithoutInvoiceNestedInput
+  creditAppliedOut?: Prisma.CreditApplicationUpdateManyWithoutSourceInvoiceNestedInput
+  creditAppliedIn?: Prisma.CreditApplicationUpdateManyWithoutTargetInvoiceNestedInput
+  refunds?: Prisma.CustomerRefundUpdateManyWithoutSourceInvoiceNestedInput
 }
 
 export type InvoiceUncheckedUpdateWithoutLinesInput = {
@@ -1360,9 +1531,11 @@ export type InvoiceUncheckedUpdateWithoutLinesInput = {
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
-  salesOrderId?: Prisma.StringFieldUpdateOperationsInput | string
+  isOpeningBalance?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  salesOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
   currency?: Prisma.StringFieldUpdateOperationsInput | string
+  pricesIncludeTax?: Prisma.BoolFieldUpdateOperationsInput | boolean
   issueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   customerReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1378,12 +1551,17 @@ export type InvoiceUncheckedUpdateWithoutLinesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   allocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutInvoiceNestedInput
   creditNotes?: Prisma.CreditNoteUncheckedUpdateManyWithoutInvoiceNestedInput
+  creditAppliedOut?: Prisma.CreditApplicationUncheckedUpdateManyWithoutSourceInvoiceNestedInput
+  creditAppliedIn?: Prisma.CreditApplicationUncheckedUpdateManyWithoutTargetInvoiceNestedInput
+  refunds?: Prisma.CustomerRefundUncheckedUpdateManyWithoutSourceInvoiceNestedInput
 }
 
 export type InvoiceCreateWithoutAllocationsInput = {
   id?: string
   invoiceNumber?: string | null
+  isOpeningBalance?: boolean
   status?: $Enums.InvoiceStatus
+  pricesIncludeTax?: boolean
   issueDate?: Date | string | null
   dueDate?: Date | string | null
   customerReference?: string | null
@@ -1399,10 +1577,13 @@ export type InvoiceCreateWithoutAllocationsInput = {
   updatedAt?: Date | string
   branch: Prisma.BranchCreateNestedOneWithoutInvoicesInput
   customer: Prisma.CustomerCreateNestedOneWithoutInvoicesInput
-  salesOrder: Prisma.SalesOrderCreateNestedOneWithoutInvoicesInput
+  salesOrder?: Prisma.SalesOrderCreateNestedOneWithoutInvoicesInput
   currencyRef: Prisma.CurrencyCreateNestedOneWithoutInvoicesInput
   lines?: Prisma.InvoiceLineCreateNestedManyWithoutInvoiceInput
   creditNotes?: Prisma.CreditNoteCreateNestedManyWithoutInvoiceInput
+  creditAppliedOut?: Prisma.CreditApplicationCreateNestedManyWithoutSourceInvoiceInput
+  creditAppliedIn?: Prisma.CreditApplicationCreateNestedManyWithoutTargetInvoiceInput
+  refunds?: Prisma.CustomerRefundCreateNestedManyWithoutSourceInvoiceInput
 }
 
 export type InvoiceUncheckedCreateWithoutAllocationsInput = {
@@ -1411,9 +1592,11 @@ export type InvoiceUncheckedCreateWithoutAllocationsInput = {
   branchId: string
   invoiceNumber?: string | null
   customerId: string
-  salesOrderId: string
+  isOpeningBalance?: boolean
+  salesOrderId?: string | null
   status?: $Enums.InvoiceStatus
   currency: string
+  pricesIncludeTax?: boolean
   issueDate?: Date | string | null
   dueDate?: Date | string | null
   customerReference?: string | null
@@ -1429,6 +1612,9 @@ export type InvoiceUncheckedCreateWithoutAllocationsInput = {
   updatedAt?: Date | string
   lines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutInvoiceInput
   creditNotes?: Prisma.CreditNoteUncheckedCreateNestedManyWithoutInvoiceInput
+  creditAppliedOut?: Prisma.CreditApplicationUncheckedCreateNestedManyWithoutSourceInvoiceInput
+  creditAppliedIn?: Prisma.CreditApplicationUncheckedCreateNestedManyWithoutTargetInvoiceInput
+  refunds?: Prisma.CustomerRefundUncheckedCreateNestedManyWithoutSourceInvoiceInput
 }
 
 export type InvoiceCreateOrConnectWithoutAllocationsInput = {
@@ -1450,7 +1636,9 @@ export type InvoiceUpdateToOneWithWhereWithoutAllocationsInput = {
 export type InvoiceUpdateWithoutAllocationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isOpeningBalance?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
+  pricesIncludeTax?: Prisma.BoolFieldUpdateOperationsInput | boolean
   issueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   customerReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1466,10 +1654,13 @@ export type InvoiceUpdateWithoutAllocationsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branch?: Prisma.BranchUpdateOneRequiredWithoutInvoicesNestedInput
   customer?: Prisma.CustomerUpdateOneRequiredWithoutInvoicesNestedInput
-  salesOrder?: Prisma.SalesOrderUpdateOneRequiredWithoutInvoicesNestedInput
+  salesOrder?: Prisma.SalesOrderUpdateOneWithoutInvoicesNestedInput
   currencyRef?: Prisma.CurrencyUpdateOneRequiredWithoutInvoicesNestedInput
   lines?: Prisma.InvoiceLineUpdateManyWithoutInvoiceNestedInput
   creditNotes?: Prisma.CreditNoteUpdateManyWithoutInvoiceNestedInput
+  creditAppliedOut?: Prisma.CreditApplicationUpdateManyWithoutSourceInvoiceNestedInput
+  creditAppliedIn?: Prisma.CreditApplicationUpdateManyWithoutTargetInvoiceNestedInput
+  refunds?: Prisma.CustomerRefundUpdateManyWithoutSourceInvoiceNestedInput
 }
 
 export type InvoiceUncheckedUpdateWithoutAllocationsInput = {
@@ -1478,9 +1669,11 @@ export type InvoiceUncheckedUpdateWithoutAllocationsInput = {
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
-  salesOrderId?: Prisma.StringFieldUpdateOperationsInput | string
+  isOpeningBalance?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  salesOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
   currency?: Prisma.StringFieldUpdateOperationsInput | string
+  pricesIncludeTax?: Prisma.BoolFieldUpdateOperationsInput | boolean
   issueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   customerReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1496,12 +1689,17 @@ export type InvoiceUncheckedUpdateWithoutAllocationsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutInvoiceNestedInput
   creditNotes?: Prisma.CreditNoteUncheckedUpdateManyWithoutInvoiceNestedInput
+  creditAppliedOut?: Prisma.CreditApplicationUncheckedUpdateManyWithoutSourceInvoiceNestedInput
+  creditAppliedIn?: Prisma.CreditApplicationUncheckedUpdateManyWithoutTargetInvoiceNestedInput
+  refunds?: Prisma.CustomerRefundUncheckedUpdateManyWithoutSourceInvoiceNestedInput
 }
 
 export type InvoiceCreateWithoutCreditNotesInput = {
   id?: string
   invoiceNumber?: string | null
+  isOpeningBalance?: boolean
   status?: $Enums.InvoiceStatus
+  pricesIncludeTax?: boolean
   issueDate?: Date | string | null
   dueDate?: Date | string | null
   customerReference?: string | null
@@ -1517,10 +1715,13 @@ export type InvoiceCreateWithoutCreditNotesInput = {
   updatedAt?: Date | string
   branch: Prisma.BranchCreateNestedOneWithoutInvoicesInput
   customer: Prisma.CustomerCreateNestedOneWithoutInvoicesInput
-  salesOrder: Prisma.SalesOrderCreateNestedOneWithoutInvoicesInput
+  salesOrder?: Prisma.SalesOrderCreateNestedOneWithoutInvoicesInput
   currencyRef: Prisma.CurrencyCreateNestedOneWithoutInvoicesInput
   lines?: Prisma.InvoiceLineCreateNestedManyWithoutInvoiceInput
   allocations?: Prisma.PaymentAllocationCreateNestedManyWithoutInvoiceInput
+  creditAppliedOut?: Prisma.CreditApplicationCreateNestedManyWithoutSourceInvoiceInput
+  creditAppliedIn?: Prisma.CreditApplicationCreateNestedManyWithoutTargetInvoiceInput
+  refunds?: Prisma.CustomerRefundCreateNestedManyWithoutSourceInvoiceInput
 }
 
 export type InvoiceUncheckedCreateWithoutCreditNotesInput = {
@@ -1529,9 +1730,11 @@ export type InvoiceUncheckedCreateWithoutCreditNotesInput = {
   branchId: string
   invoiceNumber?: string | null
   customerId: string
-  salesOrderId: string
+  isOpeningBalance?: boolean
+  salesOrderId?: string | null
   status?: $Enums.InvoiceStatus
   currency: string
+  pricesIncludeTax?: boolean
   issueDate?: Date | string | null
   dueDate?: Date | string | null
   customerReference?: string | null
@@ -1547,6 +1750,9 @@ export type InvoiceUncheckedCreateWithoutCreditNotesInput = {
   updatedAt?: Date | string
   lines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutInvoiceInput
   allocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutInvoiceInput
+  creditAppliedOut?: Prisma.CreditApplicationUncheckedCreateNestedManyWithoutSourceInvoiceInput
+  creditAppliedIn?: Prisma.CreditApplicationUncheckedCreateNestedManyWithoutTargetInvoiceInput
+  refunds?: Prisma.CustomerRefundUncheckedCreateNestedManyWithoutSourceInvoiceInput
 }
 
 export type InvoiceCreateOrConnectWithoutCreditNotesInput = {
@@ -1568,7 +1774,9 @@ export type InvoiceUpdateToOneWithWhereWithoutCreditNotesInput = {
 export type InvoiceUpdateWithoutCreditNotesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isOpeningBalance?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
+  pricesIncludeTax?: Prisma.BoolFieldUpdateOperationsInput | boolean
   issueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   customerReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1584,10 +1792,13 @@ export type InvoiceUpdateWithoutCreditNotesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branch?: Prisma.BranchUpdateOneRequiredWithoutInvoicesNestedInput
   customer?: Prisma.CustomerUpdateOneRequiredWithoutInvoicesNestedInput
-  salesOrder?: Prisma.SalesOrderUpdateOneRequiredWithoutInvoicesNestedInput
+  salesOrder?: Prisma.SalesOrderUpdateOneWithoutInvoicesNestedInput
   currencyRef?: Prisma.CurrencyUpdateOneRequiredWithoutInvoicesNestedInput
   lines?: Prisma.InvoiceLineUpdateManyWithoutInvoiceNestedInput
   allocations?: Prisma.PaymentAllocationUpdateManyWithoutInvoiceNestedInput
+  creditAppliedOut?: Prisma.CreditApplicationUpdateManyWithoutSourceInvoiceNestedInput
+  creditAppliedIn?: Prisma.CreditApplicationUpdateManyWithoutTargetInvoiceNestedInput
+  refunds?: Prisma.CustomerRefundUpdateManyWithoutSourceInvoiceNestedInput
 }
 
 export type InvoiceUncheckedUpdateWithoutCreditNotesInput = {
@@ -1596,9 +1807,11 @@ export type InvoiceUncheckedUpdateWithoutCreditNotesInput = {
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
-  salesOrderId?: Prisma.StringFieldUpdateOperationsInput | string
+  isOpeningBalance?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  salesOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
   currency?: Prisma.StringFieldUpdateOperationsInput | string
+  pricesIncludeTax?: Prisma.BoolFieldUpdateOperationsInput | boolean
   issueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   customerReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1614,15 +1827,434 @@ export type InvoiceUncheckedUpdateWithoutCreditNotesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutInvoiceNestedInput
   allocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutInvoiceNestedInput
+  creditAppliedOut?: Prisma.CreditApplicationUncheckedUpdateManyWithoutSourceInvoiceNestedInput
+  creditAppliedIn?: Prisma.CreditApplicationUncheckedUpdateManyWithoutTargetInvoiceNestedInput
+  refunds?: Prisma.CustomerRefundUncheckedUpdateManyWithoutSourceInvoiceNestedInput
+}
+
+export type InvoiceCreateWithoutCreditAppliedOutInput = {
+  id?: string
+  invoiceNumber?: string | null
+  isOpeningBalance?: boolean
+  status?: $Enums.InvoiceStatus
+  pricesIncludeTax?: boolean
+  issueDate?: Date | string | null
+  dueDate?: Date | string | null
+  customerReference?: string | null
+  notes?: string | null
+  clientRequestId: string
+  createdById?: string | null
+  issuedAt?: Date | string | null
+  issuedById?: string | null
+  voidedAt?: Date | string | null
+  voidedById?: string | null
+  voidReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branch: Prisma.BranchCreateNestedOneWithoutInvoicesInput
+  customer: Prisma.CustomerCreateNestedOneWithoutInvoicesInput
+  salesOrder?: Prisma.SalesOrderCreateNestedOneWithoutInvoicesInput
+  currencyRef: Prisma.CurrencyCreateNestedOneWithoutInvoicesInput
+  lines?: Prisma.InvoiceLineCreateNestedManyWithoutInvoiceInput
+  allocations?: Prisma.PaymentAllocationCreateNestedManyWithoutInvoiceInput
+  creditNotes?: Prisma.CreditNoteCreateNestedManyWithoutInvoiceInput
+  creditAppliedIn?: Prisma.CreditApplicationCreateNestedManyWithoutTargetInvoiceInput
+  refunds?: Prisma.CustomerRefundCreateNestedManyWithoutSourceInvoiceInput
+}
+
+export type InvoiceUncheckedCreateWithoutCreditAppliedOutInput = {
+  id?: string
+  orgId: string
+  branchId: string
+  invoiceNumber?: string | null
+  customerId: string
+  isOpeningBalance?: boolean
+  salesOrderId?: string | null
+  status?: $Enums.InvoiceStatus
+  currency: string
+  pricesIncludeTax?: boolean
+  issueDate?: Date | string | null
+  dueDate?: Date | string | null
+  customerReference?: string | null
+  notes?: string | null
+  clientRequestId: string
+  createdById?: string | null
+  issuedAt?: Date | string | null
+  issuedById?: string | null
+  voidedAt?: Date | string | null
+  voidedById?: string | null
+  voidReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutInvoiceInput
+  allocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutInvoiceInput
+  creditNotes?: Prisma.CreditNoteUncheckedCreateNestedManyWithoutInvoiceInput
+  creditAppliedIn?: Prisma.CreditApplicationUncheckedCreateNestedManyWithoutTargetInvoiceInput
+  refunds?: Prisma.CustomerRefundUncheckedCreateNestedManyWithoutSourceInvoiceInput
+}
+
+export type InvoiceCreateOrConnectWithoutCreditAppliedOutInput = {
+  where: Prisma.InvoiceWhereUniqueInput
+  create: Prisma.XOR<Prisma.InvoiceCreateWithoutCreditAppliedOutInput, Prisma.InvoiceUncheckedCreateWithoutCreditAppliedOutInput>
+}
+
+export type InvoiceCreateWithoutCreditAppliedInInput = {
+  id?: string
+  invoiceNumber?: string | null
+  isOpeningBalance?: boolean
+  status?: $Enums.InvoiceStatus
+  pricesIncludeTax?: boolean
+  issueDate?: Date | string | null
+  dueDate?: Date | string | null
+  customerReference?: string | null
+  notes?: string | null
+  clientRequestId: string
+  createdById?: string | null
+  issuedAt?: Date | string | null
+  issuedById?: string | null
+  voidedAt?: Date | string | null
+  voidedById?: string | null
+  voidReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branch: Prisma.BranchCreateNestedOneWithoutInvoicesInput
+  customer: Prisma.CustomerCreateNestedOneWithoutInvoicesInput
+  salesOrder?: Prisma.SalesOrderCreateNestedOneWithoutInvoicesInput
+  currencyRef: Prisma.CurrencyCreateNestedOneWithoutInvoicesInput
+  lines?: Prisma.InvoiceLineCreateNestedManyWithoutInvoiceInput
+  allocations?: Prisma.PaymentAllocationCreateNestedManyWithoutInvoiceInput
+  creditNotes?: Prisma.CreditNoteCreateNestedManyWithoutInvoiceInput
+  creditAppliedOut?: Prisma.CreditApplicationCreateNestedManyWithoutSourceInvoiceInput
+  refunds?: Prisma.CustomerRefundCreateNestedManyWithoutSourceInvoiceInput
+}
+
+export type InvoiceUncheckedCreateWithoutCreditAppliedInInput = {
+  id?: string
+  orgId: string
+  branchId: string
+  invoiceNumber?: string | null
+  customerId: string
+  isOpeningBalance?: boolean
+  salesOrderId?: string | null
+  status?: $Enums.InvoiceStatus
+  currency: string
+  pricesIncludeTax?: boolean
+  issueDate?: Date | string | null
+  dueDate?: Date | string | null
+  customerReference?: string | null
+  notes?: string | null
+  clientRequestId: string
+  createdById?: string | null
+  issuedAt?: Date | string | null
+  issuedById?: string | null
+  voidedAt?: Date | string | null
+  voidedById?: string | null
+  voidReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutInvoiceInput
+  allocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutInvoiceInput
+  creditNotes?: Prisma.CreditNoteUncheckedCreateNestedManyWithoutInvoiceInput
+  creditAppliedOut?: Prisma.CreditApplicationUncheckedCreateNestedManyWithoutSourceInvoiceInput
+  refunds?: Prisma.CustomerRefundUncheckedCreateNestedManyWithoutSourceInvoiceInput
+}
+
+export type InvoiceCreateOrConnectWithoutCreditAppliedInInput = {
+  where: Prisma.InvoiceWhereUniqueInput
+  create: Prisma.XOR<Prisma.InvoiceCreateWithoutCreditAppliedInInput, Prisma.InvoiceUncheckedCreateWithoutCreditAppliedInInput>
+}
+
+export type InvoiceUpsertWithoutCreditAppliedOutInput = {
+  update: Prisma.XOR<Prisma.InvoiceUpdateWithoutCreditAppliedOutInput, Prisma.InvoiceUncheckedUpdateWithoutCreditAppliedOutInput>
+  create: Prisma.XOR<Prisma.InvoiceCreateWithoutCreditAppliedOutInput, Prisma.InvoiceUncheckedCreateWithoutCreditAppliedOutInput>
+  where?: Prisma.InvoiceWhereInput
+}
+
+export type InvoiceUpdateToOneWithWhereWithoutCreditAppliedOutInput = {
+  where?: Prisma.InvoiceWhereInput
+  data: Prisma.XOR<Prisma.InvoiceUpdateWithoutCreditAppliedOutInput, Prisma.InvoiceUncheckedUpdateWithoutCreditAppliedOutInput>
+}
+
+export type InvoiceUpdateWithoutCreditAppliedOutInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  invoiceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isOpeningBalance?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
+  pricesIncludeTax?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  issueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customerReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientRequestId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  issuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  issuedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branch?: Prisma.BranchUpdateOneRequiredWithoutInvoicesNestedInput
+  customer?: Prisma.CustomerUpdateOneRequiredWithoutInvoicesNestedInput
+  salesOrder?: Prisma.SalesOrderUpdateOneWithoutInvoicesNestedInput
+  currencyRef?: Prisma.CurrencyUpdateOneRequiredWithoutInvoicesNestedInput
+  lines?: Prisma.InvoiceLineUpdateManyWithoutInvoiceNestedInput
+  allocations?: Prisma.PaymentAllocationUpdateManyWithoutInvoiceNestedInput
+  creditNotes?: Prisma.CreditNoteUpdateManyWithoutInvoiceNestedInput
+  creditAppliedIn?: Prisma.CreditApplicationUpdateManyWithoutTargetInvoiceNestedInput
+  refunds?: Prisma.CustomerRefundUpdateManyWithoutSourceInvoiceNestedInput
+}
+
+export type InvoiceUncheckedUpdateWithoutCreditAppliedOutInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orgId?: Prisma.StringFieldUpdateOperationsInput | string
+  branchId?: Prisma.StringFieldUpdateOperationsInput | string
+  invoiceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  isOpeningBalance?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  salesOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  pricesIncludeTax?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  issueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customerReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientRequestId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  issuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  issuedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutInvoiceNestedInput
+  allocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutInvoiceNestedInput
+  creditNotes?: Prisma.CreditNoteUncheckedUpdateManyWithoutInvoiceNestedInput
+  creditAppliedIn?: Prisma.CreditApplicationUncheckedUpdateManyWithoutTargetInvoiceNestedInput
+  refunds?: Prisma.CustomerRefundUncheckedUpdateManyWithoutSourceInvoiceNestedInput
+}
+
+export type InvoiceUpsertWithoutCreditAppliedInInput = {
+  update: Prisma.XOR<Prisma.InvoiceUpdateWithoutCreditAppliedInInput, Prisma.InvoiceUncheckedUpdateWithoutCreditAppliedInInput>
+  create: Prisma.XOR<Prisma.InvoiceCreateWithoutCreditAppliedInInput, Prisma.InvoiceUncheckedCreateWithoutCreditAppliedInInput>
+  where?: Prisma.InvoiceWhereInput
+}
+
+export type InvoiceUpdateToOneWithWhereWithoutCreditAppliedInInput = {
+  where?: Prisma.InvoiceWhereInput
+  data: Prisma.XOR<Prisma.InvoiceUpdateWithoutCreditAppliedInInput, Prisma.InvoiceUncheckedUpdateWithoutCreditAppliedInInput>
+}
+
+export type InvoiceUpdateWithoutCreditAppliedInInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  invoiceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isOpeningBalance?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
+  pricesIncludeTax?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  issueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customerReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientRequestId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  issuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  issuedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branch?: Prisma.BranchUpdateOneRequiredWithoutInvoicesNestedInput
+  customer?: Prisma.CustomerUpdateOneRequiredWithoutInvoicesNestedInput
+  salesOrder?: Prisma.SalesOrderUpdateOneWithoutInvoicesNestedInput
+  currencyRef?: Prisma.CurrencyUpdateOneRequiredWithoutInvoicesNestedInput
+  lines?: Prisma.InvoiceLineUpdateManyWithoutInvoiceNestedInput
+  allocations?: Prisma.PaymentAllocationUpdateManyWithoutInvoiceNestedInput
+  creditNotes?: Prisma.CreditNoteUpdateManyWithoutInvoiceNestedInput
+  creditAppliedOut?: Prisma.CreditApplicationUpdateManyWithoutSourceInvoiceNestedInput
+  refunds?: Prisma.CustomerRefundUpdateManyWithoutSourceInvoiceNestedInput
+}
+
+export type InvoiceUncheckedUpdateWithoutCreditAppliedInInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orgId?: Prisma.StringFieldUpdateOperationsInput | string
+  branchId?: Prisma.StringFieldUpdateOperationsInput | string
+  invoiceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  isOpeningBalance?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  salesOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  pricesIncludeTax?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  issueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customerReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientRequestId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  issuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  issuedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutInvoiceNestedInput
+  allocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutInvoiceNestedInput
+  creditNotes?: Prisma.CreditNoteUncheckedUpdateManyWithoutInvoiceNestedInput
+  creditAppliedOut?: Prisma.CreditApplicationUncheckedUpdateManyWithoutSourceInvoiceNestedInput
+  refunds?: Prisma.CustomerRefundUncheckedUpdateManyWithoutSourceInvoiceNestedInput
+}
+
+export type InvoiceCreateWithoutRefundsInput = {
+  id?: string
+  invoiceNumber?: string | null
+  isOpeningBalance?: boolean
+  status?: $Enums.InvoiceStatus
+  pricesIncludeTax?: boolean
+  issueDate?: Date | string | null
+  dueDate?: Date | string | null
+  customerReference?: string | null
+  notes?: string | null
+  clientRequestId: string
+  createdById?: string | null
+  issuedAt?: Date | string | null
+  issuedById?: string | null
+  voidedAt?: Date | string | null
+  voidedById?: string | null
+  voidReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branch: Prisma.BranchCreateNestedOneWithoutInvoicesInput
+  customer: Prisma.CustomerCreateNestedOneWithoutInvoicesInput
+  salesOrder?: Prisma.SalesOrderCreateNestedOneWithoutInvoicesInput
+  currencyRef: Prisma.CurrencyCreateNestedOneWithoutInvoicesInput
+  lines?: Prisma.InvoiceLineCreateNestedManyWithoutInvoiceInput
+  allocations?: Prisma.PaymentAllocationCreateNestedManyWithoutInvoiceInput
+  creditNotes?: Prisma.CreditNoteCreateNestedManyWithoutInvoiceInput
+  creditAppliedOut?: Prisma.CreditApplicationCreateNestedManyWithoutSourceInvoiceInput
+  creditAppliedIn?: Prisma.CreditApplicationCreateNestedManyWithoutTargetInvoiceInput
+}
+
+export type InvoiceUncheckedCreateWithoutRefundsInput = {
+  id?: string
+  orgId: string
+  branchId: string
+  invoiceNumber?: string | null
+  customerId: string
+  isOpeningBalance?: boolean
+  salesOrderId?: string | null
+  status?: $Enums.InvoiceStatus
+  currency: string
+  pricesIncludeTax?: boolean
+  issueDate?: Date | string | null
+  dueDate?: Date | string | null
+  customerReference?: string | null
+  notes?: string | null
+  clientRequestId: string
+  createdById?: string | null
+  issuedAt?: Date | string | null
+  issuedById?: string | null
+  voidedAt?: Date | string | null
+  voidedById?: string | null
+  voidReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutInvoiceInput
+  allocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutInvoiceInput
+  creditNotes?: Prisma.CreditNoteUncheckedCreateNestedManyWithoutInvoiceInput
+  creditAppliedOut?: Prisma.CreditApplicationUncheckedCreateNestedManyWithoutSourceInvoiceInput
+  creditAppliedIn?: Prisma.CreditApplicationUncheckedCreateNestedManyWithoutTargetInvoiceInput
+}
+
+export type InvoiceCreateOrConnectWithoutRefundsInput = {
+  where: Prisma.InvoiceWhereUniqueInput
+  create: Prisma.XOR<Prisma.InvoiceCreateWithoutRefundsInput, Prisma.InvoiceUncheckedCreateWithoutRefundsInput>
+}
+
+export type InvoiceUpsertWithoutRefundsInput = {
+  update: Prisma.XOR<Prisma.InvoiceUpdateWithoutRefundsInput, Prisma.InvoiceUncheckedUpdateWithoutRefundsInput>
+  create: Prisma.XOR<Prisma.InvoiceCreateWithoutRefundsInput, Prisma.InvoiceUncheckedCreateWithoutRefundsInput>
+  where?: Prisma.InvoiceWhereInput
+}
+
+export type InvoiceUpdateToOneWithWhereWithoutRefundsInput = {
+  where?: Prisma.InvoiceWhereInput
+  data: Prisma.XOR<Prisma.InvoiceUpdateWithoutRefundsInput, Prisma.InvoiceUncheckedUpdateWithoutRefundsInput>
+}
+
+export type InvoiceUpdateWithoutRefundsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  invoiceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isOpeningBalance?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
+  pricesIncludeTax?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  issueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customerReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientRequestId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  issuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  issuedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branch?: Prisma.BranchUpdateOneRequiredWithoutInvoicesNestedInput
+  customer?: Prisma.CustomerUpdateOneRequiredWithoutInvoicesNestedInput
+  salesOrder?: Prisma.SalesOrderUpdateOneWithoutInvoicesNestedInput
+  currencyRef?: Prisma.CurrencyUpdateOneRequiredWithoutInvoicesNestedInput
+  lines?: Prisma.InvoiceLineUpdateManyWithoutInvoiceNestedInput
+  allocations?: Prisma.PaymentAllocationUpdateManyWithoutInvoiceNestedInput
+  creditNotes?: Prisma.CreditNoteUpdateManyWithoutInvoiceNestedInput
+  creditAppliedOut?: Prisma.CreditApplicationUpdateManyWithoutSourceInvoiceNestedInput
+  creditAppliedIn?: Prisma.CreditApplicationUpdateManyWithoutTargetInvoiceNestedInput
+}
+
+export type InvoiceUncheckedUpdateWithoutRefundsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orgId?: Prisma.StringFieldUpdateOperationsInput | string
+  branchId?: Prisma.StringFieldUpdateOperationsInput | string
+  invoiceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  isOpeningBalance?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  salesOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  pricesIncludeTax?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  issueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customerReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientRequestId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  issuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  issuedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutInvoiceNestedInput
+  allocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutInvoiceNestedInput
+  creditNotes?: Prisma.CreditNoteUncheckedUpdateManyWithoutInvoiceNestedInput
+  creditAppliedOut?: Prisma.CreditApplicationUncheckedUpdateManyWithoutSourceInvoiceNestedInput
+  creditAppliedIn?: Prisma.CreditApplicationUncheckedUpdateManyWithoutTargetInvoiceNestedInput
 }
 
 export type InvoiceCreateManyBranchInput = {
   id?: string
   invoiceNumber?: string | null
   customerId: string
-  salesOrderId: string
+  isOpeningBalance?: boolean
+  salesOrderId?: string | null
   status?: $Enums.InvoiceStatus
   currency: string
+  pricesIncludeTax?: boolean
   issueDate?: Date | string | null
   dueDate?: Date | string | null
   customerReference?: string | null
@@ -1641,7 +2273,9 @@ export type InvoiceCreateManyBranchInput = {
 export type InvoiceUpdateWithoutBranchInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isOpeningBalance?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
+  pricesIncludeTax?: Prisma.BoolFieldUpdateOperationsInput | boolean
   issueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   customerReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1656,20 +2290,25 @@ export type InvoiceUpdateWithoutBranchInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   customer?: Prisma.CustomerUpdateOneRequiredWithoutInvoicesNestedInput
-  salesOrder?: Prisma.SalesOrderUpdateOneRequiredWithoutInvoicesNestedInput
+  salesOrder?: Prisma.SalesOrderUpdateOneWithoutInvoicesNestedInput
   currencyRef?: Prisma.CurrencyUpdateOneRequiredWithoutInvoicesNestedInput
   lines?: Prisma.InvoiceLineUpdateManyWithoutInvoiceNestedInput
   allocations?: Prisma.PaymentAllocationUpdateManyWithoutInvoiceNestedInput
   creditNotes?: Prisma.CreditNoteUpdateManyWithoutInvoiceNestedInput
+  creditAppliedOut?: Prisma.CreditApplicationUpdateManyWithoutSourceInvoiceNestedInput
+  creditAppliedIn?: Prisma.CreditApplicationUpdateManyWithoutTargetInvoiceNestedInput
+  refunds?: Prisma.CustomerRefundUpdateManyWithoutSourceInvoiceNestedInput
 }
 
 export type InvoiceUncheckedUpdateWithoutBranchInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
-  salesOrderId?: Prisma.StringFieldUpdateOperationsInput | string
+  isOpeningBalance?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  salesOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
   currency?: Prisma.StringFieldUpdateOperationsInput | string
+  pricesIncludeTax?: Prisma.BoolFieldUpdateOperationsInput | boolean
   issueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   customerReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1686,15 +2325,20 @@ export type InvoiceUncheckedUpdateWithoutBranchInput = {
   lines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutInvoiceNestedInput
   allocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutInvoiceNestedInput
   creditNotes?: Prisma.CreditNoteUncheckedUpdateManyWithoutInvoiceNestedInput
+  creditAppliedOut?: Prisma.CreditApplicationUncheckedUpdateManyWithoutSourceInvoiceNestedInput
+  creditAppliedIn?: Prisma.CreditApplicationUncheckedUpdateManyWithoutTargetInvoiceNestedInput
+  refunds?: Prisma.CustomerRefundUncheckedUpdateManyWithoutSourceInvoiceNestedInput
 }
 
 export type InvoiceUncheckedUpdateManyWithoutBranchInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
-  salesOrderId?: Prisma.StringFieldUpdateOperationsInput | string
+  isOpeningBalance?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  salesOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
   currency?: Prisma.StringFieldUpdateOperationsInput | string
+  pricesIncludeTax?: Prisma.BoolFieldUpdateOperationsInput | boolean
   issueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   customerReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1716,8 +2360,10 @@ export type InvoiceCreateManyCurrencyRefInput = {
   branchId: string
   invoiceNumber?: string | null
   customerId: string
-  salesOrderId: string
+  isOpeningBalance?: boolean
+  salesOrderId?: string | null
   status?: $Enums.InvoiceStatus
+  pricesIncludeTax?: boolean
   issueDate?: Date | string | null
   dueDate?: Date | string | null
   customerReference?: string | null
@@ -1736,7 +2382,9 @@ export type InvoiceCreateManyCurrencyRefInput = {
 export type InvoiceUpdateWithoutCurrencyRefInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isOpeningBalance?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
+  pricesIncludeTax?: Prisma.BoolFieldUpdateOperationsInput | boolean
   issueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   customerReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1752,10 +2400,13 @@ export type InvoiceUpdateWithoutCurrencyRefInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branch?: Prisma.BranchUpdateOneRequiredWithoutInvoicesNestedInput
   customer?: Prisma.CustomerUpdateOneRequiredWithoutInvoicesNestedInput
-  salesOrder?: Prisma.SalesOrderUpdateOneRequiredWithoutInvoicesNestedInput
+  salesOrder?: Prisma.SalesOrderUpdateOneWithoutInvoicesNestedInput
   lines?: Prisma.InvoiceLineUpdateManyWithoutInvoiceNestedInput
   allocations?: Prisma.PaymentAllocationUpdateManyWithoutInvoiceNestedInput
   creditNotes?: Prisma.CreditNoteUpdateManyWithoutInvoiceNestedInput
+  creditAppliedOut?: Prisma.CreditApplicationUpdateManyWithoutSourceInvoiceNestedInput
+  creditAppliedIn?: Prisma.CreditApplicationUpdateManyWithoutTargetInvoiceNestedInput
+  refunds?: Prisma.CustomerRefundUpdateManyWithoutSourceInvoiceNestedInput
 }
 
 export type InvoiceUncheckedUpdateWithoutCurrencyRefInput = {
@@ -1764,8 +2415,10 @@ export type InvoiceUncheckedUpdateWithoutCurrencyRefInput = {
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
-  salesOrderId?: Prisma.StringFieldUpdateOperationsInput | string
+  isOpeningBalance?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  salesOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
+  pricesIncludeTax?: Prisma.BoolFieldUpdateOperationsInput | boolean
   issueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   customerReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1782,6 +2435,9 @@ export type InvoiceUncheckedUpdateWithoutCurrencyRefInput = {
   lines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutInvoiceNestedInput
   allocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutInvoiceNestedInput
   creditNotes?: Prisma.CreditNoteUncheckedUpdateManyWithoutInvoiceNestedInput
+  creditAppliedOut?: Prisma.CreditApplicationUncheckedUpdateManyWithoutSourceInvoiceNestedInput
+  creditAppliedIn?: Prisma.CreditApplicationUncheckedUpdateManyWithoutTargetInvoiceNestedInput
+  refunds?: Prisma.CustomerRefundUncheckedUpdateManyWithoutSourceInvoiceNestedInput
 }
 
 export type InvoiceUncheckedUpdateManyWithoutCurrencyRefInput = {
@@ -1790,8 +2446,10 @@ export type InvoiceUncheckedUpdateManyWithoutCurrencyRefInput = {
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
-  salesOrderId?: Prisma.StringFieldUpdateOperationsInput | string
+  isOpeningBalance?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  salesOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
+  pricesIncludeTax?: Prisma.BoolFieldUpdateOperationsInput | boolean
   issueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   customerReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1811,9 +2469,11 @@ export type InvoiceCreateManyCustomerInput = {
   id?: string
   branchId: string
   invoiceNumber?: string | null
-  salesOrderId: string
+  isOpeningBalance?: boolean
+  salesOrderId?: string | null
   status?: $Enums.InvoiceStatus
   currency: string
+  pricesIncludeTax?: boolean
   issueDate?: Date | string | null
   dueDate?: Date | string | null
   customerReference?: string | null
@@ -1832,7 +2492,9 @@ export type InvoiceCreateManyCustomerInput = {
 export type InvoiceUpdateWithoutCustomerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isOpeningBalance?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
+  pricesIncludeTax?: Prisma.BoolFieldUpdateOperationsInput | boolean
   issueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   customerReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1847,20 +2509,25 @@ export type InvoiceUpdateWithoutCustomerInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branch?: Prisma.BranchUpdateOneRequiredWithoutInvoicesNestedInput
-  salesOrder?: Prisma.SalesOrderUpdateOneRequiredWithoutInvoicesNestedInput
+  salesOrder?: Prisma.SalesOrderUpdateOneWithoutInvoicesNestedInput
   currencyRef?: Prisma.CurrencyUpdateOneRequiredWithoutInvoicesNestedInput
   lines?: Prisma.InvoiceLineUpdateManyWithoutInvoiceNestedInput
   allocations?: Prisma.PaymentAllocationUpdateManyWithoutInvoiceNestedInput
   creditNotes?: Prisma.CreditNoteUpdateManyWithoutInvoiceNestedInput
+  creditAppliedOut?: Prisma.CreditApplicationUpdateManyWithoutSourceInvoiceNestedInput
+  creditAppliedIn?: Prisma.CreditApplicationUpdateManyWithoutTargetInvoiceNestedInput
+  refunds?: Prisma.CustomerRefundUpdateManyWithoutSourceInvoiceNestedInput
 }
 
 export type InvoiceUncheckedUpdateWithoutCustomerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  salesOrderId?: Prisma.StringFieldUpdateOperationsInput | string
+  isOpeningBalance?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  salesOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
   currency?: Prisma.StringFieldUpdateOperationsInput | string
+  pricesIncludeTax?: Prisma.BoolFieldUpdateOperationsInput | boolean
   issueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   customerReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1877,15 +2544,20 @@ export type InvoiceUncheckedUpdateWithoutCustomerInput = {
   lines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutInvoiceNestedInput
   allocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutInvoiceNestedInput
   creditNotes?: Prisma.CreditNoteUncheckedUpdateManyWithoutInvoiceNestedInput
+  creditAppliedOut?: Prisma.CreditApplicationUncheckedUpdateManyWithoutSourceInvoiceNestedInput
+  creditAppliedIn?: Prisma.CreditApplicationUncheckedUpdateManyWithoutTargetInvoiceNestedInput
+  refunds?: Prisma.CustomerRefundUncheckedUpdateManyWithoutSourceInvoiceNestedInput
 }
 
 export type InvoiceUncheckedUpdateManyWithoutCustomerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  salesOrderId?: Prisma.StringFieldUpdateOperationsInput | string
+  isOpeningBalance?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  salesOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
   currency?: Prisma.StringFieldUpdateOperationsInput | string
+  pricesIncludeTax?: Prisma.BoolFieldUpdateOperationsInput | boolean
   issueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   customerReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1906,8 +2578,10 @@ export type InvoiceCreateManySalesOrderInput = {
   branchId: string
   invoiceNumber?: string | null
   customerId: string
+  isOpeningBalance?: boolean
   status?: $Enums.InvoiceStatus
   currency: string
+  pricesIncludeTax?: boolean
   issueDate?: Date | string | null
   dueDate?: Date | string | null
   customerReference?: string | null
@@ -1926,7 +2600,9 @@ export type InvoiceCreateManySalesOrderInput = {
 export type InvoiceUpdateWithoutSalesOrderInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isOpeningBalance?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
+  pricesIncludeTax?: Prisma.BoolFieldUpdateOperationsInput | boolean
   issueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   customerReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1946,6 +2622,9 @@ export type InvoiceUpdateWithoutSalesOrderInput = {
   lines?: Prisma.InvoiceLineUpdateManyWithoutInvoiceNestedInput
   allocations?: Prisma.PaymentAllocationUpdateManyWithoutInvoiceNestedInput
   creditNotes?: Prisma.CreditNoteUpdateManyWithoutInvoiceNestedInput
+  creditAppliedOut?: Prisma.CreditApplicationUpdateManyWithoutSourceInvoiceNestedInput
+  creditAppliedIn?: Prisma.CreditApplicationUpdateManyWithoutTargetInvoiceNestedInput
+  refunds?: Prisma.CustomerRefundUpdateManyWithoutSourceInvoiceNestedInput
 }
 
 export type InvoiceUncheckedUpdateWithoutSalesOrderInput = {
@@ -1953,8 +2632,10 @@ export type InvoiceUncheckedUpdateWithoutSalesOrderInput = {
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  isOpeningBalance?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
   currency?: Prisma.StringFieldUpdateOperationsInput | string
+  pricesIncludeTax?: Prisma.BoolFieldUpdateOperationsInput | boolean
   issueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   customerReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1971,6 +2652,9 @@ export type InvoiceUncheckedUpdateWithoutSalesOrderInput = {
   lines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutInvoiceNestedInput
   allocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutInvoiceNestedInput
   creditNotes?: Prisma.CreditNoteUncheckedUpdateManyWithoutInvoiceNestedInput
+  creditAppliedOut?: Prisma.CreditApplicationUncheckedUpdateManyWithoutSourceInvoiceNestedInput
+  creditAppliedIn?: Prisma.CreditApplicationUncheckedUpdateManyWithoutTargetInvoiceNestedInput
+  refunds?: Prisma.CustomerRefundUncheckedUpdateManyWithoutSourceInvoiceNestedInput
 }
 
 export type InvoiceUncheckedUpdateManyWithoutSalesOrderInput = {
@@ -1978,8 +2662,10 @@ export type InvoiceUncheckedUpdateManyWithoutSalesOrderInput = {
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  isOpeningBalance?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
   currency?: Prisma.StringFieldUpdateOperationsInput | string
+  pricesIncludeTax?: Prisma.BoolFieldUpdateOperationsInput | boolean
   issueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   customerReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2004,12 +2690,18 @@ export type InvoiceCountOutputType = {
   lines: number
   allocations: number
   creditNotes: number
+  creditAppliedOut: number
+  creditAppliedIn: number
+  refunds: number
 }
 
 export type InvoiceCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   lines?: boolean | InvoiceCountOutputTypeCountLinesArgs
   allocations?: boolean | InvoiceCountOutputTypeCountAllocationsArgs
   creditNotes?: boolean | InvoiceCountOutputTypeCountCreditNotesArgs
+  creditAppliedOut?: boolean | InvoiceCountOutputTypeCountCreditAppliedOutArgs
+  creditAppliedIn?: boolean | InvoiceCountOutputTypeCountCreditAppliedInArgs
+  refunds?: boolean | InvoiceCountOutputTypeCountRefundsArgs
 }
 
 /**
@@ -2043,6 +2735,27 @@ export type InvoiceCountOutputTypeCountCreditNotesArgs<ExtArgs extends runtime.T
   where?: Prisma.CreditNoteWhereInput
 }
 
+/**
+ * InvoiceCountOutputType without action
+ */
+export type InvoiceCountOutputTypeCountCreditAppliedOutArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CreditApplicationWhereInput
+}
+
+/**
+ * InvoiceCountOutputType without action
+ */
+export type InvoiceCountOutputTypeCountCreditAppliedInArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CreditApplicationWhereInput
+}
+
+/**
+ * InvoiceCountOutputType without action
+ */
+export type InvoiceCountOutputTypeCountRefundsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CustomerRefundWhereInput
+}
+
 
 export type InvoiceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2050,9 +2763,11 @@ export type InvoiceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   branchId?: boolean
   invoiceNumber?: boolean
   customerId?: boolean
+  isOpeningBalance?: boolean
   salesOrderId?: boolean
   status?: boolean
   currency?: boolean
+  pricesIncludeTax?: boolean
   issueDate?: boolean
   dueDate?: boolean
   customerReference?: boolean
@@ -2068,11 +2783,14 @@ export type InvoiceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   updatedAt?: boolean
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
   customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
-  salesOrder?: boolean | Prisma.SalesOrderDefaultArgs<ExtArgs>
+  salesOrder?: boolean | Prisma.Invoice$salesOrderArgs<ExtArgs>
   currencyRef?: boolean | Prisma.CurrencyDefaultArgs<ExtArgs>
   lines?: boolean | Prisma.Invoice$linesArgs<ExtArgs>
   allocations?: boolean | Prisma.Invoice$allocationsArgs<ExtArgs>
   creditNotes?: boolean | Prisma.Invoice$creditNotesArgs<ExtArgs>
+  creditAppliedOut?: boolean | Prisma.Invoice$creditAppliedOutArgs<ExtArgs>
+  creditAppliedIn?: boolean | Prisma.Invoice$creditAppliedInArgs<ExtArgs>
+  refunds?: boolean | Prisma.Invoice$refundsArgs<ExtArgs>
   _count?: boolean | Prisma.InvoiceCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["invoice"]>
 
@@ -2082,9 +2800,11 @@ export type InvoiceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   branchId?: boolean
   invoiceNumber?: boolean
   customerId?: boolean
+  isOpeningBalance?: boolean
   salesOrderId?: boolean
   status?: boolean
   currency?: boolean
+  pricesIncludeTax?: boolean
   issueDate?: boolean
   dueDate?: boolean
   customerReference?: boolean
@@ -2100,7 +2820,7 @@ export type InvoiceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   updatedAt?: boolean
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
   customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
-  salesOrder?: boolean | Prisma.SalesOrderDefaultArgs<ExtArgs>
+  salesOrder?: boolean | Prisma.Invoice$salesOrderArgs<ExtArgs>
   currencyRef?: boolean | Prisma.CurrencyDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["invoice"]>
 
@@ -2110,9 +2830,11 @@ export type InvoiceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   branchId?: boolean
   invoiceNumber?: boolean
   customerId?: boolean
+  isOpeningBalance?: boolean
   salesOrderId?: boolean
   status?: boolean
   currency?: boolean
+  pricesIncludeTax?: boolean
   issueDate?: boolean
   dueDate?: boolean
   customerReference?: boolean
@@ -2128,7 +2850,7 @@ export type InvoiceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   updatedAt?: boolean
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
   customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
-  salesOrder?: boolean | Prisma.SalesOrderDefaultArgs<ExtArgs>
+  salesOrder?: boolean | Prisma.Invoice$salesOrderArgs<ExtArgs>
   currencyRef?: boolean | Prisma.CurrencyDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["invoice"]>
 
@@ -2138,9 +2860,11 @@ export type InvoiceSelectScalar = {
   branchId?: boolean
   invoiceNumber?: boolean
   customerId?: boolean
+  isOpeningBalance?: boolean
   salesOrderId?: boolean
   status?: boolean
   currency?: boolean
+  pricesIncludeTax?: boolean
   issueDate?: boolean
   dueDate?: boolean
   customerReference?: boolean
@@ -2156,27 +2880,30 @@ export type InvoiceSelectScalar = {
   updatedAt?: boolean
 }
 
-export type InvoiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "orgId" | "branchId" | "invoiceNumber" | "customerId" | "salesOrderId" | "status" | "currency" | "issueDate" | "dueDate" | "customerReference" | "notes" | "clientRequestId" | "createdById" | "issuedAt" | "issuedById" | "voidedAt" | "voidedById" | "voidReason" | "createdAt" | "updatedAt", ExtArgs["result"]["invoice"]>
+export type InvoiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "orgId" | "branchId" | "invoiceNumber" | "customerId" | "isOpeningBalance" | "salesOrderId" | "status" | "currency" | "pricesIncludeTax" | "issueDate" | "dueDate" | "customerReference" | "notes" | "clientRequestId" | "createdById" | "issuedAt" | "issuedById" | "voidedAt" | "voidedById" | "voidReason" | "createdAt" | "updatedAt", ExtArgs["result"]["invoice"]>
 export type InvoiceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
   customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
-  salesOrder?: boolean | Prisma.SalesOrderDefaultArgs<ExtArgs>
+  salesOrder?: boolean | Prisma.Invoice$salesOrderArgs<ExtArgs>
   currencyRef?: boolean | Prisma.CurrencyDefaultArgs<ExtArgs>
   lines?: boolean | Prisma.Invoice$linesArgs<ExtArgs>
   allocations?: boolean | Prisma.Invoice$allocationsArgs<ExtArgs>
   creditNotes?: boolean | Prisma.Invoice$creditNotesArgs<ExtArgs>
+  creditAppliedOut?: boolean | Prisma.Invoice$creditAppliedOutArgs<ExtArgs>
+  creditAppliedIn?: boolean | Prisma.Invoice$creditAppliedInArgs<ExtArgs>
+  refunds?: boolean | Prisma.Invoice$refundsArgs<ExtArgs>
   _count?: boolean | Prisma.InvoiceCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type InvoiceIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
   customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
-  salesOrder?: boolean | Prisma.SalesOrderDefaultArgs<ExtArgs>
+  salesOrder?: boolean | Prisma.Invoice$salesOrderArgs<ExtArgs>
   currencyRef?: boolean | Prisma.CurrencyDefaultArgs<ExtArgs>
 }
 export type InvoiceIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
   customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
-  salesOrder?: boolean | Prisma.SalesOrderDefaultArgs<ExtArgs>
+  salesOrder?: boolean | Prisma.Invoice$salesOrderArgs<ExtArgs>
   currencyRef?: boolean | Prisma.CurrencyDefaultArgs<ExtArgs>
 }
 
@@ -2185,11 +2912,14 @@ export type $InvoicePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   objects: {
     branch: Prisma.$BranchPayload<ExtArgs>
     customer: Prisma.$CustomerPayload<ExtArgs>
-    salesOrder: Prisma.$SalesOrderPayload<ExtArgs>
+    salesOrder: Prisma.$SalesOrderPayload<ExtArgs> | null
     currencyRef: Prisma.$CurrencyPayload<ExtArgs>
     lines: Prisma.$InvoiceLinePayload<ExtArgs>[]
     allocations: Prisma.$PaymentAllocationPayload<ExtArgs>[]
     creditNotes: Prisma.$CreditNotePayload<ExtArgs>[]
+    creditAppliedOut: Prisma.$CreditApplicationPayload<ExtArgs>[]
+    creditAppliedIn: Prisma.$CreditApplicationPayload<ExtArgs>[]
+    refunds: Prisma.$CustomerRefundPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2197,9 +2927,14 @@ export type $InvoicePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     branchId: string
     invoiceNumber: string | null
     customerId: string
-    salesOrderId: string
+    /**
+     * Opening-balance invoice (data import): no sales order, one untaxed line, posts to Opening balance equity.
+     */
+    isOpeningBalance: boolean
+    salesOrderId: string | null
     status: $Enums.InvoiceStatus
     currency: string
+    pricesIncludeTax: boolean
     issueDate: Date | null
     dueDate: Date | null
     customerReference: string | null
@@ -2609,11 +3344,14 @@ export interface Prisma__InvoiceClient<T, Null = never, ExtArgs extends runtime.
   readonly [Symbol.toStringTag]: "PrismaPromise"
   branch<T extends Prisma.BranchDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BranchDefaultArgs<ExtArgs>>): Prisma.Prisma__BranchClient<runtime.Types.Result.GetResult<Prisma.$BranchPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   customer<T extends Prisma.CustomerDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CustomerDefaultArgs<ExtArgs>>): Prisma.Prisma__CustomerClient<runtime.Types.Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  salesOrder<T extends Prisma.SalesOrderDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SalesOrderDefaultArgs<ExtArgs>>): Prisma.Prisma__SalesOrderClient<runtime.Types.Result.GetResult<Prisma.$SalesOrderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  salesOrder<T extends Prisma.Invoice$salesOrderArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Invoice$salesOrderArgs<ExtArgs>>): Prisma.Prisma__SalesOrderClient<runtime.Types.Result.GetResult<Prisma.$SalesOrderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   currencyRef<T extends Prisma.CurrencyDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CurrencyDefaultArgs<ExtArgs>>): Prisma.Prisma__CurrencyClient<runtime.Types.Result.GetResult<Prisma.$CurrencyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   lines<T extends Prisma.Invoice$linesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Invoice$linesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoiceLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   allocations<T extends Prisma.Invoice$allocationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Invoice$allocationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentAllocationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   creditNotes<T extends Prisma.Invoice$creditNotesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Invoice$creditNotesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CreditNotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  creditAppliedOut<T extends Prisma.Invoice$creditAppliedOutArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Invoice$creditAppliedOutArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CreditApplicationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  creditAppliedIn<T extends Prisma.Invoice$creditAppliedInArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Invoice$creditAppliedInArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CreditApplicationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  refunds<T extends Prisma.Invoice$refundsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Invoice$refundsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CustomerRefundPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2648,9 +3386,11 @@ export interface InvoiceFieldRefs {
   readonly branchId: Prisma.FieldRef<"Invoice", 'String'>
   readonly invoiceNumber: Prisma.FieldRef<"Invoice", 'String'>
   readonly customerId: Prisma.FieldRef<"Invoice", 'String'>
+  readonly isOpeningBalance: Prisma.FieldRef<"Invoice", 'Boolean'>
   readonly salesOrderId: Prisma.FieldRef<"Invoice", 'String'>
   readonly status: Prisma.FieldRef<"Invoice", 'InvoiceStatus'>
   readonly currency: Prisma.FieldRef<"Invoice", 'String'>
+  readonly pricesIncludeTax: Prisma.FieldRef<"Invoice", 'Boolean'>
   readonly issueDate: Prisma.FieldRef<"Invoice", 'DateTime'>
   readonly dueDate: Prisma.FieldRef<"Invoice", 'DateTime'>
   readonly customerReference: Prisma.FieldRef<"Invoice", 'String'>
@@ -3065,6 +3805,25 @@ export type InvoiceDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
 }
 
 /**
+ * Invoice.salesOrder
+ */
+export type Invoice$salesOrderArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SalesOrder
+   */
+  select?: Prisma.SalesOrderSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SalesOrder
+   */
+  omit?: Prisma.SalesOrderOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SalesOrderInclude<ExtArgs> | null
+  where?: Prisma.SalesOrderWhereInput
+}
+
+/**
  * Invoice.lines
  */
 export type Invoice$linesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3134,6 +3893,78 @@ export type Invoice$creditNotesArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.CreditNoteScalarFieldEnum | Prisma.CreditNoteScalarFieldEnum[]
+}
+
+/**
+ * Invoice.creditAppliedOut
+ */
+export type Invoice$creditAppliedOutArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CreditApplication
+   */
+  select?: Prisma.CreditApplicationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CreditApplication
+   */
+  omit?: Prisma.CreditApplicationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CreditApplicationInclude<ExtArgs> | null
+  where?: Prisma.CreditApplicationWhereInput
+  orderBy?: Prisma.CreditApplicationOrderByWithRelationInput | Prisma.CreditApplicationOrderByWithRelationInput[]
+  cursor?: Prisma.CreditApplicationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CreditApplicationScalarFieldEnum | Prisma.CreditApplicationScalarFieldEnum[]
+}
+
+/**
+ * Invoice.creditAppliedIn
+ */
+export type Invoice$creditAppliedInArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CreditApplication
+   */
+  select?: Prisma.CreditApplicationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CreditApplication
+   */
+  omit?: Prisma.CreditApplicationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CreditApplicationInclude<ExtArgs> | null
+  where?: Prisma.CreditApplicationWhereInput
+  orderBy?: Prisma.CreditApplicationOrderByWithRelationInput | Prisma.CreditApplicationOrderByWithRelationInput[]
+  cursor?: Prisma.CreditApplicationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CreditApplicationScalarFieldEnum | Prisma.CreditApplicationScalarFieldEnum[]
+}
+
+/**
+ * Invoice.refunds
+ */
+export type Invoice$refundsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CustomerRefund
+   */
+  select?: Prisma.CustomerRefundSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CustomerRefund
+   */
+  omit?: Prisma.CustomerRefundOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CustomerRefundInclude<ExtArgs> | null
+  where?: Prisma.CustomerRefundWhereInput
+  orderBy?: Prisma.CustomerRefundOrderByWithRelationInput | Prisma.CustomerRefundOrderByWithRelationInput[]
+  cursor?: Prisma.CustomerRefundWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CustomerRefundScalarFieldEnum | Prisma.CustomerRefundScalarFieldEnum[]
 }
 
 /**

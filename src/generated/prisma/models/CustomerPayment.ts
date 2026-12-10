@@ -53,6 +53,7 @@ export type CustomerPaymentMinAggregateOutputType = {
   voidedAt: Date | null
   voidedById: string | null
   voidReason: string | null
+  bankAccountId: string | null
 }
 
 export type CustomerPaymentMaxAggregateOutputType = {
@@ -74,6 +75,7 @@ export type CustomerPaymentMaxAggregateOutputType = {
   voidedAt: Date | null
   voidedById: string | null
   voidReason: string | null
+  bankAccountId: string | null
 }
 
 export type CustomerPaymentCountAggregateOutputType = {
@@ -95,6 +97,7 @@ export type CustomerPaymentCountAggregateOutputType = {
   voidedAt: number
   voidedById: number
   voidReason: number
+  bankAccountId: number
   _all: number
 }
 
@@ -126,6 +129,7 @@ export type CustomerPaymentMinAggregateInputType = {
   voidedAt?: true
   voidedById?: true
   voidReason?: true
+  bankAccountId?: true
 }
 
 export type CustomerPaymentMaxAggregateInputType = {
@@ -147,6 +151,7 @@ export type CustomerPaymentMaxAggregateInputType = {
   voidedAt?: true
   voidedById?: true
   voidReason?: true
+  bankAccountId?: true
 }
 
 export type CustomerPaymentCountAggregateInputType = {
@@ -168,6 +173,7 @@ export type CustomerPaymentCountAggregateInputType = {
   voidedAt?: true
   voidedById?: true
   voidReason?: true
+  bankAccountId?: true
   _all?: true
 }
 
@@ -276,6 +282,7 @@ export type CustomerPaymentGroupByOutputType = {
   voidedAt: Date | null
   voidedById: string | null
   voidReason: string | null
+  bankAccountId: string | null
   _count: CustomerPaymentCountAggregateOutputType | null
   _avg: CustomerPaymentAvgAggregateOutputType | null
   _sum: CustomerPaymentSumAggregateOutputType | null
@@ -320,10 +327,13 @@ export type CustomerPaymentWhereInput = {
   voidedAt?: Prisma.DateTimeNullableFilter<"CustomerPayment"> | Date | string | null
   voidedById?: Prisma.UuidNullableFilter<"CustomerPayment"> | string | null
   voidReason?: Prisma.StringNullableFilter<"CustomerPayment"> | string | null
+  bankAccountId?: Prisma.UuidNullableFilter<"CustomerPayment"> | string | null
   branch?: Prisma.XOR<Prisma.BranchScalarRelationFilter, Prisma.BranchWhereInput>
   customer?: Prisma.XOR<Prisma.CustomerScalarRelationFilter, Prisma.CustomerWhereInput>
   currencyRef?: Prisma.XOR<Prisma.CurrencyScalarRelationFilter, Prisma.CurrencyWhereInput>
   allocations?: Prisma.PaymentAllocationListRelationFilter
+  refunds?: Prisma.CustomerRefundListRelationFilter
+  bankAccount?: Prisma.XOR<Prisma.BankAccountNullableScalarRelationFilter, Prisma.BankAccountWhereInput> | null
 }
 
 export type CustomerPaymentOrderByWithRelationInput = {
@@ -345,10 +355,13 @@ export type CustomerPaymentOrderByWithRelationInput = {
   voidedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   voidedById?: Prisma.SortOrderInput | Prisma.SortOrder
   voidReason?: Prisma.SortOrderInput | Prisma.SortOrder
+  bankAccountId?: Prisma.SortOrderInput | Prisma.SortOrder
   branch?: Prisma.BranchOrderByWithRelationInput
   customer?: Prisma.CustomerOrderByWithRelationInput
   currencyRef?: Prisma.CurrencyOrderByWithRelationInput
   allocations?: Prisma.PaymentAllocationOrderByRelationAggregateInput
+  refunds?: Prisma.CustomerRefundOrderByRelationAggregateInput
+  bankAccount?: Prisma.BankAccountOrderByWithRelationInput
 }
 
 export type CustomerPaymentWhereUniqueInput = Prisma.AtLeast<{
@@ -376,10 +389,13 @@ export type CustomerPaymentWhereUniqueInput = Prisma.AtLeast<{
   voidedAt?: Prisma.DateTimeNullableFilter<"CustomerPayment"> | Date | string | null
   voidedById?: Prisma.UuidNullableFilter<"CustomerPayment"> | string | null
   voidReason?: Prisma.StringNullableFilter<"CustomerPayment"> | string | null
+  bankAccountId?: Prisma.UuidNullableFilter<"CustomerPayment"> | string | null
   branch?: Prisma.XOR<Prisma.BranchScalarRelationFilter, Prisma.BranchWhereInput>
   customer?: Prisma.XOR<Prisma.CustomerScalarRelationFilter, Prisma.CustomerWhereInput>
   currencyRef?: Prisma.XOR<Prisma.CurrencyScalarRelationFilter, Prisma.CurrencyWhereInput>
   allocations?: Prisma.PaymentAllocationListRelationFilter
+  refunds?: Prisma.CustomerRefundListRelationFilter
+  bankAccount?: Prisma.XOR<Prisma.BankAccountNullableScalarRelationFilter, Prisma.BankAccountWhereInput> | null
 }, "id" | "orgId_paymentNumber" | "orgId_id" | "orgId_clientRequestId">
 
 export type CustomerPaymentOrderByWithAggregationInput = {
@@ -401,6 +417,7 @@ export type CustomerPaymentOrderByWithAggregationInput = {
   voidedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   voidedById?: Prisma.SortOrderInput | Prisma.SortOrder
   voidReason?: Prisma.SortOrderInput | Prisma.SortOrder
+  bankAccountId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.CustomerPaymentCountOrderByAggregateInput
   _avg?: Prisma.CustomerPaymentAvgOrderByAggregateInput
   _max?: Prisma.CustomerPaymentMaxOrderByAggregateInput
@@ -430,6 +447,7 @@ export type CustomerPaymentScalarWhereWithAggregatesInput = {
   voidedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"CustomerPayment"> | Date | string | null
   voidedById?: Prisma.UuidNullableWithAggregatesFilter<"CustomerPayment"> | string | null
   voidReason?: Prisma.StringNullableWithAggregatesFilter<"CustomerPayment"> | string | null
+  bankAccountId?: Prisma.UuidNullableWithAggregatesFilter<"CustomerPayment"> | string | null
 }
 
 export type CustomerPaymentCreateInput = {
@@ -451,6 +469,8 @@ export type CustomerPaymentCreateInput = {
   customer: Prisma.CustomerCreateNestedOneWithoutPaymentsInput
   currencyRef: Prisma.CurrencyCreateNestedOneWithoutCustomerPaymentsInput
   allocations?: Prisma.PaymentAllocationCreateNestedManyWithoutPaymentInput
+  refunds?: Prisma.CustomerRefundCreateNestedManyWithoutSourcePaymentInput
+  bankAccount?: Prisma.BankAccountCreateNestedOneWithoutCustomerPaymentsInput
 }
 
 export type CustomerPaymentUncheckedCreateInput = {
@@ -472,7 +492,9 @@ export type CustomerPaymentUncheckedCreateInput = {
   voidedAt?: Date | string | null
   voidedById?: string | null
   voidReason?: string | null
+  bankAccountId?: string | null
   allocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutPaymentInput
+  refunds?: Prisma.CustomerRefundUncheckedCreateNestedManyWithoutSourcePaymentInput
 }
 
 export type CustomerPaymentUpdateInput = {
@@ -494,6 +516,8 @@ export type CustomerPaymentUpdateInput = {
   customer?: Prisma.CustomerUpdateOneRequiredWithoutPaymentsNestedInput
   currencyRef?: Prisma.CurrencyUpdateOneRequiredWithoutCustomerPaymentsNestedInput
   allocations?: Prisma.PaymentAllocationUpdateManyWithoutPaymentNestedInput
+  refunds?: Prisma.CustomerRefundUpdateManyWithoutSourcePaymentNestedInput
+  bankAccount?: Prisma.BankAccountUpdateOneWithoutCustomerPaymentsNestedInput
 }
 
 export type CustomerPaymentUncheckedUpdateInput = {
@@ -515,7 +539,9 @@ export type CustomerPaymentUncheckedUpdateInput = {
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   allocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutPaymentNestedInput
+  refunds?: Prisma.CustomerRefundUncheckedUpdateManyWithoutSourcePaymentNestedInput
 }
 
 export type CustomerPaymentCreateManyInput = {
@@ -537,6 +563,7 @@ export type CustomerPaymentCreateManyInput = {
   voidedAt?: Date | string | null
   voidedById?: string | null
   voidReason?: string | null
+  bankAccountId?: string | null
 }
 
 export type CustomerPaymentUpdateManyMutationInput = {
@@ -575,6 +602,7 @@ export type CustomerPaymentUncheckedUpdateManyInput = {
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type CustomerPaymentListRelationFilter = {
@@ -621,6 +649,7 @@ export type CustomerPaymentCountOrderByAggregateInput = {
   voidedAt?: Prisma.SortOrder
   voidedById?: Prisma.SortOrder
   voidReason?: Prisma.SortOrder
+  bankAccountId?: Prisma.SortOrder
 }
 
 export type CustomerPaymentAvgOrderByAggregateInput = {
@@ -646,6 +675,7 @@ export type CustomerPaymentMaxOrderByAggregateInput = {
   voidedAt?: Prisma.SortOrder
   voidedById?: Prisma.SortOrder
   voidReason?: Prisma.SortOrder
+  bankAccountId?: Prisma.SortOrder
 }
 
 export type CustomerPaymentMinOrderByAggregateInput = {
@@ -667,6 +697,7 @@ export type CustomerPaymentMinOrderByAggregateInput = {
   voidedAt?: Prisma.SortOrder
   voidedById?: Prisma.SortOrder
   voidReason?: Prisma.SortOrder
+  bankAccountId?: Prisma.SortOrder
 }
 
 export type CustomerPaymentSumOrderByAggregateInput = {
@@ -676,6 +707,11 @@ export type CustomerPaymentSumOrderByAggregateInput = {
 export type CustomerPaymentScalarRelationFilter = {
   is?: Prisma.CustomerPaymentWhereInput
   isNot?: Prisma.CustomerPaymentWhereInput
+}
+
+export type CustomerPaymentNullableScalarRelationFilter = {
+  is?: Prisma.CustomerPaymentWhereInput | null
+  isNot?: Prisma.CustomerPaymentWhereInput | null
 }
 
 export type CustomerPaymentCreateNestedManyWithoutBranchInput = {
@@ -826,6 +862,64 @@ export type CustomerPaymentUpdateOneRequiredWithoutAllocationsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CustomerPaymentUpdateToOneWithWhereWithoutAllocationsInput, Prisma.CustomerPaymentUpdateWithoutAllocationsInput>, Prisma.CustomerPaymentUncheckedUpdateWithoutAllocationsInput>
 }
 
+export type CustomerPaymentCreateNestedOneWithoutRefundsInput = {
+  create?: Prisma.XOR<Prisma.CustomerPaymentCreateWithoutRefundsInput, Prisma.CustomerPaymentUncheckedCreateWithoutRefundsInput>
+  connectOrCreate?: Prisma.CustomerPaymentCreateOrConnectWithoutRefundsInput
+  connect?: Prisma.CustomerPaymentWhereUniqueInput
+}
+
+export type CustomerPaymentUpdateOneWithoutRefundsNestedInput = {
+  create?: Prisma.XOR<Prisma.CustomerPaymentCreateWithoutRefundsInput, Prisma.CustomerPaymentUncheckedCreateWithoutRefundsInput>
+  connectOrCreate?: Prisma.CustomerPaymentCreateOrConnectWithoutRefundsInput
+  upsert?: Prisma.CustomerPaymentUpsertWithoutRefundsInput
+  disconnect?: Prisma.CustomerPaymentWhereInput | boolean
+  delete?: Prisma.CustomerPaymentWhereInput | boolean
+  connect?: Prisma.CustomerPaymentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CustomerPaymentUpdateToOneWithWhereWithoutRefundsInput, Prisma.CustomerPaymentUpdateWithoutRefundsInput>, Prisma.CustomerPaymentUncheckedUpdateWithoutRefundsInput>
+}
+
+export type CustomerPaymentCreateNestedManyWithoutBankAccountInput = {
+  create?: Prisma.XOR<Prisma.CustomerPaymentCreateWithoutBankAccountInput, Prisma.CustomerPaymentUncheckedCreateWithoutBankAccountInput> | Prisma.CustomerPaymentCreateWithoutBankAccountInput[] | Prisma.CustomerPaymentUncheckedCreateWithoutBankAccountInput[]
+  connectOrCreate?: Prisma.CustomerPaymentCreateOrConnectWithoutBankAccountInput | Prisma.CustomerPaymentCreateOrConnectWithoutBankAccountInput[]
+  createMany?: Prisma.CustomerPaymentCreateManyBankAccountInputEnvelope
+  connect?: Prisma.CustomerPaymentWhereUniqueInput | Prisma.CustomerPaymentWhereUniqueInput[]
+}
+
+export type CustomerPaymentUncheckedCreateNestedManyWithoutBankAccountInput = {
+  create?: Prisma.XOR<Prisma.CustomerPaymentCreateWithoutBankAccountInput, Prisma.CustomerPaymentUncheckedCreateWithoutBankAccountInput> | Prisma.CustomerPaymentCreateWithoutBankAccountInput[] | Prisma.CustomerPaymentUncheckedCreateWithoutBankAccountInput[]
+  connectOrCreate?: Prisma.CustomerPaymentCreateOrConnectWithoutBankAccountInput | Prisma.CustomerPaymentCreateOrConnectWithoutBankAccountInput[]
+  createMany?: Prisma.CustomerPaymentCreateManyBankAccountInputEnvelope
+  connect?: Prisma.CustomerPaymentWhereUniqueInput | Prisma.CustomerPaymentWhereUniqueInput[]
+}
+
+export type CustomerPaymentUpdateManyWithoutBankAccountNestedInput = {
+  create?: Prisma.XOR<Prisma.CustomerPaymentCreateWithoutBankAccountInput, Prisma.CustomerPaymentUncheckedCreateWithoutBankAccountInput> | Prisma.CustomerPaymentCreateWithoutBankAccountInput[] | Prisma.CustomerPaymentUncheckedCreateWithoutBankAccountInput[]
+  connectOrCreate?: Prisma.CustomerPaymentCreateOrConnectWithoutBankAccountInput | Prisma.CustomerPaymentCreateOrConnectWithoutBankAccountInput[]
+  upsert?: Prisma.CustomerPaymentUpsertWithWhereUniqueWithoutBankAccountInput | Prisma.CustomerPaymentUpsertWithWhereUniqueWithoutBankAccountInput[]
+  createMany?: Prisma.CustomerPaymentCreateManyBankAccountInputEnvelope
+  set?: Prisma.CustomerPaymentWhereUniqueInput | Prisma.CustomerPaymentWhereUniqueInput[]
+  disconnect?: Prisma.CustomerPaymentWhereUniqueInput | Prisma.CustomerPaymentWhereUniqueInput[]
+  delete?: Prisma.CustomerPaymentWhereUniqueInput | Prisma.CustomerPaymentWhereUniqueInput[]
+  connect?: Prisma.CustomerPaymentWhereUniqueInput | Prisma.CustomerPaymentWhereUniqueInput[]
+  update?: Prisma.CustomerPaymentUpdateWithWhereUniqueWithoutBankAccountInput | Prisma.CustomerPaymentUpdateWithWhereUniqueWithoutBankAccountInput[]
+  updateMany?: Prisma.CustomerPaymentUpdateManyWithWhereWithoutBankAccountInput | Prisma.CustomerPaymentUpdateManyWithWhereWithoutBankAccountInput[]
+  deleteMany?: Prisma.CustomerPaymentScalarWhereInput | Prisma.CustomerPaymentScalarWhereInput[]
+}
+
+export type CustomerPaymentUncheckedUpdateManyWithoutBankAccountNestedInput = {
+  create?: Prisma.XOR<Prisma.CustomerPaymentCreateWithoutBankAccountInput, Prisma.CustomerPaymentUncheckedCreateWithoutBankAccountInput> | Prisma.CustomerPaymentCreateWithoutBankAccountInput[] | Prisma.CustomerPaymentUncheckedCreateWithoutBankAccountInput[]
+  connectOrCreate?: Prisma.CustomerPaymentCreateOrConnectWithoutBankAccountInput | Prisma.CustomerPaymentCreateOrConnectWithoutBankAccountInput[]
+  upsert?: Prisma.CustomerPaymentUpsertWithWhereUniqueWithoutBankAccountInput | Prisma.CustomerPaymentUpsertWithWhereUniqueWithoutBankAccountInput[]
+  createMany?: Prisma.CustomerPaymentCreateManyBankAccountInputEnvelope
+  set?: Prisma.CustomerPaymentWhereUniqueInput | Prisma.CustomerPaymentWhereUniqueInput[]
+  disconnect?: Prisma.CustomerPaymentWhereUniqueInput | Prisma.CustomerPaymentWhereUniqueInput[]
+  delete?: Prisma.CustomerPaymentWhereUniqueInput | Prisma.CustomerPaymentWhereUniqueInput[]
+  connect?: Prisma.CustomerPaymentWhereUniqueInput | Prisma.CustomerPaymentWhereUniqueInput[]
+  update?: Prisma.CustomerPaymentUpdateWithWhereUniqueWithoutBankAccountInput | Prisma.CustomerPaymentUpdateWithWhereUniqueWithoutBankAccountInput[]
+  updateMany?: Prisma.CustomerPaymentUpdateManyWithWhereWithoutBankAccountInput | Prisma.CustomerPaymentUpdateManyWithWhereWithoutBankAccountInput[]
+  deleteMany?: Prisma.CustomerPaymentScalarWhereInput | Prisma.CustomerPaymentScalarWhereInput[]
+}
+
 export type CustomerPaymentCreateWithoutBranchInput = {
   id?: string
   paymentNumber: string
@@ -844,6 +938,8 @@ export type CustomerPaymentCreateWithoutBranchInput = {
   customer: Prisma.CustomerCreateNestedOneWithoutPaymentsInput
   currencyRef: Prisma.CurrencyCreateNestedOneWithoutCustomerPaymentsInput
   allocations?: Prisma.PaymentAllocationCreateNestedManyWithoutPaymentInput
+  refunds?: Prisma.CustomerRefundCreateNestedManyWithoutSourcePaymentInput
+  bankAccount?: Prisma.BankAccountCreateNestedOneWithoutCustomerPaymentsInput
 }
 
 export type CustomerPaymentUncheckedCreateWithoutBranchInput = {
@@ -863,7 +959,9 @@ export type CustomerPaymentUncheckedCreateWithoutBranchInput = {
   voidedAt?: Date | string | null
   voidedById?: string | null
   voidReason?: string | null
+  bankAccountId?: string | null
   allocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutPaymentInput
+  refunds?: Prisma.CustomerRefundUncheckedCreateNestedManyWithoutSourcePaymentInput
 }
 
 export type CustomerPaymentCreateOrConnectWithoutBranchInput = {
@@ -914,6 +1012,7 @@ export type CustomerPaymentScalarWhereInput = {
   voidedAt?: Prisma.DateTimeNullableFilter<"CustomerPayment"> | Date | string | null
   voidedById?: Prisma.UuidNullableFilter<"CustomerPayment"> | string | null
   voidReason?: Prisma.StringNullableFilter<"CustomerPayment"> | string | null
+  bankAccountId?: Prisma.UuidNullableFilter<"CustomerPayment"> | string | null
 }
 
 export type CustomerPaymentCreateWithoutCurrencyRefInput = {
@@ -934,6 +1033,8 @@ export type CustomerPaymentCreateWithoutCurrencyRefInput = {
   branch: Prisma.BranchCreateNestedOneWithoutCustomerPaymentsInput
   customer: Prisma.CustomerCreateNestedOneWithoutPaymentsInput
   allocations?: Prisma.PaymentAllocationCreateNestedManyWithoutPaymentInput
+  refunds?: Prisma.CustomerRefundCreateNestedManyWithoutSourcePaymentInput
+  bankAccount?: Prisma.BankAccountCreateNestedOneWithoutCustomerPaymentsInput
 }
 
 export type CustomerPaymentUncheckedCreateWithoutCurrencyRefInput = {
@@ -954,7 +1055,9 @@ export type CustomerPaymentUncheckedCreateWithoutCurrencyRefInput = {
   voidedAt?: Date | string | null
   voidedById?: string | null
   voidReason?: string | null
+  bankAccountId?: string | null
   allocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutPaymentInput
+  refunds?: Prisma.CustomerRefundUncheckedCreateNestedManyWithoutSourcePaymentInput
 }
 
 export type CustomerPaymentCreateOrConnectWithoutCurrencyRefInput = {
@@ -1001,6 +1104,8 @@ export type CustomerPaymentCreateWithoutCustomerInput = {
   branch: Prisma.BranchCreateNestedOneWithoutCustomerPaymentsInput
   currencyRef: Prisma.CurrencyCreateNestedOneWithoutCustomerPaymentsInput
   allocations?: Prisma.PaymentAllocationCreateNestedManyWithoutPaymentInput
+  refunds?: Prisma.CustomerRefundCreateNestedManyWithoutSourcePaymentInput
+  bankAccount?: Prisma.BankAccountCreateNestedOneWithoutCustomerPaymentsInput
 }
 
 export type CustomerPaymentUncheckedCreateWithoutCustomerInput = {
@@ -1020,7 +1125,9 @@ export type CustomerPaymentUncheckedCreateWithoutCustomerInput = {
   voidedAt?: Date | string | null
   voidedById?: string | null
   voidReason?: string | null
+  bankAccountId?: string | null
   allocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutPaymentInput
+  refunds?: Prisma.CustomerRefundUncheckedCreateNestedManyWithoutSourcePaymentInput
 }
 
 export type CustomerPaymentCreateOrConnectWithoutCustomerInput = {
@@ -1067,6 +1174,8 @@ export type CustomerPaymentCreateWithoutAllocationsInput = {
   branch: Prisma.BranchCreateNestedOneWithoutCustomerPaymentsInput
   customer: Prisma.CustomerCreateNestedOneWithoutPaymentsInput
   currencyRef: Prisma.CurrencyCreateNestedOneWithoutCustomerPaymentsInput
+  refunds?: Prisma.CustomerRefundCreateNestedManyWithoutSourcePaymentInput
+  bankAccount?: Prisma.BankAccountCreateNestedOneWithoutCustomerPaymentsInput
 }
 
 export type CustomerPaymentUncheckedCreateWithoutAllocationsInput = {
@@ -1088,6 +1197,8 @@ export type CustomerPaymentUncheckedCreateWithoutAllocationsInput = {
   voidedAt?: Date | string | null
   voidedById?: string | null
   voidReason?: string | null
+  bankAccountId?: string | null
+  refunds?: Prisma.CustomerRefundUncheckedCreateNestedManyWithoutSourcePaymentInput
 }
 
 export type CustomerPaymentCreateOrConnectWithoutAllocationsInput = {
@@ -1124,6 +1235,8 @@ export type CustomerPaymentUpdateWithoutAllocationsInput = {
   branch?: Prisma.BranchUpdateOneRequiredWithoutCustomerPaymentsNestedInput
   customer?: Prisma.CustomerUpdateOneRequiredWithoutPaymentsNestedInput
   currencyRef?: Prisma.CurrencyUpdateOneRequiredWithoutCustomerPaymentsNestedInput
+  refunds?: Prisma.CustomerRefundUpdateManyWithoutSourcePaymentNestedInput
+  bankAccount?: Prisma.BankAccountUpdateOneWithoutCustomerPaymentsNestedInput
 }
 
 export type CustomerPaymentUncheckedUpdateWithoutAllocationsInput = {
@@ -1145,6 +1258,184 @@ export type CustomerPaymentUncheckedUpdateWithoutAllocationsInput = {
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refunds?: Prisma.CustomerRefundUncheckedUpdateManyWithoutSourcePaymentNestedInput
+}
+
+export type CustomerPaymentCreateWithoutRefundsInput = {
+  id?: string
+  paymentNumber: string
+  status?: $Enums.CustomerPaymentStatus
+  receivedOn: Date | string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  method: $Enums.PaymentMethod
+  reference?: string | null
+  notes?: string | null
+  clientRequestId: string
+  createdById?: string | null
+  createdAt?: Date | string
+  voidedAt?: Date | string | null
+  voidedById?: string | null
+  voidReason?: string | null
+  branch: Prisma.BranchCreateNestedOneWithoutCustomerPaymentsInput
+  customer: Prisma.CustomerCreateNestedOneWithoutPaymentsInput
+  currencyRef: Prisma.CurrencyCreateNestedOneWithoutCustomerPaymentsInput
+  allocations?: Prisma.PaymentAllocationCreateNestedManyWithoutPaymentInput
+  bankAccount?: Prisma.BankAccountCreateNestedOneWithoutCustomerPaymentsInput
+}
+
+export type CustomerPaymentUncheckedCreateWithoutRefundsInput = {
+  id?: string
+  orgId: string
+  branchId: string
+  paymentNumber: string
+  customerId: string
+  status?: $Enums.CustomerPaymentStatus
+  receivedOn: Date | string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency: string
+  method: $Enums.PaymentMethod
+  reference?: string | null
+  notes?: string | null
+  clientRequestId: string
+  createdById?: string | null
+  createdAt?: Date | string
+  voidedAt?: Date | string | null
+  voidedById?: string | null
+  voidReason?: string | null
+  bankAccountId?: string | null
+  allocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutPaymentInput
+}
+
+export type CustomerPaymentCreateOrConnectWithoutRefundsInput = {
+  where: Prisma.CustomerPaymentWhereUniqueInput
+  create: Prisma.XOR<Prisma.CustomerPaymentCreateWithoutRefundsInput, Prisma.CustomerPaymentUncheckedCreateWithoutRefundsInput>
+}
+
+export type CustomerPaymentUpsertWithoutRefundsInput = {
+  update: Prisma.XOR<Prisma.CustomerPaymentUpdateWithoutRefundsInput, Prisma.CustomerPaymentUncheckedUpdateWithoutRefundsInput>
+  create: Prisma.XOR<Prisma.CustomerPaymentCreateWithoutRefundsInput, Prisma.CustomerPaymentUncheckedCreateWithoutRefundsInput>
+  where?: Prisma.CustomerPaymentWhereInput
+}
+
+export type CustomerPaymentUpdateToOneWithWhereWithoutRefundsInput = {
+  where?: Prisma.CustomerPaymentWhereInput
+  data: Prisma.XOR<Prisma.CustomerPaymentUpdateWithoutRefundsInput, Prisma.CustomerPaymentUncheckedUpdateWithoutRefundsInput>
+}
+
+export type CustomerPaymentUpdateWithoutRefundsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  paymentNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumCustomerPaymentStatusFieldUpdateOperationsInput | $Enums.CustomerPaymentStatus
+  receivedOn?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  method?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+  reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientRequestId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branch?: Prisma.BranchUpdateOneRequiredWithoutCustomerPaymentsNestedInput
+  customer?: Prisma.CustomerUpdateOneRequiredWithoutPaymentsNestedInput
+  currencyRef?: Prisma.CurrencyUpdateOneRequiredWithoutCustomerPaymentsNestedInput
+  allocations?: Prisma.PaymentAllocationUpdateManyWithoutPaymentNestedInput
+  bankAccount?: Prisma.BankAccountUpdateOneWithoutCustomerPaymentsNestedInput
+}
+
+export type CustomerPaymentUncheckedUpdateWithoutRefundsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orgId?: Prisma.StringFieldUpdateOperationsInput | string
+  branchId?: Prisma.StringFieldUpdateOperationsInput | string
+  paymentNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumCustomerPaymentStatusFieldUpdateOperationsInput | $Enums.CustomerPaymentStatus
+  receivedOn?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  method?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+  reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientRequestId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  allocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutPaymentNestedInput
+}
+
+export type CustomerPaymentCreateWithoutBankAccountInput = {
+  id?: string
+  paymentNumber: string
+  status?: $Enums.CustomerPaymentStatus
+  receivedOn: Date | string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  method: $Enums.PaymentMethod
+  reference?: string | null
+  notes?: string | null
+  clientRequestId: string
+  createdById?: string | null
+  createdAt?: Date | string
+  voidedAt?: Date | string | null
+  voidedById?: string | null
+  voidReason?: string | null
+  branch: Prisma.BranchCreateNestedOneWithoutCustomerPaymentsInput
+  customer: Prisma.CustomerCreateNestedOneWithoutPaymentsInput
+  currencyRef: Prisma.CurrencyCreateNestedOneWithoutCustomerPaymentsInput
+  allocations?: Prisma.PaymentAllocationCreateNestedManyWithoutPaymentInput
+  refunds?: Prisma.CustomerRefundCreateNestedManyWithoutSourcePaymentInput
+}
+
+export type CustomerPaymentUncheckedCreateWithoutBankAccountInput = {
+  id?: string
+  branchId: string
+  paymentNumber: string
+  customerId: string
+  status?: $Enums.CustomerPaymentStatus
+  receivedOn: Date | string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency: string
+  method: $Enums.PaymentMethod
+  reference?: string | null
+  notes?: string | null
+  clientRequestId: string
+  createdById?: string | null
+  createdAt?: Date | string
+  voidedAt?: Date | string | null
+  voidedById?: string | null
+  voidReason?: string | null
+  allocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutPaymentInput
+  refunds?: Prisma.CustomerRefundUncheckedCreateNestedManyWithoutSourcePaymentInput
+}
+
+export type CustomerPaymentCreateOrConnectWithoutBankAccountInput = {
+  where: Prisma.CustomerPaymentWhereUniqueInput
+  create: Prisma.XOR<Prisma.CustomerPaymentCreateWithoutBankAccountInput, Prisma.CustomerPaymentUncheckedCreateWithoutBankAccountInput>
+}
+
+export type CustomerPaymentCreateManyBankAccountInputEnvelope = {
+  data: Prisma.CustomerPaymentCreateManyBankAccountInput | Prisma.CustomerPaymentCreateManyBankAccountInput[]
+  skipDuplicates?: boolean
+}
+
+export type CustomerPaymentUpsertWithWhereUniqueWithoutBankAccountInput = {
+  where: Prisma.CustomerPaymentWhereUniqueInput
+  update: Prisma.XOR<Prisma.CustomerPaymentUpdateWithoutBankAccountInput, Prisma.CustomerPaymentUncheckedUpdateWithoutBankAccountInput>
+  create: Prisma.XOR<Prisma.CustomerPaymentCreateWithoutBankAccountInput, Prisma.CustomerPaymentUncheckedCreateWithoutBankAccountInput>
+}
+
+export type CustomerPaymentUpdateWithWhereUniqueWithoutBankAccountInput = {
+  where: Prisma.CustomerPaymentWhereUniqueInput
+  data: Prisma.XOR<Prisma.CustomerPaymentUpdateWithoutBankAccountInput, Prisma.CustomerPaymentUncheckedUpdateWithoutBankAccountInput>
+}
+
+export type CustomerPaymentUpdateManyWithWhereWithoutBankAccountInput = {
+  where: Prisma.CustomerPaymentScalarWhereInput
+  data: Prisma.XOR<Prisma.CustomerPaymentUpdateManyMutationInput, Prisma.CustomerPaymentUncheckedUpdateManyWithoutBankAccountInput>
 }
 
 export type CustomerPaymentCreateManyBranchInput = {
@@ -1164,6 +1455,7 @@ export type CustomerPaymentCreateManyBranchInput = {
   voidedAt?: Date | string | null
   voidedById?: string | null
   voidReason?: string | null
+  bankAccountId?: string | null
 }
 
 export type CustomerPaymentUpdateWithoutBranchInput = {
@@ -1184,6 +1476,8 @@ export type CustomerPaymentUpdateWithoutBranchInput = {
   customer?: Prisma.CustomerUpdateOneRequiredWithoutPaymentsNestedInput
   currencyRef?: Prisma.CurrencyUpdateOneRequiredWithoutCustomerPaymentsNestedInput
   allocations?: Prisma.PaymentAllocationUpdateManyWithoutPaymentNestedInput
+  refunds?: Prisma.CustomerRefundUpdateManyWithoutSourcePaymentNestedInput
+  bankAccount?: Prisma.BankAccountUpdateOneWithoutCustomerPaymentsNestedInput
 }
 
 export type CustomerPaymentUncheckedUpdateWithoutBranchInput = {
@@ -1203,7 +1497,9 @@ export type CustomerPaymentUncheckedUpdateWithoutBranchInput = {
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   allocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutPaymentNestedInput
+  refunds?: Prisma.CustomerRefundUncheckedUpdateManyWithoutSourcePaymentNestedInput
 }
 
 export type CustomerPaymentUncheckedUpdateManyWithoutBranchInput = {
@@ -1223,6 +1519,7 @@ export type CustomerPaymentUncheckedUpdateManyWithoutBranchInput = {
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type CustomerPaymentCreateManyCurrencyRefInput = {
@@ -1243,6 +1540,7 @@ export type CustomerPaymentCreateManyCurrencyRefInput = {
   voidedAt?: Date | string | null
   voidedById?: string | null
   voidReason?: string | null
+  bankAccountId?: string | null
 }
 
 export type CustomerPaymentUpdateWithoutCurrencyRefInput = {
@@ -1263,6 +1561,8 @@ export type CustomerPaymentUpdateWithoutCurrencyRefInput = {
   branch?: Prisma.BranchUpdateOneRequiredWithoutCustomerPaymentsNestedInput
   customer?: Prisma.CustomerUpdateOneRequiredWithoutPaymentsNestedInput
   allocations?: Prisma.PaymentAllocationUpdateManyWithoutPaymentNestedInput
+  refunds?: Prisma.CustomerRefundUpdateManyWithoutSourcePaymentNestedInput
+  bankAccount?: Prisma.BankAccountUpdateOneWithoutCustomerPaymentsNestedInput
 }
 
 export type CustomerPaymentUncheckedUpdateWithoutCurrencyRefInput = {
@@ -1283,7 +1583,9 @@ export type CustomerPaymentUncheckedUpdateWithoutCurrencyRefInput = {
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   allocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutPaymentNestedInput
+  refunds?: Prisma.CustomerRefundUncheckedUpdateManyWithoutSourcePaymentNestedInput
 }
 
 export type CustomerPaymentUncheckedUpdateManyWithoutCurrencyRefInput = {
@@ -1304,6 +1606,7 @@ export type CustomerPaymentUncheckedUpdateManyWithoutCurrencyRefInput = {
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type CustomerPaymentCreateManyCustomerInput = {
@@ -1323,6 +1626,7 @@ export type CustomerPaymentCreateManyCustomerInput = {
   voidedAt?: Date | string | null
   voidedById?: string | null
   voidReason?: string | null
+  bankAccountId?: string | null
 }
 
 export type CustomerPaymentUpdateWithoutCustomerInput = {
@@ -1343,6 +1647,8 @@ export type CustomerPaymentUpdateWithoutCustomerInput = {
   branch?: Prisma.BranchUpdateOneRequiredWithoutCustomerPaymentsNestedInput
   currencyRef?: Prisma.CurrencyUpdateOneRequiredWithoutCustomerPaymentsNestedInput
   allocations?: Prisma.PaymentAllocationUpdateManyWithoutPaymentNestedInput
+  refunds?: Prisma.CustomerRefundUpdateManyWithoutSourcePaymentNestedInput
+  bankAccount?: Prisma.BankAccountUpdateOneWithoutCustomerPaymentsNestedInput
 }
 
 export type CustomerPaymentUncheckedUpdateWithoutCustomerInput = {
@@ -1362,13 +1668,100 @@ export type CustomerPaymentUncheckedUpdateWithoutCustomerInput = {
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   allocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutPaymentNestedInput
+  refunds?: Prisma.CustomerRefundUncheckedUpdateManyWithoutSourcePaymentNestedInput
 }
 
 export type CustomerPaymentUncheckedUpdateManyWithoutCustomerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
   paymentNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumCustomerPaymentStatusFieldUpdateOperationsInput | $Enums.CustomerPaymentStatus
+  receivedOn?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  method?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+  reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientRequestId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type CustomerPaymentCreateManyBankAccountInput = {
+  id?: string
+  branchId: string
+  paymentNumber: string
+  customerId: string
+  status?: $Enums.CustomerPaymentStatus
+  receivedOn: Date | string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency: string
+  method: $Enums.PaymentMethod
+  reference?: string | null
+  notes?: string | null
+  clientRequestId: string
+  createdById?: string | null
+  createdAt?: Date | string
+  voidedAt?: Date | string | null
+  voidedById?: string | null
+  voidReason?: string | null
+}
+
+export type CustomerPaymentUpdateWithoutBankAccountInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  paymentNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumCustomerPaymentStatusFieldUpdateOperationsInput | $Enums.CustomerPaymentStatus
+  receivedOn?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  method?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+  reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientRequestId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  branch?: Prisma.BranchUpdateOneRequiredWithoutCustomerPaymentsNestedInput
+  customer?: Prisma.CustomerUpdateOneRequiredWithoutPaymentsNestedInput
+  currencyRef?: Prisma.CurrencyUpdateOneRequiredWithoutCustomerPaymentsNestedInput
+  allocations?: Prisma.PaymentAllocationUpdateManyWithoutPaymentNestedInput
+  refunds?: Prisma.CustomerRefundUpdateManyWithoutSourcePaymentNestedInput
+}
+
+export type CustomerPaymentUncheckedUpdateWithoutBankAccountInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  branchId?: Prisma.StringFieldUpdateOperationsInput | string
+  paymentNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumCustomerPaymentStatusFieldUpdateOperationsInput | $Enums.CustomerPaymentStatus
+  receivedOn?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  method?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+  reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientRequestId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  allocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutPaymentNestedInput
+  refunds?: Prisma.CustomerRefundUncheckedUpdateManyWithoutSourcePaymentNestedInput
+}
+
+export type CustomerPaymentUncheckedUpdateManyWithoutBankAccountInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  branchId?: Prisma.StringFieldUpdateOperationsInput | string
+  paymentNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumCustomerPaymentStatusFieldUpdateOperationsInput | $Enums.CustomerPaymentStatus
   receivedOn?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1391,10 +1784,12 @@ export type CustomerPaymentUncheckedUpdateManyWithoutCustomerInput = {
 
 export type CustomerPaymentCountOutputType = {
   allocations: number
+  refunds: number
 }
 
 export type CustomerPaymentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   allocations?: boolean | CustomerPaymentCountOutputTypeCountAllocationsArgs
+  refunds?: boolean | CustomerPaymentCountOutputTypeCountRefundsArgs
 }
 
 /**
@@ -1412,6 +1807,13 @@ export type CustomerPaymentCountOutputTypeDefaultArgs<ExtArgs extends runtime.Ty
  */
 export type CustomerPaymentCountOutputTypeCountAllocationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.PaymentAllocationWhereInput
+}
+
+/**
+ * CustomerPaymentCountOutputType without action
+ */
+export type CustomerPaymentCountOutputTypeCountRefundsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CustomerRefundWhereInput
 }
 
 
@@ -1434,10 +1836,13 @@ export type CustomerPaymentSelect<ExtArgs extends runtime.Types.Extensions.Inter
   voidedAt?: boolean
   voidedById?: boolean
   voidReason?: boolean
+  bankAccountId?: boolean
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
   customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
   currencyRef?: boolean | Prisma.CurrencyDefaultArgs<ExtArgs>
   allocations?: boolean | Prisma.CustomerPayment$allocationsArgs<ExtArgs>
+  refunds?: boolean | Prisma.CustomerPayment$refundsArgs<ExtArgs>
+  bankAccount?: boolean | Prisma.CustomerPayment$bankAccountArgs<ExtArgs>
   _count?: boolean | Prisma.CustomerPaymentCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["customerPayment"]>
 
@@ -1460,9 +1865,11 @@ export type CustomerPaymentSelectCreateManyAndReturn<ExtArgs extends runtime.Typ
   voidedAt?: boolean
   voidedById?: boolean
   voidReason?: boolean
+  bankAccountId?: boolean
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
   customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
   currencyRef?: boolean | Prisma.CurrencyDefaultArgs<ExtArgs>
+  bankAccount?: boolean | Prisma.CustomerPayment$bankAccountArgs<ExtArgs>
 }, ExtArgs["result"]["customerPayment"]>
 
 export type CustomerPaymentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1484,9 +1891,11 @@ export type CustomerPaymentSelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
   voidedAt?: boolean
   voidedById?: boolean
   voidReason?: boolean
+  bankAccountId?: boolean
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
   customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
   currencyRef?: boolean | Prisma.CurrencyDefaultArgs<ExtArgs>
+  bankAccount?: boolean | Prisma.CustomerPayment$bankAccountArgs<ExtArgs>
 }, ExtArgs["result"]["customerPayment"]>
 
 export type CustomerPaymentSelectScalar = {
@@ -1508,25 +1917,30 @@ export type CustomerPaymentSelectScalar = {
   voidedAt?: boolean
   voidedById?: boolean
   voidReason?: boolean
+  bankAccountId?: boolean
 }
 
-export type CustomerPaymentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "orgId" | "branchId" | "paymentNumber" | "customerId" | "status" | "receivedOn" | "amount" | "currency" | "method" | "reference" | "notes" | "clientRequestId" | "createdById" | "createdAt" | "voidedAt" | "voidedById" | "voidReason", ExtArgs["result"]["customerPayment"]>
+export type CustomerPaymentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "orgId" | "branchId" | "paymentNumber" | "customerId" | "status" | "receivedOn" | "amount" | "currency" | "method" | "reference" | "notes" | "clientRequestId" | "createdById" | "createdAt" | "voidedAt" | "voidedById" | "voidReason" | "bankAccountId", ExtArgs["result"]["customerPayment"]>
 export type CustomerPaymentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
   customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
   currencyRef?: boolean | Prisma.CurrencyDefaultArgs<ExtArgs>
   allocations?: boolean | Prisma.CustomerPayment$allocationsArgs<ExtArgs>
+  refunds?: boolean | Prisma.CustomerPayment$refundsArgs<ExtArgs>
+  bankAccount?: boolean | Prisma.CustomerPayment$bankAccountArgs<ExtArgs>
   _count?: boolean | Prisma.CustomerPaymentCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CustomerPaymentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
   customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
   currencyRef?: boolean | Prisma.CurrencyDefaultArgs<ExtArgs>
+  bankAccount?: boolean | Prisma.CustomerPayment$bankAccountArgs<ExtArgs>
 }
 export type CustomerPaymentIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
   customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
   currencyRef?: boolean | Prisma.CurrencyDefaultArgs<ExtArgs>
+  bankAccount?: boolean | Prisma.CustomerPayment$bankAccountArgs<ExtArgs>
 }
 
 export type $CustomerPaymentPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1536,6 +1950,8 @@ export type $CustomerPaymentPayload<ExtArgs extends runtime.Types.Extensions.Int
     customer: Prisma.$CustomerPayload<ExtArgs>
     currencyRef: Prisma.$CurrencyPayload<ExtArgs>
     allocations: Prisma.$PaymentAllocationPayload<ExtArgs>[]
+    refunds: Prisma.$CustomerRefundPayload<ExtArgs>[]
+    bankAccount: Prisma.$BankAccountPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1556,6 +1972,10 @@ export type $CustomerPaymentPayload<ExtArgs extends runtime.Types.Extensions.Int
     voidedAt: Date | null
     voidedById: string | null
     voidReason: string | null
+    /**
+     * The bank or cash account the money moved through (migration 20261213090000); null = by method.
+     */
+    bankAccountId: string | null
   }, ExtArgs["result"]["customerPayment"]>
   composites: {}
 }
@@ -1954,6 +2374,8 @@ export interface Prisma__CustomerPaymentClient<T, Null = never, ExtArgs extends 
   customer<T extends Prisma.CustomerDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CustomerDefaultArgs<ExtArgs>>): Prisma.Prisma__CustomerClient<runtime.Types.Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   currencyRef<T extends Prisma.CurrencyDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CurrencyDefaultArgs<ExtArgs>>): Prisma.Prisma__CurrencyClient<runtime.Types.Result.GetResult<Prisma.$CurrencyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   allocations<T extends Prisma.CustomerPayment$allocationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CustomerPayment$allocationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentAllocationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  refunds<T extends Prisma.CustomerPayment$refundsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CustomerPayment$refundsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CustomerRefundPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  bankAccount<T extends Prisma.CustomerPayment$bankAccountArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CustomerPayment$bankAccountArgs<ExtArgs>>): Prisma.Prisma__BankAccountClient<runtime.Types.Result.GetResult<Prisma.$BankAccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2001,6 +2423,7 @@ export interface CustomerPaymentFieldRefs {
   readonly voidedAt: Prisma.FieldRef<"CustomerPayment", 'DateTime'>
   readonly voidedById: Prisma.FieldRef<"CustomerPayment", 'String'>
   readonly voidReason: Prisma.FieldRef<"CustomerPayment", 'String'>
+  readonly bankAccountId: Prisma.FieldRef<"CustomerPayment", 'String'>
 }
     
 
@@ -2423,6 +2846,49 @@ export type CustomerPayment$allocationsArgs<ExtArgs extends runtime.Types.Extens
   take?: number
   skip?: number
   distinct?: Prisma.PaymentAllocationScalarFieldEnum | Prisma.PaymentAllocationScalarFieldEnum[]
+}
+
+/**
+ * CustomerPayment.refunds
+ */
+export type CustomerPayment$refundsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CustomerRefund
+   */
+  select?: Prisma.CustomerRefundSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CustomerRefund
+   */
+  omit?: Prisma.CustomerRefundOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CustomerRefundInclude<ExtArgs> | null
+  where?: Prisma.CustomerRefundWhereInput
+  orderBy?: Prisma.CustomerRefundOrderByWithRelationInput | Prisma.CustomerRefundOrderByWithRelationInput[]
+  cursor?: Prisma.CustomerRefundWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CustomerRefundScalarFieldEnum | Prisma.CustomerRefundScalarFieldEnum[]
+}
+
+/**
+ * CustomerPayment.bankAccount
+ */
+export type CustomerPayment$bankAccountArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BankAccount
+   */
+  select?: Prisma.BankAccountSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BankAccount
+   */
+  omit?: Prisma.BankAccountOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BankAccountInclude<ExtArgs> | null
+  where?: Prisma.BankAccountWhereInput
 }
 
 /**

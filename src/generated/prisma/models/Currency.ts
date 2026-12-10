@@ -207,6 +207,14 @@ export type CurrencyWhereInput = {
   customerPayments?: Prisma.CustomerPaymentListRelationFilter
   creditNotes?: Prisma.CreditNoteListRelationFilter
   overheadRates?: Prisma.OverheadRateListRelationFilter
+  creditApplications?: Prisma.CreditApplicationListRelationFilter
+  customerRefunds?: Prisma.CustomerRefundListRelationFilter
+  supplierInvoices?: Prisma.SupplierInvoiceListRelationFilter
+  debitNotes?: Prisma.DebitNoteListRelationFilter
+  supplierPayments?: Prisma.SupplierPaymentListRelationFilter
+  journalEntries?: Prisma.JournalEntryListRelationFilter
+  bankAccounts?: Prisma.BankAccountListRelationFilter
+  bankEntries?: Prisma.BankEntryListRelationFilter
 }
 
 export type CurrencyOrderByWithRelationInput = {
@@ -220,6 +228,14 @@ export type CurrencyOrderByWithRelationInput = {
   customerPayments?: Prisma.CustomerPaymentOrderByRelationAggregateInput
   creditNotes?: Prisma.CreditNoteOrderByRelationAggregateInput
   overheadRates?: Prisma.OverheadRateOrderByRelationAggregateInput
+  creditApplications?: Prisma.CreditApplicationOrderByRelationAggregateInput
+  customerRefunds?: Prisma.CustomerRefundOrderByRelationAggregateInput
+  supplierInvoices?: Prisma.SupplierInvoiceOrderByRelationAggregateInput
+  debitNotes?: Prisma.DebitNoteOrderByRelationAggregateInput
+  supplierPayments?: Prisma.SupplierPaymentOrderByRelationAggregateInput
+  journalEntries?: Prisma.JournalEntryOrderByRelationAggregateInput
+  bankAccounts?: Prisma.BankAccountOrderByRelationAggregateInput
+  bankEntries?: Prisma.BankEntryOrderByRelationAggregateInput
 }
 
 export type CurrencyWhereUniqueInput = Prisma.AtLeast<{
@@ -236,6 +252,14 @@ export type CurrencyWhereUniqueInput = Prisma.AtLeast<{
   customerPayments?: Prisma.CustomerPaymentListRelationFilter
   creditNotes?: Prisma.CreditNoteListRelationFilter
   overheadRates?: Prisma.OverheadRateListRelationFilter
+  creditApplications?: Prisma.CreditApplicationListRelationFilter
+  customerRefunds?: Prisma.CustomerRefundListRelationFilter
+  supplierInvoices?: Prisma.SupplierInvoiceListRelationFilter
+  debitNotes?: Prisma.DebitNoteListRelationFilter
+  supplierPayments?: Prisma.SupplierPaymentListRelationFilter
+  journalEntries?: Prisma.JournalEntryListRelationFilter
+  bankAccounts?: Prisma.BankAccountListRelationFilter
+  bankEntries?: Prisma.BankEntryListRelationFilter
 }, "code">
 
 export type CurrencyOrderByWithAggregationInput = {
@@ -269,6 +293,14 @@ export type CurrencyCreateInput = {
   customerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutCurrencyRefInput
   creditNotes?: Prisma.CreditNoteCreateNestedManyWithoutCurrencyRefInput
   overheadRates?: Prisma.OverheadRateCreateNestedManyWithoutCurrencyRefInput
+  creditApplications?: Prisma.CreditApplicationCreateNestedManyWithoutCurrencyRefInput
+  customerRefunds?: Prisma.CustomerRefundCreateNestedManyWithoutCurrencyRefInput
+  supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutCurrencyRefInput
+  debitNotes?: Prisma.DebitNoteCreateNestedManyWithoutCurrencyRefInput
+  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutCurrencyRefInput
+  journalEntries?: Prisma.JournalEntryCreateNestedManyWithoutCurrencyRefInput
+  bankAccounts?: Prisma.BankAccountCreateNestedManyWithoutCurrencyRefInput
+  bankEntries?: Prisma.BankEntryCreateNestedManyWithoutCurrencyRefInput
 }
 
 export type CurrencyUncheckedCreateInput = {
@@ -282,6 +314,14 @@ export type CurrencyUncheckedCreateInput = {
   customerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutCurrencyRefInput
   creditNotes?: Prisma.CreditNoteUncheckedCreateNestedManyWithoutCurrencyRefInput
   overheadRates?: Prisma.OverheadRateUncheckedCreateNestedManyWithoutCurrencyRefInput
+  creditApplications?: Prisma.CreditApplicationUncheckedCreateNestedManyWithoutCurrencyRefInput
+  customerRefunds?: Prisma.CustomerRefundUncheckedCreateNestedManyWithoutCurrencyRefInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutCurrencyRefInput
+  debitNotes?: Prisma.DebitNoteUncheckedCreateNestedManyWithoutCurrencyRefInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutCurrencyRefInput
+  journalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutCurrencyRefInput
+  bankAccounts?: Prisma.BankAccountUncheckedCreateNestedManyWithoutCurrencyRefInput
+  bankEntries?: Prisma.BankEntryUncheckedCreateNestedManyWithoutCurrencyRefInput
 }
 
 export type CurrencyUpdateInput = {
@@ -295,6 +335,14 @@ export type CurrencyUpdateInput = {
   customerPayments?: Prisma.CustomerPaymentUpdateManyWithoutCurrencyRefNestedInput
   creditNotes?: Prisma.CreditNoteUpdateManyWithoutCurrencyRefNestedInput
   overheadRates?: Prisma.OverheadRateUpdateManyWithoutCurrencyRefNestedInput
+  creditApplications?: Prisma.CreditApplicationUpdateManyWithoutCurrencyRefNestedInput
+  customerRefunds?: Prisma.CustomerRefundUpdateManyWithoutCurrencyRefNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutCurrencyRefNestedInput
+  debitNotes?: Prisma.DebitNoteUpdateManyWithoutCurrencyRefNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutCurrencyRefNestedInput
+  journalEntries?: Prisma.JournalEntryUpdateManyWithoutCurrencyRefNestedInput
+  bankAccounts?: Prisma.BankAccountUpdateManyWithoutCurrencyRefNestedInput
+  bankEntries?: Prisma.BankEntryUpdateManyWithoutCurrencyRefNestedInput
 }
 
 export type CurrencyUncheckedUpdateInput = {
@@ -308,6 +356,14 @@ export type CurrencyUncheckedUpdateInput = {
   customerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutCurrencyRefNestedInput
   creditNotes?: Prisma.CreditNoteUncheckedUpdateManyWithoutCurrencyRefNestedInput
   overheadRates?: Prisma.OverheadRateUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  creditApplications?: Prisma.CreditApplicationUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  customerRefunds?: Prisma.CustomerRefundUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  debitNotes?: Prisma.DebitNoteUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  journalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  bankAccounts?: Prisma.BankAccountUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  bankEntries?: Prisma.BankEntryUncheckedUpdateManyWithoutCurrencyRefNestedInput
 }
 
 export type CurrencyCreateManyInput = {
@@ -464,6 +520,118 @@ export type CurrencyUpdateOneWithoutOverheadRatesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CurrencyUpdateToOneWithWhereWithoutOverheadRatesInput, Prisma.CurrencyUpdateWithoutOverheadRatesInput>, Prisma.CurrencyUncheckedUpdateWithoutOverheadRatesInput>
 }
 
+export type CurrencyCreateNestedOneWithoutCreditApplicationsInput = {
+  create?: Prisma.XOR<Prisma.CurrencyCreateWithoutCreditApplicationsInput, Prisma.CurrencyUncheckedCreateWithoutCreditApplicationsInput>
+  connectOrCreate?: Prisma.CurrencyCreateOrConnectWithoutCreditApplicationsInput
+  connect?: Prisma.CurrencyWhereUniqueInput
+}
+
+export type CurrencyUpdateOneRequiredWithoutCreditApplicationsNestedInput = {
+  create?: Prisma.XOR<Prisma.CurrencyCreateWithoutCreditApplicationsInput, Prisma.CurrencyUncheckedCreateWithoutCreditApplicationsInput>
+  connectOrCreate?: Prisma.CurrencyCreateOrConnectWithoutCreditApplicationsInput
+  upsert?: Prisma.CurrencyUpsertWithoutCreditApplicationsInput
+  connect?: Prisma.CurrencyWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CurrencyUpdateToOneWithWhereWithoutCreditApplicationsInput, Prisma.CurrencyUpdateWithoutCreditApplicationsInput>, Prisma.CurrencyUncheckedUpdateWithoutCreditApplicationsInput>
+}
+
+export type CurrencyCreateNestedOneWithoutCustomerRefundsInput = {
+  create?: Prisma.XOR<Prisma.CurrencyCreateWithoutCustomerRefundsInput, Prisma.CurrencyUncheckedCreateWithoutCustomerRefundsInput>
+  connectOrCreate?: Prisma.CurrencyCreateOrConnectWithoutCustomerRefundsInput
+  connect?: Prisma.CurrencyWhereUniqueInput
+}
+
+export type CurrencyUpdateOneRequiredWithoutCustomerRefundsNestedInput = {
+  create?: Prisma.XOR<Prisma.CurrencyCreateWithoutCustomerRefundsInput, Prisma.CurrencyUncheckedCreateWithoutCustomerRefundsInput>
+  connectOrCreate?: Prisma.CurrencyCreateOrConnectWithoutCustomerRefundsInput
+  upsert?: Prisma.CurrencyUpsertWithoutCustomerRefundsInput
+  connect?: Prisma.CurrencyWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CurrencyUpdateToOneWithWhereWithoutCustomerRefundsInput, Prisma.CurrencyUpdateWithoutCustomerRefundsInput>, Prisma.CurrencyUncheckedUpdateWithoutCustomerRefundsInput>
+}
+
+export type CurrencyCreateNestedOneWithoutSupplierInvoicesInput = {
+  create?: Prisma.XOR<Prisma.CurrencyCreateWithoutSupplierInvoicesInput, Prisma.CurrencyUncheckedCreateWithoutSupplierInvoicesInput>
+  connectOrCreate?: Prisma.CurrencyCreateOrConnectWithoutSupplierInvoicesInput
+  connect?: Prisma.CurrencyWhereUniqueInput
+}
+
+export type CurrencyUpdateOneRequiredWithoutSupplierInvoicesNestedInput = {
+  create?: Prisma.XOR<Prisma.CurrencyCreateWithoutSupplierInvoicesInput, Prisma.CurrencyUncheckedCreateWithoutSupplierInvoicesInput>
+  connectOrCreate?: Prisma.CurrencyCreateOrConnectWithoutSupplierInvoicesInput
+  upsert?: Prisma.CurrencyUpsertWithoutSupplierInvoicesInput
+  connect?: Prisma.CurrencyWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CurrencyUpdateToOneWithWhereWithoutSupplierInvoicesInput, Prisma.CurrencyUpdateWithoutSupplierInvoicesInput>, Prisma.CurrencyUncheckedUpdateWithoutSupplierInvoicesInput>
+}
+
+export type CurrencyCreateNestedOneWithoutDebitNotesInput = {
+  create?: Prisma.XOR<Prisma.CurrencyCreateWithoutDebitNotesInput, Prisma.CurrencyUncheckedCreateWithoutDebitNotesInput>
+  connectOrCreate?: Prisma.CurrencyCreateOrConnectWithoutDebitNotesInput
+  connect?: Prisma.CurrencyWhereUniqueInput
+}
+
+export type CurrencyUpdateOneRequiredWithoutDebitNotesNestedInput = {
+  create?: Prisma.XOR<Prisma.CurrencyCreateWithoutDebitNotesInput, Prisma.CurrencyUncheckedCreateWithoutDebitNotesInput>
+  connectOrCreate?: Prisma.CurrencyCreateOrConnectWithoutDebitNotesInput
+  upsert?: Prisma.CurrencyUpsertWithoutDebitNotesInput
+  connect?: Prisma.CurrencyWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CurrencyUpdateToOneWithWhereWithoutDebitNotesInput, Prisma.CurrencyUpdateWithoutDebitNotesInput>, Prisma.CurrencyUncheckedUpdateWithoutDebitNotesInput>
+}
+
+export type CurrencyCreateNestedOneWithoutSupplierPaymentsInput = {
+  create?: Prisma.XOR<Prisma.CurrencyCreateWithoutSupplierPaymentsInput, Prisma.CurrencyUncheckedCreateWithoutSupplierPaymentsInput>
+  connectOrCreate?: Prisma.CurrencyCreateOrConnectWithoutSupplierPaymentsInput
+  connect?: Prisma.CurrencyWhereUniqueInput
+}
+
+export type CurrencyUpdateOneRequiredWithoutSupplierPaymentsNestedInput = {
+  create?: Prisma.XOR<Prisma.CurrencyCreateWithoutSupplierPaymentsInput, Prisma.CurrencyUncheckedCreateWithoutSupplierPaymentsInput>
+  connectOrCreate?: Prisma.CurrencyCreateOrConnectWithoutSupplierPaymentsInput
+  upsert?: Prisma.CurrencyUpsertWithoutSupplierPaymentsInput
+  connect?: Prisma.CurrencyWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CurrencyUpdateToOneWithWhereWithoutSupplierPaymentsInput, Prisma.CurrencyUpdateWithoutSupplierPaymentsInput>, Prisma.CurrencyUncheckedUpdateWithoutSupplierPaymentsInput>
+}
+
+export type CurrencyCreateNestedOneWithoutJournalEntriesInput = {
+  create?: Prisma.XOR<Prisma.CurrencyCreateWithoutJournalEntriesInput, Prisma.CurrencyUncheckedCreateWithoutJournalEntriesInput>
+  connectOrCreate?: Prisma.CurrencyCreateOrConnectWithoutJournalEntriesInput
+  connect?: Prisma.CurrencyWhereUniqueInput
+}
+
+export type CurrencyUpdateOneRequiredWithoutJournalEntriesNestedInput = {
+  create?: Prisma.XOR<Prisma.CurrencyCreateWithoutJournalEntriesInput, Prisma.CurrencyUncheckedCreateWithoutJournalEntriesInput>
+  connectOrCreate?: Prisma.CurrencyCreateOrConnectWithoutJournalEntriesInput
+  upsert?: Prisma.CurrencyUpsertWithoutJournalEntriesInput
+  connect?: Prisma.CurrencyWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CurrencyUpdateToOneWithWhereWithoutJournalEntriesInput, Prisma.CurrencyUpdateWithoutJournalEntriesInput>, Prisma.CurrencyUncheckedUpdateWithoutJournalEntriesInput>
+}
+
+export type CurrencyCreateNestedOneWithoutBankAccountsInput = {
+  create?: Prisma.XOR<Prisma.CurrencyCreateWithoutBankAccountsInput, Prisma.CurrencyUncheckedCreateWithoutBankAccountsInput>
+  connectOrCreate?: Prisma.CurrencyCreateOrConnectWithoutBankAccountsInput
+  connect?: Prisma.CurrencyWhereUniqueInput
+}
+
+export type CurrencyUpdateOneRequiredWithoutBankAccountsNestedInput = {
+  create?: Prisma.XOR<Prisma.CurrencyCreateWithoutBankAccountsInput, Prisma.CurrencyUncheckedCreateWithoutBankAccountsInput>
+  connectOrCreate?: Prisma.CurrencyCreateOrConnectWithoutBankAccountsInput
+  upsert?: Prisma.CurrencyUpsertWithoutBankAccountsInput
+  connect?: Prisma.CurrencyWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CurrencyUpdateToOneWithWhereWithoutBankAccountsInput, Prisma.CurrencyUpdateWithoutBankAccountsInput>, Prisma.CurrencyUncheckedUpdateWithoutBankAccountsInput>
+}
+
+export type CurrencyCreateNestedOneWithoutBankEntriesInput = {
+  create?: Prisma.XOR<Prisma.CurrencyCreateWithoutBankEntriesInput, Prisma.CurrencyUncheckedCreateWithoutBankEntriesInput>
+  connectOrCreate?: Prisma.CurrencyCreateOrConnectWithoutBankEntriesInput
+  connect?: Prisma.CurrencyWhereUniqueInput
+}
+
+export type CurrencyUpdateOneRequiredWithoutBankEntriesNestedInput = {
+  create?: Prisma.XOR<Prisma.CurrencyCreateWithoutBankEntriesInput, Prisma.CurrencyUncheckedCreateWithoutBankEntriesInput>
+  connectOrCreate?: Prisma.CurrencyCreateOrConnectWithoutBankEntriesInput
+  upsert?: Prisma.CurrencyUpsertWithoutBankEntriesInput
+  connect?: Prisma.CurrencyWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CurrencyUpdateToOneWithWhereWithoutBankEntriesInput, Prisma.CurrencyUpdateWithoutBankEntriesInput>, Prisma.CurrencyUncheckedUpdateWithoutBankEntriesInput>
+}
+
 export type CurrencyCreateWithoutOrganizationsInput = {
   code: string
   name: string
@@ -474,6 +642,14 @@ export type CurrencyCreateWithoutOrganizationsInput = {
   customerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutCurrencyRefInput
   creditNotes?: Prisma.CreditNoteCreateNestedManyWithoutCurrencyRefInput
   overheadRates?: Prisma.OverheadRateCreateNestedManyWithoutCurrencyRefInput
+  creditApplications?: Prisma.CreditApplicationCreateNestedManyWithoutCurrencyRefInput
+  customerRefunds?: Prisma.CustomerRefundCreateNestedManyWithoutCurrencyRefInput
+  supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutCurrencyRefInput
+  debitNotes?: Prisma.DebitNoteCreateNestedManyWithoutCurrencyRefInput
+  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutCurrencyRefInput
+  journalEntries?: Prisma.JournalEntryCreateNestedManyWithoutCurrencyRefInput
+  bankAccounts?: Prisma.BankAccountCreateNestedManyWithoutCurrencyRefInput
+  bankEntries?: Prisma.BankEntryCreateNestedManyWithoutCurrencyRefInput
 }
 
 export type CurrencyUncheckedCreateWithoutOrganizationsInput = {
@@ -486,6 +662,14 @@ export type CurrencyUncheckedCreateWithoutOrganizationsInput = {
   customerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutCurrencyRefInput
   creditNotes?: Prisma.CreditNoteUncheckedCreateNestedManyWithoutCurrencyRefInput
   overheadRates?: Prisma.OverheadRateUncheckedCreateNestedManyWithoutCurrencyRefInput
+  creditApplications?: Prisma.CreditApplicationUncheckedCreateNestedManyWithoutCurrencyRefInput
+  customerRefunds?: Prisma.CustomerRefundUncheckedCreateNestedManyWithoutCurrencyRefInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutCurrencyRefInput
+  debitNotes?: Prisma.DebitNoteUncheckedCreateNestedManyWithoutCurrencyRefInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutCurrencyRefInput
+  journalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutCurrencyRefInput
+  bankAccounts?: Prisma.BankAccountUncheckedCreateNestedManyWithoutCurrencyRefInput
+  bankEntries?: Prisma.BankEntryUncheckedCreateNestedManyWithoutCurrencyRefInput
 }
 
 export type CurrencyCreateOrConnectWithoutOrganizationsInput = {
@@ -514,6 +698,14 @@ export type CurrencyUpdateWithoutOrganizationsInput = {
   customerPayments?: Prisma.CustomerPaymentUpdateManyWithoutCurrencyRefNestedInput
   creditNotes?: Prisma.CreditNoteUpdateManyWithoutCurrencyRefNestedInput
   overheadRates?: Prisma.OverheadRateUpdateManyWithoutCurrencyRefNestedInput
+  creditApplications?: Prisma.CreditApplicationUpdateManyWithoutCurrencyRefNestedInput
+  customerRefunds?: Prisma.CustomerRefundUpdateManyWithoutCurrencyRefNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutCurrencyRefNestedInput
+  debitNotes?: Prisma.DebitNoteUpdateManyWithoutCurrencyRefNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutCurrencyRefNestedInput
+  journalEntries?: Prisma.JournalEntryUpdateManyWithoutCurrencyRefNestedInput
+  bankAccounts?: Prisma.BankAccountUpdateManyWithoutCurrencyRefNestedInput
+  bankEntries?: Prisma.BankEntryUpdateManyWithoutCurrencyRefNestedInput
 }
 
 export type CurrencyUncheckedUpdateWithoutOrganizationsInput = {
@@ -526,6 +718,14 @@ export type CurrencyUncheckedUpdateWithoutOrganizationsInput = {
   customerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutCurrencyRefNestedInput
   creditNotes?: Prisma.CreditNoteUncheckedUpdateManyWithoutCurrencyRefNestedInput
   overheadRates?: Prisma.OverheadRateUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  creditApplications?: Prisma.CreditApplicationUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  customerRefunds?: Prisma.CustomerRefundUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  debitNotes?: Prisma.DebitNoteUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  journalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  bankAccounts?: Prisma.BankAccountUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  bankEntries?: Prisma.BankEntryUncheckedUpdateManyWithoutCurrencyRefNestedInput
 }
 
 export type CurrencyCreateWithoutExchangeRatesAsBaseInput = {
@@ -538,6 +738,14 @@ export type CurrencyCreateWithoutExchangeRatesAsBaseInput = {
   customerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutCurrencyRefInput
   creditNotes?: Prisma.CreditNoteCreateNestedManyWithoutCurrencyRefInput
   overheadRates?: Prisma.OverheadRateCreateNestedManyWithoutCurrencyRefInput
+  creditApplications?: Prisma.CreditApplicationCreateNestedManyWithoutCurrencyRefInput
+  customerRefunds?: Prisma.CustomerRefundCreateNestedManyWithoutCurrencyRefInput
+  supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutCurrencyRefInput
+  debitNotes?: Prisma.DebitNoteCreateNestedManyWithoutCurrencyRefInput
+  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutCurrencyRefInput
+  journalEntries?: Prisma.JournalEntryCreateNestedManyWithoutCurrencyRefInput
+  bankAccounts?: Prisma.BankAccountCreateNestedManyWithoutCurrencyRefInput
+  bankEntries?: Prisma.BankEntryCreateNestedManyWithoutCurrencyRefInput
 }
 
 export type CurrencyUncheckedCreateWithoutExchangeRatesAsBaseInput = {
@@ -550,6 +758,14 @@ export type CurrencyUncheckedCreateWithoutExchangeRatesAsBaseInput = {
   customerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutCurrencyRefInput
   creditNotes?: Prisma.CreditNoteUncheckedCreateNestedManyWithoutCurrencyRefInput
   overheadRates?: Prisma.OverheadRateUncheckedCreateNestedManyWithoutCurrencyRefInput
+  creditApplications?: Prisma.CreditApplicationUncheckedCreateNestedManyWithoutCurrencyRefInput
+  customerRefunds?: Prisma.CustomerRefundUncheckedCreateNestedManyWithoutCurrencyRefInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutCurrencyRefInput
+  debitNotes?: Prisma.DebitNoteUncheckedCreateNestedManyWithoutCurrencyRefInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutCurrencyRefInput
+  journalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutCurrencyRefInput
+  bankAccounts?: Prisma.BankAccountUncheckedCreateNestedManyWithoutCurrencyRefInput
+  bankEntries?: Prisma.BankEntryUncheckedCreateNestedManyWithoutCurrencyRefInput
 }
 
 export type CurrencyCreateOrConnectWithoutExchangeRatesAsBaseInput = {
@@ -567,6 +783,14 @@ export type CurrencyCreateWithoutExchangeRatesAsQuoteInput = {
   customerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutCurrencyRefInput
   creditNotes?: Prisma.CreditNoteCreateNestedManyWithoutCurrencyRefInput
   overheadRates?: Prisma.OverheadRateCreateNestedManyWithoutCurrencyRefInput
+  creditApplications?: Prisma.CreditApplicationCreateNestedManyWithoutCurrencyRefInput
+  customerRefunds?: Prisma.CustomerRefundCreateNestedManyWithoutCurrencyRefInput
+  supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutCurrencyRefInput
+  debitNotes?: Prisma.DebitNoteCreateNestedManyWithoutCurrencyRefInput
+  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutCurrencyRefInput
+  journalEntries?: Prisma.JournalEntryCreateNestedManyWithoutCurrencyRefInput
+  bankAccounts?: Prisma.BankAccountCreateNestedManyWithoutCurrencyRefInput
+  bankEntries?: Prisma.BankEntryCreateNestedManyWithoutCurrencyRefInput
 }
 
 export type CurrencyUncheckedCreateWithoutExchangeRatesAsQuoteInput = {
@@ -579,6 +803,14 @@ export type CurrencyUncheckedCreateWithoutExchangeRatesAsQuoteInput = {
   customerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutCurrencyRefInput
   creditNotes?: Prisma.CreditNoteUncheckedCreateNestedManyWithoutCurrencyRefInput
   overheadRates?: Prisma.OverheadRateUncheckedCreateNestedManyWithoutCurrencyRefInput
+  creditApplications?: Prisma.CreditApplicationUncheckedCreateNestedManyWithoutCurrencyRefInput
+  customerRefunds?: Prisma.CustomerRefundUncheckedCreateNestedManyWithoutCurrencyRefInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutCurrencyRefInput
+  debitNotes?: Prisma.DebitNoteUncheckedCreateNestedManyWithoutCurrencyRefInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutCurrencyRefInput
+  journalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutCurrencyRefInput
+  bankAccounts?: Prisma.BankAccountUncheckedCreateNestedManyWithoutCurrencyRefInput
+  bankEntries?: Prisma.BankEntryUncheckedCreateNestedManyWithoutCurrencyRefInput
 }
 
 export type CurrencyCreateOrConnectWithoutExchangeRatesAsQuoteInput = {
@@ -607,6 +839,14 @@ export type CurrencyUpdateWithoutExchangeRatesAsBaseInput = {
   customerPayments?: Prisma.CustomerPaymentUpdateManyWithoutCurrencyRefNestedInput
   creditNotes?: Prisma.CreditNoteUpdateManyWithoutCurrencyRefNestedInput
   overheadRates?: Prisma.OverheadRateUpdateManyWithoutCurrencyRefNestedInput
+  creditApplications?: Prisma.CreditApplicationUpdateManyWithoutCurrencyRefNestedInput
+  customerRefunds?: Prisma.CustomerRefundUpdateManyWithoutCurrencyRefNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutCurrencyRefNestedInput
+  debitNotes?: Prisma.DebitNoteUpdateManyWithoutCurrencyRefNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutCurrencyRefNestedInput
+  journalEntries?: Prisma.JournalEntryUpdateManyWithoutCurrencyRefNestedInput
+  bankAccounts?: Prisma.BankAccountUpdateManyWithoutCurrencyRefNestedInput
+  bankEntries?: Prisma.BankEntryUpdateManyWithoutCurrencyRefNestedInput
 }
 
 export type CurrencyUncheckedUpdateWithoutExchangeRatesAsBaseInput = {
@@ -619,6 +859,14 @@ export type CurrencyUncheckedUpdateWithoutExchangeRatesAsBaseInput = {
   customerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutCurrencyRefNestedInput
   creditNotes?: Prisma.CreditNoteUncheckedUpdateManyWithoutCurrencyRefNestedInput
   overheadRates?: Prisma.OverheadRateUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  creditApplications?: Prisma.CreditApplicationUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  customerRefunds?: Prisma.CustomerRefundUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  debitNotes?: Prisma.DebitNoteUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  journalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  bankAccounts?: Prisma.BankAccountUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  bankEntries?: Prisma.BankEntryUncheckedUpdateManyWithoutCurrencyRefNestedInput
 }
 
 export type CurrencyUpsertWithoutExchangeRatesAsQuoteInput = {
@@ -642,6 +890,14 @@ export type CurrencyUpdateWithoutExchangeRatesAsQuoteInput = {
   customerPayments?: Prisma.CustomerPaymentUpdateManyWithoutCurrencyRefNestedInput
   creditNotes?: Prisma.CreditNoteUpdateManyWithoutCurrencyRefNestedInput
   overheadRates?: Prisma.OverheadRateUpdateManyWithoutCurrencyRefNestedInput
+  creditApplications?: Prisma.CreditApplicationUpdateManyWithoutCurrencyRefNestedInput
+  customerRefunds?: Prisma.CustomerRefundUpdateManyWithoutCurrencyRefNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutCurrencyRefNestedInput
+  debitNotes?: Prisma.DebitNoteUpdateManyWithoutCurrencyRefNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutCurrencyRefNestedInput
+  journalEntries?: Prisma.JournalEntryUpdateManyWithoutCurrencyRefNestedInput
+  bankAccounts?: Prisma.BankAccountUpdateManyWithoutCurrencyRefNestedInput
+  bankEntries?: Prisma.BankEntryUpdateManyWithoutCurrencyRefNestedInput
 }
 
 export type CurrencyUncheckedUpdateWithoutExchangeRatesAsQuoteInput = {
@@ -654,6 +910,14 @@ export type CurrencyUncheckedUpdateWithoutExchangeRatesAsQuoteInput = {
   customerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutCurrencyRefNestedInput
   creditNotes?: Prisma.CreditNoteUncheckedUpdateManyWithoutCurrencyRefNestedInput
   overheadRates?: Prisma.OverheadRateUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  creditApplications?: Prisma.CreditApplicationUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  customerRefunds?: Prisma.CustomerRefundUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  debitNotes?: Prisma.DebitNoteUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  journalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  bankAccounts?: Prisma.BankAccountUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  bankEntries?: Prisma.BankEntryUncheckedUpdateManyWithoutCurrencyRefNestedInput
 }
 
 export type CurrencyCreateWithoutInvoicesInput = {
@@ -666,6 +930,14 @@ export type CurrencyCreateWithoutInvoicesInput = {
   customerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutCurrencyRefInput
   creditNotes?: Prisma.CreditNoteCreateNestedManyWithoutCurrencyRefInput
   overheadRates?: Prisma.OverheadRateCreateNestedManyWithoutCurrencyRefInput
+  creditApplications?: Prisma.CreditApplicationCreateNestedManyWithoutCurrencyRefInput
+  customerRefunds?: Prisma.CustomerRefundCreateNestedManyWithoutCurrencyRefInput
+  supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutCurrencyRefInput
+  debitNotes?: Prisma.DebitNoteCreateNestedManyWithoutCurrencyRefInput
+  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutCurrencyRefInput
+  journalEntries?: Prisma.JournalEntryCreateNestedManyWithoutCurrencyRefInput
+  bankAccounts?: Prisma.BankAccountCreateNestedManyWithoutCurrencyRefInput
+  bankEntries?: Prisma.BankEntryCreateNestedManyWithoutCurrencyRefInput
 }
 
 export type CurrencyUncheckedCreateWithoutInvoicesInput = {
@@ -678,6 +950,14 @@ export type CurrencyUncheckedCreateWithoutInvoicesInput = {
   customerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutCurrencyRefInput
   creditNotes?: Prisma.CreditNoteUncheckedCreateNestedManyWithoutCurrencyRefInput
   overheadRates?: Prisma.OverheadRateUncheckedCreateNestedManyWithoutCurrencyRefInput
+  creditApplications?: Prisma.CreditApplicationUncheckedCreateNestedManyWithoutCurrencyRefInput
+  customerRefunds?: Prisma.CustomerRefundUncheckedCreateNestedManyWithoutCurrencyRefInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutCurrencyRefInput
+  debitNotes?: Prisma.DebitNoteUncheckedCreateNestedManyWithoutCurrencyRefInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutCurrencyRefInput
+  journalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutCurrencyRefInput
+  bankAccounts?: Prisma.BankAccountUncheckedCreateNestedManyWithoutCurrencyRefInput
+  bankEntries?: Prisma.BankEntryUncheckedCreateNestedManyWithoutCurrencyRefInput
 }
 
 export type CurrencyCreateOrConnectWithoutInvoicesInput = {
@@ -706,6 +986,14 @@ export type CurrencyUpdateWithoutInvoicesInput = {
   customerPayments?: Prisma.CustomerPaymentUpdateManyWithoutCurrencyRefNestedInput
   creditNotes?: Prisma.CreditNoteUpdateManyWithoutCurrencyRefNestedInput
   overheadRates?: Prisma.OverheadRateUpdateManyWithoutCurrencyRefNestedInput
+  creditApplications?: Prisma.CreditApplicationUpdateManyWithoutCurrencyRefNestedInput
+  customerRefunds?: Prisma.CustomerRefundUpdateManyWithoutCurrencyRefNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutCurrencyRefNestedInput
+  debitNotes?: Prisma.DebitNoteUpdateManyWithoutCurrencyRefNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutCurrencyRefNestedInput
+  journalEntries?: Prisma.JournalEntryUpdateManyWithoutCurrencyRefNestedInput
+  bankAccounts?: Prisma.BankAccountUpdateManyWithoutCurrencyRefNestedInput
+  bankEntries?: Prisma.BankEntryUpdateManyWithoutCurrencyRefNestedInput
 }
 
 export type CurrencyUncheckedUpdateWithoutInvoicesInput = {
@@ -718,6 +1006,14 @@ export type CurrencyUncheckedUpdateWithoutInvoicesInput = {
   customerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutCurrencyRefNestedInput
   creditNotes?: Prisma.CreditNoteUncheckedUpdateManyWithoutCurrencyRefNestedInput
   overheadRates?: Prisma.OverheadRateUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  creditApplications?: Prisma.CreditApplicationUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  customerRefunds?: Prisma.CustomerRefundUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  debitNotes?: Prisma.DebitNoteUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  journalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  bankAccounts?: Prisma.BankAccountUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  bankEntries?: Prisma.BankEntryUncheckedUpdateManyWithoutCurrencyRefNestedInput
 }
 
 export type CurrencyCreateWithoutCustomerPaymentsInput = {
@@ -730,6 +1026,14 @@ export type CurrencyCreateWithoutCustomerPaymentsInput = {
   invoices?: Prisma.InvoiceCreateNestedManyWithoutCurrencyRefInput
   creditNotes?: Prisma.CreditNoteCreateNestedManyWithoutCurrencyRefInput
   overheadRates?: Prisma.OverheadRateCreateNestedManyWithoutCurrencyRefInput
+  creditApplications?: Prisma.CreditApplicationCreateNestedManyWithoutCurrencyRefInput
+  customerRefunds?: Prisma.CustomerRefundCreateNestedManyWithoutCurrencyRefInput
+  supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutCurrencyRefInput
+  debitNotes?: Prisma.DebitNoteCreateNestedManyWithoutCurrencyRefInput
+  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutCurrencyRefInput
+  journalEntries?: Prisma.JournalEntryCreateNestedManyWithoutCurrencyRefInput
+  bankAccounts?: Prisma.BankAccountCreateNestedManyWithoutCurrencyRefInput
+  bankEntries?: Prisma.BankEntryCreateNestedManyWithoutCurrencyRefInput
 }
 
 export type CurrencyUncheckedCreateWithoutCustomerPaymentsInput = {
@@ -742,6 +1046,14 @@ export type CurrencyUncheckedCreateWithoutCustomerPaymentsInput = {
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCurrencyRefInput
   creditNotes?: Prisma.CreditNoteUncheckedCreateNestedManyWithoutCurrencyRefInput
   overheadRates?: Prisma.OverheadRateUncheckedCreateNestedManyWithoutCurrencyRefInput
+  creditApplications?: Prisma.CreditApplicationUncheckedCreateNestedManyWithoutCurrencyRefInput
+  customerRefunds?: Prisma.CustomerRefundUncheckedCreateNestedManyWithoutCurrencyRefInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutCurrencyRefInput
+  debitNotes?: Prisma.DebitNoteUncheckedCreateNestedManyWithoutCurrencyRefInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutCurrencyRefInput
+  journalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutCurrencyRefInput
+  bankAccounts?: Prisma.BankAccountUncheckedCreateNestedManyWithoutCurrencyRefInput
+  bankEntries?: Prisma.BankEntryUncheckedCreateNestedManyWithoutCurrencyRefInput
 }
 
 export type CurrencyCreateOrConnectWithoutCustomerPaymentsInput = {
@@ -770,6 +1082,14 @@ export type CurrencyUpdateWithoutCustomerPaymentsInput = {
   invoices?: Prisma.InvoiceUpdateManyWithoutCurrencyRefNestedInput
   creditNotes?: Prisma.CreditNoteUpdateManyWithoutCurrencyRefNestedInput
   overheadRates?: Prisma.OverheadRateUpdateManyWithoutCurrencyRefNestedInput
+  creditApplications?: Prisma.CreditApplicationUpdateManyWithoutCurrencyRefNestedInput
+  customerRefunds?: Prisma.CustomerRefundUpdateManyWithoutCurrencyRefNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutCurrencyRefNestedInput
+  debitNotes?: Prisma.DebitNoteUpdateManyWithoutCurrencyRefNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutCurrencyRefNestedInput
+  journalEntries?: Prisma.JournalEntryUpdateManyWithoutCurrencyRefNestedInput
+  bankAccounts?: Prisma.BankAccountUpdateManyWithoutCurrencyRefNestedInput
+  bankEntries?: Prisma.BankEntryUpdateManyWithoutCurrencyRefNestedInput
 }
 
 export type CurrencyUncheckedUpdateWithoutCustomerPaymentsInput = {
@@ -782,6 +1102,14 @@ export type CurrencyUncheckedUpdateWithoutCustomerPaymentsInput = {
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCurrencyRefNestedInput
   creditNotes?: Prisma.CreditNoteUncheckedUpdateManyWithoutCurrencyRefNestedInput
   overheadRates?: Prisma.OverheadRateUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  creditApplications?: Prisma.CreditApplicationUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  customerRefunds?: Prisma.CustomerRefundUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  debitNotes?: Prisma.DebitNoteUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  journalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  bankAccounts?: Prisma.BankAccountUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  bankEntries?: Prisma.BankEntryUncheckedUpdateManyWithoutCurrencyRefNestedInput
 }
 
 export type CurrencyCreateWithoutCreditNotesInput = {
@@ -794,6 +1122,14 @@ export type CurrencyCreateWithoutCreditNotesInput = {
   invoices?: Prisma.InvoiceCreateNestedManyWithoutCurrencyRefInput
   customerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutCurrencyRefInput
   overheadRates?: Prisma.OverheadRateCreateNestedManyWithoutCurrencyRefInput
+  creditApplications?: Prisma.CreditApplicationCreateNestedManyWithoutCurrencyRefInput
+  customerRefunds?: Prisma.CustomerRefundCreateNestedManyWithoutCurrencyRefInput
+  supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutCurrencyRefInput
+  debitNotes?: Prisma.DebitNoteCreateNestedManyWithoutCurrencyRefInput
+  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutCurrencyRefInput
+  journalEntries?: Prisma.JournalEntryCreateNestedManyWithoutCurrencyRefInput
+  bankAccounts?: Prisma.BankAccountCreateNestedManyWithoutCurrencyRefInput
+  bankEntries?: Prisma.BankEntryCreateNestedManyWithoutCurrencyRefInput
 }
 
 export type CurrencyUncheckedCreateWithoutCreditNotesInput = {
@@ -806,6 +1142,14 @@ export type CurrencyUncheckedCreateWithoutCreditNotesInput = {
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCurrencyRefInput
   customerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutCurrencyRefInput
   overheadRates?: Prisma.OverheadRateUncheckedCreateNestedManyWithoutCurrencyRefInput
+  creditApplications?: Prisma.CreditApplicationUncheckedCreateNestedManyWithoutCurrencyRefInput
+  customerRefunds?: Prisma.CustomerRefundUncheckedCreateNestedManyWithoutCurrencyRefInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutCurrencyRefInput
+  debitNotes?: Prisma.DebitNoteUncheckedCreateNestedManyWithoutCurrencyRefInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutCurrencyRefInput
+  journalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutCurrencyRefInput
+  bankAccounts?: Prisma.BankAccountUncheckedCreateNestedManyWithoutCurrencyRefInput
+  bankEntries?: Prisma.BankEntryUncheckedCreateNestedManyWithoutCurrencyRefInput
 }
 
 export type CurrencyCreateOrConnectWithoutCreditNotesInput = {
@@ -834,6 +1178,14 @@ export type CurrencyUpdateWithoutCreditNotesInput = {
   invoices?: Prisma.InvoiceUpdateManyWithoutCurrencyRefNestedInput
   customerPayments?: Prisma.CustomerPaymentUpdateManyWithoutCurrencyRefNestedInput
   overheadRates?: Prisma.OverheadRateUpdateManyWithoutCurrencyRefNestedInput
+  creditApplications?: Prisma.CreditApplicationUpdateManyWithoutCurrencyRefNestedInput
+  customerRefunds?: Prisma.CustomerRefundUpdateManyWithoutCurrencyRefNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutCurrencyRefNestedInput
+  debitNotes?: Prisma.DebitNoteUpdateManyWithoutCurrencyRefNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutCurrencyRefNestedInput
+  journalEntries?: Prisma.JournalEntryUpdateManyWithoutCurrencyRefNestedInput
+  bankAccounts?: Prisma.BankAccountUpdateManyWithoutCurrencyRefNestedInput
+  bankEntries?: Prisma.BankEntryUpdateManyWithoutCurrencyRefNestedInput
 }
 
 export type CurrencyUncheckedUpdateWithoutCreditNotesInput = {
@@ -846,6 +1198,14 @@ export type CurrencyUncheckedUpdateWithoutCreditNotesInput = {
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCurrencyRefNestedInput
   customerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutCurrencyRefNestedInput
   overheadRates?: Prisma.OverheadRateUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  creditApplications?: Prisma.CreditApplicationUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  customerRefunds?: Prisma.CustomerRefundUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  debitNotes?: Prisma.DebitNoteUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  journalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  bankAccounts?: Prisma.BankAccountUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  bankEntries?: Prisma.BankEntryUncheckedUpdateManyWithoutCurrencyRefNestedInput
 }
 
 export type CurrencyCreateWithoutOverheadRatesInput = {
@@ -858,6 +1218,14 @@ export type CurrencyCreateWithoutOverheadRatesInput = {
   invoices?: Prisma.InvoiceCreateNestedManyWithoutCurrencyRefInput
   customerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutCurrencyRefInput
   creditNotes?: Prisma.CreditNoteCreateNestedManyWithoutCurrencyRefInput
+  creditApplications?: Prisma.CreditApplicationCreateNestedManyWithoutCurrencyRefInput
+  customerRefunds?: Prisma.CustomerRefundCreateNestedManyWithoutCurrencyRefInput
+  supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutCurrencyRefInput
+  debitNotes?: Prisma.DebitNoteCreateNestedManyWithoutCurrencyRefInput
+  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutCurrencyRefInput
+  journalEntries?: Prisma.JournalEntryCreateNestedManyWithoutCurrencyRefInput
+  bankAccounts?: Prisma.BankAccountCreateNestedManyWithoutCurrencyRefInput
+  bankEntries?: Prisma.BankEntryCreateNestedManyWithoutCurrencyRefInput
 }
 
 export type CurrencyUncheckedCreateWithoutOverheadRatesInput = {
@@ -870,6 +1238,14 @@ export type CurrencyUncheckedCreateWithoutOverheadRatesInput = {
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCurrencyRefInput
   customerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutCurrencyRefInput
   creditNotes?: Prisma.CreditNoteUncheckedCreateNestedManyWithoutCurrencyRefInput
+  creditApplications?: Prisma.CreditApplicationUncheckedCreateNestedManyWithoutCurrencyRefInput
+  customerRefunds?: Prisma.CustomerRefundUncheckedCreateNestedManyWithoutCurrencyRefInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutCurrencyRefInput
+  debitNotes?: Prisma.DebitNoteUncheckedCreateNestedManyWithoutCurrencyRefInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutCurrencyRefInput
+  journalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutCurrencyRefInput
+  bankAccounts?: Prisma.BankAccountUncheckedCreateNestedManyWithoutCurrencyRefInput
+  bankEntries?: Prisma.BankEntryUncheckedCreateNestedManyWithoutCurrencyRefInput
 }
 
 export type CurrencyCreateOrConnectWithoutOverheadRatesInput = {
@@ -898,6 +1274,14 @@ export type CurrencyUpdateWithoutOverheadRatesInput = {
   invoices?: Prisma.InvoiceUpdateManyWithoutCurrencyRefNestedInput
   customerPayments?: Prisma.CustomerPaymentUpdateManyWithoutCurrencyRefNestedInput
   creditNotes?: Prisma.CreditNoteUpdateManyWithoutCurrencyRefNestedInput
+  creditApplications?: Prisma.CreditApplicationUpdateManyWithoutCurrencyRefNestedInput
+  customerRefunds?: Prisma.CustomerRefundUpdateManyWithoutCurrencyRefNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutCurrencyRefNestedInput
+  debitNotes?: Prisma.DebitNoteUpdateManyWithoutCurrencyRefNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutCurrencyRefNestedInput
+  journalEntries?: Prisma.JournalEntryUpdateManyWithoutCurrencyRefNestedInput
+  bankAccounts?: Prisma.BankAccountUpdateManyWithoutCurrencyRefNestedInput
+  bankEntries?: Prisma.BankEntryUpdateManyWithoutCurrencyRefNestedInput
 }
 
 export type CurrencyUncheckedUpdateWithoutOverheadRatesInput = {
@@ -910,6 +1294,782 @@ export type CurrencyUncheckedUpdateWithoutOverheadRatesInput = {
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCurrencyRefNestedInput
   customerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutCurrencyRefNestedInput
   creditNotes?: Prisma.CreditNoteUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  creditApplications?: Prisma.CreditApplicationUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  customerRefunds?: Prisma.CustomerRefundUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  debitNotes?: Prisma.DebitNoteUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  journalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  bankAccounts?: Prisma.BankAccountUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  bankEntries?: Prisma.BankEntryUncheckedUpdateManyWithoutCurrencyRefNestedInput
+}
+
+export type CurrencyCreateWithoutCreditApplicationsInput = {
+  code: string
+  name: string
+  decimals?: number
+  organizations?: Prisma.OrganizationCreateNestedManyWithoutCurrencyInput
+  exchangeRatesAsBase?: Prisma.ExchangeRateCreateNestedManyWithoutBaseInput
+  exchangeRatesAsQuote?: Prisma.ExchangeRateCreateNestedManyWithoutQuoteInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutCurrencyRefInput
+  customerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutCurrencyRefInput
+  creditNotes?: Prisma.CreditNoteCreateNestedManyWithoutCurrencyRefInput
+  overheadRates?: Prisma.OverheadRateCreateNestedManyWithoutCurrencyRefInput
+  customerRefunds?: Prisma.CustomerRefundCreateNestedManyWithoutCurrencyRefInput
+  supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutCurrencyRefInput
+  debitNotes?: Prisma.DebitNoteCreateNestedManyWithoutCurrencyRefInput
+  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutCurrencyRefInput
+  journalEntries?: Prisma.JournalEntryCreateNestedManyWithoutCurrencyRefInput
+  bankAccounts?: Prisma.BankAccountCreateNestedManyWithoutCurrencyRefInput
+  bankEntries?: Prisma.BankEntryCreateNestedManyWithoutCurrencyRefInput
+}
+
+export type CurrencyUncheckedCreateWithoutCreditApplicationsInput = {
+  code: string
+  name: string
+  decimals?: number
+  organizations?: Prisma.OrganizationUncheckedCreateNestedManyWithoutCurrencyInput
+  exchangeRatesAsBase?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutBaseInput
+  exchangeRatesAsQuote?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutQuoteInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCurrencyRefInput
+  customerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutCurrencyRefInput
+  creditNotes?: Prisma.CreditNoteUncheckedCreateNestedManyWithoutCurrencyRefInput
+  overheadRates?: Prisma.OverheadRateUncheckedCreateNestedManyWithoutCurrencyRefInput
+  customerRefunds?: Prisma.CustomerRefundUncheckedCreateNestedManyWithoutCurrencyRefInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutCurrencyRefInput
+  debitNotes?: Prisma.DebitNoteUncheckedCreateNestedManyWithoutCurrencyRefInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutCurrencyRefInput
+  journalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutCurrencyRefInput
+  bankAccounts?: Prisma.BankAccountUncheckedCreateNestedManyWithoutCurrencyRefInput
+  bankEntries?: Prisma.BankEntryUncheckedCreateNestedManyWithoutCurrencyRefInput
+}
+
+export type CurrencyCreateOrConnectWithoutCreditApplicationsInput = {
+  where: Prisma.CurrencyWhereUniqueInput
+  create: Prisma.XOR<Prisma.CurrencyCreateWithoutCreditApplicationsInput, Prisma.CurrencyUncheckedCreateWithoutCreditApplicationsInput>
+}
+
+export type CurrencyUpsertWithoutCreditApplicationsInput = {
+  update: Prisma.XOR<Prisma.CurrencyUpdateWithoutCreditApplicationsInput, Prisma.CurrencyUncheckedUpdateWithoutCreditApplicationsInput>
+  create: Prisma.XOR<Prisma.CurrencyCreateWithoutCreditApplicationsInput, Prisma.CurrencyUncheckedCreateWithoutCreditApplicationsInput>
+  where?: Prisma.CurrencyWhereInput
+}
+
+export type CurrencyUpdateToOneWithWhereWithoutCreditApplicationsInput = {
+  where?: Prisma.CurrencyWhereInput
+  data: Prisma.XOR<Prisma.CurrencyUpdateWithoutCreditApplicationsInput, Prisma.CurrencyUncheckedUpdateWithoutCreditApplicationsInput>
+}
+
+export type CurrencyUpdateWithoutCreditApplicationsInput = {
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  decimals?: Prisma.IntFieldUpdateOperationsInput | number
+  organizations?: Prisma.OrganizationUpdateManyWithoutCurrencyNestedInput
+  exchangeRatesAsBase?: Prisma.ExchangeRateUpdateManyWithoutBaseNestedInput
+  exchangeRatesAsQuote?: Prisma.ExchangeRateUpdateManyWithoutQuoteNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutCurrencyRefNestedInput
+  customerPayments?: Prisma.CustomerPaymentUpdateManyWithoutCurrencyRefNestedInput
+  creditNotes?: Prisma.CreditNoteUpdateManyWithoutCurrencyRefNestedInput
+  overheadRates?: Prisma.OverheadRateUpdateManyWithoutCurrencyRefNestedInput
+  customerRefunds?: Prisma.CustomerRefundUpdateManyWithoutCurrencyRefNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutCurrencyRefNestedInput
+  debitNotes?: Prisma.DebitNoteUpdateManyWithoutCurrencyRefNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutCurrencyRefNestedInput
+  journalEntries?: Prisma.JournalEntryUpdateManyWithoutCurrencyRefNestedInput
+  bankAccounts?: Prisma.BankAccountUpdateManyWithoutCurrencyRefNestedInput
+  bankEntries?: Prisma.BankEntryUpdateManyWithoutCurrencyRefNestedInput
+}
+
+export type CurrencyUncheckedUpdateWithoutCreditApplicationsInput = {
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  decimals?: Prisma.IntFieldUpdateOperationsInput | number
+  organizations?: Prisma.OrganizationUncheckedUpdateManyWithoutCurrencyNestedInput
+  exchangeRatesAsBase?: Prisma.ExchangeRateUncheckedUpdateManyWithoutBaseNestedInput
+  exchangeRatesAsQuote?: Prisma.ExchangeRateUncheckedUpdateManyWithoutQuoteNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  customerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  creditNotes?: Prisma.CreditNoteUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  overheadRates?: Prisma.OverheadRateUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  customerRefunds?: Prisma.CustomerRefundUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  debitNotes?: Prisma.DebitNoteUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  journalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  bankAccounts?: Prisma.BankAccountUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  bankEntries?: Prisma.BankEntryUncheckedUpdateManyWithoutCurrencyRefNestedInput
+}
+
+export type CurrencyCreateWithoutCustomerRefundsInput = {
+  code: string
+  name: string
+  decimals?: number
+  organizations?: Prisma.OrganizationCreateNestedManyWithoutCurrencyInput
+  exchangeRatesAsBase?: Prisma.ExchangeRateCreateNestedManyWithoutBaseInput
+  exchangeRatesAsQuote?: Prisma.ExchangeRateCreateNestedManyWithoutQuoteInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutCurrencyRefInput
+  customerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutCurrencyRefInput
+  creditNotes?: Prisma.CreditNoteCreateNestedManyWithoutCurrencyRefInput
+  overheadRates?: Prisma.OverheadRateCreateNestedManyWithoutCurrencyRefInput
+  creditApplications?: Prisma.CreditApplicationCreateNestedManyWithoutCurrencyRefInput
+  supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutCurrencyRefInput
+  debitNotes?: Prisma.DebitNoteCreateNestedManyWithoutCurrencyRefInput
+  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutCurrencyRefInput
+  journalEntries?: Prisma.JournalEntryCreateNestedManyWithoutCurrencyRefInput
+  bankAccounts?: Prisma.BankAccountCreateNestedManyWithoutCurrencyRefInput
+  bankEntries?: Prisma.BankEntryCreateNestedManyWithoutCurrencyRefInput
+}
+
+export type CurrencyUncheckedCreateWithoutCustomerRefundsInput = {
+  code: string
+  name: string
+  decimals?: number
+  organizations?: Prisma.OrganizationUncheckedCreateNestedManyWithoutCurrencyInput
+  exchangeRatesAsBase?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutBaseInput
+  exchangeRatesAsQuote?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutQuoteInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCurrencyRefInput
+  customerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutCurrencyRefInput
+  creditNotes?: Prisma.CreditNoteUncheckedCreateNestedManyWithoutCurrencyRefInput
+  overheadRates?: Prisma.OverheadRateUncheckedCreateNestedManyWithoutCurrencyRefInput
+  creditApplications?: Prisma.CreditApplicationUncheckedCreateNestedManyWithoutCurrencyRefInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutCurrencyRefInput
+  debitNotes?: Prisma.DebitNoteUncheckedCreateNestedManyWithoutCurrencyRefInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutCurrencyRefInput
+  journalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutCurrencyRefInput
+  bankAccounts?: Prisma.BankAccountUncheckedCreateNestedManyWithoutCurrencyRefInput
+  bankEntries?: Prisma.BankEntryUncheckedCreateNestedManyWithoutCurrencyRefInput
+}
+
+export type CurrencyCreateOrConnectWithoutCustomerRefundsInput = {
+  where: Prisma.CurrencyWhereUniqueInput
+  create: Prisma.XOR<Prisma.CurrencyCreateWithoutCustomerRefundsInput, Prisma.CurrencyUncheckedCreateWithoutCustomerRefundsInput>
+}
+
+export type CurrencyUpsertWithoutCustomerRefundsInput = {
+  update: Prisma.XOR<Prisma.CurrencyUpdateWithoutCustomerRefundsInput, Prisma.CurrencyUncheckedUpdateWithoutCustomerRefundsInput>
+  create: Prisma.XOR<Prisma.CurrencyCreateWithoutCustomerRefundsInput, Prisma.CurrencyUncheckedCreateWithoutCustomerRefundsInput>
+  where?: Prisma.CurrencyWhereInput
+}
+
+export type CurrencyUpdateToOneWithWhereWithoutCustomerRefundsInput = {
+  where?: Prisma.CurrencyWhereInput
+  data: Prisma.XOR<Prisma.CurrencyUpdateWithoutCustomerRefundsInput, Prisma.CurrencyUncheckedUpdateWithoutCustomerRefundsInput>
+}
+
+export type CurrencyUpdateWithoutCustomerRefundsInput = {
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  decimals?: Prisma.IntFieldUpdateOperationsInput | number
+  organizations?: Prisma.OrganizationUpdateManyWithoutCurrencyNestedInput
+  exchangeRatesAsBase?: Prisma.ExchangeRateUpdateManyWithoutBaseNestedInput
+  exchangeRatesAsQuote?: Prisma.ExchangeRateUpdateManyWithoutQuoteNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutCurrencyRefNestedInput
+  customerPayments?: Prisma.CustomerPaymentUpdateManyWithoutCurrencyRefNestedInput
+  creditNotes?: Prisma.CreditNoteUpdateManyWithoutCurrencyRefNestedInput
+  overheadRates?: Prisma.OverheadRateUpdateManyWithoutCurrencyRefNestedInput
+  creditApplications?: Prisma.CreditApplicationUpdateManyWithoutCurrencyRefNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutCurrencyRefNestedInput
+  debitNotes?: Prisma.DebitNoteUpdateManyWithoutCurrencyRefNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutCurrencyRefNestedInput
+  journalEntries?: Prisma.JournalEntryUpdateManyWithoutCurrencyRefNestedInput
+  bankAccounts?: Prisma.BankAccountUpdateManyWithoutCurrencyRefNestedInput
+  bankEntries?: Prisma.BankEntryUpdateManyWithoutCurrencyRefNestedInput
+}
+
+export type CurrencyUncheckedUpdateWithoutCustomerRefundsInput = {
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  decimals?: Prisma.IntFieldUpdateOperationsInput | number
+  organizations?: Prisma.OrganizationUncheckedUpdateManyWithoutCurrencyNestedInput
+  exchangeRatesAsBase?: Prisma.ExchangeRateUncheckedUpdateManyWithoutBaseNestedInput
+  exchangeRatesAsQuote?: Prisma.ExchangeRateUncheckedUpdateManyWithoutQuoteNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  customerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  creditNotes?: Prisma.CreditNoteUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  overheadRates?: Prisma.OverheadRateUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  creditApplications?: Prisma.CreditApplicationUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  debitNotes?: Prisma.DebitNoteUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  journalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  bankAccounts?: Prisma.BankAccountUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  bankEntries?: Prisma.BankEntryUncheckedUpdateManyWithoutCurrencyRefNestedInput
+}
+
+export type CurrencyCreateWithoutSupplierInvoicesInput = {
+  code: string
+  name: string
+  decimals?: number
+  organizations?: Prisma.OrganizationCreateNestedManyWithoutCurrencyInput
+  exchangeRatesAsBase?: Prisma.ExchangeRateCreateNestedManyWithoutBaseInput
+  exchangeRatesAsQuote?: Prisma.ExchangeRateCreateNestedManyWithoutQuoteInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutCurrencyRefInput
+  customerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutCurrencyRefInput
+  creditNotes?: Prisma.CreditNoteCreateNestedManyWithoutCurrencyRefInput
+  overheadRates?: Prisma.OverheadRateCreateNestedManyWithoutCurrencyRefInput
+  creditApplications?: Prisma.CreditApplicationCreateNestedManyWithoutCurrencyRefInput
+  customerRefunds?: Prisma.CustomerRefundCreateNestedManyWithoutCurrencyRefInput
+  debitNotes?: Prisma.DebitNoteCreateNestedManyWithoutCurrencyRefInput
+  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutCurrencyRefInput
+  journalEntries?: Prisma.JournalEntryCreateNestedManyWithoutCurrencyRefInput
+  bankAccounts?: Prisma.BankAccountCreateNestedManyWithoutCurrencyRefInput
+  bankEntries?: Prisma.BankEntryCreateNestedManyWithoutCurrencyRefInput
+}
+
+export type CurrencyUncheckedCreateWithoutSupplierInvoicesInput = {
+  code: string
+  name: string
+  decimals?: number
+  organizations?: Prisma.OrganizationUncheckedCreateNestedManyWithoutCurrencyInput
+  exchangeRatesAsBase?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutBaseInput
+  exchangeRatesAsQuote?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutQuoteInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCurrencyRefInput
+  customerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutCurrencyRefInput
+  creditNotes?: Prisma.CreditNoteUncheckedCreateNestedManyWithoutCurrencyRefInput
+  overheadRates?: Prisma.OverheadRateUncheckedCreateNestedManyWithoutCurrencyRefInput
+  creditApplications?: Prisma.CreditApplicationUncheckedCreateNestedManyWithoutCurrencyRefInput
+  customerRefunds?: Prisma.CustomerRefundUncheckedCreateNestedManyWithoutCurrencyRefInput
+  debitNotes?: Prisma.DebitNoteUncheckedCreateNestedManyWithoutCurrencyRefInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutCurrencyRefInput
+  journalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutCurrencyRefInput
+  bankAccounts?: Prisma.BankAccountUncheckedCreateNestedManyWithoutCurrencyRefInput
+  bankEntries?: Prisma.BankEntryUncheckedCreateNestedManyWithoutCurrencyRefInput
+}
+
+export type CurrencyCreateOrConnectWithoutSupplierInvoicesInput = {
+  where: Prisma.CurrencyWhereUniqueInput
+  create: Prisma.XOR<Prisma.CurrencyCreateWithoutSupplierInvoicesInput, Prisma.CurrencyUncheckedCreateWithoutSupplierInvoicesInput>
+}
+
+export type CurrencyUpsertWithoutSupplierInvoicesInput = {
+  update: Prisma.XOR<Prisma.CurrencyUpdateWithoutSupplierInvoicesInput, Prisma.CurrencyUncheckedUpdateWithoutSupplierInvoicesInput>
+  create: Prisma.XOR<Prisma.CurrencyCreateWithoutSupplierInvoicesInput, Prisma.CurrencyUncheckedCreateWithoutSupplierInvoicesInput>
+  where?: Prisma.CurrencyWhereInput
+}
+
+export type CurrencyUpdateToOneWithWhereWithoutSupplierInvoicesInput = {
+  where?: Prisma.CurrencyWhereInput
+  data: Prisma.XOR<Prisma.CurrencyUpdateWithoutSupplierInvoicesInput, Prisma.CurrencyUncheckedUpdateWithoutSupplierInvoicesInput>
+}
+
+export type CurrencyUpdateWithoutSupplierInvoicesInput = {
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  decimals?: Prisma.IntFieldUpdateOperationsInput | number
+  organizations?: Prisma.OrganizationUpdateManyWithoutCurrencyNestedInput
+  exchangeRatesAsBase?: Prisma.ExchangeRateUpdateManyWithoutBaseNestedInput
+  exchangeRatesAsQuote?: Prisma.ExchangeRateUpdateManyWithoutQuoteNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutCurrencyRefNestedInput
+  customerPayments?: Prisma.CustomerPaymentUpdateManyWithoutCurrencyRefNestedInput
+  creditNotes?: Prisma.CreditNoteUpdateManyWithoutCurrencyRefNestedInput
+  overheadRates?: Prisma.OverheadRateUpdateManyWithoutCurrencyRefNestedInput
+  creditApplications?: Prisma.CreditApplicationUpdateManyWithoutCurrencyRefNestedInput
+  customerRefunds?: Prisma.CustomerRefundUpdateManyWithoutCurrencyRefNestedInput
+  debitNotes?: Prisma.DebitNoteUpdateManyWithoutCurrencyRefNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutCurrencyRefNestedInput
+  journalEntries?: Prisma.JournalEntryUpdateManyWithoutCurrencyRefNestedInput
+  bankAccounts?: Prisma.BankAccountUpdateManyWithoutCurrencyRefNestedInput
+  bankEntries?: Prisma.BankEntryUpdateManyWithoutCurrencyRefNestedInput
+}
+
+export type CurrencyUncheckedUpdateWithoutSupplierInvoicesInput = {
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  decimals?: Prisma.IntFieldUpdateOperationsInput | number
+  organizations?: Prisma.OrganizationUncheckedUpdateManyWithoutCurrencyNestedInput
+  exchangeRatesAsBase?: Prisma.ExchangeRateUncheckedUpdateManyWithoutBaseNestedInput
+  exchangeRatesAsQuote?: Prisma.ExchangeRateUncheckedUpdateManyWithoutQuoteNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  customerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  creditNotes?: Prisma.CreditNoteUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  overheadRates?: Prisma.OverheadRateUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  creditApplications?: Prisma.CreditApplicationUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  customerRefunds?: Prisma.CustomerRefundUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  debitNotes?: Prisma.DebitNoteUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  journalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  bankAccounts?: Prisma.BankAccountUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  bankEntries?: Prisma.BankEntryUncheckedUpdateManyWithoutCurrencyRefNestedInput
+}
+
+export type CurrencyCreateWithoutDebitNotesInput = {
+  code: string
+  name: string
+  decimals?: number
+  organizations?: Prisma.OrganizationCreateNestedManyWithoutCurrencyInput
+  exchangeRatesAsBase?: Prisma.ExchangeRateCreateNestedManyWithoutBaseInput
+  exchangeRatesAsQuote?: Prisma.ExchangeRateCreateNestedManyWithoutQuoteInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutCurrencyRefInput
+  customerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutCurrencyRefInput
+  creditNotes?: Prisma.CreditNoteCreateNestedManyWithoutCurrencyRefInput
+  overheadRates?: Prisma.OverheadRateCreateNestedManyWithoutCurrencyRefInput
+  creditApplications?: Prisma.CreditApplicationCreateNestedManyWithoutCurrencyRefInput
+  customerRefunds?: Prisma.CustomerRefundCreateNestedManyWithoutCurrencyRefInput
+  supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutCurrencyRefInput
+  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutCurrencyRefInput
+  journalEntries?: Prisma.JournalEntryCreateNestedManyWithoutCurrencyRefInput
+  bankAccounts?: Prisma.BankAccountCreateNestedManyWithoutCurrencyRefInput
+  bankEntries?: Prisma.BankEntryCreateNestedManyWithoutCurrencyRefInput
+}
+
+export type CurrencyUncheckedCreateWithoutDebitNotesInput = {
+  code: string
+  name: string
+  decimals?: number
+  organizations?: Prisma.OrganizationUncheckedCreateNestedManyWithoutCurrencyInput
+  exchangeRatesAsBase?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutBaseInput
+  exchangeRatesAsQuote?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutQuoteInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCurrencyRefInput
+  customerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutCurrencyRefInput
+  creditNotes?: Prisma.CreditNoteUncheckedCreateNestedManyWithoutCurrencyRefInput
+  overheadRates?: Prisma.OverheadRateUncheckedCreateNestedManyWithoutCurrencyRefInput
+  creditApplications?: Prisma.CreditApplicationUncheckedCreateNestedManyWithoutCurrencyRefInput
+  customerRefunds?: Prisma.CustomerRefundUncheckedCreateNestedManyWithoutCurrencyRefInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutCurrencyRefInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutCurrencyRefInput
+  journalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutCurrencyRefInput
+  bankAccounts?: Prisma.BankAccountUncheckedCreateNestedManyWithoutCurrencyRefInput
+  bankEntries?: Prisma.BankEntryUncheckedCreateNestedManyWithoutCurrencyRefInput
+}
+
+export type CurrencyCreateOrConnectWithoutDebitNotesInput = {
+  where: Prisma.CurrencyWhereUniqueInput
+  create: Prisma.XOR<Prisma.CurrencyCreateWithoutDebitNotesInput, Prisma.CurrencyUncheckedCreateWithoutDebitNotesInput>
+}
+
+export type CurrencyUpsertWithoutDebitNotesInput = {
+  update: Prisma.XOR<Prisma.CurrencyUpdateWithoutDebitNotesInput, Prisma.CurrencyUncheckedUpdateWithoutDebitNotesInput>
+  create: Prisma.XOR<Prisma.CurrencyCreateWithoutDebitNotesInput, Prisma.CurrencyUncheckedCreateWithoutDebitNotesInput>
+  where?: Prisma.CurrencyWhereInput
+}
+
+export type CurrencyUpdateToOneWithWhereWithoutDebitNotesInput = {
+  where?: Prisma.CurrencyWhereInput
+  data: Prisma.XOR<Prisma.CurrencyUpdateWithoutDebitNotesInput, Prisma.CurrencyUncheckedUpdateWithoutDebitNotesInput>
+}
+
+export type CurrencyUpdateWithoutDebitNotesInput = {
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  decimals?: Prisma.IntFieldUpdateOperationsInput | number
+  organizations?: Prisma.OrganizationUpdateManyWithoutCurrencyNestedInput
+  exchangeRatesAsBase?: Prisma.ExchangeRateUpdateManyWithoutBaseNestedInput
+  exchangeRatesAsQuote?: Prisma.ExchangeRateUpdateManyWithoutQuoteNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutCurrencyRefNestedInput
+  customerPayments?: Prisma.CustomerPaymentUpdateManyWithoutCurrencyRefNestedInput
+  creditNotes?: Prisma.CreditNoteUpdateManyWithoutCurrencyRefNestedInput
+  overheadRates?: Prisma.OverheadRateUpdateManyWithoutCurrencyRefNestedInput
+  creditApplications?: Prisma.CreditApplicationUpdateManyWithoutCurrencyRefNestedInput
+  customerRefunds?: Prisma.CustomerRefundUpdateManyWithoutCurrencyRefNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutCurrencyRefNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutCurrencyRefNestedInput
+  journalEntries?: Prisma.JournalEntryUpdateManyWithoutCurrencyRefNestedInput
+  bankAccounts?: Prisma.BankAccountUpdateManyWithoutCurrencyRefNestedInput
+  bankEntries?: Prisma.BankEntryUpdateManyWithoutCurrencyRefNestedInput
+}
+
+export type CurrencyUncheckedUpdateWithoutDebitNotesInput = {
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  decimals?: Prisma.IntFieldUpdateOperationsInput | number
+  organizations?: Prisma.OrganizationUncheckedUpdateManyWithoutCurrencyNestedInput
+  exchangeRatesAsBase?: Prisma.ExchangeRateUncheckedUpdateManyWithoutBaseNestedInput
+  exchangeRatesAsQuote?: Prisma.ExchangeRateUncheckedUpdateManyWithoutQuoteNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  customerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  creditNotes?: Prisma.CreditNoteUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  overheadRates?: Prisma.OverheadRateUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  creditApplications?: Prisma.CreditApplicationUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  customerRefunds?: Prisma.CustomerRefundUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  journalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  bankAccounts?: Prisma.BankAccountUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  bankEntries?: Prisma.BankEntryUncheckedUpdateManyWithoutCurrencyRefNestedInput
+}
+
+export type CurrencyCreateWithoutSupplierPaymentsInput = {
+  code: string
+  name: string
+  decimals?: number
+  organizations?: Prisma.OrganizationCreateNestedManyWithoutCurrencyInput
+  exchangeRatesAsBase?: Prisma.ExchangeRateCreateNestedManyWithoutBaseInput
+  exchangeRatesAsQuote?: Prisma.ExchangeRateCreateNestedManyWithoutQuoteInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutCurrencyRefInput
+  customerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutCurrencyRefInput
+  creditNotes?: Prisma.CreditNoteCreateNestedManyWithoutCurrencyRefInput
+  overheadRates?: Prisma.OverheadRateCreateNestedManyWithoutCurrencyRefInput
+  creditApplications?: Prisma.CreditApplicationCreateNestedManyWithoutCurrencyRefInput
+  customerRefunds?: Prisma.CustomerRefundCreateNestedManyWithoutCurrencyRefInput
+  supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutCurrencyRefInput
+  debitNotes?: Prisma.DebitNoteCreateNestedManyWithoutCurrencyRefInput
+  journalEntries?: Prisma.JournalEntryCreateNestedManyWithoutCurrencyRefInput
+  bankAccounts?: Prisma.BankAccountCreateNestedManyWithoutCurrencyRefInput
+  bankEntries?: Prisma.BankEntryCreateNestedManyWithoutCurrencyRefInput
+}
+
+export type CurrencyUncheckedCreateWithoutSupplierPaymentsInput = {
+  code: string
+  name: string
+  decimals?: number
+  organizations?: Prisma.OrganizationUncheckedCreateNestedManyWithoutCurrencyInput
+  exchangeRatesAsBase?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutBaseInput
+  exchangeRatesAsQuote?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutQuoteInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCurrencyRefInput
+  customerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutCurrencyRefInput
+  creditNotes?: Prisma.CreditNoteUncheckedCreateNestedManyWithoutCurrencyRefInput
+  overheadRates?: Prisma.OverheadRateUncheckedCreateNestedManyWithoutCurrencyRefInput
+  creditApplications?: Prisma.CreditApplicationUncheckedCreateNestedManyWithoutCurrencyRefInput
+  customerRefunds?: Prisma.CustomerRefundUncheckedCreateNestedManyWithoutCurrencyRefInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutCurrencyRefInput
+  debitNotes?: Prisma.DebitNoteUncheckedCreateNestedManyWithoutCurrencyRefInput
+  journalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutCurrencyRefInput
+  bankAccounts?: Prisma.BankAccountUncheckedCreateNestedManyWithoutCurrencyRefInput
+  bankEntries?: Prisma.BankEntryUncheckedCreateNestedManyWithoutCurrencyRefInput
+}
+
+export type CurrencyCreateOrConnectWithoutSupplierPaymentsInput = {
+  where: Prisma.CurrencyWhereUniqueInput
+  create: Prisma.XOR<Prisma.CurrencyCreateWithoutSupplierPaymentsInput, Prisma.CurrencyUncheckedCreateWithoutSupplierPaymentsInput>
+}
+
+export type CurrencyUpsertWithoutSupplierPaymentsInput = {
+  update: Prisma.XOR<Prisma.CurrencyUpdateWithoutSupplierPaymentsInput, Prisma.CurrencyUncheckedUpdateWithoutSupplierPaymentsInput>
+  create: Prisma.XOR<Prisma.CurrencyCreateWithoutSupplierPaymentsInput, Prisma.CurrencyUncheckedCreateWithoutSupplierPaymentsInput>
+  where?: Prisma.CurrencyWhereInput
+}
+
+export type CurrencyUpdateToOneWithWhereWithoutSupplierPaymentsInput = {
+  where?: Prisma.CurrencyWhereInput
+  data: Prisma.XOR<Prisma.CurrencyUpdateWithoutSupplierPaymentsInput, Prisma.CurrencyUncheckedUpdateWithoutSupplierPaymentsInput>
+}
+
+export type CurrencyUpdateWithoutSupplierPaymentsInput = {
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  decimals?: Prisma.IntFieldUpdateOperationsInput | number
+  organizations?: Prisma.OrganizationUpdateManyWithoutCurrencyNestedInput
+  exchangeRatesAsBase?: Prisma.ExchangeRateUpdateManyWithoutBaseNestedInput
+  exchangeRatesAsQuote?: Prisma.ExchangeRateUpdateManyWithoutQuoteNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutCurrencyRefNestedInput
+  customerPayments?: Prisma.CustomerPaymentUpdateManyWithoutCurrencyRefNestedInput
+  creditNotes?: Prisma.CreditNoteUpdateManyWithoutCurrencyRefNestedInput
+  overheadRates?: Prisma.OverheadRateUpdateManyWithoutCurrencyRefNestedInput
+  creditApplications?: Prisma.CreditApplicationUpdateManyWithoutCurrencyRefNestedInput
+  customerRefunds?: Prisma.CustomerRefundUpdateManyWithoutCurrencyRefNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutCurrencyRefNestedInput
+  debitNotes?: Prisma.DebitNoteUpdateManyWithoutCurrencyRefNestedInput
+  journalEntries?: Prisma.JournalEntryUpdateManyWithoutCurrencyRefNestedInput
+  bankAccounts?: Prisma.BankAccountUpdateManyWithoutCurrencyRefNestedInput
+  bankEntries?: Prisma.BankEntryUpdateManyWithoutCurrencyRefNestedInput
+}
+
+export type CurrencyUncheckedUpdateWithoutSupplierPaymentsInput = {
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  decimals?: Prisma.IntFieldUpdateOperationsInput | number
+  organizations?: Prisma.OrganizationUncheckedUpdateManyWithoutCurrencyNestedInput
+  exchangeRatesAsBase?: Prisma.ExchangeRateUncheckedUpdateManyWithoutBaseNestedInput
+  exchangeRatesAsQuote?: Prisma.ExchangeRateUncheckedUpdateManyWithoutQuoteNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  customerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  creditNotes?: Prisma.CreditNoteUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  overheadRates?: Prisma.OverheadRateUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  creditApplications?: Prisma.CreditApplicationUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  customerRefunds?: Prisma.CustomerRefundUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  debitNotes?: Prisma.DebitNoteUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  journalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  bankAccounts?: Prisma.BankAccountUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  bankEntries?: Prisma.BankEntryUncheckedUpdateManyWithoutCurrencyRefNestedInput
+}
+
+export type CurrencyCreateWithoutJournalEntriesInput = {
+  code: string
+  name: string
+  decimals?: number
+  organizations?: Prisma.OrganizationCreateNestedManyWithoutCurrencyInput
+  exchangeRatesAsBase?: Prisma.ExchangeRateCreateNestedManyWithoutBaseInput
+  exchangeRatesAsQuote?: Prisma.ExchangeRateCreateNestedManyWithoutQuoteInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutCurrencyRefInput
+  customerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutCurrencyRefInput
+  creditNotes?: Prisma.CreditNoteCreateNestedManyWithoutCurrencyRefInput
+  overheadRates?: Prisma.OverheadRateCreateNestedManyWithoutCurrencyRefInput
+  creditApplications?: Prisma.CreditApplicationCreateNestedManyWithoutCurrencyRefInput
+  customerRefunds?: Prisma.CustomerRefundCreateNestedManyWithoutCurrencyRefInput
+  supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutCurrencyRefInput
+  debitNotes?: Prisma.DebitNoteCreateNestedManyWithoutCurrencyRefInput
+  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutCurrencyRefInput
+  bankAccounts?: Prisma.BankAccountCreateNestedManyWithoutCurrencyRefInput
+  bankEntries?: Prisma.BankEntryCreateNestedManyWithoutCurrencyRefInput
+}
+
+export type CurrencyUncheckedCreateWithoutJournalEntriesInput = {
+  code: string
+  name: string
+  decimals?: number
+  organizations?: Prisma.OrganizationUncheckedCreateNestedManyWithoutCurrencyInput
+  exchangeRatesAsBase?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutBaseInput
+  exchangeRatesAsQuote?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutQuoteInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCurrencyRefInput
+  customerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutCurrencyRefInput
+  creditNotes?: Prisma.CreditNoteUncheckedCreateNestedManyWithoutCurrencyRefInput
+  overheadRates?: Prisma.OverheadRateUncheckedCreateNestedManyWithoutCurrencyRefInput
+  creditApplications?: Prisma.CreditApplicationUncheckedCreateNestedManyWithoutCurrencyRefInput
+  customerRefunds?: Prisma.CustomerRefundUncheckedCreateNestedManyWithoutCurrencyRefInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutCurrencyRefInput
+  debitNotes?: Prisma.DebitNoteUncheckedCreateNestedManyWithoutCurrencyRefInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutCurrencyRefInput
+  bankAccounts?: Prisma.BankAccountUncheckedCreateNestedManyWithoutCurrencyRefInput
+  bankEntries?: Prisma.BankEntryUncheckedCreateNestedManyWithoutCurrencyRefInput
+}
+
+export type CurrencyCreateOrConnectWithoutJournalEntriesInput = {
+  where: Prisma.CurrencyWhereUniqueInput
+  create: Prisma.XOR<Prisma.CurrencyCreateWithoutJournalEntriesInput, Prisma.CurrencyUncheckedCreateWithoutJournalEntriesInput>
+}
+
+export type CurrencyUpsertWithoutJournalEntriesInput = {
+  update: Prisma.XOR<Prisma.CurrencyUpdateWithoutJournalEntriesInput, Prisma.CurrencyUncheckedUpdateWithoutJournalEntriesInput>
+  create: Prisma.XOR<Prisma.CurrencyCreateWithoutJournalEntriesInput, Prisma.CurrencyUncheckedCreateWithoutJournalEntriesInput>
+  where?: Prisma.CurrencyWhereInput
+}
+
+export type CurrencyUpdateToOneWithWhereWithoutJournalEntriesInput = {
+  where?: Prisma.CurrencyWhereInput
+  data: Prisma.XOR<Prisma.CurrencyUpdateWithoutJournalEntriesInput, Prisma.CurrencyUncheckedUpdateWithoutJournalEntriesInput>
+}
+
+export type CurrencyUpdateWithoutJournalEntriesInput = {
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  decimals?: Prisma.IntFieldUpdateOperationsInput | number
+  organizations?: Prisma.OrganizationUpdateManyWithoutCurrencyNestedInput
+  exchangeRatesAsBase?: Prisma.ExchangeRateUpdateManyWithoutBaseNestedInput
+  exchangeRatesAsQuote?: Prisma.ExchangeRateUpdateManyWithoutQuoteNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutCurrencyRefNestedInput
+  customerPayments?: Prisma.CustomerPaymentUpdateManyWithoutCurrencyRefNestedInput
+  creditNotes?: Prisma.CreditNoteUpdateManyWithoutCurrencyRefNestedInput
+  overheadRates?: Prisma.OverheadRateUpdateManyWithoutCurrencyRefNestedInput
+  creditApplications?: Prisma.CreditApplicationUpdateManyWithoutCurrencyRefNestedInput
+  customerRefunds?: Prisma.CustomerRefundUpdateManyWithoutCurrencyRefNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutCurrencyRefNestedInput
+  debitNotes?: Prisma.DebitNoteUpdateManyWithoutCurrencyRefNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutCurrencyRefNestedInput
+  bankAccounts?: Prisma.BankAccountUpdateManyWithoutCurrencyRefNestedInput
+  bankEntries?: Prisma.BankEntryUpdateManyWithoutCurrencyRefNestedInput
+}
+
+export type CurrencyUncheckedUpdateWithoutJournalEntriesInput = {
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  decimals?: Prisma.IntFieldUpdateOperationsInput | number
+  organizations?: Prisma.OrganizationUncheckedUpdateManyWithoutCurrencyNestedInput
+  exchangeRatesAsBase?: Prisma.ExchangeRateUncheckedUpdateManyWithoutBaseNestedInput
+  exchangeRatesAsQuote?: Prisma.ExchangeRateUncheckedUpdateManyWithoutQuoteNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  customerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  creditNotes?: Prisma.CreditNoteUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  overheadRates?: Prisma.OverheadRateUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  creditApplications?: Prisma.CreditApplicationUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  customerRefunds?: Prisma.CustomerRefundUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  debitNotes?: Prisma.DebitNoteUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  bankAccounts?: Prisma.BankAccountUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  bankEntries?: Prisma.BankEntryUncheckedUpdateManyWithoutCurrencyRefNestedInput
+}
+
+export type CurrencyCreateWithoutBankAccountsInput = {
+  code: string
+  name: string
+  decimals?: number
+  organizations?: Prisma.OrganizationCreateNestedManyWithoutCurrencyInput
+  exchangeRatesAsBase?: Prisma.ExchangeRateCreateNestedManyWithoutBaseInput
+  exchangeRatesAsQuote?: Prisma.ExchangeRateCreateNestedManyWithoutQuoteInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutCurrencyRefInput
+  customerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutCurrencyRefInput
+  creditNotes?: Prisma.CreditNoteCreateNestedManyWithoutCurrencyRefInput
+  overheadRates?: Prisma.OverheadRateCreateNestedManyWithoutCurrencyRefInput
+  creditApplications?: Prisma.CreditApplicationCreateNestedManyWithoutCurrencyRefInput
+  customerRefunds?: Prisma.CustomerRefundCreateNestedManyWithoutCurrencyRefInput
+  supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutCurrencyRefInput
+  debitNotes?: Prisma.DebitNoteCreateNestedManyWithoutCurrencyRefInput
+  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutCurrencyRefInput
+  journalEntries?: Prisma.JournalEntryCreateNestedManyWithoutCurrencyRefInput
+  bankEntries?: Prisma.BankEntryCreateNestedManyWithoutCurrencyRefInput
+}
+
+export type CurrencyUncheckedCreateWithoutBankAccountsInput = {
+  code: string
+  name: string
+  decimals?: number
+  organizations?: Prisma.OrganizationUncheckedCreateNestedManyWithoutCurrencyInput
+  exchangeRatesAsBase?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutBaseInput
+  exchangeRatesAsQuote?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutQuoteInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCurrencyRefInput
+  customerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutCurrencyRefInput
+  creditNotes?: Prisma.CreditNoteUncheckedCreateNestedManyWithoutCurrencyRefInput
+  overheadRates?: Prisma.OverheadRateUncheckedCreateNestedManyWithoutCurrencyRefInput
+  creditApplications?: Prisma.CreditApplicationUncheckedCreateNestedManyWithoutCurrencyRefInput
+  customerRefunds?: Prisma.CustomerRefundUncheckedCreateNestedManyWithoutCurrencyRefInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutCurrencyRefInput
+  debitNotes?: Prisma.DebitNoteUncheckedCreateNestedManyWithoutCurrencyRefInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutCurrencyRefInput
+  journalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutCurrencyRefInput
+  bankEntries?: Prisma.BankEntryUncheckedCreateNestedManyWithoutCurrencyRefInput
+}
+
+export type CurrencyCreateOrConnectWithoutBankAccountsInput = {
+  where: Prisma.CurrencyWhereUniqueInput
+  create: Prisma.XOR<Prisma.CurrencyCreateWithoutBankAccountsInput, Prisma.CurrencyUncheckedCreateWithoutBankAccountsInput>
+}
+
+export type CurrencyUpsertWithoutBankAccountsInput = {
+  update: Prisma.XOR<Prisma.CurrencyUpdateWithoutBankAccountsInput, Prisma.CurrencyUncheckedUpdateWithoutBankAccountsInput>
+  create: Prisma.XOR<Prisma.CurrencyCreateWithoutBankAccountsInput, Prisma.CurrencyUncheckedCreateWithoutBankAccountsInput>
+  where?: Prisma.CurrencyWhereInput
+}
+
+export type CurrencyUpdateToOneWithWhereWithoutBankAccountsInput = {
+  where?: Prisma.CurrencyWhereInput
+  data: Prisma.XOR<Prisma.CurrencyUpdateWithoutBankAccountsInput, Prisma.CurrencyUncheckedUpdateWithoutBankAccountsInput>
+}
+
+export type CurrencyUpdateWithoutBankAccountsInput = {
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  decimals?: Prisma.IntFieldUpdateOperationsInput | number
+  organizations?: Prisma.OrganizationUpdateManyWithoutCurrencyNestedInput
+  exchangeRatesAsBase?: Prisma.ExchangeRateUpdateManyWithoutBaseNestedInput
+  exchangeRatesAsQuote?: Prisma.ExchangeRateUpdateManyWithoutQuoteNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutCurrencyRefNestedInput
+  customerPayments?: Prisma.CustomerPaymentUpdateManyWithoutCurrencyRefNestedInput
+  creditNotes?: Prisma.CreditNoteUpdateManyWithoutCurrencyRefNestedInput
+  overheadRates?: Prisma.OverheadRateUpdateManyWithoutCurrencyRefNestedInput
+  creditApplications?: Prisma.CreditApplicationUpdateManyWithoutCurrencyRefNestedInput
+  customerRefunds?: Prisma.CustomerRefundUpdateManyWithoutCurrencyRefNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutCurrencyRefNestedInput
+  debitNotes?: Prisma.DebitNoteUpdateManyWithoutCurrencyRefNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutCurrencyRefNestedInput
+  journalEntries?: Prisma.JournalEntryUpdateManyWithoutCurrencyRefNestedInput
+  bankEntries?: Prisma.BankEntryUpdateManyWithoutCurrencyRefNestedInput
+}
+
+export type CurrencyUncheckedUpdateWithoutBankAccountsInput = {
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  decimals?: Prisma.IntFieldUpdateOperationsInput | number
+  organizations?: Prisma.OrganizationUncheckedUpdateManyWithoutCurrencyNestedInput
+  exchangeRatesAsBase?: Prisma.ExchangeRateUncheckedUpdateManyWithoutBaseNestedInput
+  exchangeRatesAsQuote?: Prisma.ExchangeRateUncheckedUpdateManyWithoutQuoteNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  customerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  creditNotes?: Prisma.CreditNoteUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  overheadRates?: Prisma.OverheadRateUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  creditApplications?: Prisma.CreditApplicationUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  customerRefunds?: Prisma.CustomerRefundUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  debitNotes?: Prisma.DebitNoteUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  journalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  bankEntries?: Prisma.BankEntryUncheckedUpdateManyWithoutCurrencyRefNestedInput
+}
+
+export type CurrencyCreateWithoutBankEntriesInput = {
+  code: string
+  name: string
+  decimals?: number
+  organizations?: Prisma.OrganizationCreateNestedManyWithoutCurrencyInput
+  exchangeRatesAsBase?: Prisma.ExchangeRateCreateNestedManyWithoutBaseInput
+  exchangeRatesAsQuote?: Prisma.ExchangeRateCreateNestedManyWithoutQuoteInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutCurrencyRefInput
+  customerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutCurrencyRefInput
+  creditNotes?: Prisma.CreditNoteCreateNestedManyWithoutCurrencyRefInput
+  overheadRates?: Prisma.OverheadRateCreateNestedManyWithoutCurrencyRefInput
+  creditApplications?: Prisma.CreditApplicationCreateNestedManyWithoutCurrencyRefInput
+  customerRefunds?: Prisma.CustomerRefundCreateNestedManyWithoutCurrencyRefInput
+  supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutCurrencyRefInput
+  debitNotes?: Prisma.DebitNoteCreateNestedManyWithoutCurrencyRefInput
+  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutCurrencyRefInput
+  journalEntries?: Prisma.JournalEntryCreateNestedManyWithoutCurrencyRefInput
+  bankAccounts?: Prisma.BankAccountCreateNestedManyWithoutCurrencyRefInput
+}
+
+export type CurrencyUncheckedCreateWithoutBankEntriesInput = {
+  code: string
+  name: string
+  decimals?: number
+  organizations?: Prisma.OrganizationUncheckedCreateNestedManyWithoutCurrencyInput
+  exchangeRatesAsBase?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutBaseInput
+  exchangeRatesAsQuote?: Prisma.ExchangeRateUncheckedCreateNestedManyWithoutQuoteInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCurrencyRefInput
+  customerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutCurrencyRefInput
+  creditNotes?: Prisma.CreditNoteUncheckedCreateNestedManyWithoutCurrencyRefInput
+  overheadRates?: Prisma.OverheadRateUncheckedCreateNestedManyWithoutCurrencyRefInput
+  creditApplications?: Prisma.CreditApplicationUncheckedCreateNestedManyWithoutCurrencyRefInput
+  customerRefunds?: Prisma.CustomerRefundUncheckedCreateNestedManyWithoutCurrencyRefInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutCurrencyRefInput
+  debitNotes?: Prisma.DebitNoteUncheckedCreateNestedManyWithoutCurrencyRefInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutCurrencyRefInput
+  journalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutCurrencyRefInput
+  bankAccounts?: Prisma.BankAccountUncheckedCreateNestedManyWithoutCurrencyRefInput
+}
+
+export type CurrencyCreateOrConnectWithoutBankEntriesInput = {
+  where: Prisma.CurrencyWhereUniqueInput
+  create: Prisma.XOR<Prisma.CurrencyCreateWithoutBankEntriesInput, Prisma.CurrencyUncheckedCreateWithoutBankEntriesInput>
+}
+
+export type CurrencyUpsertWithoutBankEntriesInput = {
+  update: Prisma.XOR<Prisma.CurrencyUpdateWithoutBankEntriesInput, Prisma.CurrencyUncheckedUpdateWithoutBankEntriesInput>
+  create: Prisma.XOR<Prisma.CurrencyCreateWithoutBankEntriesInput, Prisma.CurrencyUncheckedCreateWithoutBankEntriesInput>
+  where?: Prisma.CurrencyWhereInput
+}
+
+export type CurrencyUpdateToOneWithWhereWithoutBankEntriesInput = {
+  where?: Prisma.CurrencyWhereInput
+  data: Prisma.XOR<Prisma.CurrencyUpdateWithoutBankEntriesInput, Prisma.CurrencyUncheckedUpdateWithoutBankEntriesInput>
+}
+
+export type CurrencyUpdateWithoutBankEntriesInput = {
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  decimals?: Prisma.IntFieldUpdateOperationsInput | number
+  organizations?: Prisma.OrganizationUpdateManyWithoutCurrencyNestedInput
+  exchangeRatesAsBase?: Prisma.ExchangeRateUpdateManyWithoutBaseNestedInput
+  exchangeRatesAsQuote?: Prisma.ExchangeRateUpdateManyWithoutQuoteNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutCurrencyRefNestedInput
+  customerPayments?: Prisma.CustomerPaymentUpdateManyWithoutCurrencyRefNestedInput
+  creditNotes?: Prisma.CreditNoteUpdateManyWithoutCurrencyRefNestedInput
+  overheadRates?: Prisma.OverheadRateUpdateManyWithoutCurrencyRefNestedInput
+  creditApplications?: Prisma.CreditApplicationUpdateManyWithoutCurrencyRefNestedInput
+  customerRefunds?: Prisma.CustomerRefundUpdateManyWithoutCurrencyRefNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutCurrencyRefNestedInput
+  debitNotes?: Prisma.DebitNoteUpdateManyWithoutCurrencyRefNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutCurrencyRefNestedInput
+  journalEntries?: Prisma.JournalEntryUpdateManyWithoutCurrencyRefNestedInput
+  bankAccounts?: Prisma.BankAccountUpdateManyWithoutCurrencyRefNestedInput
+}
+
+export type CurrencyUncheckedUpdateWithoutBankEntriesInput = {
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  decimals?: Prisma.IntFieldUpdateOperationsInput | number
+  organizations?: Prisma.OrganizationUncheckedUpdateManyWithoutCurrencyNestedInput
+  exchangeRatesAsBase?: Prisma.ExchangeRateUncheckedUpdateManyWithoutBaseNestedInput
+  exchangeRatesAsQuote?: Prisma.ExchangeRateUncheckedUpdateManyWithoutQuoteNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  customerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  creditNotes?: Prisma.CreditNoteUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  overheadRates?: Prisma.OverheadRateUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  creditApplications?: Prisma.CreditApplicationUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  customerRefunds?: Prisma.CustomerRefundUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  debitNotes?: Prisma.DebitNoteUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  journalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutCurrencyRefNestedInput
+  bankAccounts?: Prisma.BankAccountUncheckedUpdateManyWithoutCurrencyRefNestedInput
 }
 
 
@@ -925,6 +2085,14 @@ export type CurrencyCountOutputType = {
   customerPayments: number
   creditNotes: number
   overheadRates: number
+  creditApplications: number
+  customerRefunds: number
+  supplierInvoices: number
+  debitNotes: number
+  supplierPayments: number
+  journalEntries: number
+  bankAccounts: number
+  bankEntries: number
 }
 
 export type CurrencyCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -935,6 +2103,14 @@ export type CurrencyCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensio
   customerPayments?: boolean | CurrencyCountOutputTypeCountCustomerPaymentsArgs
   creditNotes?: boolean | CurrencyCountOutputTypeCountCreditNotesArgs
   overheadRates?: boolean | CurrencyCountOutputTypeCountOverheadRatesArgs
+  creditApplications?: boolean | CurrencyCountOutputTypeCountCreditApplicationsArgs
+  customerRefunds?: boolean | CurrencyCountOutputTypeCountCustomerRefundsArgs
+  supplierInvoices?: boolean | CurrencyCountOutputTypeCountSupplierInvoicesArgs
+  debitNotes?: boolean | CurrencyCountOutputTypeCountDebitNotesArgs
+  supplierPayments?: boolean | CurrencyCountOutputTypeCountSupplierPaymentsArgs
+  journalEntries?: boolean | CurrencyCountOutputTypeCountJournalEntriesArgs
+  bankAccounts?: boolean | CurrencyCountOutputTypeCountBankAccountsArgs
+  bankEntries?: boolean | CurrencyCountOutputTypeCountBankEntriesArgs
 }
 
 /**
@@ -996,6 +2172,62 @@ export type CurrencyCountOutputTypeCountOverheadRatesArgs<ExtArgs extends runtim
   where?: Prisma.OverheadRateWhereInput
 }
 
+/**
+ * CurrencyCountOutputType without action
+ */
+export type CurrencyCountOutputTypeCountCreditApplicationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CreditApplicationWhereInput
+}
+
+/**
+ * CurrencyCountOutputType without action
+ */
+export type CurrencyCountOutputTypeCountCustomerRefundsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CustomerRefundWhereInput
+}
+
+/**
+ * CurrencyCountOutputType without action
+ */
+export type CurrencyCountOutputTypeCountSupplierInvoicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SupplierInvoiceWhereInput
+}
+
+/**
+ * CurrencyCountOutputType without action
+ */
+export type CurrencyCountOutputTypeCountDebitNotesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DebitNoteWhereInput
+}
+
+/**
+ * CurrencyCountOutputType without action
+ */
+export type CurrencyCountOutputTypeCountSupplierPaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SupplierPaymentWhereInput
+}
+
+/**
+ * CurrencyCountOutputType without action
+ */
+export type CurrencyCountOutputTypeCountJournalEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.JournalEntryWhereInput
+}
+
+/**
+ * CurrencyCountOutputType without action
+ */
+export type CurrencyCountOutputTypeCountBankAccountsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BankAccountWhereInput
+}
+
+/**
+ * CurrencyCountOutputType without action
+ */
+export type CurrencyCountOutputTypeCountBankEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BankEntryWhereInput
+}
+
 
 export type CurrencySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   code?: boolean
@@ -1008,6 +2240,14 @@ export type CurrencySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   customerPayments?: boolean | Prisma.Currency$customerPaymentsArgs<ExtArgs>
   creditNotes?: boolean | Prisma.Currency$creditNotesArgs<ExtArgs>
   overheadRates?: boolean | Prisma.Currency$overheadRatesArgs<ExtArgs>
+  creditApplications?: boolean | Prisma.Currency$creditApplicationsArgs<ExtArgs>
+  customerRefunds?: boolean | Prisma.Currency$customerRefundsArgs<ExtArgs>
+  supplierInvoices?: boolean | Prisma.Currency$supplierInvoicesArgs<ExtArgs>
+  debitNotes?: boolean | Prisma.Currency$debitNotesArgs<ExtArgs>
+  supplierPayments?: boolean | Prisma.Currency$supplierPaymentsArgs<ExtArgs>
+  journalEntries?: boolean | Prisma.Currency$journalEntriesArgs<ExtArgs>
+  bankAccounts?: boolean | Prisma.Currency$bankAccountsArgs<ExtArgs>
+  bankEntries?: boolean | Prisma.Currency$bankEntriesArgs<ExtArgs>
   _count?: boolean | Prisma.CurrencyCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["currency"]>
 
@@ -1038,6 +2278,14 @@ export type CurrencyInclude<ExtArgs extends runtime.Types.Extensions.InternalArg
   customerPayments?: boolean | Prisma.Currency$customerPaymentsArgs<ExtArgs>
   creditNotes?: boolean | Prisma.Currency$creditNotesArgs<ExtArgs>
   overheadRates?: boolean | Prisma.Currency$overheadRatesArgs<ExtArgs>
+  creditApplications?: boolean | Prisma.Currency$creditApplicationsArgs<ExtArgs>
+  customerRefunds?: boolean | Prisma.Currency$customerRefundsArgs<ExtArgs>
+  supplierInvoices?: boolean | Prisma.Currency$supplierInvoicesArgs<ExtArgs>
+  debitNotes?: boolean | Prisma.Currency$debitNotesArgs<ExtArgs>
+  supplierPayments?: boolean | Prisma.Currency$supplierPaymentsArgs<ExtArgs>
+  journalEntries?: boolean | Prisma.Currency$journalEntriesArgs<ExtArgs>
+  bankAccounts?: boolean | Prisma.Currency$bankAccountsArgs<ExtArgs>
+  bankEntries?: boolean | Prisma.Currency$bankEntriesArgs<ExtArgs>
   _count?: boolean | Prisma.CurrencyCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CurrencyIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1053,6 +2301,14 @@ export type $CurrencyPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     customerPayments: Prisma.$CustomerPaymentPayload<ExtArgs>[]
     creditNotes: Prisma.$CreditNotePayload<ExtArgs>[]
     overheadRates: Prisma.$OverheadRatePayload<ExtArgs>[]
+    creditApplications: Prisma.$CreditApplicationPayload<ExtArgs>[]
+    customerRefunds: Prisma.$CustomerRefundPayload<ExtArgs>[]
+    supplierInvoices: Prisma.$SupplierInvoicePayload<ExtArgs>[]
+    debitNotes: Prisma.$DebitNotePayload<ExtArgs>[]
+    supplierPayments: Prisma.$SupplierPaymentPayload<ExtArgs>[]
+    journalEntries: Prisma.$JournalEntryPayload<ExtArgs>[]
+    bankAccounts: Prisma.$BankAccountPayload<ExtArgs>[]
+    bankEntries: Prisma.$BankEntryPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     code: string
@@ -1459,6 +2715,14 @@ export interface Prisma__CurrencyClient<T, Null = never, ExtArgs extends runtime
   customerPayments<T extends Prisma.Currency$customerPaymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Currency$customerPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CustomerPaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   creditNotes<T extends Prisma.Currency$creditNotesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Currency$creditNotesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CreditNotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   overheadRates<T extends Prisma.Currency$overheadRatesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Currency$overheadRatesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OverheadRatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  creditApplications<T extends Prisma.Currency$creditApplicationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Currency$creditApplicationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CreditApplicationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  customerRefunds<T extends Prisma.Currency$customerRefundsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Currency$customerRefundsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CustomerRefundPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  supplierInvoices<T extends Prisma.Currency$supplierInvoicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Currency$supplierInvoicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SupplierInvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  debitNotes<T extends Prisma.Currency$debitNotesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Currency$debitNotesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DebitNotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  supplierPayments<T extends Prisma.Currency$supplierPaymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Currency$supplierPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SupplierPaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  journalEntries<T extends Prisma.Currency$journalEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Currency$journalEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JournalEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  bankAccounts<T extends Prisma.Currency$bankAccountsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Currency$bankAccountsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BankAccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  bankEntries<T extends Prisma.Currency$bankEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Currency$bankEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BankEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2049,6 +3313,198 @@ export type Currency$overheadRatesArgs<ExtArgs extends runtime.Types.Extensions.
   take?: number
   skip?: number
   distinct?: Prisma.OverheadRateScalarFieldEnum | Prisma.OverheadRateScalarFieldEnum[]
+}
+
+/**
+ * Currency.creditApplications
+ */
+export type Currency$creditApplicationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CreditApplication
+   */
+  select?: Prisma.CreditApplicationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CreditApplication
+   */
+  omit?: Prisma.CreditApplicationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CreditApplicationInclude<ExtArgs> | null
+  where?: Prisma.CreditApplicationWhereInput
+  orderBy?: Prisma.CreditApplicationOrderByWithRelationInput | Prisma.CreditApplicationOrderByWithRelationInput[]
+  cursor?: Prisma.CreditApplicationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CreditApplicationScalarFieldEnum | Prisma.CreditApplicationScalarFieldEnum[]
+}
+
+/**
+ * Currency.customerRefunds
+ */
+export type Currency$customerRefundsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CustomerRefund
+   */
+  select?: Prisma.CustomerRefundSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CustomerRefund
+   */
+  omit?: Prisma.CustomerRefundOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CustomerRefundInclude<ExtArgs> | null
+  where?: Prisma.CustomerRefundWhereInput
+  orderBy?: Prisma.CustomerRefundOrderByWithRelationInput | Prisma.CustomerRefundOrderByWithRelationInput[]
+  cursor?: Prisma.CustomerRefundWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CustomerRefundScalarFieldEnum | Prisma.CustomerRefundScalarFieldEnum[]
+}
+
+/**
+ * Currency.supplierInvoices
+ */
+export type Currency$supplierInvoicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SupplierInvoice
+   */
+  select?: Prisma.SupplierInvoiceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SupplierInvoice
+   */
+  omit?: Prisma.SupplierInvoiceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SupplierInvoiceInclude<ExtArgs> | null
+  where?: Prisma.SupplierInvoiceWhereInput
+  orderBy?: Prisma.SupplierInvoiceOrderByWithRelationInput | Prisma.SupplierInvoiceOrderByWithRelationInput[]
+  cursor?: Prisma.SupplierInvoiceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SupplierInvoiceScalarFieldEnum | Prisma.SupplierInvoiceScalarFieldEnum[]
+}
+
+/**
+ * Currency.debitNotes
+ */
+export type Currency$debitNotesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DebitNote
+   */
+  select?: Prisma.DebitNoteSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DebitNote
+   */
+  omit?: Prisma.DebitNoteOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DebitNoteInclude<ExtArgs> | null
+  where?: Prisma.DebitNoteWhereInput
+  orderBy?: Prisma.DebitNoteOrderByWithRelationInput | Prisma.DebitNoteOrderByWithRelationInput[]
+  cursor?: Prisma.DebitNoteWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DebitNoteScalarFieldEnum | Prisma.DebitNoteScalarFieldEnum[]
+}
+
+/**
+ * Currency.supplierPayments
+ */
+export type Currency$supplierPaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SupplierPayment
+   */
+  select?: Prisma.SupplierPaymentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SupplierPayment
+   */
+  omit?: Prisma.SupplierPaymentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SupplierPaymentInclude<ExtArgs> | null
+  where?: Prisma.SupplierPaymentWhereInput
+  orderBy?: Prisma.SupplierPaymentOrderByWithRelationInput | Prisma.SupplierPaymentOrderByWithRelationInput[]
+  cursor?: Prisma.SupplierPaymentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SupplierPaymentScalarFieldEnum | Prisma.SupplierPaymentScalarFieldEnum[]
+}
+
+/**
+ * Currency.journalEntries
+ */
+export type Currency$journalEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the JournalEntry
+   */
+  select?: Prisma.JournalEntrySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the JournalEntry
+   */
+  omit?: Prisma.JournalEntryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JournalEntryInclude<ExtArgs> | null
+  where?: Prisma.JournalEntryWhereInput
+  orderBy?: Prisma.JournalEntryOrderByWithRelationInput | Prisma.JournalEntryOrderByWithRelationInput[]
+  cursor?: Prisma.JournalEntryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.JournalEntryScalarFieldEnum | Prisma.JournalEntryScalarFieldEnum[]
+}
+
+/**
+ * Currency.bankAccounts
+ */
+export type Currency$bankAccountsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BankAccount
+   */
+  select?: Prisma.BankAccountSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BankAccount
+   */
+  omit?: Prisma.BankAccountOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BankAccountInclude<ExtArgs> | null
+  where?: Prisma.BankAccountWhereInput
+  orderBy?: Prisma.BankAccountOrderByWithRelationInput | Prisma.BankAccountOrderByWithRelationInput[]
+  cursor?: Prisma.BankAccountWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BankAccountScalarFieldEnum | Prisma.BankAccountScalarFieldEnum[]
+}
+
+/**
+ * Currency.bankEntries
+ */
+export type Currency$bankEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BankEntry
+   */
+  select?: Prisma.BankEntrySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BankEntry
+   */
+  omit?: Prisma.BankEntryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BankEntryInclude<ExtArgs> | null
+  where?: Prisma.BankEntryWhereInput
+  orderBy?: Prisma.BankEntryOrderByWithRelationInput | Prisma.BankEntryOrderByWithRelationInput[]
+  cursor?: Prisma.BankEntryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BankEntryScalarFieldEnum | Prisma.BankEntryScalarFieldEnum[]
 }
 
 /**

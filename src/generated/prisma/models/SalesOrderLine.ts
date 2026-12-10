@@ -608,10 +608,12 @@ export type SalesOrderLineCreateNestedOneWithoutInvoiceLinesInput = {
   connect?: Prisma.SalesOrderLineWhereUniqueInput
 }
 
-export type SalesOrderLineUpdateOneRequiredWithoutInvoiceLinesNestedInput = {
+export type SalesOrderLineUpdateOneWithoutInvoiceLinesNestedInput = {
   create?: Prisma.XOR<Prisma.SalesOrderLineCreateWithoutInvoiceLinesInput, Prisma.SalesOrderLineUncheckedCreateWithoutInvoiceLinesInput>
   connectOrCreate?: Prisma.SalesOrderLineCreateOrConnectWithoutInvoiceLinesInput
   upsert?: Prisma.SalesOrderLineUpsertWithoutInvoiceLinesInput
+  disconnect?: Prisma.SalesOrderLineWhereInput | boolean
+  delete?: Prisma.SalesOrderLineWhereInput | boolean
   connect?: Prisma.SalesOrderLineWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.SalesOrderLineUpdateToOneWithWhereWithoutInvoiceLinesInput, Prisma.SalesOrderLineUpdateWithoutInvoiceLinesInput>, Prisma.SalesOrderLineUncheckedUpdateWithoutInvoiceLinesInput>
 }

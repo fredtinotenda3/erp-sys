@@ -129,7 +129,38 @@ export const ModelName = {
   Notification: 'Notification',
   ApprovalPolicy: 'ApprovalPolicy',
   ApprovalRequest: 'ApprovalRequest',
-  OverheadRate: 'OverheadRate'
+  OverheadRate: 'OverheadRate',
+  InvoiceLineTax: 'InvoiceLineTax',
+  CreditNoteLineTax: 'CreditNoteLineTax',
+  CreditNoteReturn: 'CreditNoteReturn',
+  CreditApplication: 'CreditApplication',
+  CustomerRefund: 'CustomerRefund',
+  MrpConversion: 'MrpConversion',
+  EmailOutbox: 'EmailOutbox',
+  SupplierInvoice: 'SupplierInvoice',
+  SupplierInvoiceLine: 'SupplierInvoiceLine',
+  DebitNote: 'DebitNote',
+  DebitNoteLine: 'DebitNoteLine',
+  SupplierPayment: 'SupplierPayment',
+  SupplierPaymentAllocation: 'SupplierPaymentAllocation',
+  LedgerAccount: 'LedgerAccount',
+  JournalEntry: 'JournalEntry',
+  JournalLine: 'JournalLine',
+  DataImport: 'DataImport',
+  BankAccount: 'BankAccount',
+  BankEntry: 'BankEntry',
+  BankStatement: 'BankStatement',
+  BankStatementLine: 'BankStatementLine',
+  BankMatch: 'BankMatch',
+  PurchaseRequisition: 'PurchaseRequisition',
+  PurchaseRequisitionLine: 'PurchaseRequisitionLine',
+  PurchaseRequisitionConversion: 'PurchaseRequisitionConversion',
+  SupplierReview: 'SupplierReview',
+  FixedAsset: 'FixedAsset',
+  FixedAssetDepreciation: 'FixedAssetDepreciation',
+  Budget: 'Budget',
+  BudgetLine: 'BudgetLine',
+  CashForecastItem: 'CashForecastItem'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -157,7 +188,8 @@ export const OrganizationScalarFieldEnum = {
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   industryProfile: 'industryProfile',
-  industryProfileModules: 'industryProfileModules'
+  industryProfileModules: 'industryProfileModules',
+  pricesIncludeTaxDefault: 'pricesIncludeTaxDefault'
 } as const
 
 export type OrganizationScalarFieldEnum = (typeof OrganizationScalarFieldEnum)[keyof typeof OrganizationScalarFieldEnum]
@@ -184,7 +216,8 @@ export const UserScalarFieldEnum = {
   role: 'role',
   isActive: 'isActive',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  emailNotifications: 'emailNotifications'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
@@ -296,7 +329,8 @@ export const ItemScalarFieldEnum = {
   reorderThreshold: 'reorderThreshold',
   isActive: 'isActive',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  leadTimeDays: 'leadTimeDays'
 } as const
 
 export type ItemScalarFieldEnum = (typeof ItemScalarFieldEnum)[keyof typeof ItemScalarFieldEnum]
@@ -355,7 +389,10 @@ export const SupplierScalarFieldEnum = {
   status: 'status',
   notes: 'notes',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  qualificationStatus: 'qualificationStatus',
+  riskLevel: 'riskLevel',
+  lastReviewedAt: 'lastReviewedAt'
 } as const
 
 export type SupplierScalarFieldEnum = (typeof SupplierScalarFieldEnum)[keyof typeof SupplierScalarFieldEnum]
@@ -1150,9 +1187,11 @@ export const InvoiceScalarFieldEnum = {
   branchId: 'branchId',
   invoiceNumber: 'invoiceNumber',
   customerId: 'customerId',
+  isOpeningBalance: 'isOpeningBalance',
   salesOrderId: 'salesOrderId',
   status: 'status',
   currency: 'currency',
+  pricesIncludeTax: 'pricesIncludeTax',
   issueDate: 'issueDate',
   dueDate: 'dueDate',
   customerReference: 'customerReference',
@@ -1191,6 +1230,7 @@ export const InvoiceLineScalarFieldEnum = {
   taxPercent: 'taxPercent',
   taxAmount: 'taxAmount',
   lineTotal: 'lineTotal',
+  priceIncludesTax: 'priceIncludesTax',
   currency: 'currency'
 } as const
 
@@ -1215,7 +1255,8 @@ export const CustomerPaymentScalarFieldEnum = {
   createdAt: 'createdAt',
   voidedAt: 'voidedAt',
   voidedById: 'voidedById',
-  voidReason: 'voidReason'
+  voidReason: 'voidReason',
+  bankAccountId: 'bankAccountId'
 } as const
 
 export type CustomerPaymentScalarFieldEnum = (typeof CustomerPaymentScalarFieldEnum)[keyof typeof CustomerPaymentScalarFieldEnum]
@@ -1294,6 +1335,8 @@ export const CreditNoteLineScalarFieldEnum = {
   taxPercent: 'taxPercent',
   taxAmount: 'taxAmount',
   lineTotal: 'lineTotal',
+  priceIncludesTax: 'priceIncludesTax',
+  returnToStock: 'returnToStock',
   currency: 'currency'
 } as const
 
@@ -1378,7 +1421,13 @@ export const AttachmentScalarFieldEnum = {
   createdAt: 'createdAt',
   deletedAt: 'deletedAt',
   deletedById: 'deletedById',
-  deleteReason: 'deleteReason'
+  deleteReason: 'deleteReason',
+  storageBackend: 'storageBackend',
+  storageKey: 'storageKey',
+  scanStatus: 'scanStatus',
+  scanEngine: 'scanEngine',
+  scanSignature: 'scanSignature',
+  scannedAt: 'scannedAt'
 } as const
 
 export type AttachmentScalarFieldEnum = (typeof AttachmentScalarFieldEnum)[keyof typeof AttachmentScalarFieldEnum]
@@ -1457,6 +1506,635 @@ export const OverheadRateScalarFieldEnum = {
 } as const
 
 export type OverheadRateScalarFieldEnum = (typeof OverheadRateScalarFieldEnum)[keyof typeof OverheadRateScalarFieldEnum]
+
+
+export const InvoiceLineTaxScalarFieldEnum = {
+  id: 'id',
+  orgId: 'orgId',
+  invoiceLineId: 'invoiceLineId',
+  seq: 'seq',
+  taxRateId: 'taxRateId',
+  taxCode: 'taxCode',
+  taxPercent: 'taxPercent',
+  taxAmount: 'taxAmount'
+} as const
+
+export type InvoiceLineTaxScalarFieldEnum = (typeof InvoiceLineTaxScalarFieldEnum)[keyof typeof InvoiceLineTaxScalarFieldEnum]
+
+
+export const CreditNoteLineTaxScalarFieldEnum = {
+  id: 'id',
+  orgId: 'orgId',
+  creditNoteLineId: 'creditNoteLineId',
+  seq: 'seq',
+  taxRateId: 'taxRateId',
+  taxCode: 'taxCode',
+  taxPercent: 'taxPercent',
+  taxAmount: 'taxAmount'
+} as const
+
+export type CreditNoteLineTaxScalarFieldEnum = (typeof CreditNoteLineTaxScalarFieldEnum)[keyof typeof CreditNoteLineTaxScalarFieldEnum]
+
+
+export const CreditNoteReturnScalarFieldEnum = {
+  id: 'id',
+  orgId: 'orgId',
+  creditNoteId: 'creditNoteId',
+  creditNoteLineId: 'creditNoteLineId',
+  dispatchBatchAllocationId: 'dispatchBatchAllocationId',
+  batchId: 'batchId',
+  warehouseId: 'warehouseId',
+  quantity: 'quantity',
+  unitCost: 'unitCost',
+  currency: 'currency',
+  stockMovementId: 'stockMovementId',
+  fgBatchMovementId: 'fgBatchMovementId',
+  reversalMovementId: 'reversalMovementId',
+  reversalFgBatchMovementId: 'reversalFgBatchMovementId',
+  reversedAt: 'reversedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type CreditNoteReturnScalarFieldEnum = (typeof CreditNoteReturnScalarFieldEnum)[keyof typeof CreditNoteReturnScalarFieldEnum]
+
+
+export const CreditApplicationScalarFieldEnum = {
+  id: 'id',
+  orgId: 'orgId',
+  branchId: 'branchId',
+  customerId: 'customerId',
+  currency: 'currency',
+  sourceInvoiceId: 'sourceInvoiceId',
+  targetInvoiceId: 'targetInvoiceId',
+  amount: 'amount',
+  appliedOn: 'appliedOn',
+  status: 'status',
+  clientRequestId: 'clientRequestId',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  reversedAt: 'reversedAt',
+  reversedById: 'reversedById',
+  reverseReason: 'reverseReason'
+} as const
+
+export type CreditApplicationScalarFieldEnum = (typeof CreditApplicationScalarFieldEnum)[keyof typeof CreditApplicationScalarFieldEnum]
+
+
+export const CustomerRefundScalarFieldEnum = {
+  id: 'id',
+  orgId: 'orgId',
+  branchId: 'branchId',
+  customerId: 'customerId',
+  refundNumber: 'refundNumber',
+  status: 'status',
+  currency: 'currency',
+  amount: 'amount',
+  method: 'method',
+  sourcePaymentId: 'sourcePaymentId',
+  sourceInvoiceId: 'sourceInvoiceId',
+  refundedOn: 'refundedOn',
+  reference: 'reference',
+  notes: 'notes',
+  clientRequestId: 'clientRequestId',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  recordedAt: 'recordedAt',
+  recordedById: 'recordedById',
+  voidedAt: 'voidedAt',
+  voidedById: 'voidedById',
+  voidReason: 'voidReason',
+  bankAccountId: 'bankAccountId'
+} as const
+
+export type CustomerRefundScalarFieldEnum = (typeof CustomerRefundScalarFieldEnum)[keyof typeof CustomerRefundScalarFieldEnum]
+
+
+export const MrpConversionScalarFieldEnum = {
+  id: 'id',
+  orgId: 'orgId',
+  branchId: 'branchId',
+  kind: 'kind',
+  purchaseOrderId: 'purchaseOrderId',
+  productionJobId: 'productionJobId',
+  clientRequestId: 'clientRequestId',
+  basis: 'basis',
+  createdById: 'createdById',
+  createdAt: 'createdAt'
+} as const
+
+export type MrpConversionScalarFieldEnum = (typeof MrpConversionScalarFieldEnum)[keyof typeof MrpConversionScalarFieldEnum]
+
+
+export const EmailOutboxScalarFieldEnum = {
+  id: 'id',
+  orgId: 'orgId',
+  userId: 'userId',
+  notificationId: 'notificationId',
+  toAddress: 'toAddress',
+  subject: 'subject',
+  body: 'body',
+  status: 'status',
+  attempts: 'attempts',
+  nextAttemptAt: 'nextAttemptAt',
+  claimedAt: 'claimedAt',
+  sentAt: 'sentAt',
+  lastError: 'lastError',
+  createdAt: 'createdAt'
+} as const
+
+export type EmailOutboxScalarFieldEnum = (typeof EmailOutboxScalarFieldEnum)[keyof typeof EmailOutboxScalarFieldEnum]
+
+
+export const SupplierInvoiceScalarFieldEnum = {
+  id: 'id',
+  orgId: 'orgId',
+  branchId: 'branchId',
+  billNumber: 'billNumber',
+  supplierId: 'supplierId',
+  purchaseOrderId: 'purchaseOrderId',
+  supplierReference: 'supplierReference',
+  isOpeningBalance: 'isOpeningBalance',
+  status: 'status',
+  currency: 'currency',
+  pricesIncludeTax: 'pricesIncludeTax',
+  invoiceDate: 'invoiceDate',
+  dueDate: 'dueDate',
+  notes: 'notes',
+  clientRequestId: 'clientRequestId',
+  createdById: 'createdById',
+  postedAt: 'postedAt',
+  postedById: 'postedById',
+  voidedAt: 'voidedAt',
+  voidedById: 'voidedById',
+  voidReason: 'voidReason',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SupplierInvoiceScalarFieldEnum = (typeof SupplierInvoiceScalarFieldEnum)[keyof typeof SupplierInvoiceScalarFieldEnum]
+
+
+export const SupplierInvoiceLineScalarFieldEnum = {
+  id: 'id',
+  orgId: 'orgId',
+  supplierInvoiceId: 'supplierInvoiceId',
+  lineNo: 'lineNo',
+  purchaseOrderLineId: 'purchaseOrderLineId',
+  itemId: 'itemId',
+  description: 'description',
+  quantity: 'quantity',
+  uom: 'uom',
+  unitPrice: 'unitPrice',
+  grossAmount: 'grossAmount',
+  discountPercent: 'discountPercent',
+  discountAmount: 'discountAmount',
+  netAmount: 'netAmount',
+  taxRateId: 'taxRateId',
+  taxCode: 'taxCode',
+  taxPercent: 'taxPercent',
+  taxAmount: 'taxAmount',
+  lineTotal: 'lineTotal',
+  currency: 'currency',
+  priceIncludesTax: 'priceIncludesTax',
+  accountId: 'accountId'
+} as const
+
+export type SupplierInvoiceLineScalarFieldEnum = (typeof SupplierInvoiceLineScalarFieldEnum)[keyof typeof SupplierInvoiceLineScalarFieldEnum]
+
+
+export const DebitNoteScalarFieldEnum = {
+  id: 'id',
+  orgId: 'orgId',
+  branchId: 'branchId',
+  debitNoteNumber: 'debitNoteNumber',
+  supplierInvoiceId: 'supplierInvoiceId',
+  supplierId: 'supplierId',
+  status: 'status',
+  currency: 'currency',
+  issueDate: 'issueDate',
+  reason: 'reason',
+  supplierReference: 'supplierReference',
+  clientRequestId: 'clientRequestId',
+  createdById: 'createdById',
+  issuedAt: 'issuedAt',
+  issuedById: 'issuedById',
+  voidedAt: 'voidedAt',
+  voidedById: 'voidedById',
+  voidReason: 'voidReason',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DebitNoteScalarFieldEnum = (typeof DebitNoteScalarFieldEnum)[keyof typeof DebitNoteScalarFieldEnum]
+
+
+export const DebitNoteLineScalarFieldEnum = {
+  id: 'id',
+  orgId: 'orgId',
+  debitNoteId: 'debitNoteId',
+  lineNo: 'lineNo',
+  supplierInvoiceLineId: 'supplierInvoiceLineId',
+  description: 'description',
+  quantity: 'quantity',
+  unitPrice: 'unitPrice',
+  grossAmount: 'grossAmount',
+  discountPercent: 'discountPercent',
+  discountAmount: 'discountAmount',
+  netAmount: 'netAmount',
+  taxRateId: 'taxRateId',
+  taxCode: 'taxCode',
+  taxPercent: 'taxPercent',
+  taxAmount: 'taxAmount',
+  lineTotal: 'lineTotal',
+  currency: 'currency',
+  priceIncludesTax: 'priceIncludesTax'
+} as const
+
+export type DebitNoteLineScalarFieldEnum = (typeof DebitNoteLineScalarFieldEnum)[keyof typeof DebitNoteLineScalarFieldEnum]
+
+
+export const SupplierPaymentScalarFieldEnum = {
+  id: 'id',
+  orgId: 'orgId',
+  branchId: 'branchId',
+  paymentNumber: 'paymentNumber',
+  supplierId: 'supplierId',
+  status: 'status',
+  paidOn: 'paidOn',
+  amount: 'amount',
+  currency: 'currency',
+  method: 'method',
+  reference: 'reference',
+  notes: 'notes',
+  clientRequestId: 'clientRequestId',
+  createdById: 'createdById',
+  recordedAt: 'recordedAt',
+  recordedById: 'recordedById',
+  voidedAt: 'voidedAt',
+  voidedById: 'voidedById',
+  voidReason: 'voidReason',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  bankAccountId: 'bankAccountId'
+} as const
+
+export type SupplierPaymentScalarFieldEnum = (typeof SupplierPaymentScalarFieldEnum)[keyof typeof SupplierPaymentScalarFieldEnum]
+
+
+export const SupplierPaymentAllocationScalarFieldEnum = {
+  id: 'id',
+  orgId: 'orgId',
+  paymentId: 'paymentId',
+  supplierInvoiceId: 'supplierInvoiceId',
+  amount: 'amount',
+  clientRequestId: 'clientRequestId',
+  createdById: 'createdById',
+  createdAt: 'createdAt'
+} as const
+
+export type SupplierPaymentAllocationScalarFieldEnum = (typeof SupplierPaymentAllocationScalarFieldEnum)[keyof typeof SupplierPaymentAllocationScalarFieldEnum]
+
+
+export const LedgerAccountScalarFieldEnum = {
+  id: 'id',
+  orgId: 'orgId',
+  code: 'code',
+  name: 'name',
+  type: 'type',
+  systemKey: 'systemKey',
+  description: 'description',
+  isActive: 'isActive',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LedgerAccountScalarFieldEnum = (typeof LedgerAccountScalarFieldEnum)[keyof typeof LedgerAccountScalarFieldEnum]
+
+
+export const JournalEntryScalarFieldEnum = {
+  id: 'id',
+  orgId: 'orgId',
+  branchId: 'branchId',
+  entryNumber: 'entryNumber',
+  entryDate: 'entryDate',
+  currency: 'currency',
+  sourceType: 'sourceType',
+  sourceId: 'sourceId',
+  sourceEvent: 'sourceEvent',
+  sourceRef: 'sourceRef',
+  reversesEntryId: 'reversesEntryId',
+  memo: 'memo',
+  clientRequestId: 'clientRequestId',
+  createdById: 'createdById',
+  createdAt: 'createdAt'
+} as const
+
+export type JournalEntryScalarFieldEnum = (typeof JournalEntryScalarFieldEnum)[keyof typeof JournalEntryScalarFieldEnum]
+
+
+export const JournalLineScalarFieldEnum = {
+  id: 'id',
+  orgId: 'orgId',
+  journalEntryId: 'journalEntryId',
+  lineNo: 'lineNo',
+  accountId: 'accountId',
+  debit: 'debit',
+  credit: 'credit',
+  memo: 'memo'
+} as const
+
+export type JournalLineScalarFieldEnum = (typeof JournalLineScalarFieldEnum)[keyof typeof JournalLineScalarFieldEnum]
+
+
+export const DataImportScalarFieldEnum = {
+  id: 'id',
+  orgId: 'orgId',
+  kind: 'kind',
+  fileName: 'fileName',
+  rowCount: 'rowCount',
+  clientRequestId: 'clientRequestId',
+  summary: 'summary',
+  createdById: 'createdById',
+  createdAt: 'createdAt'
+} as const
+
+export type DataImportScalarFieldEnum = (typeof DataImportScalarFieldEnum)[keyof typeof DataImportScalarFieldEnum]
+
+
+export const BankAccountScalarFieldEnum = {
+  id: 'id',
+  orgId: 'orgId',
+  name: 'name',
+  kind: 'kind',
+  currency: 'currency',
+  ledgerAccountId: 'ledgerAccountId',
+  bankName: 'bankName',
+  accountReference: 'accountReference',
+  branchId: 'branchId',
+  reconcileFrom: 'reconcileFrom',
+  isActive: 'isActive',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BankAccountScalarFieldEnum = (typeof BankAccountScalarFieldEnum)[keyof typeof BankAccountScalarFieldEnum]
+
+
+export const BankEntryScalarFieldEnum = {
+  id: 'id',
+  orgId: 'orgId',
+  entryNumber: 'entryNumber',
+  kind: 'kind',
+  bankAccountId: 'bankAccountId',
+  toBankAccountId: 'toBankAccountId',
+  counterAccountId: 'counterAccountId',
+  entryDate: 'entryDate',
+  amount: 'amount',
+  currency: 'currency',
+  description: 'description',
+  reference: 'reference',
+  status: 'status',
+  clientRequestId: 'clientRequestId',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  voidedAt: 'voidedAt',
+  voidedById: 'voidedById',
+  voidReason: 'voidReason'
+} as const
+
+export type BankEntryScalarFieldEnum = (typeof BankEntryScalarFieldEnum)[keyof typeof BankEntryScalarFieldEnum]
+
+
+export const BankStatementScalarFieldEnum = {
+  id: 'id',
+  orgId: 'orgId',
+  bankAccountId: 'bankAccountId',
+  periodStart: 'periodStart',
+  periodEnd: 'periodEnd',
+  openingBalance: 'openingBalance',
+  closingBalance: 'closingBalance',
+  fileName: 'fileName',
+  clientRequestId: 'clientRequestId',
+  reconciledAt: 'reconciledAt',
+  reconciledById: 'reconciledById',
+  createdById: 'createdById',
+  createdAt: 'createdAt'
+} as const
+
+export type BankStatementScalarFieldEnum = (typeof BankStatementScalarFieldEnum)[keyof typeof BankStatementScalarFieldEnum]
+
+
+export const BankStatementLineScalarFieldEnum = {
+  id: 'id',
+  orgId: 'orgId',
+  statementId: 'statementId',
+  bankAccountId: 'bankAccountId',
+  lineNo: 'lineNo',
+  txnDate: 'txnDate',
+  description: 'description',
+  reference: 'reference',
+  amount: 'amount',
+  fingerprint: 'fingerprint',
+  status: 'status',
+  excludeReason: 'excludeReason',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BankStatementLineScalarFieldEnum = (typeof BankStatementLineScalarFieldEnum)[keyof typeof BankStatementLineScalarFieldEnum]
+
+
+export const BankMatchScalarFieldEnum = {
+  id: 'id',
+  orgId: 'orgId',
+  statementLineId: 'statementLineId',
+  journalLineId: 'journalLineId',
+  amount: 'amount',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  unmatchedAt: 'unmatchedAt',
+  unmatchedById: 'unmatchedById'
+} as const
+
+export type BankMatchScalarFieldEnum = (typeof BankMatchScalarFieldEnum)[keyof typeof BankMatchScalarFieldEnum]
+
+
+export const PurchaseRequisitionScalarFieldEnum = {
+  id: 'id',
+  orgId: 'orgId',
+  branchId: 'branchId',
+  requisitionNumber: 'requisitionNumber',
+  status: 'status',
+  purpose: 'purpose',
+  neededBy: 'neededBy',
+  clientRequestId: 'clientRequestId',
+  createdById: 'createdById',
+  submittedAt: 'submittedAt',
+  decidedById: 'decidedById',
+  decidedAt: 'decidedAt',
+  decisionNote: 'decisionNote',
+  cancelledReason: 'cancelledReason',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PurchaseRequisitionScalarFieldEnum = (typeof PurchaseRequisitionScalarFieldEnum)[keyof typeof PurchaseRequisitionScalarFieldEnum]
+
+
+export const PurchaseRequisitionLineScalarFieldEnum = {
+  id: 'id',
+  orgId: 'orgId',
+  requisitionId: 'requisitionId',
+  lineNo: 'lineNo',
+  itemId: 'itemId',
+  quantity: 'quantity',
+  uom: 'uom',
+  neededBy: 'neededBy',
+  estimatedUnitPrice: 'estimatedUnitPrice',
+  estimatedCurrency: 'estimatedCurrency',
+  notes: 'notes'
+} as const
+
+export type PurchaseRequisitionLineScalarFieldEnum = (typeof PurchaseRequisitionLineScalarFieldEnum)[keyof typeof PurchaseRequisitionLineScalarFieldEnum]
+
+
+export const PurchaseRequisitionConversionScalarFieldEnum = {
+  id: 'id',
+  orgId: 'orgId',
+  requisitionLineId: 'requisitionLineId',
+  purchaseOrderId: 'purchaseOrderId',
+  purchaseOrderLineId: 'purchaseOrderLineId',
+  quantity: 'quantity',
+  clientRequestId: 'clientRequestId',
+  createdById: 'createdById',
+  createdAt: 'createdAt'
+} as const
+
+export type PurchaseRequisitionConversionScalarFieldEnum = (typeof PurchaseRequisitionConversionScalarFieldEnum)[keyof typeof PurchaseRequisitionConversionScalarFieldEnum]
+
+
+export const SupplierReviewScalarFieldEnum = {
+  id: 'id',
+  orgId: 'orgId',
+  supplierId: 'supplierId',
+  reviewDate: 'reviewDate',
+  qualificationStatus: 'qualificationStatus',
+  riskLevel: 'riskLevel',
+  qualityScore: 'qualityScore',
+  deliveryScore: 'deliveryScore',
+  serviceScore: 'serviceScore',
+  notes: 'notes',
+  clientRequestId: 'clientRequestId',
+  createdById: 'createdById',
+  createdAt: 'createdAt'
+} as const
+
+export type SupplierReviewScalarFieldEnum = (typeof SupplierReviewScalarFieldEnum)[keyof typeof SupplierReviewScalarFieldEnum]
+
+
+export const FixedAssetScalarFieldEnum = {
+  id: 'id',
+  orgId: 'orgId',
+  branchId: 'branchId',
+  assetNumber: 'assetNumber',
+  name: 'name',
+  category: 'category',
+  description: 'description',
+  machineId: 'machineId',
+  acquisitionDate: 'acquisitionDate',
+  currency: 'currency',
+  cost: 'cost',
+  salvageValue: 'salvageValue',
+  usefulLifeMonths: 'usefulLifeMonths',
+  depreciationMethod: 'depreciationMethod',
+  depreciationStart: 'depreciationStart',
+  openingAccumulated: 'openingAccumulated',
+  assetAccountId: 'assetAccountId',
+  accumulatedAccountId: 'accumulatedAccountId',
+  expenseAccountId: 'expenseAccountId',
+  source: 'source',
+  sourceBillId: 'sourceBillId',
+  creditAccountId: 'creditAccountId',
+  status: 'status',
+  disposedOn: 'disposedOn',
+  disposalProceeds: 'disposalProceeds',
+  proceedsAccountId: 'proceedsAccountId',
+  disposalNote: 'disposalNote',
+  clientRequestId: 'clientRequestId',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FixedAssetScalarFieldEnum = (typeof FixedAssetScalarFieldEnum)[keyof typeof FixedAssetScalarFieldEnum]
+
+
+export const FixedAssetDepreciationScalarFieldEnum = {
+  id: 'id',
+  orgId: 'orgId',
+  assetId: 'assetId',
+  period: 'period',
+  amount: 'amount',
+  createdById: 'createdById',
+  createdAt: 'createdAt'
+} as const
+
+export type FixedAssetDepreciationScalarFieldEnum = (typeof FixedAssetDepreciationScalarFieldEnum)[keyof typeof FixedAssetDepreciationScalarFieldEnum]
+
+
+export const BudgetScalarFieldEnum = {
+  id: 'id',
+  orgId: 'orgId',
+  name: 'name',
+  fiscalYear: 'fiscalYear',
+  currency: 'currency',
+  branchId: 'branchId',
+  version: 'version',
+  copiedFromId: 'copiedFromId',
+  status: 'status',
+  notes: 'notes',
+  approvedById: 'approvedById',
+  approvedAt: 'approvedAt',
+  clientRequestId: 'clientRequestId',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BudgetScalarFieldEnum = (typeof BudgetScalarFieldEnum)[keyof typeof BudgetScalarFieldEnum]
+
+
+export const BudgetLineScalarFieldEnum = {
+  id: 'id',
+  orgId: 'orgId',
+  budgetId: 'budgetId',
+  accountId: 'accountId',
+  month: 'month',
+  amount: 'amount'
+} as const
+
+export type BudgetLineScalarFieldEnum = (typeof BudgetLineScalarFieldEnum)[keyof typeof BudgetLineScalarFieldEnum]
+
+
+export const CashForecastItemScalarFieldEnum = {
+  id: 'id',
+  orgId: 'orgId',
+  currency: 'currency',
+  direction: 'direction',
+  description: 'description',
+  amount: 'amount',
+  firstDate: 'firstDate',
+  recurrence: 'recurrence',
+  endDate: 'endDate',
+  isActive: 'isActive',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CashForecastItemScalarFieldEnum = (typeof CashForecastItemScalarFieldEnum)[keyof typeof CashForecastItemScalarFieldEnum]
 
 
 export const SortOrder = {

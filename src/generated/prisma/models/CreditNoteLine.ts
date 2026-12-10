@@ -70,6 +70,8 @@ export type CreditNoteLineMinAggregateOutputType = {
   taxPercent: runtime.Decimal | null
   taxAmount: runtime.Decimal | null
   lineTotal: runtime.Decimal | null
+  priceIncludesTax: boolean | null
+  returnToStock: boolean | null
   currency: string | null
 }
 
@@ -91,6 +93,8 @@ export type CreditNoteLineMaxAggregateOutputType = {
   taxPercent: runtime.Decimal | null
   taxAmount: runtime.Decimal | null
   lineTotal: runtime.Decimal | null
+  priceIncludesTax: boolean | null
+  returnToStock: boolean | null
   currency: string | null
 }
 
@@ -112,6 +116,8 @@ export type CreditNoteLineCountAggregateOutputType = {
   taxPercent: number
   taxAmount: number
   lineTotal: number
+  priceIncludesTax: number
+  returnToStock: number
   currency: number
   _all: number
 }
@@ -161,6 +167,8 @@ export type CreditNoteLineMinAggregateInputType = {
   taxPercent?: true
   taxAmount?: true
   lineTotal?: true
+  priceIncludesTax?: true
+  returnToStock?: true
   currency?: true
 }
 
@@ -182,6 +190,8 @@ export type CreditNoteLineMaxAggregateInputType = {
   taxPercent?: true
   taxAmount?: true
   lineTotal?: true
+  priceIncludesTax?: true
+  returnToStock?: true
   currency?: true
 }
 
@@ -203,6 +213,8 @@ export type CreditNoteLineCountAggregateInputType = {
   taxPercent?: true
   taxAmount?: true
   lineTotal?: true
+  priceIncludesTax?: true
+  returnToStock?: true
   currency?: true
   _all?: true
 }
@@ -311,6 +323,8 @@ export type CreditNoteLineGroupByOutputType = {
   taxPercent: runtime.Decimal
   taxAmount: runtime.Decimal
   lineTotal: runtime.Decimal
+  priceIncludesTax: boolean
+  returnToStock: boolean
   currency: string
   _count: CreditNoteLineCountAggregateOutputType | null
   _avg: CreditNoteLineAvgAggregateOutputType | null
@@ -355,9 +369,13 @@ export type CreditNoteLineWhereInput = {
   taxPercent?: Prisma.DecimalFilter<"CreditNoteLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: Prisma.DecimalFilter<"CreditNoteLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   lineTotal?: Prisma.DecimalFilter<"CreditNoteLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  priceIncludesTax?: Prisma.BoolFilter<"CreditNoteLine"> | boolean
+  returnToStock?: Prisma.BoolFilter<"CreditNoteLine"> | boolean
   currency?: Prisma.StringFilter<"CreditNoteLine"> | string
   creditNote?: Prisma.XOR<Prisma.CreditNoteScalarRelationFilter, Prisma.CreditNoteWhereInput>
   invoiceLine?: Prisma.XOR<Prisma.InvoiceLineScalarRelationFilter, Prisma.InvoiceLineWhereInput>
+  taxes?: Prisma.CreditNoteLineTaxListRelationFilter
+  returns?: Prisma.CreditNoteReturnListRelationFilter
 }
 
 export type CreditNoteLineOrderByWithRelationInput = {
@@ -378,9 +396,13 @@ export type CreditNoteLineOrderByWithRelationInput = {
   taxPercent?: Prisma.SortOrder
   taxAmount?: Prisma.SortOrder
   lineTotal?: Prisma.SortOrder
+  priceIncludesTax?: Prisma.SortOrder
+  returnToStock?: Prisma.SortOrder
   currency?: Prisma.SortOrder
   creditNote?: Prisma.CreditNoteOrderByWithRelationInput
   invoiceLine?: Prisma.InvoiceLineOrderByWithRelationInput
+  taxes?: Prisma.CreditNoteLineTaxOrderByRelationAggregateInput
+  returns?: Prisma.CreditNoteReturnOrderByRelationAggregateInput
 }
 
 export type CreditNoteLineWhereUniqueInput = Prisma.AtLeast<{
@@ -406,9 +428,13 @@ export type CreditNoteLineWhereUniqueInput = Prisma.AtLeast<{
   taxPercent?: Prisma.DecimalFilter<"CreditNoteLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: Prisma.DecimalFilter<"CreditNoteLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   lineTotal?: Prisma.DecimalFilter<"CreditNoteLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  priceIncludesTax?: Prisma.BoolFilter<"CreditNoteLine"> | boolean
+  returnToStock?: Prisma.BoolFilter<"CreditNoteLine"> | boolean
   currency?: Prisma.StringFilter<"CreditNoteLine"> | string
   creditNote?: Prisma.XOR<Prisma.CreditNoteScalarRelationFilter, Prisma.CreditNoteWhereInput>
   invoiceLine?: Prisma.XOR<Prisma.InvoiceLineScalarRelationFilter, Prisma.InvoiceLineWhereInput>
+  taxes?: Prisma.CreditNoteLineTaxListRelationFilter
+  returns?: Prisma.CreditNoteReturnListRelationFilter
 }, "id" | "orgId_id" | "creditNoteId_lineNo">
 
 export type CreditNoteLineOrderByWithAggregationInput = {
@@ -429,6 +455,8 @@ export type CreditNoteLineOrderByWithAggregationInput = {
   taxPercent?: Prisma.SortOrder
   taxAmount?: Prisma.SortOrder
   lineTotal?: Prisma.SortOrder
+  priceIncludesTax?: Prisma.SortOrder
+  returnToStock?: Prisma.SortOrder
   currency?: Prisma.SortOrder
   _count?: Prisma.CreditNoteLineCountOrderByAggregateInput
   _avg?: Prisma.CreditNoteLineAvgOrderByAggregateInput
@@ -458,6 +486,8 @@ export type CreditNoteLineScalarWhereWithAggregatesInput = {
   taxPercent?: Prisma.DecimalWithAggregatesFilter<"CreditNoteLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: Prisma.DecimalWithAggregatesFilter<"CreditNoteLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   lineTotal?: Prisma.DecimalWithAggregatesFilter<"CreditNoteLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  priceIncludesTax?: Prisma.BoolWithAggregatesFilter<"CreditNoteLine"> | boolean
+  returnToStock?: Prisma.BoolWithAggregatesFilter<"CreditNoteLine"> | boolean
   currency?: Prisma.StringWithAggregatesFilter<"CreditNoteLine"> | string
 }
 
@@ -476,9 +506,13 @@ export type CreditNoteLineCreateInput = {
   taxPercent: runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   lineTotal: runtime.Decimal | runtime.DecimalJsLike | number | string
+  priceIncludesTax?: boolean
+  returnToStock?: boolean
   currency: string
   creditNote: Prisma.CreditNoteCreateNestedOneWithoutLinesInput
   invoiceLine: Prisma.InvoiceLineCreateNestedOneWithoutCreditNoteLinesInput
+  taxes?: Prisma.CreditNoteLineTaxCreateNestedManyWithoutCreditNoteLineInput
+  returns?: Prisma.CreditNoteReturnCreateNestedManyWithoutCreditNoteLineInput
 }
 
 export type CreditNoteLineUncheckedCreateInput = {
@@ -499,7 +533,11 @@ export type CreditNoteLineUncheckedCreateInput = {
   taxPercent: runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   lineTotal: runtime.Decimal | runtime.DecimalJsLike | number | string
+  priceIncludesTax?: boolean
+  returnToStock?: boolean
   currency: string
+  taxes?: Prisma.CreditNoteLineTaxUncheckedCreateNestedManyWithoutCreditNoteLineInput
+  returns?: Prisma.CreditNoteReturnUncheckedCreateNestedManyWithoutCreditNoteLineInput
 }
 
 export type CreditNoteLineUpdateInput = {
@@ -517,9 +555,13 @@ export type CreditNoteLineUpdateInput = {
   taxPercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   lineTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  priceIncludesTax?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  returnToStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   creditNote?: Prisma.CreditNoteUpdateOneRequiredWithoutLinesNestedInput
   invoiceLine?: Prisma.InvoiceLineUpdateOneRequiredWithoutCreditNoteLinesNestedInput
+  taxes?: Prisma.CreditNoteLineTaxUpdateManyWithoutCreditNoteLineNestedInput
+  returns?: Prisma.CreditNoteReturnUpdateManyWithoutCreditNoteLineNestedInput
 }
 
 export type CreditNoteLineUncheckedUpdateInput = {
@@ -540,7 +582,11 @@ export type CreditNoteLineUncheckedUpdateInput = {
   taxPercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   lineTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  priceIncludesTax?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  returnToStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
   currency?: Prisma.StringFieldUpdateOperationsInput | string
+  taxes?: Prisma.CreditNoteLineTaxUncheckedUpdateManyWithoutCreditNoteLineNestedInput
+  returns?: Prisma.CreditNoteReturnUncheckedUpdateManyWithoutCreditNoteLineNestedInput
 }
 
 export type CreditNoteLineCreateManyInput = {
@@ -561,6 +607,8 @@ export type CreditNoteLineCreateManyInput = {
   taxPercent: runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   lineTotal: runtime.Decimal | runtime.DecimalJsLike | number | string
+  priceIncludesTax?: boolean
+  returnToStock?: boolean
   currency: string
 }
 
@@ -579,6 +627,8 @@ export type CreditNoteLineUpdateManyMutationInput = {
   taxPercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   lineTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  priceIncludesTax?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  returnToStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
   currency?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
@@ -600,6 +650,8 @@ export type CreditNoteLineUncheckedUpdateManyInput = {
   taxPercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   lineTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  priceIncludesTax?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  returnToStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
   currency?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
@@ -641,6 +693,8 @@ export type CreditNoteLineCountOrderByAggregateInput = {
   taxPercent?: Prisma.SortOrder
   taxAmount?: Prisma.SortOrder
   lineTotal?: Prisma.SortOrder
+  priceIncludesTax?: Prisma.SortOrder
+  returnToStock?: Prisma.SortOrder
   currency?: Prisma.SortOrder
 }
 
@@ -675,6 +729,8 @@ export type CreditNoteLineMaxOrderByAggregateInput = {
   taxPercent?: Prisma.SortOrder
   taxAmount?: Prisma.SortOrder
   lineTotal?: Prisma.SortOrder
+  priceIncludesTax?: Prisma.SortOrder
+  returnToStock?: Prisma.SortOrder
   currency?: Prisma.SortOrder
 }
 
@@ -696,6 +752,8 @@ export type CreditNoteLineMinOrderByAggregateInput = {
   taxPercent?: Prisma.SortOrder
   taxAmount?: Prisma.SortOrder
   lineTotal?: Prisma.SortOrder
+  priceIncludesTax?: Prisma.SortOrder
+  returnToStock?: Prisma.SortOrder
   currency?: Prisma.SortOrder
 }
 
@@ -710,6 +768,11 @@ export type CreditNoteLineSumOrderByAggregateInput = {
   taxPercent?: Prisma.SortOrder
   taxAmount?: Prisma.SortOrder
   lineTotal?: Prisma.SortOrder
+}
+
+export type CreditNoteLineScalarRelationFilter = {
+  is?: Prisma.CreditNoteLineWhereInput
+  isNot?: Prisma.CreditNoteLineWhereInput
 }
 
 export type CreditNoteLineCreateNestedManyWithoutInvoiceLineInput = {
@@ -796,6 +859,34 @@ export type CreditNoteLineUncheckedUpdateManyWithoutCreditNoteNestedInput = {
   deleteMany?: Prisma.CreditNoteLineScalarWhereInput | Prisma.CreditNoteLineScalarWhereInput[]
 }
 
+export type CreditNoteLineCreateNestedOneWithoutTaxesInput = {
+  create?: Prisma.XOR<Prisma.CreditNoteLineCreateWithoutTaxesInput, Prisma.CreditNoteLineUncheckedCreateWithoutTaxesInput>
+  connectOrCreate?: Prisma.CreditNoteLineCreateOrConnectWithoutTaxesInput
+  connect?: Prisma.CreditNoteLineWhereUniqueInput
+}
+
+export type CreditNoteLineUpdateOneRequiredWithoutTaxesNestedInput = {
+  create?: Prisma.XOR<Prisma.CreditNoteLineCreateWithoutTaxesInput, Prisma.CreditNoteLineUncheckedCreateWithoutTaxesInput>
+  connectOrCreate?: Prisma.CreditNoteLineCreateOrConnectWithoutTaxesInput
+  upsert?: Prisma.CreditNoteLineUpsertWithoutTaxesInput
+  connect?: Prisma.CreditNoteLineWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CreditNoteLineUpdateToOneWithWhereWithoutTaxesInput, Prisma.CreditNoteLineUpdateWithoutTaxesInput>, Prisma.CreditNoteLineUncheckedUpdateWithoutTaxesInput>
+}
+
+export type CreditNoteLineCreateNestedOneWithoutReturnsInput = {
+  create?: Prisma.XOR<Prisma.CreditNoteLineCreateWithoutReturnsInput, Prisma.CreditNoteLineUncheckedCreateWithoutReturnsInput>
+  connectOrCreate?: Prisma.CreditNoteLineCreateOrConnectWithoutReturnsInput
+  connect?: Prisma.CreditNoteLineWhereUniqueInput
+}
+
+export type CreditNoteLineUpdateOneRequiredWithoutReturnsNestedInput = {
+  create?: Prisma.XOR<Prisma.CreditNoteLineCreateWithoutReturnsInput, Prisma.CreditNoteLineUncheckedCreateWithoutReturnsInput>
+  connectOrCreate?: Prisma.CreditNoteLineCreateOrConnectWithoutReturnsInput
+  upsert?: Prisma.CreditNoteLineUpsertWithoutReturnsInput
+  connect?: Prisma.CreditNoteLineWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CreditNoteLineUpdateToOneWithWhereWithoutReturnsInput, Prisma.CreditNoteLineUpdateWithoutReturnsInput>, Prisma.CreditNoteLineUncheckedUpdateWithoutReturnsInput>
+}
+
 export type CreditNoteLineCreateWithoutInvoiceLineInput = {
   id?: string
   lineNo: number
@@ -811,8 +902,12 @@ export type CreditNoteLineCreateWithoutInvoiceLineInput = {
   taxPercent: runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   lineTotal: runtime.Decimal | runtime.DecimalJsLike | number | string
+  priceIncludesTax?: boolean
+  returnToStock?: boolean
   currency: string
   creditNote: Prisma.CreditNoteCreateNestedOneWithoutLinesInput
+  taxes?: Prisma.CreditNoteLineTaxCreateNestedManyWithoutCreditNoteLineInput
+  returns?: Prisma.CreditNoteReturnCreateNestedManyWithoutCreditNoteLineInput
 }
 
 export type CreditNoteLineUncheckedCreateWithoutInvoiceLineInput = {
@@ -831,7 +926,11 @@ export type CreditNoteLineUncheckedCreateWithoutInvoiceLineInput = {
   taxPercent: runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   lineTotal: runtime.Decimal | runtime.DecimalJsLike | number | string
+  priceIncludesTax?: boolean
+  returnToStock?: boolean
   currency: string
+  taxes?: Prisma.CreditNoteLineTaxUncheckedCreateNestedManyWithoutCreditNoteLineInput
+  returns?: Prisma.CreditNoteReturnUncheckedCreateNestedManyWithoutCreditNoteLineInput
 }
 
 export type CreditNoteLineCreateOrConnectWithoutInvoiceLineInput = {
@@ -881,6 +980,8 @@ export type CreditNoteLineScalarWhereInput = {
   taxPercent?: Prisma.DecimalFilter<"CreditNoteLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: Prisma.DecimalFilter<"CreditNoteLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   lineTotal?: Prisma.DecimalFilter<"CreditNoteLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  priceIncludesTax?: Prisma.BoolFilter<"CreditNoteLine"> | boolean
+  returnToStock?: Prisma.BoolFilter<"CreditNoteLine"> | boolean
   currency?: Prisma.StringFilter<"CreditNoteLine"> | string
 }
 
@@ -899,8 +1000,12 @@ export type CreditNoteLineCreateWithoutCreditNoteInput = {
   taxPercent: runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   lineTotal: runtime.Decimal | runtime.DecimalJsLike | number | string
+  priceIncludesTax?: boolean
+  returnToStock?: boolean
   currency: string
   invoiceLine: Prisma.InvoiceLineCreateNestedOneWithoutCreditNoteLinesInput
+  taxes?: Prisma.CreditNoteLineTaxCreateNestedManyWithoutCreditNoteLineInput
+  returns?: Prisma.CreditNoteReturnCreateNestedManyWithoutCreditNoteLineInput
 }
 
 export type CreditNoteLineUncheckedCreateWithoutCreditNoteInput = {
@@ -919,7 +1024,11 @@ export type CreditNoteLineUncheckedCreateWithoutCreditNoteInput = {
   taxPercent: runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   lineTotal: runtime.Decimal | runtime.DecimalJsLike | number | string
+  priceIncludesTax?: boolean
+  returnToStock?: boolean
   currency: string
+  taxes?: Prisma.CreditNoteLineTaxUncheckedCreateNestedManyWithoutCreditNoteLineInput
+  returns?: Prisma.CreditNoteReturnUncheckedCreateNestedManyWithoutCreditNoteLineInput
 }
 
 export type CreditNoteLineCreateOrConnectWithoutCreditNoteInput = {
@@ -948,6 +1057,226 @@ export type CreditNoteLineUpdateManyWithWhereWithoutCreditNoteInput = {
   data: Prisma.XOR<Prisma.CreditNoteLineUpdateManyMutationInput, Prisma.CreditNoteLineUncheckedUpdateManyWithoutCreditNoteInput>
 }
 
+export type CreditNoteLineCreateWithoutTaxesInput = {
+  id?: string
+  lineNo: number
+  description: string
+  quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  uom: string
+  unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  grossAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercent: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  netAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxCode?: string | null
+  taxPercent: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  lineTotal: runtime.Decimal | runtime.DecimalJsLike | number | string
+  priceIncludesTax?: boolean
+  returnToStock?: boolean
+  currency: string
+  creditNote: Prisma.CreditNoteCreateNestedOneWithoutLinesInput
+  invoiceLine: Prisma.InvoiceLineCreateNestedOneWithoutCreditNoteLinesInput
+  returns?: Prisma.CreditNoteReturnCreateNestedManyWithoutCreditNoteLineInput
+}
+
+export type CreditNoteLineUncheckedCreateWithoutTaxesInput = {
+  id?: string
+  orgId: string
+  creditNoteId: string
+  lineNo: number
+  invoiceLineId: string
+  description: string
+  quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  uom: string
+  unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  grossAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercent: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  netAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxCode?: string | null
+  taxPercent: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  lineTotal: runtime.Decimal | runtime.DecimalJsLike | number | string
+  priceIncludesTax?: boolean
+  returnToStock?: boolean
+  currency: string
+  returns?: Prisma.CreditNoteReturnUncheckedCreateNestedManyWithoutCreditNoteLineInput
+}
+
+export type CreditNoteLineCreateOrConnectWithoutTaxesInput = {
+  where: Prisma.CreditNoteLineWhereUniqueInput
+  create: Prisma.XOR<Prisma.CreditNoteLineCreateWithoutTaxesInput, Prisma.CreditNoteLineUncheckedCreateWithoutTaxesInput>
+}
+
+export type CreditNoteLineUpsertWithoutTaxesInput = {
+  update: Prisma.XOR<Prisma.CreditNoteLineUpdateWithoutTaxesInput, Prisma.CreditNoteLineUncheckedUpdateWithoutTaxesInput>
+  create: Prisma.XOR<Prisma.CreditNoteLineCreateWithoutTaxesInput, Prisma.CreditNoteLineUncheckedCreateWithoutTaxesInput>
+  where?: Prisma.CreditNoteLineWhereInput
+}
+
+export type CreditNoteLineUpdateToOneWithWhereWithoutTaxesInput = {
+  where?: Prisma.CreditNoteLineWhereInput
+  data: Prisma.XOR<Prisma.CreditNoteLineUpdateWithoutTaxesInput, Prisma.CreditNoteLineUncheckedUpdateWithoutTaxesInput>
+}
+
+export type CreditNoteLineUpdateWithoutTaxesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  lineNo?: Prisma.IntFieldUpdateOperationsInput | number
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  uom?: Prisma.StringFieldUpdateOperationsInput | string
+  unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  grossAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  netAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxPercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  lineTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  priceIncludesTax?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  returnToStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  creditNote?: Prisma.CreditNoteUpdateOneRequiredWithoutLinesNestedInput
+  invoiceLine?: Prisma.InvoiceLineUpdateOneRequiredWithoutCreditNoteLinesNestedInput
+  returns?: Prisma.CreditNoteReturnUpdateManyWithoutCreditNoteLineNestedInput
+}
+
+export type CreditNoteLineUncheckedUpdateWithoutTaxesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orgId?: Prisma.StringFieldUpdateOperationsInput | string
+  creditNoteId?: Prisma.StringFieldUpdateOperationsInput | string
+  lineNo?: Prisma.IntFieldUpdateOperationsInput | number
+  invoiceLineId?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  uom?: Prisma.StringFieldUpdateOperationsInput | string
+  unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  grossAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  netAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxPercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  lineTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  priceIncludesTax?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  returnToStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  returns?: Prisma.CreditNoteReturnUncheckedUpdateManyWithoutCreditNoteLineNestedInput
+}
+
+export type CreditNoteLineCreateWithoutReturnsInput = {
+  id?: string
+  lineNo: number
+  description: string
+  quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  uom: string
+  unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  grossAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercent: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  netAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxCode?: string | null
+  taxPercent: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  lineTotal: runtime.Decimal | runtime.DecimalJsLike | number | string
+  priceIncludesTax?: boolean
+  returnToStock?: boolean
+  currency: string
+  creditNote: Prisma.CreditNoteCreateNestedOneWithoutLinesInput
+  invoiceLine: Prisma.InvoiceLineCreateNestedOneWithoutCreditNoteLinesInput
+  taxes?: Prisma.CreditNoteLineTaxCreateNestedManyWithoutCreditNoteLineInput
+}
+
+export type CreditNoteLineUncheckedCreateWithoutReturnsInput = {
+  id?: string
+  orgId: string
+  creditNoteId: string
+  lineNo: number
+  invoiceLineId: string
+  description: string
+  quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  uom: string
+  unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  grossAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercent: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  netAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxCode?: string | null
+  taxPercent: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  lineTotal: runtime.Decimal | runtime.DecimalJsLike | number | string
+  priceIncludesTax?: boolean
+  returnToStock?: boolean
+  currency: string
+  taxes?: Prisma.CreditNoteLineTaxUncheckedCreateNestedManyWithoutCreditNoteLineInput
+}
+
+export type CreditNoteLineCreateOrConnectWithoutReturnsInput = {
+  where: Prisma.CreditNoteLineWhereUniqueInput
+  create: Prisma.XOR<Prisma.CreditNoteLineCreateWithoutReturnsInput, Prisma.CreditNoteLineUncheckedCreateWithoutReturnsInput>
+}
+
+export type CreditNoteLineUpsertWithoutReturnsInput = {
+  update: Prisma.XOR<Prisma.CreditNoteLineUpdateWithoutReturnsInput, Prisma.CreditNoteLineUncheckedUpdateWithoutReturnsInput>
+  create: Prisma.XOR<Prisma.CreditNoteLineCreateWithoutReturnsInput, Prisma.CreditNoteLineUncheckedCreateWithoutReturnsInput>
+  where?: Prisma.CreditNoteLineWhereInput
+}
+
+export type CreditNoteLineUpdateToOneWithWhereWithoutReturnsInput = {
+  where?: Prisma.CreditNoteLineWhereInput
+  data: Prisma.XOR<Prisma.CreditNoteLineUpdateWithoutReturnsInput, Prisma.CreditNoteLineUncheckedUpdateWithoutReturnsInput>
+}
+
+export type CreditNoteLineUpdateWithoutReturnsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  lineNo?: Prisma.IntFieldUpdateOperationsInput | number
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  uom?: Prisma.StringFieldUpdateOperationsInput | string
+  unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  grossAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  netAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxPercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  lineTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  priceIncludesTax?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  returnToStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  creditNote?: Prisma.CreditNoteUpdateOneRequiredWithoutLinesNestedInput
+  invoiceLine?: Prisma.InvoiceLineUpdateOneRequiredWithoutCreditNoteLinesNestedInput
+  taxes?: Prisma.CreditNoteLineTaxUpdateManyWithoutCreditNoteLineNestedInput
+}
+
+export type CreditNoteLineUncheckedUpdateWithoutReturnsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orgId?: Prisma.StringFieldUpdateOperationsInput | string
+  creditNoteId?: Prisma.StringFieldUpdateOperationsInput | string
+  lineNo?: Prisma.IntFieldUpdateOperationsInput | number
+  invoiceLineId?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  uom?: Prisma.StringFieldUpdateOperationsInput | string
+  unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  grossAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  netAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxPercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  lineTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  priceIncludesTax?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  returnToStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  taxes?: Prisma.CreditNoteLineTaxUncheckedUpdateManyWithoutCreditNoteLineNestedInput
+}
+
 export type CreditNoteLineCreateManyInvoiceLineInput = {
   id?: string
   creditNoteId: string
@@ -964,6 +1293,8 @@ export type CreditNoteLineCreateManyInvoiceLineInput = {
   taxPercent: runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   lineTotal: runtime.Decimal | runtime.DecimalJsLike | number | string
+  priceIncludesTax?: boolean
+  returnToStock?: boolean
   currency: string
 }
 
@@ -982,8 +1313,12 @@ export type CreditNoteLineUpdateWithoutInvoiceLineInput = {
   taxPercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   lineTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  priceIncludesTax?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  returnToStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   creditNote?: Prisma.CreditNoteUpdateOneRequiredWithoutLinesNestedInput
+  taxes?: Prisma.CreditNoteLineTaxUpdateManyWithoutCreditNoteLineNestedInput
+  returns?: Prisma.CreditNoteReturnUpdateManyWithoutCreditNoteLineNestedInput
 }
 
 export type CreditNoteLineUncheckedUpdateWithoutInvoiceLineInput = {
@@ -1002,7 +1337,11 @@ export type CreditNoteLineUncheckedUpdateWithoutInvoiceLineInput = {
   taxPercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   lineTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  priceIncludesTax?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  returnToStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
   currency?: Prisma.StringFieldUpdateOperationsInput | string
+  taxes?: Prisma.CreditNoteLineTaxUncheckedUpdateManyWithoutCreditNoteLineNestedInput
+  returns?: Prisma.CreditNoteReturnUncheckedUpdateManyWithoutCreditNoteLineNestedInput
 }
 
 export type CreditNoteLineUncheckedUpdateManyWithoutInvoiceLineInput = {
@@ -1021,6 +1360,8 @@ export type CreditNoteLineUncheckedUpdateManyWithoutInvoiceLineInput = {
   taxPercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   lineTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  priceIncludesTax?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  returnToStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
   currency?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
@@ -1040,6 +1381,8 @@ export type CreditNoteLineCreateManyCreditNoteInput = {
   taxPercent: runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   lineTotal: runtime.Decimal | runtime.DecimalJsLike | number | string
+  priceIncludesTax?: boolean
+  returnToStock?: boolean
   currency: string
 }
 
@@ -1058,8 +1401,12 @@ export type CreditNoteLineUpdateWithoutCreditNoteInput = {
   taxPercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   lineTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  priceIncludesTax?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  returnToStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceLine?: Prisma.InvoiceLineUpdateOneRequiredWithoutCreditNoteLinesNestedInput
+  taxes?: Prisma.CreditNoteLineTaxUpdateManyWithoutCreditNoteLineNestedInput
+  returns?: Prisma.CreditNoteReturnUpdateManyWithoutCreditNoteLineNestedInput
 }
 
 export type CreditNoteLineUncheckedUpdateWithoutCreditNoteInput = {
@@ -1078,7 +1425,11 @@ export type CreditNoteLineUncheckedUpdateWithoutCreditNoteInput = {
   taxPercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   lineTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  priceIncludesTax?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  returnToStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
   currency?: Prisma.StringFieldUpdateOperationsInput | string
+  taxes?: Prisma.CreditNoteLineTaxUncheckedUpdateManyWithoutCreditNoteLineNestedInput
+  returns?: Prisma.CreditNoteReturnUncheckedUpdateManyWithoutCreditNoteLineNestedInput
 }
 
 export type CreditNoteLineUncheckedUpdateManyWithoutCreditNoteInput = {
@@ -1097,9 +1448,49 @@ export type CreditNoteLineUncheckedUpdateManyWithoutCreditNoteInput = {
   taxPercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   lineTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  priceIncludesTax?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  returnToStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
   currency?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
+
+/**
+ * Count Type CreditNoteLineCountOutputType
+ */
+
+export type CreditNoteLineCountOutputType = {
+  taxes: number
+  returns: number
+}
+
+export type CreditNoteLineCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  taxes?: boolean | CreditNoteLineCountOutputTypeCountTaxesArgs
+  returns?: boolean | CreditNoteLineCountOutputTypeCountReturnsArgs
+}
+
+/**
+ * CreditNoteLineCountOutputType without action
+ */
+export type CreditNoteLineCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CreditNoteLineCountOutputType
+   */
+  select?: Prisma.CreditNoteLineCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * CreditNoteLineCountOutputType without action
+ */
+export type CreditNoteLineCountOutputTypeCountTaxesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CreditNoteLineTaxWhereInput
+}
+
+/**
+ * CreditNoteLineCountOutputType without action
+ */
+export type CreditNoteLineCountOutputTypeCountReturnsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CreditNoteReturnWhereInput
+}
 
 
 export type CreditNoteLineSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1120,9 +1511,14 @@ export type CreditNoteLineSelect<ExtArgs extends runtime.Types.Extensions.Intern
   taxPercent?: boolean
   taxAmount?: boolean
   lineTotal?: boolean
+  priceIncludesTax?: boolean
+  returnToStock?: boolean
   currency?: boolean
   creditNote?: boolean | Prisma.CreditNoteDefaultArgs<ExtArgs>
   invoiceLine?: boolean | Prisma.InvoiceLineDefaultArgs<ExtArgs>
+  taxes?: boolean | Prisma.CreditNoteLine$taxesArgs<ExtArgs>
+  returns?: boolean | Prisma.CreditNoteLine$returnsArgs<ExtArgs>
+  _count?: boolean | Prisma.CreditNoteLineCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["creditNoteLine"]>
 
 export type CreditNoteLineSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1143,6 +1539,8 @@ export type CreditNoteLineSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   taxPercent?: boolean
   taxAmount?: boolean
   lineTotal?: boolean
+  priceIncludesTax?: boolean
+  returnToStock?: boolean
   currency?: boolean
   creditNote?: boolean | Prisma.CreditNoteDefaultArgs<ExtArgs>
   invoiceLine?: boolean | Prisma.InvoiceLineDefaultArgs<ExtArgs>
@@ -1166,6 +1564,8 @@ export type CreditNoteLineSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   taxPercent?: boolean
   taxAmount?: boolean
   lineTotal?: boolean
+  priceIncludesTax?: boolean
+  returnToStock?: boolean
   currency?: boolean
   creditNote?: boolean | Prisma.CreditNoteDefaultArgs<ExtArgs>
   invoiceLine?: boolean | Prisma.InvoiceLineDefaultArgs<ExtArgs>
@@ -1189,13 +1589,18 @@ export type CreditNoteLineSelectScalar = {
   taxPercent?: boolean
   taxAmount?: boolean
   lineTotal?: boolean
+  priceIncludesTax?: boolean
+  returnToStock?: boolean
   currency?: boolean
 }
 
-export type CreditNoteLineOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "orgId" | "creditNoteId" | "lineNo" | "invoiceLineId" | "description" | "quantity" | "uom" | "unitPrice" | "grossAmount" | "discountPercent" | "discountAmount" | "netAmount" | "taxCode" | "taxPercent" | "taxAmount" | "lineTotal" | "currency", ExtArgs["result"]["creditNoteLine"]>
+export type CreditNoteLineOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "orgId" | "creditNoteId" | "lineNo" | "invoiceLineId" | "description" | "quantity" | "uom" | "unitPrice" | "grossAmount" | "discountPercent" | "discountAmount" | "netAmount" | "taxCode" | "taxPercent" | "taxAmount" | "lineTotal" | "priceIncludesTax" | "returnToStock" | "currency", ExtArgs["result"]["creditNoteLine"]>
 export type CreditNoteLineInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   creditNote?: boolean | Prisma.CreditNoteDefaultArgs<ExtArgs>
   invoiceLine?: boolean | Prisma.InvoiceLineDefaultArgs<ExtArgs>
+  taxes?: boolean | Prisma.CreditNoteLine$taxesArgs<ExtArgs>
+  returns?: boolean | Prisma.CreditNoteLine$returnsArgs<ExtArgs>
+  _count?: boolean | Prisma.CreditNoteLineCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CreditNoteLineIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   creditNote?: boolean | Prisma.CreditNoteDefaultArgs<ExtArgs>
@@ -1211,6 +1616,8 @@ export type $CreditNoteLinePayload<ExtArgs extends runtime.Types.Extensions.Inte
   objects: {
     creditNote: Prisma.$CreditNotePayload<ExtArgs>
     invoiceLine: Prisma.$InvoiceLinePayload<ExtArgs>
+    taxes: Prisma.$CreditNoteLineTaxPayload<ExtArgs>[]
+    returns: Prisma.$CreditNoteReturnPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1230,6 +1637,8 @@ export type $CreditNoteLinePayload<ExtArgs extends runtime.Types.Extensions.Inte
     taxPercent: runtime.Decimal
     taxAmount: runtime.Decimal
     lineTotal: runtime.Decimal
+    priceIncludesTax: boolean
+    returnToStock: boolean
     currency: string
   }, ExtArgs["result"]["creditNoteLine"]>
   composites: {}
@@ -1627,6 +2036,8 @@ export interface Prisma__CreditNoteLineClient<T, Null = never, ExtArgs extends r
   readonly [Symbol.toStringTag]: "PrismaPromise"
   creditNote<T extends Prisma.CreditNoteDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CreditNoteDefaultArgs<ExtArgs>>): Prisma.Prisma__CreditNoteClient<runtime.Types.Result.GetResult<Prisma.$CreditNotePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   invoiceLine<T extends Prisma.InvoiceLineDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InvoiceLineDefaultArgs<ExtArgs>>): Prisma.Prisma__InvoiceLineClient<runtime.Types.Result.GetResult<Prisma.$InvoiceLinePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  taxes<T extends Prisma.CreditNoteLine$taxesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CreditNoteLine$taxesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CreditNoteLineTaxPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  returns<T extends Prisma.CreditNoteLine$returnsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CreditNoteLine$returnsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CreditNoteReturnPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1673,6 +2084,8 @@ export interface CreditNoteLineFieldRefs {
   readonly taxPercent: Prisma.FieldRef<"CreditNoteLine", 'Decimal'>
   readonly taxAmount: Prisma.FieldRef<"CreditNoteLine", 'Decimal'>
   readonly lineTotal: Prisma.FieldRef<"CreditNoteLine", 'Decimal'>
+  readonly priceIncludesTax: Prisma.FieldRef<"CreditNoteLine", 'Boolean'>
+  readonly returnToStock: Prisma.FieldRef<"CreditNoteLine", 'Boolean'>
   readonly currency: Prisma.FieldRef<"CreditNoteLine", 'String'>
 }
     
@@ -2072,6 +2485,54 @@ export type CreditNoteLineDeleteManyArgs<ExtArgs extends runtime.Types.Extension
    * Limit how many CreditNoteLines to delete.
    */
   limit?: number
+}
+
+/**
+ * CreditNoteLine.taxes
+ */
+export type CreditNoteLine$taxesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CreditNoteLineTax
+   */
+  select?: Prisma.CreditNoteLineTaxSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CreditNoteLineTax
+   */
+  omit?: Prisma.CreditNoteLineTaxOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CreditNoteLineTaxInclude<ExtArgs> | null
+  where?: Prisma.CreditNoteLineTaxWhereInput
+  orderBy?: Prisma.CreditNoteLineTaxOrderByWithRelationInput | Prisma.CreditNoteLineTaxOrderByWithRelationInput[]
+  cursor?: Prisma.CreditNoteLineTaxWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CreditNoteLineTaxScalarFieldEnum | Prisma.CreditNoteLineTaxScalarFieldEnum[]
+}
+
+/**
+ * CreditNoteLine.returns
+ */
+export type CreditNoteLine$returnsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CreditNoteReturn
+   */
+  select?: Prisma.CreditNoteReturnSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CreditNoteReturn
+   */
+  omit?: Prisma.CreditNoteReturnOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CreditNoteReturnInclude<ExtArgs> | null
+  where?: Prisma.CreditNoteReturnWhereInput
+  orderBy?: Prisma.CreditNoteReturnOrderByWithRelationInput | Prisma.CreditNoteReturnOrderByWithRelationInput[]
+  cursor?: Prisma.CreditNoteReturnWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CreditNoteReturnScalarFieldEnum | Prisma.CreditNoteReturnScalarFieldEnum[]
 }
 
 /**

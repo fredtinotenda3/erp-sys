@@ -49,6 +49,12 @@ export type AttachmentMinAggregateOutputType = {
   deletedAt: Date | null
   deletedById: string | null
   deleteReason: string | null
+  storageBackend: string | null
+  storageKey: string | null
+  scanStatus: string | null
+  scanEngine: string | null
+  scanSignature: string | null
+  scannedAt: Date | null
 }
 
 export type AttachmentMaxAggregateOutputType = {
@@ -66,6 +72,12 @@ export type AttachmentMaxAggregateOutputType = {
   deletedAt: Date | null
   deletedById: string | null
   deleteReason: string | null
+  storageBackend: string | null
+  storageKey: string | null
+  scanStatus: string | null
+  scanEngine: string | null
+  scanSignature: string | null
+  scannedAt: Date | null
 }
 
 export type AttachmentCountAggregateOutputType = {
@@ -83,6 +95,12 @@ export type AttachmentCountAggregateOutputType = {
   deletedAt: number
   deletedById: number
   deleteReason: number
+  storageBackend: number
+  storageKey: number
+  scanStatus: number
+  scanEngine: number
+  scanSignature: number
+  scannedAt: number
   _all: number
 }
 
@@ -110,6 +128,12 @@ export type AttachmentMinAggregateInputType = {
   deletedAt?: true
   deletedById?: true
   deleteReason?: true
+  storageBackend?: true
+  storageKey?: true
+  scanStatus?: true
+  scanEngine?: true
+  scanSignature?: true
+  scannedAt?: true
 }
 
 export type AttachmentMaxAggregateInputType = {
@@ -127,6 +151,12 @@ export type AttachmentMaxAggregateInputType = {
   deletedAt?: true
   deletedById?: true
   deleteReason?: true
+  storageBackend?: true
+  storageKey?: true
+  scanStatus?: true
+  scanEngine?: true
+  scanSignature?: true
+  scannedAt?: true
 }
 
 export type AttachmentCountAggregateInputType = {
@@ -144,6 +174,12 @@ export type AttachmentCountAggregateInputType = {
   deletedAt?: true
   deletedById?: true
   deleteReason?: true
+  storageBackend?: true
+  storageKey?: true
+  scanStatus?: true
+  scanEngine?: true
+  scanSignature?: true
+  scannedAt?: true
   _all?: true
 }
 
@@ -248,6 +284,12 @@ export type AttachmentGroupByOutputType = {
   deletedAt: Date | null
   deletedById: string | null
   deleteReason: string | null
+  storageBackend: string
+  storageKey: string | null
+  scanStatus: string
+  scanEngine: string | null
+  scanSignature: string | null
+  scannedAt: Date | null
   _count: AttachmentCountAggregateOutputType | null
   _avg: AttachmentAvgAggregateOutputType | null
   _sum: AttachmentSumAggregateOutputType | null
@@ -288,6 +330,12 @@ export type AttachmentWhereInput = {
   deletedAt?: Prisma.DateTimeNullableFilter<"Attachment"> | Date | string | null
   deletedById?: Prisma.UuidNullableFilter<"Attachment"> | string | null
   deleteReason?: Prisma.StringNullableFilter<"Attachment"> | string | null
+  storageBackend?: Prisma.StringFilter<"Attachment"> | string
+  storageKey?: Prisma.StringNullableFilter<"Attachment"> | string | null
+  scanStatus?: Prisma.StringFilter<"Attachment"> | string
+  scanEngine?: Prisma.StringNullableFilter<"Attachment"> | string | null
+  scanSignature?: Prisma.StringNullableFilter<"Attachment"> | string | null
+  scannedAt?: Prisma.DateTimeNullableFilter<"Attachment"> | Date | string | null
   blob?: Prisma.XOR<Prisma.AttachmentBlobNullableScalarRelationFilter, Prisma.AttachmentBlobWhereInput> | null
 }
 
@@ -306,6 +354,12 @@ export type AttachmentOrderByWithRelationInput = {
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   deletedById?: Prisma.SortOrderInput | Prisma.SortOrder
   deleteReason?: Prisma.SortOrderInput | Prisma.SortOrder
+  storageBackend?: Prisma.SortOrder
+  storageKey?: Prisma.SortOrderInput | Prisma.SortOrder
+  scanStatus?: Prisma.SortOrder
+  scanEngine?: Prisma.SortOrderInput | Prisma.SortOrder
+  scanSignature?: Prisma.SortOrderInput | Prisma.SortOrder
+  scannedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   blob?: Prisma.AttachmentBlobOrderByWithRelationInput
 }
 
@@ -328,6 +382,12 @@ export type AttachmentWhereUniqueInput = Prisma.AtLeast<{
   deletedAt?: Prisma.DateTimeNullableFilter<"Attachment"> | Date | string | null
   deletedById?: Prisma.UuidNullableFilter<"Attachment"> | string | null
   deleteReason?: Prisma.StringNullableFilter<"Attachment"> | string | null
+  storageBackend?: Prisma.StringFilter<"Attachment"> | string
+  storageKey?: Prisma.StringNullableFilter<"Attachment"> | string | null
+  scanStatus?: Prisma.StringFilter<"Attachment"> | string
+  scanEngine?: Prisma.StringNullableFilter<"Attachment"> | string | null
+  scanSignature?: Prisma.StringNullableFilter<"Attachment"> | string | null
+  scannedAt?: Prisma.DateTimeNullableFilter<"Attachment"> | Date | string | null
   blob?: Prisma.XOR<Prisma.AttachmentBlobNullableScalarRelationFilter, Prisma.AttachmentBlobWhereInput> | null
 }, "id" | "orgId_id">
 
@@ -346,6 +406,12 @@ export type AttachmentOrderByWithAggregationInput = {
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   deletedById?: Prisma.SortOrderInput | Prisma.SortOrder
   deleteReason?: Prisma.SortOrderInput | Prisma.SortOrder
+  storageBackend?: Prisma.SortOrder
+  storageKey?: Prisma.SortOrderInput | Prisma.SortOrder
+  scanStatus?: Prisma.SortOrder
+  scanEngine?: Prisma.SortOrderInput | Prisma.SortOrder
+  scanSignature?: Prisma.SortOrderInput | Prisma.SortOrder
+  scannedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.AttachmentCountOrderByAggregateInput
   _avg?: Prisma.AttachmentAvgOrderByAggregateInput
   _max?: Prisma.AttachmentMaxOrderByAggregateInput
@@ -371,6 +437,12 @@ export type AttachmentScalarWhereWithAggregatesInput = {
   deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Attachment"> | Date | string | null
   deletedById?: Prisma.UuidNullableWithAggregatesFilter<"Attachment"> | string | null
   deleteReason?: Prisma.StringNullableWithAggregatesFilter<"Attachment"> | string | null
+  storageBackend?: Prisma.StringWithAggregatesFilter<"Attachment"> | string
+  storageKey?: Prisma.StringNullableWithAggregatesFilter<"Attachment"> | string | null
+  scanStatus?: Prisma.StringWithAggregatesFilter<"Attachment"> | string
+  scanEngine?: Prisma.StringNullableWithAggregatesFilter<"Attachment"> | string | null
+  scanSignature?: Prisma.StringNullableWithAggregatesFilter<"Attachment"> | string | null
+  scannedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Attachment"> | Date | string | null
 }
 
 export type AttachmentCreateInput = {
@@ -388,6 +460,12 @@ export type AttachmentCreateInput = {
   deletedAt?: Date | string | null
   deletedById?: string | null
   deleteReason?: string | null
+  storageBackend?: string
+  storageKey?: string | null
+  scanStatus?: string
+  scanEngine?: string | null
+  scanSignature?: string | null
+  scannedAt?: Date | string | null
   blob?: Prisma.AttachmentBlobCreateNestedOneWithoutAttachmentInput
 }
 
@@ -406,6 +484,12 @@ export type AttachmentUncheckedCreateInput = {
   deletedAt?: Date | string | null
   deletedById?: string | null
   deleteReason?: string | null
+  storageBackend?: string
+  storageKey?: string | null
+  scanStatus?: string
+  scanEngine?: string | null
+  scanSignature?: string | null
+  scannedAt?: Date | string | null
   blob?: Prisma.AttachmentBlobUncheckedCreateNestedOneWithoutAttachmentInput
 }
 
@@ -424,6 +508,12 @@ export type AttachmentUpdateInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deleteReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageBackend?: Prisma.StringFieldUpdateOperationsInput | string
+  storageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scanStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  scanEngine?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scanSignature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scannedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   blob?: Prisma.AttachmentBlobUpdateOneWithoutAttachmentNestedInput
 }
 
@@ -442,6 +532,12 @@ export type AttachmentUncheckedUpdateInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deleteReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageBackend?: Prisma.StringFieldUpdateOperationsInput | string
+  storageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scanStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  scanEngine?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scanSignature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scannedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   blob?: Prisma.AttachmentBlobUncheckedUpdateOneWithoutAttachmentNestedInput
 }
 
@@ -460,6 +556,12 @@ export type AttachmentCreateManyInput = {
   deletedAt?: Date | string | null
   deletedById?: string | null
   deleteReason?: string | null
+  storageBackend?: string
+  storageKey?: string | null
+  scanStatus?: string
+  scanEngine?: string | null
+  scanSignature?: string | null
+  scannedAt?: Date | string | null
 }
 
 export type AttachmentUpdateManyMutationInput = {
@@ -477,6 +579,12 @@ export type AttachmentUpdateManyMutationInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deleteReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageBackend?: Prisma.StringFieldUpdateOperationsInput | string
+  storageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scanStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  scanEngine?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scanSignature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scannedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type AttachmentUncheckedUpdateManyInput = {
@@ -494,6 +602,12 @@ export type AttachmentUncheckedUpdateManyInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deleteReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageBackend?: Prisma.StringFieldUpdateOperationsInput | string
+  storageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scanStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  scanEngine?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scanSignature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scannedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type AttachmentOrgIdIdCompoundUniqueInput = {
@@ -516,6 +630,12 @@ export type AttachmentCountOrderByAggregateInput = {
   deletedAt?: Prisma.SortOrder
   deletedById?: Prisma.SortOrder
   deleteReason?: Prisma.SortOrder
+  storageBackend?: Prisma.SortOrder
+  storageKey?: Prisma.SortOrder
+  scanStatus?: Prisma.SortOrder
+  scanEngine?: Prisma.SortOrder
+  scanSignature?: Prisma.SortOrder
+  scannedAt?: Prisma.SortOrder
 }
 
 export type AttachmentAvgOrderByAggregateInput = {
@@ -537,6 +657,12 @@ export type AttachmentMaxOrderByAggregateInput = {
   deletedAt?: Prisma.SortOrder
   deletedById?: Prisma.SortOrder
   deleteReason?: Prisma.SortOrder
+  storageBackend?: Prisma.SortOrder
+  storageKey?: Prisma.SortOrder
+  scanStatus?: Prisma.SortOrder
+  scanEngine?: Prisma.SortOrder
+  scanSignature?: Prisma.SortOrder
+  scannedAt?: Prisma.SortOrder
 }
 
 export type AttachmentMinOrderByAggregateInput = {
@@ -554,6 +680,12 @@ export type AttachmentMinOrderByAggregateInput = {
   deletedAt?: Prisma.SortOrder
   deletedById?: Prisma.SortOrder
   deleteReason?: Prisma.SortOrder
+  storageBackend?: Prisma.SortOrder
+  storageKey?: Prisma.SortOrder
+  scanStatus?: Prisma.SortOrder
+  scanEngine?: Prisma.SortOrder
+  scanSignature?: Prisma.SortOrder
+  scannedAt?: Prisma.SortOrder
 }
 
 export type AttachmentSumOrderByAggregateInput = {
@@ -594,6 +726,12 @@ export type AttachmentCreateWithoutBlobInput = {
   deletedAt?: Date | string | null
   deletedById?: string | null
   deleteReason?: string | null
+  storageBackend?: string
+  storageKey?: string | null
+  scanStatus?: string
+  scanEngine?: string | null
+  scanSignature?: string | null
+  scannedAt?: Date | string | null
 }
 
 export type AttachmentUncheckedCreateWithoutBlobInput = {
@@ -611,6 +749,12 @@ export type AttachmentUncheckedCreateWithoutBlobInput = {
   deletedAt?: Date | string | null
   deletedById?: string | null
   deleteReason?: string | null
+  storageBackend?: string
+  storageKey?: string | null
+  scanStatus?: string
+  scanEngine?: string | null
+  scanSignature?: string | null
+  scannedAt?: Date | string | null
 }
 
 export type AttachmentCreateOrConnectWithoutBlobInput = {
@@ -644,6 +788,12 @@ export type AttachmentUpdateWithoutBlobInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deleteReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageBackend?: Prisma.StringFieldUpdateOperationsInput | string
+  storageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scanStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  scanEngine?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scanSignature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scannedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type AttachmentUncheckedUpdateWithoutBlobInput = {
@@ -661,6 +811,12 @@ export type AttachmentUncheckedUpdateWithoutBlobInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deleteReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageBackend?: Prisma.StringFieldUpdateOperationsInput | string
+  storageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scanStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  scanEngine?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scanSignature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scannedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 
@@ -680,6 +836,12 @@ export type AttachmentSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   deletedAt?: boolean
   deletedById?: boolean
   deleteReason?: boolean
+  storageBackend?: boolean
+  storageKey?: boolean
+  scanStatus?: boolean
+  scanEngine?: boolean
+  scanSignature?: boolean
+  scannedAt?: boolean
   blob?: boolean | Prisma.Attachment$blobArgs<ExtArgs>
 }, ExtArgs["result"]["attachment"]>
 
@@ -698,6 +860,12 @@ export type AttachmentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   deletedAt?: boolean
   deletedById?: boolean
   deleteReason?: boolean
+  storageBackend?: boolean
+  storageKey?: boolean
+  scanStatus?: boolean
+  scanEngine?: boolean
+  scanSignature?: boolean
+  scannedAt?: boolean
 }, ExtArgs["result"]["attachment"]>
 
 export type AttachmentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -715,6 +883,12 @@ export type AttachmentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   deletedAt?: boolean
   deletedById?: boolean
   deleteReason?: boolean
+  storageBackend?: boolean
+  storageKey?: boolean
+  scanStatus?: boolean
+  scanEngine?: boolean
+  scanSignature?: boolean
+  scannedAt?: boolean
 }, ExtArgs["result"]["attachment"]>
 
 export type AttachmentSelectScalar = {
@@ -732,9 +906,15 @@ export type AttachmentSelectScalar = {
   deletedAt?: boolean
   deletedById?: boolean
   deleteReason?: boolean
+  storageBackend?: boolean
+  storageKey?: boolean
+  scanStatus?: boolean
+  scanEngine?: boolean
+  scanSignature?: boolean
+  scannedAt?: boolean
 }
 
-export type AttachmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "orgId" | "entityType" | "entityId" | "fileName" | "contentType" | "sizeBytes" | "sha256" | "description" | "uploadedById" | "createdAt" | "deletedAt" | "deletedById" | "deleteReason", ExtArgs["result"]["attachment"]>
+export type AttachmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "orgId" | "entityType" | "entityId" | "fileName" | "contentType" | "sizeBytes" | "sha256" | "description" | "uploadedById" | "createdAt" | "deletedAt" | "deletedById" | "deleteReason" | "storageBackend" | "storageKey" | "scanStatus" | "scanEngine" | "scanSignature" | "scannedAt", ExtArgs["result"]["attachment"]>
 export type AttachmentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   blob?: boolean | Prisma.Attachment$blobArgs<ExtArgs>
 }
@@ -761,6 +941,18 @@ export type $AttachmentPayload<ExtArgs extends runtime.Types.Extensions.Internal
     deletedAt: Date | null
     deletedById: string | null
     deleteReason: string | null
+    /**
+     * Where the bytes live: postgres (attachment_blob) | s3 (storage_key). Migration 20261211140000.
+     */
+    storageBackend: string
+    storageKey: string | null
+    /**
+     * not_scanned | clean | infected | error
+     */
+    scanStatus: string
+    scanEngine: string | null
+    scanSignature: string | null
+    scannedAt: Date | null
   }, ExtArgs["result"]["attachment"]>
   composites: {}
 }
@@ -1199,6 +1391,12 @@ export interface AttachmentFieldRefs {
   readonly deletedAt: Prisma.FieldRef<"Attachment", 'DateTime'>
   readonly deletedById: Prisma.FieldRef<"Attachment", 'String'>
   readonly deleteReason: Prisma.FieldRef<"Attachment", 'String'>
+  readonly storageBackend: Prisma.FieldRef<"Attachment", 'String'>
+  readonly storageKey: Prisma.FieldRef<"Attachment", 'String'>
+  readonly scanStatus: Prisma.FieldRef<"Attachment", 'String'>
+  readonly scanEngine: Prisma.FieldRef<"Attachment", 'String'>
+  readonly scanSignature: Prisma.FieldRef<"Attachment", 'String'>
+  readonly scannedAt: Prisma.FieldRef<"Attachment", 'DateTime'>
 }
     
 

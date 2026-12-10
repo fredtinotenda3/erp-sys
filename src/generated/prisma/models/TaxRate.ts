@@ -258,6 +258,9 @@ export type TaxRateWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"TaxRate"> | Date | string
   org?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   invoiceLines?: Prisma.InvoiceLineListRelationFilter
+  invoiceLineTaxes?: Prisma.InvoiceLineTaxListRelationFilter
+  creditNoteLineTaxes?: Prisma.CreditNoteLineTaxListRelationFilter
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineListRelationFilter
 }
 
 export type TaxRateOrderByWithRelationInput = {
@@ -273,6 +276,9 @@ export type TaxRateOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   org?: Prisma.OrganizationOrderByWithRelationInput
   invoiceLines?: Prisma.InvoiceLineOrderByRelationAggregateInput
+  invoiceLineTaxes?: Prisma.InvoiceLineTaxOrderByRelationAggregateInput
+  creditNoteLineTaxes?: Prisma.CreditNoteLineTaxOrderByRelationAggregateInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineOrderByRelationAggregateInput
 }
 
 export type TaxRateWhereUniqueInput = Prisma.AtLeast<{
@@ -293,6 +299,9 @@ export type TaxRateWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"TaxRate"> | Date | string
   org?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   invoiceLines?: Prisma.InvoiceLineListRelationFilter
+  invoiceLineTaxes?: Prisma.InvoiceLineTaxListRelationFilter
+  creditNoteLineTaxes?: Prisma.CreditNoteLineTaxListRelationFilter
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineListRelationFilter
 }, "id" | "orgId_code" | "orgId_id">
 
 export type TaxRateOrderByWithAggregationInput = {
@@ -341,6 +350,9 @@ export type TaxRateCreateInput = {
   updatedAt?: Date | string
   org: Prisma.OrganizationCreateNestedOneWithoutTaxRatesInput
   invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutTaxRateInput
+  invoiceLineTaxes?: Prisma.InvoiceLineTaxCreateNestedManyWithoutTaxRateInput
+  creditNoteLineTaxes?: Prisma.CreditNoteLineTaxCreateNestedManyWithoutTaxRateInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineCreateNestedManyWithoutTaxRateInput
 }
 
 export type TaxRateUncheckedCreateInput = {
@@ -355,6 +367,9 @@ export type TaxRateUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutTaxRateInput
+  invoiceLineTaxes?: Prisma.InvoiceLineTaxUncheckedCreateNestedManyWithoutTaxRateInput
+  creditNoteLineTaxes?: Prisma.CreditNoteLineTaxUncheckedCreateNestedManyWithoutTaxRateInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedCreateNestedManyWithoutTaxRateInput
 }
 
 export type TaxRateUpdateInput = {
@@ -369,6 +384,9 @@ export type TaxRateUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   org?: Prisma.OrganizationUpdateOneRequiredWithoutTaxRatesNestedInput
   invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutTaxRateNestedInput
+  invoiceLineTaxes?: Prisma.InvoiceLineTaxUpdateManyWithoutTaxRateNestedInput
+  creditNoteLineTaxes?: Prisma.CreditNoteLineTaxUpdateManyWithoutTaxRateNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUpdateManyWithoutTaxRateNestedInput
 }
 
 export type TaxRateUncheckedUpdateInput = {
@@ -383,6 +401,9 @@ export type TaxRateUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutTaxRateNestedInput
+  invoiceLineTaxes?: Prisma.InvoiceLineTaxUncheckedUpdateManyWithoutTaxRateNestedInput
+  creditNoteLineTaxes?: Prisma.CreditNoteLineTaxUncheckedUpdateManyWithoutTaxRateNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedUpdateManyWithoutTaxRateNestedInput
 }
 
 export type TaxRateCreateManyInput = {
@@ -495,6 +516,11 @@ export type TaxRateSumOrderByAggregateInput = {
   ratePercent?: Prisma.SortOrder
 }
 
+export type TaxRateScalarRelationFilter = {
+  is?: Prisma.TaxRateWhereInput
+  isNot?: Prisma.TaxRateWhereInput
+}
+
 export type TaxRateCreateNestedManyWithoutOrgInput = {
   create?: Prisma.XOR<Prisma.TaxRateCreateWithoutOrgInput, Prisma.TaxRateUncheckedCreateWithoutOrgInput> | Prisma.TaxRateCreateWithoutOrgInput[] | Prisma.TaxRateUncheckedCreateWithoutOrgInput[]
   connectOrCreate?: Prisma.TaxRateCreateOrConnectWithoutOrgInput | Prisma.TaxRateCreateOrConnectWithoutOrgInput[]
@@ -553,6 +579,50 @@ export type TaxRateUpdateOneWithoutInvoiceLinesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.TaxRateUpdateToOneWithWhereWithoutInvoiceLinesInput, Prisma.TaxRateUpdateWithoutInvoiceLinesInput>, Prisma.TaxRateUncheckedUpdateWithoutInvoiceLinesInput>
 }
 
+export type TaxRateCreateNestedOneWithoutInvoiceLineTaxesInput = {
+  create?: Prisma.XOR<Prisma.TaxRateCreateWithoutInvoiceLineTaxesInput, Prisma.TaxRateUncheckedCreateWithoutInvoiceLineTaxesInput>
+  connectOrCreate?: Prisma.TaxRateCreateOrConnectWithoutInvoiceLineTaxesInput
+  connect?: Prisma.TaxRateWhereUniqueInput
+}
+
+export type TaxRateUpdateOneRequiredWithoutInvoiceLineTaxesNestedInput = {
+  create?: Prisma.XOR<Prisma.TaxRateCreateWithoutInvoiceLineTaxesInput, Prisma.TaxRateUncheckedCreateWithoutInvoiceLineTaxesInput>
+  connectOrCreate?: Prisma.TaxRateCreateOrConnectWithoutInvoiceLineTaxesInput
+  upsert?: Prisma.TaxRateUpsertWithoutInvoiceLineTaxesInput
+  connect?: Prisma.TaxRateWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TaxRateUpdateToOneWithWhereWithoutInvoiceLineTaxesInput, Prisma.TaxRateUpdateWithoutInvoiceLineTaxesInput>, Prisma.TaxRateUncheckedUpdateWithoutInvoiceLineTaxesInput>
+}
+
+export type TaxRateCreateNestedOneWithoutCreditNoteLineTaxesInput = {
+  create?: Prisma.XOR<Prisma.TaxRateCreateWithoutCreditNoteLineTaxesInput, Prisma.TaxRateUncheckedCreateWithoutCreditNoteLineTaxesInput>
+  connectOrCreate?: Prisma.TaxRateCreateOrConnectWithoutCreditNoteLineTaxesInput
+  connect?: Prisma.TaxRateWhereUniqueInput
+}
+
+export type TaxRateUpdateOneRequiredWithoutCreditNoteLineTaxesNestedInput = {
+  create?: Prisma.XOR<Prisma.TaxRateCreateWithoutCreditNoteLineTaxesInput, Prisma.TaxRateUncheckedCreateWithoutCreditNoteLineTaxesInput>
+  connectOrCreate?: Prisma.TaxRateCreateOrConnectWithoutCreditNoteLineTaxesInput
+  upsert?: Prisma.TaxRateUpsertWithoutCreditNoteLineTaxesInput
+  connect?: Prisma.TaxRateWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TaxRateUpdateToOneWithWhereWithoutCreditNoteLineTaxesInput, Prisma.TaxRateUpdateWithoutCreditNoteLineTaxesInput>, Prisma.TaxRateUncheckedUpdateWithoutCreditNoteLineTaxesInput>
+}
+
+export type TaxRateCreateNestedOneWithoutSupplierInvoiceLinesInput = {
+  create?: Prisma.XOR<Prisma.TaxRateCreateWithoutSupplierInvoiceLinesInput, Prisma.TaxRateUncheckedCreateWithoutSupplierInvoiceLinesInput>
+  connectOrCreate?: Prisma.TaxRateCreateOrConnectWithoutSupplierInvoiceLinesInput
+  connect?: Prisma.TaxRateWhereUniqueInput
+}
+
+export type TaxRateUpdateOneWithoutSupplierInvoiceLinesNestedInput = {
+  create?: Prisma.XOR<Prisma.TaxRateCreateWithoutSupplierInvoiceLinesInput, Prisma.TaxRateUncheckedCreateWithoutSupplierInvoiceLinesInput>
+  connectOrCreate?: Prisma.TaxRateCreateOrConnectWithoutSupplierInvoiceLinesInput
+  upsert?: Prisma.TaxRateUpsertWithoutSupplierInvoiceLinesInput
+  disconnect?: Prisma.TaxRateWhereInput | boolean
+  delete?: Prisma.TaxRateWhereInput | boolean
+  connect?: Prisma.TaxRateWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TaxRateUpdateToOneWithWhereWithoutSupplierInvoiceLinesInput, Prisma.TaxRateUpdateWithoutSupplierInvoiceLinesInput>, Prisma.TaxRateUncheckedUpdateWithoutSupplierInvoiceLinesInput>
+}
+
 export type TaxRateCreateWithoutOrgInput = {
   id?: string
   code: string
@@ -564,6 +634,9 @@ export type TaxRateCreateWithoutOrgInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutTaxRateInput
+  invoiceLineTaxes?: Prisma.InvoiceLineTaxCreateNestedManyWithoutTaxRateInput
+  creditNoteLineTaxes?: Prisma.CreditNoteLineTaxCreateNestedManyWithoutTaxRateInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineCreateNestedManyWithoutTaxRateInput
 }
 
 export type TaxRateUncheckedCreateWithoutOrgInput = {
@@ -577,6 +650,9 @@ export type TaxRateUncheckedCreateWithoutOrgInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutTaxRateInput
+  invoiceLineTaxes?: Prisma.InvoiceLineTaxUncheckedCreateNestedManyWithoutTaxRateInput
+  creditNoteLineTaxes?: Prisma.CreditNoteLineTaxUncheckedCreateNestedManyWithoutTaxRateInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedCreateNestedManyWithoutTaxRateInput
 }
 
 export type TaxRateCreateOrConnectWithoutOrgInput = {
@@ -632,6 +708,9 @@ export type TaxRateCreateWithoutInvoiceLinesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   org: Prisma.OrganizationCreateNestedOneWithoutTaxRatesInput
+  invoiceLineTaxes?: Prisma.InvoiceLineTaxCreateNestedManyWithoutTaxRateInput
+  creditNoteLineTaxes?: Prisma.CreditNoteLineTaxCreateNestedManyWithoutTaxRateInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineCreateNestedManyWithoutTaxRateInput
 }
 
 export type TaxRateUncheckedCreateWithoutInvoiceLinesInput = {
@@ -645,6 +724,9 @@ export type TaxRateUncheckedCreateWithoutInvoiceLinesInput = {
   createdById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  invoiceLineTaxes?: Prisma.InvoiceLineTaxUncheckedCreateNestedManyWithoutTaxRateInput
+  creditNoteLineTaxes?: Prisma.CreditNoteLineTaxUncheckedCreateNestedManyWithoutTaxRateInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedCreateNestedManyWithoutTaxRateInput
 }
 
 export type TaxRateCreateOrConnectWithoutInvoiceLinesInput = {
@@ -674,6 +756,9 @@ export type TaxRateUpdateWithoutInvoiceLinesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   org?: Prisma.OrganizationUpdateOneRequiredWithoutTaxRatesNestedInput
+  invoiceLineTaxes?: Prisma.InvoiceLineTaxUpdateManyWithoutTaxRateNestedInput
+  creditNoteLineTaxes?: Prisma.CreditNoteLineTaxUpdateManyWithoutTaxRateNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUpdateManyWithoutTaxRateNestedInput
 }
 
 export type TaxRateUncheckedUpdateWithoutInvoiceLinesInput = {
@@ -687,6 +772,249 @@ export type TaxRateUncheckedUpdateWithoutInvoiceLinesInput = {
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  invoiceLineTaxes?: Prisma.InvoiceLineTaxUncheckedUpdateManyWithoutTaxRateNestedInput
+  creditNoteLineTaxes?: Prisma.CreditNoteLineTaxUncheckedUpdateManyWithoutTaxRateNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedUpdateManyWithoutTaxRateNestedInput
+}
+
+export type TaxRateCreateWithoutInvoiceLineTaxesInput = {
+  id?: string
+  code: string
+  name: string
+  ratePercent: runtime.Decimal | runtime.DecimalJsLike | number | string
+  isDefault?: boolean
+  isActive?: boolean
+  createdById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  org: Prisma.OrganizationCreateNestedOneWithoutTaxRatesInput
+  invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutTaxRateInput
+  creditNoteLineTaxes?: Prisma.CreditNoteLineTaxCreateNestedManyWithoutTaxRateInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineCreateNestedManyWithoutTaxRateInput
+}
+
+export type TaxRateUncheckedCreateWithoutInvoiceLineTaxesInput = {
+  id?: string
+  orgId: string
+  code: string
+  name: string
+  ratePercent: runtime.Decimal | runtime.DecimalJsLike | number | string
+  isDefault?: boolean
+  isActive?: boolean
+  createdById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutTaxRateInput
+  creditNoteLineTaxes?: Prisma.CreditNoteLineTaxUncheckedCreateNestedManyWithoutTaxRateInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedCreateNestedManyWithoutTaxRateInput
+}
+
+export type TaxRateCreateOrConnectWithoutInvoiceLineTaxesInput = {
+  where: Prisma.TaxRateWhereUniqueInput
+  create: Prisma.XOR<Prisma.TaxRateCreateWithoutInvoiceLineTaxesInput, Prisma.TaxRateUncheckedCreateWithoutInvoiceLineTaxesInput>
+}
+
+export type TaxRateUpsertWithoutInvoiceLineTaxesInput = {
+  update: Prisma.XOR<Prisma.TaxRateUpdateWithoutInvoiceLineTaxesInput, Prisma.TaxRateUncheckedUpdateWithoutInvoiceLineTaxesInput>
+  create: Prisma.XOR<Prisma.TaxRateCreateWithoutInvoiceLineTaxesInput, Prisma.TaxRateUncheckedCreateWithoutInvoiceLineTaxesInput>
+  where?: Prisma.TaxRateWhereInput
+}
+
+export type TaxRateUpdateToOneWithWhereWithoutInvoiceLineTaxesInput = {
+  where?: Prisma.TaxRateWhereInput
+  data: Prisma.XOR<Prisma.TaxRateUpdateWithoutInvoiceLineTaxesInput, Prisma.TaxRateUncheckedUpdateWithoutInvoiceLineTaxesInput>
+}
+
+export type TaxRateUpdateWithoutInvoiceLineTaxesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  ratePercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  org?: Prisma.OrganizationUpdateOneRequiredWithoutTaxRatesNestedInput
+  invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutTaxRateNestedInput
+  creditNoteLineTaxes?: Prisma.CreditNoteLineTaxUpdateManyWithoutTaxRateNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUpdateManyWithoutTaxRateNestedInput
+}
+
+export type TaxRateUncheckedUpdateWithoutInvoiceLineTaxesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orgId?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  ratePercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutTaxRateNestedInput
+  creditNoteLineTaxes?: Prisma.CreditNoteLineTaxUncheckedUpdateManyWithoutTaxRateNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedUpdateManyWithoutTaxRateNestedInput
+}
+
+export type TaxRateCreateWithoutCreditNoteLineTaxesInput = {
+  id?: string
+  code: string
+  name: string
+  ratePercent: runtime.Decimal | runtime.DecimalJsLike | number | string
+  isDefault?: boolean
+  isActive?: boolean
+  createdById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  org: Prisma.OrganizationCreateNestedOneWithoutTaxRatesInput
+  invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutTaxRateInput
+  invoiceLineTaxes?: Prisma.InvoiceLineTaxCreateNestedManyWithoutTaxRateInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineCreateNestedManyWithoutTaxRateInput
+}
+
+export type TaxRateUncheckedCreateWithoutCreditNoteLineTaxesInput = {
+  id?: string
+  orgId: string
+  code: string
+  name: string
+  ratePercent: runtime.Decimal | runtime.DecimalJsLike | number | string
+  isDefault?: boolean
+  isActive?: boolean
+  createdById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutTaxRateInput
+  invoiceLineTaxes?: Prisma.InvoiceLineTaxUncheckedCreateNestedManyWithoutTaxRateInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedCreateNestedManyWithoutTaxRateInput
+}
+
+export type TaxRateCreateOrConnectWithoutCreditNoteLineTaxesInput = {
+  where: Prisma.TaxRateWhereUniqueInput
+  create: Prisma.XOR<Prisma.TaxRateCreateWithoutCreditNoteLineTaxesInput, Prisma.TaxRateUncheckedCreateWithoutCreditNoteLineTaxesInput>
+}
+
+export type TaxRateUpsertWithoutCreditNoteLineTaxesInput = {
+  update: Prisma.XOR<Prisma.TaxRateUpdateWithoutCreditNoteLineTaxesInput, Prisma.TaxRateUncheckedUpdateWithoutCreditNoteLineTaxesInput>
+  create: Prisma.XOR<Prisma.TaxRateCreateWithoutCreditNoteLineTaxesInput, Prisma.TaxRateUncheckedCreateWithoutCreditNoteLineTaxesInput>
+  where?: Prisma.TaxRateWhereInput
+}
+
+export type TaxRateUpdateToOneWithWhereWithoutCreditNoteLineTaxesInput = {
+  where?: Prisma.TaxRateWhereInput
+  data: Prisma.XOR<Prisma.TaxRateUpdateWithoutCreditNoteLineTaxesInput, Prisma.TaxRateUncheckedUpdateWithoutCreditNoteLineTaxesInput>
+}
+
+export type TaxRateUpdateWithoutCreditNoteLineTaxesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  ratePercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  org?: Prisma.OrganizationUpdateOneRequiredWithoutTaxRatesNestedInput
+  invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutTaxRateNestedInput
+  invoiceLineTaxes?: Prisma.InvoiceLineTaxUpdateManyWithoutTaxRateNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUpdateManyWithoutTaxRateNestedInput
+}
+
+export type TaxRateUncheckedUpdateWithoutCreditNoteLineTaxesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orgId?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  ratePercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutTaxRateNestedInput
+  invoiceLineTaxes?: Prisma.InvoiceLineTaxUncheckedUpdateManyWithoutTaxRateNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedUpdateManyWithoutTaxRateNestedInput
+}
+
+export type TaxRateCreateWithoutSupplierInvoiceLinesInput = {
+  id?: string
+  code: string
+  name: string
+  ratePercent: runtime.Decimal | runtime.DecimalJsLike | number | string
+  isDefault?: boolean
+  isActive?: boolean
+  createdById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  org: Prisma.OrganizationCreateNestedOneWithoutTaxRatesInput
+  invoiceLines?: Prisma.InvoiceLineCreateNestedManyWithoutTaxRateInput
+  invoiceLineTaxes?: Prisma.InvoiceLineTaxCreateNestedManyWithoutTaxRateInput
+  creditNoteLineTaxes?: Prisma.CreditNoteLineTaxCreateNestedManyWithoutTaxRateInput
+}
+
+export type TaxRateUncheckedCreateWithoutSupplierInvoiceLinesInput = {
+  id?: string
+  orgId: string
+  code: string
+  name: string
+  ratePercent: runtime.Decimal | runtime.DecimalJsLike | number | string
+  isDefault?: boolean
+  isActive?: boolean
+  createdById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  invoiceLines?: Prisma.InvoiceLineUncheckedCreateNestedManyWithoutTaxRateInput
+  invoiceLineTaxes?: Prisma.InvoiceLineTaxUncheckedCreateNestedManyWithoutTaxRateInput
+  creditNoteLineTaxes?: Prisma.CreditNoteLineTaxUncheckedCreateNestedManyWithoutTaxRateInput
+}
+
+export type TaxRateCreateOrConnectWithoutSupplierInvoiceLinesInput = {
+  where: Prisma.TaxRateWhereUniqueInput
+  create: Prisma.XOR<Prisma.TaxRateCreateWithoutSupplierInvoiceLinesInput, Prisma.TaxRateUncheckedCreateWithoutSupplierInvoiceLinesInput>
+}
+
+export type TaxRateUpsertWithoutSupplierInvoiceLinesInput = {
+  update: Prisma.XOR<Prisma.TaxRateUpdateWithoutSupplierInvoiceLinesInput, Prisma.TaxRateUncheckedUpdateWithoutSupplierInvoiceLinesInput>
+  create: Prisma.XOR<Prisma.TaxRateCreateWithoutSupplierInvoiceLinesInput, Prisma.TaxRateUncheckedCreateWithoutSupplierInvoiceLinesInput>
+  where?: Prisma.TaxRateWhereInput
+}
+
+export type TaxRateUpdateToOneWithWhereWithoutSupplierInvoiceLinesInput = {
+  where?: Prisma.TaxRateWhereInput
+  data: Prisma.XOR<Prisma.TaxRateUpdateWithoutSupplierInvoiceLinesInput, Prisma.TaxRateUncheckedUpdateWithoutSupplierInvoiceLinesInput>
+}
+
+export type TaxRateUpdateWithoutSupplierInvoiceLinesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  ratePercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  org?: Prisma.OrganizationUpdateOneRequiredWithoutTaxRatesNestedInput
+  invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutTaxRateNestedInput
+  invoiceLineTaxes?: Prisma.InvoiceLineTaxUpdateManyWithoutTaxRateNestedInput
+  creditNoteLineTaxes?: Prisma.CreditNoteLineTaxUpdateManyWithoutTaxRateNestedInput
+}
+
+export type TaxRateUncheckedUpdateWithoutSupplierInvoiceLinesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orgId?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  ratePercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutTaxRateNestedInput
+  invoiceLineTaxes?: Prisma.InvoiceLineTaxUncheckedUpdateManyWithoutTaxRateNestedInput
+  creditNoteLineTaxes?: Prisma.CreditNoteLineTaxUncheckedUpdateManyWithoutTaxRateNestedInput
 }
 
 export type TaxRateCreateManyOrgInput = {
@@ -712,6 +1040,9 @@ export type TaxRateUpdateWithoutOrgInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   invoiceLines?: Prisma.InvoiceLineUpdateManyWithoutTaxRateNestedInput
+  invoiceLineTaxes?: Prisma.InvoiceLineTaxUpdateManyWithoutTaxRateNestedInput
+  creditNoteLineTaxes?: Prisma.CreditNoteLineTaxUpdateManyWithoutTaxRateNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUpdateManyWithoutTaxRateNestedInput
 }
 
 export type TaxRateUncheckedUpdateWithoutOrgInput = {
@@ -725,6 +1056,9 @@ export type TaxRateUncheckedUpdateWithoutOrgInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   invoiceLines?: Prisma.InvoiceLineUncheckedUpdateManyWithoutTaxRateNestedInput
+  invoiceLineTaxes?: Prisma.InvoiceLineTaxUncheckedUpdateManyWithoutTaxRateNestedInput
+  creditNoteLineTaxes?: Prisma.CreditNoteLineTaxUncheckedUpdateManyWithoutTaxRateNestedInput
+  supplierInvoiceLines?: Prisma.SupplierInvoiceLineUncheckedUpdateManyWithoutTaxRateNestedInput
 }
 
 export type TaxRateUncheckedUpdateManyWithoutOrgInput = {
@@ -746,10 +1080,16 @@ export type TaxRateUncheckedUpdateManyWithoutOrgInput = {
 
 export type TaxRateCountOutputType = {
   invoiceLines: number
+  invoiceLineTaxes: number
+  creditNoteLineTaxes: number
+  supplierInvoiceLines: number
 }
 
 export type TaxRateCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   invoiceLines?: boolean | TaxRateCountOutputTypeCountInvoiceLinesArgs
+  invoiceLineTaxes?: boolean | TaxRateCountOutputTypeCountInvoiceLineTaxesArgs
+  creditNoteLineTaxes?: boolean | TaxRateCountOutputTypeCountCreditNoteLineTaxesArgs
+  supplierInvoiceLines?: boolean | TaxRateCountOutputTypeCountSupplierInvoiceLinesArgs
 }
 
 /**
@@ -769,6 +1109,27 @@ export type TaxRateCountOutputTypeCountInvoiceLinesArgs<ExtArgs extends runtime.
   where?: Prisma.InvoiceLineWhereInput
 }
 
+/**
+ * TaxRateCountOutputType without action
+ */
+export type TaxRateCountOutputTypeCountInvoiceLineTaxesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InvoiceLineTaxWhereInput
+}
+
+/**
+ * TaxRateCountOutputType without action
+ */
+export type TaxRateCountOutputTypeCountCreditNoteLineTaxesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CreditNoteLineTaxWhereInput
+}
+
+/**
+ * TaxRateCountOutputType without action
+ */
+export type TaxRateCountOutputTypeCountSupplierInvoiceLinesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SupplierInvoiceLineWhereInput
+}
+
 
 export type TaxRateSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -783,6 +1144,9 @@ export type TaxRateSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   updatedAt?: boolean
   org?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   invoiceLines?: boolean | Prisma.TaxRate$invoiceLinesArgs<ExtArgs>
+  invoiceLineTaxes?: boolean | Prisma.TaxRate$invoiceLineTaxesArgs<ExtArgs>
+  creditNoteLineTaxes?: boolean | Prisma.TaxRate$creditNoteLineTaxesArgs<ExtArgs>
+  supplierInvoiceLines?: boolean | Prisma.TaxRate$supplierInvoiceLinesArgs<ExtArgs>
   _count?: boolean | Prisma.TaxRateCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["taxRate"]>
 
@@ -831,6 +1195,9 @@ export type TaxRateOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
 export type TaxRateInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   org?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   invoiceLines?: boolean | Prisma.TaxRate$invoiceLinesArgs<ExtArgs>
+  invoiceLineTaxes?: boolean | Prisma.TaxRate$invoiceLineTaxesArgs<ExtArgs>
+  creditNoteLineTaxes?: boolean | Prisma.TaxRate$creditNoteLineTaxesArgs<ExtArgs>
+  supplierInvoiceLines?: boolean | Prisma.TaxRate$supplierInvoiceLinesArgs<ExtArgs>
   _count?: boolean | Prisma.TaxRateCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type TaxRateIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -845,6 +1212,9 @@ export type $TaxRatePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   objects: {
     org: Prisma.$OrganizationPayload<ExtArgs>
     invoiceLines: Prisma.$InvoiceLinePayload<ExtArgs>[]
+    invoiceLineTaxes: Prisma.$InvoiceLineTaxPayload<ExtArgs>[]
+    creditNoteLineTaxes: Prisma.$CreditNoteLineTaxPayload<ExtArgs>[]
+    supplierInvoiceLines: Prisma.$SupplierInvoiceLinePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1253,6 +1623,9 @@ export interface Prisma__TaxRateClient<T, Null = never, ExtArgs extends runtime.
   readonly [Symbol.toStringTag]: "PrismaPromise"
   org<T extends Prisma.OrganizationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrganizationDefaultArgs<ExtArgs>>): Prisma.Prisma__OrganizationClient<runtime.Types.Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   invoiceLines<T extends Prisma.TaxRate$invoiceLinesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TaxRate$invoiceLinesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoiceLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  invoiceLineTaxes<T extends Prisma.TaxRate$invoiceLineTaxesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TaxRate$invoiceLineTaxesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoiceLineTaxPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  creditNoteLineTaxes<T extends Prisma.TaxRate$creditNoteLineTaxesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TaxRate$creditNoteLineTaxesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CreditNoteLineTaxPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  supplierInvoiceLines<T extends Prisma.TaxRate$supplierInvoiceLinesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TaxRate$supplierInvoiceLinesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SupplierInvoiceLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1714,6 +2087,78 @@ export type TaxRate$invoiceLinesArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.InvoiceLineScalarFieldEnum | Prisma.InvoiceLineScalarFieldEnum[]
+}
+
+/**
+ * TaxRate.invoiceLineTaxes
+ */
+export type TaxRate$invoiceLineTaxesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the InvoiceLineTax
+   */
+  select?: Prisma.InvoiceLineTaxSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the InvoiceLineTax
+   */
+  omit?: Prisma.InvoiceLineTaxOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InvoiceLineTaxInclude<ExtArgs> | null
+  where?: Prisma.InvoiceLineTaxWhereInput
+  orderBy?: Prisma.InvoiceLineTaxOrderByWithRelationInput | Prisma.InvoiceLineTaxOrderByWithRelationInput[]
+  cursor?: Prisma.InvoiceLineTaxWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InvoiceLineTaxScalarFieldEnum | Prisma.InvoiceLineTaxScalarFieldEnum[]
+}
+
+/**
+ * TaxRate.creditNoteLineTaxes
+ */
+export type TaxRate$creditNoteLineTaxesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CreditNoteLineTax
+   */
+  select?: Prisma.CreditNoteLineTaxSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CreditNoteLineTax
+   */
+  omit?: Prisma.CreditNoteLineTaxOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CreditNoteLineTaxInclude<ExtArgs> | null
+  where?: Prisma.CreditNoteLineTaxWhereInput
+  orderBy?: Prisma.CreditNoteLineTaxOrderByWithRelationInput | Prisma.CreditNoteLineTaxOrderByWithRelationInput[]
+  cursor?: Prisma.CreditNoteLineTaxWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CreditNoteLineTaxScalarFieldEnum | Prisma.CreditNoteLineTaxScalarFieldEnum[]
+}
+
+/**
+ * TaxRate.supplierInvoiceLines
+ */
+export type TaxRate$supplierInvoiceLinesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SupplierInvoiceLine
+   */
+  select?: Prisma.SupplierInvoiceLineSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SupplierInvoiceLine
+   */
+  omit?: Prisma.SupplierInvoiceLineOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SupplierInvoiceLineInclude<ExtArgs> | null
+  where?: Prisma.SupplierInvoiceLineWhereInput
+  orderBy?: Prisma.SupplierInvoiceLineOrderByWithRelationInput | Prisma.SupplierInvoiceLineOrderByWithRelationInput[]
+  cursor?: Prisma.SupplierInvoiceLineWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SupplierInvoiceLineScalarFieldEnum | Prisma.SupplierInvoiceLineScalarFieldEnum[]
 }
 
 /**

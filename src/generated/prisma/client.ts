@@ -436,3 +436,158 @@ export type ApprovalRequest = Prisma.ApprovalRequestModel
  * 
  */
 export type OverheadRate = Prisma.OverheadRateModel
+/**
+ * Model InvoiceLineTax
+ * 
+ */
+export type InvoiceLineTax = Prisma.InvoiceLineTaxModel
+/**
+ * Model CreditNoteLineTax
+ * 
+ */
+export type CreditNoteLineTax = Prisma.CreditNoteLineTaxModel
+/**
+ * Model CreditNoteReturn
+ * 
+ */
+export type CreditNoteReturn = Prisma.CreditNoteReturnModel
+/**
+ * Model CreditApplication
+ * Moves an invoice's credit balance onto another open invoice (same customer, branch, currency).
+ */
+export type CreditApplication = Prisma.CreditApplicationModel
+/**
+ * Model CustomerRefund
+ * Money paid back to a customer out of a payment's unallocated cash or an invoice's credit balance.
+ */
+export type CustomerRefund = Prisma.CustomerRefundModel
+/**
+ * Model MrpConversion
+ * 
+ */
+export type MrpConversion = Prisma.MrpConversionModel
+/**
+ * Model EmailOutbox
+ * 
+ */
+export type EmailOutbox = Prisma.EmailOutboxModel
+/**
+ * Model SupplierInvoice
+ * 
+ */
+export type SupplierInvoice = Prisma.SupplierInvoiceModel
+/**
+ * Model SupplierInvoiceLine
+ * 
+ */
+export type SupplierInvoiceLine = Prisma.SupplierInvoiceLineModel
+/**
+ * Model DebitNote
+ * 
+ */
+export type DebitNote = Prisma.DebitNoteModel
+/**
+ * Model DebitNoteLine
+ * 
+ */
+export type DebitNoteLine = Prisma.DebitNoteLineModel
+/**
+ * Model SupplierPayment
+ * 
+ */
+export type SupplierPayment = Prisma.SupplierPaymentModel
+/**
+ * Model SupplierPaymentAllocation
+ * 
+ */
+export type SupplierPaymentAllocation = Prisma.SupplierPaymentAllocationModel
+/**
+ * Model LedgerAccount
+ * 
+ */
+export type LedgerAccount = Prisma.LedgerAccountModel
+/**
+ * Model JournalEntry
+ * 
+ */
+export type JournalEntry = Prisma.JournalEntryModel
+/**
+ * Model JournalLine
+ * 
+ */
+export type JournalLine = Prisma.JournalLineModel
+/**
+ * Model DataImport
+ * 
+ */
+export type DataImport = Prisma.DataImportModel
+/**
+ * Model BankAccount
+ * 
+ */
+export type BankAccount = Prisma.BankAccountModel
+/**
+ * Model BankEntry
+ * 
+ */
+export type BankEntry = Prisma.BankEntryModel
+/**
+ * Model BankStatement
+ * 
+ */
+export type BankStatement = Prisma.BankStatementModel
+/**
+ * Model BankStatementLine
+ * 
+ */
+export type BankStatementLine = Prisma.BankStatementLineModel
+/**
+ * Model BankMatch
+ * 
+ */
+export type BankMatch = Prisma.BankMatchModel
+/**
+ * Model PurchaseRequisition
+ * 
+ */
+export type PurchaseRequisition = Prisma.PurchaseRequisitionModel
+/**
+ * Model PurchaseRequisitionLine
+ * 
+ */
+export type PurchaseRequisitionLine = Prisma.PurchaseRequisitionLineModel
+/**
+ * Model PurchaseRequisitionConversion
+ * 
+ */
+export type PurchaseRequisitionConversion = Prisma.PurchaseRequisitionConversionModel
+/**
+ * Model SupplierReview
+ * 
+ */
+export type SupplierReview = Prisma.SupplierReviewModel
+/**
+ * Model FixedAsset
+ * 
+ */
+export type FixedAsset = Prisma.FixedAssetModel
+/**
+ * Model FixedAssetDepreciation
+ * 
+ */
+export type FixedAssetDepreciation = Prisma.FixedAssetDepreciationModel
+/**
+ * Model Budget
+ * 
+ */
+export type Budget = Prisma.BudgetModel
+/**
+ * Model BudgetLine
+ * 
+ */
+export type BudgetLine = Prisma.BudgetLineModel
+/**
+ * Model CashForecastItem
+ * 
+ */
+export type CashForecastItem = Prisma.CashForecastItemModel

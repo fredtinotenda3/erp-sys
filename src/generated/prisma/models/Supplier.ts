@@ -34,6 +34,9 @@ export type SupplierMinAggregateOutputType = {
   notes: string | null
   createdAt: Date | null
   updatedAt: Date | null
+  qualificationStatus: $Enums.SupplierQualificationStatus | null
+  riskLevel: $Enums.SupplierRiskLevel | null
+  lastReviewedAt: Date | null
 }
 
 export type SupplierMaxAggregateOutputType = {
@@ -46,6 +49,9 @@ export type SupplierMaxAggregateOutputType = {
   notes: string | null
   createdAt: Date | null
   updatedAt: Date | null
+  qualificationStatus: $Enums.SupplierQualificationStatus | null
+  riskLevel: $Enums.SupplierRiskLevel | null
+  lastReviewedAt: Date | null
 }
 
 export type SupplierCountAggregateOutputType = {
@@ -58,6 +64,9 @@ export type SupplierCountAggregateOutputType = {
   notes: number
   createdAt: number
   updatedAt: number
+  qualificationStatus: number
+  riskLevel: number
+  lastReviewedAt: number
   _all: number
 }
 
@@ -72,6 +81,9 @@ export type SupplierMinAggregateInputType = {
   notes?: true
   createdAt?: true
   updatedAt?: true
+  qualificationStatus?: true
+  riskLevel?: true
+  lastReviewedAt?: true
 }
 
 export type SupplierMaxAggregateInputType = {
@@ -84,6 +96,9 @@ export type SupplierMaxAggregateInputType = {
   notes?: true
   createdAt?: true
   updatedAt?: true
+  qualificationStatus?: true
+  riskLevel?: true
+  lastReviewedAt?: true
 }
 
 export type SupplierCountAggregateInputType = {
@@ -96,6 +111,9 @@ export type SupplierCountAggregateInputType = {
   notes?: true
   createdAt?: true
   updatedAt?: true
+  qualificationStatus?: true
+  riskLevel?: true
+  lastReviewedAt?: true
   _all?: true
 }
 
@@ -181,6 +199,9 @@ export type SupplierGroupByOutputType = {
   notes: string | null
   createdAt: Date
   updatedAt: Date
+  qualificationStatus: $Enums.SupplierQualificationStatus
+  riskLevel: $Enums.SupplierRiskLevel | null
+  lastReviewedAt: Date | null
   _count: SupplierCountAggregateOutputType | null
   _min: SupplierMinAggregateOutputType | null
   _max: SupplierMaxAggregateOutputType | null
@@ -214,9 +235,16 @@ export type SupplierWhereInput = {
   notes?: Prisma.StringNullableFilter<"Supplier"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Supplier"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Supplier"> | Date | string
+  qualificationStatus?: Prisma.EnumSupplierQualificationStatusFilter<"Supplier"> | $Enums.SupplierQualificationStatus
+  riskLevel?: Prisma.EnumSupplierRiskLevelNullableFilter<"Supplier"> | $Enums.SupplierRiskLevel | null
+  lastReviewedAt?: Prisma.DateTimeNullableFilter<"Supplier"> | Date | string | null
   org?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   purchaseOrders?: Prisma.PurchaseOrderListRelationFilter
   materialLots?: Prisma.MaterialLotListRelationFilter
+  supplierInvoices?: Prisma.SupplierInvoiceListRelationFilter
+  debitNotes?: Prisma.DebitNoteListRelationFilter
+  supplierPayments?: Prisma.SupplierPaymentListRelationFilter
+  reviews?: Prisma.SupplierReviewListRelationFilter
 }
 
 export type SupplierOrderByWithRelationInput = {
@@ -229,9 +257,16 @@ export type SupplierOrderByWithRelationInput = {
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  qualificationStatus?: Prisma.SortOrder
+  riskLevel?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastReviewedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   org?: Prisma.OrganizationOrderByWithRelationInput
   purchaseOrders?: Prisma.PurchaseOrderOrderByRelationAggregateInput
   materialLots?: Prisma.MaterialLotOrderByRelationAggregateInput
+  supplierInvoices?: Prisma.SupplierInvoiceOrderByRelationAggregateInput
+  debitNotes?: Prisma.DebitNoteOrderByRelationAggregateInput
+  supplierPayments?: Prisma.SupplierPaymentOrderByRelationAggregateInput
+  reviews?: Prisma.SupplierReviewOrderByRelationAggregateInput
 }
 
 export type SupplierWhereUniqueInput = Prisma.AtLeast<{
@@ -248,9 +283,16 @@ export type SupplierWhereUniqueInput = Prisma.AtLeast<{
   notes?: Prisma.StringNullableFilter<"Supplier"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Supplier"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Supplier"> | Date | string
+  qualificationStatus?: Prisma.EnumSupplierQualificationStatusFilter<"Supplier"> | $Enums.SupplierQualificationStatus
+  riskLevel?: Prisma.EnumSupplierRiskLevelNullableFilter<"Supplier"> | $Enums.SupplierRiskLevel | null
+  lastReviewedAt?: Prisma.DateTimeNullableFilter<"Supplier"> | Date | string | null
   org?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   purchaseOrders?: Prisma.PurchaseOrderListRelationFilter
   materialLots?: Prisma.MaterialLotListRelationFilter
+  supplierInvoices?: Prisma.SupplierInvoiceListRelationFilter
+  debitNotes?: Prisma.DebitNoteListRelationFilter
+  supplierPayments?: Prisma.SupplierPaymentListRelationFilter
+  reviews?: Prisma.SupplierReviewListRelationFilter
 }, "id" | "orgId_id">
 
 export type SupplierOrderByWithAggregationInput = {
@@ -263,6 +305,9 @@ export type SupplierOrderByWithAggregationInput = {
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  qualificationStatus?: Prisma.SortOrder
+  riskLevel?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastReviewedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.SupplierCountOrderByAggregateInput
   _max?: Prisma.SupplierMaxOrderByAggregateInput
   _min?: Prisma.SupplierMinOrderByAggregateInput
@@ -281,6 +326,9 @@ export type SupplierScalarWhereWithAggregatesInput = {
   notes?: Prisma.StringNullableWithAggregatesFilter<"Supplier"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Supplier"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Supplier"> | Date | string
+  qualificationStatus?: Prisma.EnumSupplierQualificationStatusWithAggregatesFilter<"Supplier"> | $Enums.SupplierQualificationStatus
+  riskLevel?: Prisma.EnumSupplierRiskLevelNullableWithAggregatesFilter<"Supplier"> | $Enums.SupplierRiskLevel | null
+  lastReviewedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Supplier"> | Date | string | null
 }
 
 export type SupplierCreateInput = {
@@ -292,9 +340,16 @@ export type SupplierCreateInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  qualificationStatus?: $Enums.SupplierQualificationStatus
+  riskLevel?: $Enums.SupplierRiskLevel | null
+  lastReviewedAt?: Date | string | null
   org: Prisma.OrganizationCreateNestedOneWithoutSuppliersInput
   purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutSupplierInput
   materialLots?: Prisma.MaterialLotCreateNestedManyWithoutSupplierInput
+  supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutSupplierInput
+  debitNotes?: Prisma.DebitNoteCreateNestedManyWithoutSupplierInput
+  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutSupplierInput
+  reviews?: Prisma.SupplierReviewCreateNestedManyWithoutSupplierInput
 }
 
 export type SupplierUncheckedCreateInput = {
@@ -307,8 +362,15 @@ export type SupplierUncheckedCreateInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  qualificationStatus?: $Enums.SupplierQualificationStatus
+  riskLevel?: $Enums.SupplierRiskLevel | null
+  lastReviewedAt?: Date | string | null
   purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutSupplierInput
   materialLots?: Prisma.MaterialLotUncheckedCreateNestedManyWithoutSupplierInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutSupplierInput
+  debitNotes?: Prisma.DebitNoteUncheckedCreateNestedManyWithoutSupplierInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutSupplierInput
+  reviews?: Prisma.SupplierReviewUncheckedCreateNestedManyWithoutSupplierInput
 }
 
 export type SupplierUpdateInput = {
@@ -320,9 +382,16 @@ export type SupplierUpdateInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  qualificationStatus?: Prisma.EnumSupplierQualificationStatusFieldUpdateOperationsInput | $Enums.SupplierQualificationStatus
+  riskLevel?: Prisma.NullableEnumSupplierRiskLevelFieldUpdateOperationsInput | $Enums.SupplierRiskLevel | null
+  lastReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   org?: Prisma.OrganizationUpdateOneRequiredWithoutSuppliersNestedInput
   purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutSupplierNestedInput
   materialLots?: Prisma.MaterialLotUpdateManyWithoutSupplierNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutSupplierNestedInput
+  debitNotes?: Prisma.DebitNoteUpdateManyWithoutSupplierNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutSupplierNestedInput
+  reviews?: Prisma.SupplierReviewUpdateManyWithoutSupplierNestedInput
 }
 
 export type SupplierUncheckedUpdateInput = {
@@ -335,8 +404,15 @@ export type SupplierUncheckedUpdateInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  qualificationStatus?: Prisma.EnumSupplierQualificationStatusFieldUpdateOperationsInput | $Enums.SupplierQualificationStatus
+  riskLevel?: Prisma.NullableEnumSupplierRiskLevelFieldUpdateOperationsInput | $Enums.SupplierRiskLevel | null
+  lastReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutSupplierNestedInput
   materialLots?: Prisma.MaterialLotUncheckedUpdateManyWithoutSupplierNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutSupplierNestedInput
+  debitNotes?: Prisma.DebitNoteUncheckedUpdateManyWithoutSupplierNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutSupplierNestedInput
+  reviews?: Prisma.SupplierReviewUncheckedUpdateManyWithoutSupplierNestedInput
 }
 
 export type SupplierCreateManyInput = {
@@ -349,6 +425,9 @@ export type SupplierCreateManyInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  qualificationStatus?: $Enums.SupplierQualificationStatus
+  riskLevel?: $Enums.SupplierRiskLevel | null
+  lastReviewedAt?: Date | string | null
 }
 
 export type SupplierUpdateManyMutationInput = {
@@ -360,6 +439,9 @@ export type SupplierUpdateManyMutationInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  qualificationStatus?: Prisma.EnumSupplierQualificationStatusFieldUpdateOperationsInput | $Enums.SupplierQualificationStatus
+  riskLevel?: Prisma.NullableEnumSupplierRiskLevelFieldUpdateOperationsInput | $Enums.SupplierRiskLevel | null
+  lastReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type SupplierUncheckedUpdateManyInput = {
@@ -372,6 +454,9 @@ export type SupplierUncheckedUpdateManyInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  qualificationStatus?: Prisma.EnumSupplierQualificationStatusFieldUpdateOperationsInput | $Enums.SupplierQualificationStatus
+  riskLevel?: Prisma.NullableEnumSupplierRiskLevelFieldUpdateOperationsInput | $Enums.SupplierRiskLevel | null
+  lastReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type SupplierListRelationFilter = {
@@ -399,6 +484,9 @@ export type SupplierCountOrderByAggregateInput = {
   notes?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  qualificationStatus?: Prisma.SortOrder
+  riskLevel?: Prisma.SortOrder
+  lastReviewedAt?: Prisma.SortOrder
 }
 
 export type SupplierMaxOrderByAggregateInput = {
@@ -411,6 +499,9 @@ export type SupplierMaxOrderByAggregateInput = {
   notes?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  qualificationStatus?: Prisma.SortOrder
+  riskLevel?: Prisma.SortOrder
+  lastReviewedAt?: Prisma.SortOrder
 }
 
 export type SupplierMinOrderByAggregateInput = {
@@ -423,6 +514,9 @@ export type SupplierMinOrderByAggregateInput = {
   notes?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  qualificationStatus?: Prisma.SortOrder
+  riskLevel?: Prisma.SortOrder
+  lastReviewedAt?: Prisma.SortOrder
 }
 
 export type SupplierScalarRelationFilter = {
@@ -481,6 +575,14 @@ export type EnumSupplierStatusFieldUpdateOperationsInput = {
   set?: $Enums.SupplierStatus
 }
 
+export type EnumSupplierQualificationStatusFieldUpdateOperationsInput = {
+  set?: $Enums.SupplierQualificationStatus
+}
+
+export type NullableEnumSupplierRiskLevelFieldUpdateOperationsInput = {
+  set?: $Enums.SupplierRiskLevel | null
+}
+
 export type SupplierCreateNestedOneWithoutPurchaseOrdersInput = {
   create?: Prisma.XOR<Prisma.SupplierCreateWithoutPurchaseOrdersInput, Prisma.SupplierUncheckedCreateWithoutPurchaseOrdersInput>
   connectOrCreate?: Prisma.SupplierCreateOrConnectWithoutPurchaseOrdersInput
@@ -511,6 +613,62 @@ export type SupplierUpdateOneWithoutMaterialLotsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.SupplierUpdateToOneWithWhereWithoutMaterialLotsInput, Prisma.SupplierUpdateWithoutMaterialLotsInput>, Prisma.SupplierUncheckedUpdateWithoutMaterialLotsInput>
 }
 
+export type SupplierCreateNestedOneWithoutSupplierInvoicesInput = {
+  create?: Prisma.XOR<Prisma.SupplierCreateWithoutSupplierInvoicesInput, Prisma.SupplierUncheckedCreateWithoutSupplierInvoicesInput>
+  connectOrCreate?: Prisma.SupplierCreateOrConnectWithoutSupplierInvoicesInput
+  connect?: Prisma.SupplierWhereUniqueInput
+}
+
+export type SupplierUpdateOneRequiredWithoutSupplierInvoicesNestedInput = {
+  create?: Prisma.XOR<Prisma.SupplierCreateWithoutSupplierInvoicesInput, Prisma.SupplierUncheckedCreateWithoutSupplierInvoicesInput>
+  connectOrCreate?: Prisma.SupplierCreateOrConnectWithoutSupplierInvoicesInput
+  upsert?: Prisma.SupplierUpsertWithoutSupplierInvoicesInput
+  connect?: Prisma.SupplierWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SupplierUpdateToOneWithWhereWithoutSupplierInvoicesInput, Prisma.SupplierUpdateWithoutSupplierInvoicesInput>, Prisma.SupplierUncheckedUpdateWithoutSupplierInvoicesInput>
+}
+
+export type SupplierCreateNestedOneWithoutDebitNotesInput = {
+  create?: Prisma.XOR<Prisma.SupplierCreateWithoutDebitNotesInput, Prisma.SupplierUncheckedCreateWithoutDebitNotesInput>
+  connectOrCreate?: Prisma.SupplierCreateOrConnectWithoutDebitNotesInput
+  connect?: Prisma.SupplierWhereUniqueInput
+}
+
+export type SupplierUpdateOneRequiredWithoutDebitNotesNestedInput = {
+  create?: Prisma.XOR<Prisma.SupplierCreateWithoutDebitNotesInput, Prisma.SupplierUncheckedCreateWithoutDebitNotesInput>
+  connectOrCreate?: Prisma.SupplierCreateOrConnectWithoutDebitNotesInput
+  upsert?: Prisma.SupplierUpsertWithoutDebitNotesInput
+  connect?: Prisma.SupplierWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SupplierUpdateToOneWithWhereWithoutDebitNotesInput, Prisma.SupplierUpdateWithoutDebitNotesInput>, Prisma.SupplierUncheckedUpdateWithoutDebitNotesInput>
+}
+
+export type SupplierCreateNestedOneWithoutSupplierPaymentsInput = {
+  create?: Prisma.XOR<Prisma.SupplierCreateWithoutSupplierPaymentsInput, Prisma.SupplierUncheckedCreateWithoutSupplierPaymentsInput>
+  connectOrCreate?: Prisma.SupplierCreateOrConnectWithoutSupplierPaymentsInput
+  connect?: Prisma.SupplierWhereUniqueInput
+}
+
+export type SupplierUpdateOneRequiredWithoutSupplierPaymentsNestedInput = {
+  create?: Prisma.XOR<Prisma.SupplierCreateWithoutSupplierPaymentsInput, Prisma.SupplierUncheckedCreateWithoutSupplierPaymentsInput>
+  connectOrCreate?: Prisma.SupplierCreateOrConnectWithoutSupplierPaymentsInput
+  upsert?: Prisma.SupplierUpsertWithoutSupplierPaymentsInput
+  connect?: Prisma.SupplierWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SupplierUpdateToOneWithWhereWithoutSupplierPaymentsInput, Prisma.SupplierUpdateWithoutSupplierPaymentsInput>, Prisma.SupplierUncheckedUpdateWithoutSupplierPaymentsInput>
+}
+
+export type SupplierCreateNestedOneWithoutReviewsInput = {
+  create?: Prisma.XOR<Prisma.SupplierCreateWithoutReviewsInput, Prisma.SupplierUncheckedCreateWithoutReviewsInput>
+  connectOrCreate?: Prisma.SupplierCreateOrConnectWithoutReviewsInput
+  connect?: Prisma.SupplierWhereUniqueInput
+}
+
+export type SupplierUpdateOneRequiredWithoutReviewsNestedInput = {
+  create?: Prisma.XOR<Prisma.SupplierCreateWithoutReviewsInput, Prisma.SupplierUncheckedCreateWithoutReviewsInput>
+  connectOrCreate?: Prisma.SupplierCreateOrConnectWithoutReviewsInput
+  upsert?: Prisma.SupplierUpsertWithoutReviewsInput
+  connect?: Prisma.SupplierWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SupplierUpdateToOneWithWhereWithoutReviewsInput, Prisma.SupplierUpdateWithoutReviewsInput>, Prisma.SupplierUncheckedUpdateWithoutReviewsInput>
+}
+
 export type SupplierCreateWithoutOrgInput = {
   id?: string
   name: string
@@ -520,8 +678,15 @@ export type SupplierCreateWithoutOrgInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  qualificationStatus?: $Enums.SupplierQualificationStatus
+  riskLevel?: $Enums.SupplierRiskLevel | null
+  lastReviewedAt?: Date | string | null
   purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutSupplierInput
   materialLots?: Prisma.MaterialLotCreateNestedManyWithoutSupplierInput
+  supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutSupplierInput
+  debitNotes?: Prisma.DebitNoteCreateNestedManyWithoutSupplierInput
+  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutSupplierInput
+  reviews?: Prisma.SupplierReviewCreateNestedManyWithoutSupplierInput
 }
 
 export type SupplierUncheckedCreateWithoutOrgInput = {
@@ -533,8 +698,15 @@ export type SupplierUncheckedCreateWithoutOrgInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  qualificationStatus?: $Enums.SupplierQualificationStatus
+  riskLevel?: $Enums.SupplierRiskLevel | null
+  lastReviewedAt?: Date | string | null
   purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutSupplierInput
   materialLots?: Prisma.MaterialLotUncheckedCreateNestedManyWithoutSupplierInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutSupplierInput
+  debitNotes?: Prisma.DebitNoteUncheckedCreateNestedManyWithoutSupplierInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutSupplierInput
+  reviews?: Prisma.SupplierReviewUncheckedCreateNestedManyWithoutSupplierInput
 }
 
 export type SupplierCreateOrConnectWithoutOrgInput = {
@@ -576,6 +748,9 @@ export type SupplierScalarWhereInput = {
   notes?: Prisma.StringNullableFilter<"Supplier"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Supplier"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Supplier"> | Date | string
+  qualificationStatus?: Prisma.EnumSupplierQualificationStatusFilter<"Supplier"> | $Enums.SupplierQualificationStatus
+  riskLevel?: Prisma.EnumSupplierRiskLevelNullableFilter<"Supplier"> | $Enums.SupplierRiskLevel | null
+  lastReviewedAt?: Prisma.DateTimeNullableFilter<"Supplier"> | Date | string | null
 }
 
 export type SupplierCreateWithoutPurchaseOrdersInput = {
@@ -587,8 +762,15 @@ export type SupplierCreateWithoutPurchaseOrdersInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  qualificationStatus?: $Enums.SupplierQualificationStatus
+  riskLevel?: $Enums.SupplierRiskLevel | null
+  lastReviewedAt?: Date | string | null
   org: Prisma.OrganizationCreateNestedOneWithoutSuppliersInput
   materialLots?: Prisma.MaterialLotCreateNestedManyWithoutSupplierInput
+  supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutSupplierInput
+  debitNotes?: Prisma.DebitNoteCreateNestedManyWithoutSupplierInput
+  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutSupplierInput
+  reviews?: Prisma.SupplierReviewCreateNestedManyWithoutSupplierInput
 }
 
 export type SupplierUncheckedCreateWithoutPurchaseOrdersInput = {
@@ -601,7 +783,14 @@ export type SupplierUncheckedCreateWithoutPurchaseOrdersInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  qualificationStatus?: $Enums.SupplierQualificationStatus
+  riskLevel?: $Enums.SupplierRiskLevel | null
+  lastReviewedAt?: Date | string | null
   materialLots?: Prisma.MaterialLotUncheckedCreateNestedManyWithoutSupplierInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutSupplierInput
+  debitNotes?: Prisma.DebitNoteUncheckedCreateNestedManyWithoutSupplierInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutSupplierInput
+  reviews?: Prisma.SupplierReviewUncheckedCreateNestedManyWithoutSupplierInput
 }
 
 export type SupplierCreateOrConnectWithoutPurchaseOrdersInput = {
@@ -629,8 +818,15 @@ export type SupplierUpdateWithoutPurchaseOrdersInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  qualificationStatus?: Prisma.EnumSupplierQualificationStatusFieldUpdateOperationsInput | $Enums.SupplierQualificationStatus
+  riskLevel?: Prisma.NullableEnumSupplierRiskLevelFieldUpdateOperationsInput | $Enums.SupplierRiskLevel | null
+  lastReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   org?: Prisma.OrganizationUpdateOneRequiredWithoutSuppliersNestedInput
   materialLots?: Prisma.MaterialLotUpdateManyWithoutSupplierNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutSupplierNestedInput
+  debitNotes?: Prisma.DebitNoteUpdateManyWithoutSupplierNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutSupplierNestedInput
+  reviews?: Prisma.SupplierReviewUpdateManyWithoutSupplierNestedInput
 }
 
 export type SupplierUncheckedUpdateWithoutPurchaseOrdersInput = {
@@ -643,7 +839,14 @@ export type SupplierUncheckedUpdateWithoutPurchaseOrdersInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  qualificationStatus?: Prisma.EnumSupplierQualificationStatusFieldUpdateOperationsInput | $Enums.SupplierQualificationStatus
+  riskLevel?: Prisma.NullableEnumSupplierRiskLevelFieldUpdateOperationsInput | $Enums.SupplierRiskLevel | null
+  lastReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   materialLots?: Prisma.MaterialLotUncheckedUpdateManyWithoutSupplierNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutSupplierNestedInput
+  debitNotes?: Prisma.DebitNoteUncheckedUpdateManyWithoutSupplierNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutSupplierNestedInput
+  reviews?: Prisma.SupplierReviewUncheckedUpdateManyWithoutSupplierNestedInput
 }
 
 export type SupplierCreateWithoutMaterialLotsInput = {
@@ -655,8 +858,15 @@ export type SupplierCreateWithoutMaterialLotsInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  qualificationStatus?: $Enums.SupplierQualificationStatus
+  riskLevel?: $Enums.SupplierRiskLevel | null
+  lastReviewedAt?: Date | string | null
   org: Prisma.OrganizationCreateNestedOneWithoutSuppliersInput
   purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutSupplierInput
+  supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutSupplierInput
+  debitNotes?: Prisma.DebitNoteCreateNestedManyWithoutSupplierInput
+  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutSupplierInput
+  reviews?: Prisma.SupplierReviewCreateNestedManyWithoutSupplierInput
 }
 
 export type SupplierUncheckedCreateWithoutMaterialLotsInput = {
@@ -669,7 +879,14 @@ export type SupplierUncheckedCreateWithoutMaterialLotsInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  qualificationStatus?: $Enums.SupplierQualificationStatus
+  riskLevel?: $Enums.SupplierRiskLevel | null
+  lastReviewedAt?: Date | string | null
   purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutSupplierInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutSupplierInput
+  debitNotes?: Prisma.DebitNoteUncheckedCreateNestedManyWithoutSupplierInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutSupplierInput
+  reviews?: Prisma.SupplierReviewUncheckedCreateNestedManyWithoutSupplierInput
 }
 
 export type SupplierCreateOrConnectWithoutMaterialLotsInput = {
@@ -697,8 +914,15 @@ export type SupplierUpdateWithoutMaterialLotsInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  qualificationStatus?: Prisma.EnumSupplierQualificationStatusFieldUpdateOperationsInput | $Enums.SupplierQualificationStatus
+  riskLevel?: Prisma.NullableEnumSupplierRiskLevelFieldUpdateOperationsInput | $Enums.SupplierRiskLevel | null
+  lastReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   org?: Prisma.OrganizationUpdateOneRequiredWithoutSuppliersNestedInput
   purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutSupplierNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutSupplierNestedInput
+  debitNotes?: Prisma.DebitNoteUpdateManyWithoutSupplierNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutSupplierNestedInput
+  reviews?: Prisma.SupplierReviewUpdateManyWithoutSupplierNestedInput
 }
 
 export type SupplierUncheckedUpdateWithoutMaterialLotsInput = {
@@ -711,7 +935,398 @@ export type SupplierUncheckedUpdateWithoutMaterialLotsInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  qualificationStatus?: Prisma.EnumSupplierQualificationStatusFieldUpdateOperationsInput | $Enums.SupplierQualificationStatus
+  riskLevel?: Prisma.NullableEnumSupplierRiskLevelFieldUpdateOperationsInput | $Enums.SupplierRiskLevel | null
+  lastReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutSupplierNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutSupplierNestedInput
+  debitNotes?: Prisma.DebitNoteUncheckedUpdateManyWithoutSupplierNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutSupplierNestedInput
+  reviews?: Prisma.SupplierReviewUncheckedUpdateManyWithoutSupplierNestedInput
+}
+
+export type SupplierCreateWithoutSupplierInvoicesInput = {
+  id?: string
+  name: string
+  contact?: string | null
+  address?: string | null
+  status?: $Enums.SupplierStatus
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  qualificationStatus?: $Enums.SupplierQualificationStatus
+  riskLevel?: $Enums.SupplierRiskLevel | null
+  lastReviewedAt?: Date | string | null
+  org: Prisma.OrganizationCreateNestedOneWithoutSuppliersInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutSupplierInput
+  materialLots?: Prisma.MaterialLotCreateNestedManyWithoutSupplierInput
+  debitNotes?: Prisma.DebitNoteCreateNestedManyWithoutSupplierInput
+  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutSupplierInput
+  reviews?: Prisma.SupplierReviewCreateNestedManyWithoutSupplierInput
+}
+
+export type SupplierUncheckedCreateWithoutSupplierInvoicesInput = {
+  id?: string
+  orgId: string
+  name: string
+  contact?: string | null
+  address?: string | null
+  status?: $Enums.SupplierStatus
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  qualificationStatus?: $Enums.SupplierQualificationStatus
+  riskLevel?: $Enums.SupplierRiskLevel | null
+  lastReviewedAt?: Date | string | null
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutSupplierInput
+  materialLots?: Prisma.MaterialLotUncheckedCreateNestedManyWithoutSupplierInput
+  debitNotes?: Prisma.DebitNoteUncheckedCreateNestedManyWithoutSupplierInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutSupplierInput
+  reviews?: Prisma.SupplierReviewUncheckedCreateNestedManyWithoutSupplierInput
+}
+
+export type SupplierCreateOrConnectWithoutSupplierInvoicesInput = {
+  where: Prisma.SupplierWhereUniqueInput
+  create: Prisma.XOR<Prisma.SupplierCreateWithoutSupplierInvoicesInput, Prisma.SupplierUncheckedCreateWithoutSupplierInvoicesInput>
+}
+
+export type SupplierUpsertWithoutSupplierInvoicesInput = {
+  update: Prisma.XOR<Prisma.SupplierUpdateWithoutSupplierInvoicesInput, Prisma.SupplierUncheckedUpdateWithoutSupplierInvoicesInput>
+  create: Prisma.XOR<Prisma.SupplierCreateWithoutSupplierInvoicesInput, Prisma.SupplierUncheckedCreateWithoutSupplierInvoicesInput>
+  where?: Prisma.SupplierWhereInput
+}
+
+export type SupplierUpdateToOneWithWhereWithoutSupplierInvoicesInput = {
+  where?: Prisma.SupplierWhereInput
+  data: Prisma.XOR<Prisma.SupplierUpdateWithoutSupplierInvoicesInput, Prisma.SupplierUncheckedUpdateWithoutSupplierInvoicesInput>
+}
+
+export type SupplierUpdateWithoutSupplierInvoicesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  contact?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumSupplierStatusFieldUpdateOperationsInput | $Enums.SupplierStatus
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  qualificationStatus?: Prisma.EnumSupplierQualificationStatusFieldUpdateOperationsInput | $Enums.SupplierQualificationStatus
+  riskLevel?: Prisma.NullableEnumSupplierRiskLevelFieldUpdateOperationsInput | $Enums.SupplierRiskLevel | null
+  lastReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  org?: Prisma.OrganizationUpdateOneRequiredWithoutSuppliersNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutSupplierNestedInput
+  materialLots?: Prisma.MaterialLotUpdateManyWithoutSupplierNestedInput
+  debitNotes?: Prisma.DebitNoteUpdateManyWithoutSupplierNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutSupplierNestedInput
+  reviews?: Prisma.SupplierReviewUpdateManyWithoutSupplierNestedInput
+}
+
+export type SupplierUncheckedUpdateWithoutSupplierInvoicesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orgId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  contact?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumSupplierStatusFieldUpdateOperationsInput | $Enums.SupplierStatus
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  qualificationStatus?: Prisma.EnumSupplierQualificationStatusFieldUpdateOperationsInput | $Enums.SupplierQualificationStatus
+  riskLevel?: Prisma.NullableEnumSupplierRiskLevelFieldUpdateOperationsInput | $Enums.SupplierRiskLevel | null
+  lastReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutSupplierNestedInput
+  materialLots?: Prisma.MaterialLotUncheckedUpdateManyWithoutSupplierNestedInput
+  debitNotes?: Prisma.DebitNoteUncheckedUpdateManyWithoutSupplierNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutSupplierNestedInput
+  reviews?: Prisma.SupplierReviewUncheckedUpdateManyWithoutSupplierNestedInput
+}
+
+export type SupplierCreateWithoutDebitNotesInput = {
+  id?: string
+  name: string
+  contact?: string | null
+  address?: string | null
+  status?: $Enums.SupplierStatus
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  qualificationStatus?: $Enums.SupplierQualificationStatus
+  riskLevel?: $Enums.SupplierRiskLevel | null
+  lastReviewedAt?: Date | string | null
+  org: Prisma.OrganizationCreateNestedOneWithoutSuppliersInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutSupplierInput
+  materialLots?: Prisma.MaterialLotCreateNestedManyWithoutSupplierInput
+  supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutSupplierInput
+  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutSupplierInput
+  reviews?: Prisma.SupplierReviewCreateNestedManyWithoutSupplierInput
+}
+
+export type SupplierUncheckedCreateWithoutDebitNotesInput = {
+  id?: string
+  orgId: string
+  name: string
+  contact?: string | null
+  address?: string | null
+  status?: $Enums.SupplierStatus
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  qualificationStatus?: $Enums.SupplierQualificationStatus
+  riskLevel?: $Enums.SupplierRiskLevel | null
+  lastReviewedAt?: Date | string | null
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutSupplierInput
+  materialLots?: Prisma.MaterialLotUncheckedCreateNestedManyWithoutSupplierInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutSupplierInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutSupplierInput
+  reviews?: Prisma.SupplierReviewUncheckedCreateNestedManyWithoutSupplierInput
+}
+
+export type SupplierCreateOrConnectWithoutDebitNotesInput = {
+  where: Prisma.SupplierWhereUniqueInput
+  create: Prisma.XOR<Prisma.SupplierCreateWithoutDebitNotesInput, Prisma.SupplierUncheckedCreateWithoutDebitNotesInput>
+}
+
+export type SupplierUpsertWithoutDebitNotesInput = {
+  update: Prisma.XOR<Prisma.SupplierUpdateWithoutDebitNotesInput, Prisma.SupplierUncheckedUpdateWithoutDebitNotesInput>
+  create: Prisma.XOR<Prisma.SupplierCreateWithoutDebitNotesInput, Prisma.SupplierUncheckedCreateWithoutDebitNotesInput>
+  where?: Prisma.SupplierWhereInput
+}
+
+export type SupplierUpdateToOneWithWhereWithoutDebitNotesInput = {
+  where?: Prisma.SupplierWhereInput
+  data: Prisma.XOR<Prisma.SupplierUpdateWithoutDebitNotesInput, Prisma.SupplierUncheckedUpdateWithoutDebitNotesInput>
+}
+
+export type SupplierUpdateWithoutDebitNotesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  contact?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumSupplierStatusFieldUpdateOperationsInput | $Enums.SupplierStatus
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  qualificationStatus?: Prisma.EnumSupplierQualificationStatusFieldUpdateOperationsInput | $Enums.SupplierQualificationStatus
+  riskLevel?: Prisma.NullableEnumSupplierRiskLevelFieldUpdateOperationsInput | $Enums.SupplierRiskLevel | null
+  lastReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  org?: Prisma.OrganizationUpdateOneRequiredWithoutSuppliersNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutSupplierNestedInput
+  materialLots?: Prisma.MaterialLotUpdateManyWithoutSupplierNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutSupplierNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutSupplierNestedInput
+  reviews?: Prisma.SupplierReviewUpdateManyWithoutSupplierNestedInput
+}
+
+export type SupplierUncheckedUpdateWithoutDebitNotesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orgId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  contact?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumSupplierStatusFieldUpdateOperationsInput | $Enums.SupplierStatus
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  qualificationStatus?: Prisma.EnumSupplierQualificationStatusFieldUpdateOperationsInput | $Enums.SupplierQualificationStatus
+  riskLevel?: Prisma.NullableEnumSupplierRiskLevelFieldUpdateOperationsInput | $Enums.SupplierRiskLevel | null
+  lastReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutSupplierNestedInput
+  materialLots?: Prisma.MaterialLotUncheckedUpdateManyWithoutSupplierNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutSupplierNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutSupplierNestedInput
+  reviews?: Prisma.SupplierReviewUncheckedUpdateManyWithoutSupplierNestedInput
+}
+
+export type SupplierCreateWithoutSupplierPaymentsInput = {
+  id?: string
+  name: string
+  contact?: string | null
+  address?: string | null
+  status?: $Enums.SupplierStatus
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  qualificationStatus?: $Enums.SupplierQualificationStatus
+  riskLevel?: $Enums.SupplierRiskLevel | null
+  lastReviewedAt?: Date | string | null
+  org: Prisma.OrganizationCreateNestedOneWithoutSuppliersInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutSupplierInput
+  materialLots?: Prisma.MaterialLotCreateNestedManyWithoutSupplierInput
+  supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutSupplierInput
+  debitNotes?: Prisma.DebitNoteCreateNestedManyWithoutSupplierInput
+  reviews?: Prisma.SupplierReviewCreateNestedManyWithoutSupplierInput
+}
+
+export type SupplierUncheckedCreateWithoutSupplierPaymentsInput = {
+  id?: string
+  orgId: string
+  name: string
+  contact?: string | null
+  address?: string | null
+  status?: $Enums.SupplierStatus
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  qualificationStatus?: $Enums.SupplierQualificationStatus
+  riskLevel?: $Enums.SupplierRiskLevel | null
+  lastReviewedAt?: Date | string | null
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutSupplierInput
+  materialLots?: Prisma.MaterialLotUncheckedCreateNestedManyWithoutSupplierInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutSupplierInput
+  debitNotes?: Prisma.DebitNoteUncheckedCreateNestedManyWithoutSupplierInput
+  reviews?: Prisma.SupplierReviewUncheckedCreateNestedManyWithoutSupplierInput
+}
+
+export type SupplierCreateOrConnectWithoutSupplierPaymentsInput = {
+  where: Prisma.SupplierWhereUniqueInput
+  create: Prisma.XOR<Prisma.SupplierCreateWithoutSupplierPaymentsInput, Prisma.SupplierUncheckedCreateWithoutSupplierPaymentsInput>
+}
+
+export type SupplierUpsertWithoutSupplierPaymentsInput = {
+  update: Prisma.XOR<Prisma.SupplierUpdateWithoutSupplierPaymentsInput, Prisma.SupplierUncheckedUpdateWithoutSupplierPaymentsInput>
+  create: Prisma.XOR<Prisma.SupplierCreateWithoutSupplierPaymentsInput, Prisma.SupplierUncheckedCreateWithoutSupplierPaymentsInput>
+  where?: Prisma.SupplierWhereInput
+}
+
+export type SupplierUpdateToOneWithWhereWithoutSupplierPaymentsInput = {
+  where?: Prisma.SupplierWhereInput
+  data: Prisma.XOR<Prisma.SupplierUpdateWithoutSupplierPaymentsInput, Prisma.SupplierUncheckedUpdateWithoutSupplierPaymentsInput>
+}
+
+export type SupplierUpdateWithoutSupplierPaymentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  contact?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumSupplierStatusFieldUpdateOperationsInput | $Enums.SupplierStatus
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  qualificationStatus?: Prisma.EnumSupplierQualificationStatusFieldUpdateOperationsInput | $Enums.SupplierQualificationStatus
+  riskLevel?: Prisma.NullableEnumSupplierRiskLevelFieldUpdateOperationsInput | $Enums.SupplierRiskLevel | null
+  lastReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  org?: Prisma.OrganizationUpdateOneRequiredWithoutSuppliersNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutSupplierNestedInput
+  materialLots?: Prisma.MaterialLotUpdateManyWithoutSupplierNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutSupplierNestedInput
+  debitNotes?: Prisma.DebitNoteUpdateManyWithoutSupplierNestedInput
+  reviews?: Prisma.SupplierReviewUpdateManyWithoutSupplierNestedInput
+}
+
+export type SupplierUncheckedUpdateWithoutSupplierPaymentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orgId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  contact?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumSupplierStatusFieldUpdateOperationsInput | $Enums.SupplierStatus
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  qualificationStatus?: Prisma.EnumSupplierQualificationStatusFieldUpdateOperationsInput | $Enums.SupplierQualificationStatus
+  riskLevel?: Prisma.NullableEnumSupplierRiskLevelFieldUpdateOperationsInput | $Enums.SupplierRiskLevel | null
+  lastReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutSupplierNestedInput
+  materialLots?: Prisma.MaterialLotUncheckedUpdateManyWithoutSupplierNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutSupplierNestedInput
+  debitNotes?: Prisma.DebitNoteUncheckedUpdateManyWithoutSupplierNestedInput
+  reviews?: Prisma.SupplierReviewUncheckedUpdateManyWithoutSupplierNestedInput
+}
+
+export type SupplierCreateWithoutReviewsInput = {
+  id?: string
+  name: string
+  contact?: string | null
+  address?: string | null
+  status?: $Enums.SupplierStatus
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  qualificationStatus?: $Enums.SupplierQualificationStatus
+  riskLevel?: $Enums.SupplierRiskLevel | null
+  lastReviewedAt?: Date | string | null
+  org: Prisma.OrganizationCreateNestedOneWithoutSuppliersInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutSupplierInput
+  materialLots?: Prisma.MaterialLotCreateNestedManyWithoutSupplierInput
+  supplierInvoices?: Prisma.SupplierInvoiceCreateNestedManyWithoutSupplierInput
+  debitNotes?: Prisma.DebitNoteCreateNestedManyWithoutSupplierInput
+  supplierPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutSupplierInput
+}
+
+export type SupplierUncheckedCreateWithoutReviewsInput = {
+  id?: string
+  orgId: string
+  name: string
+  contact?: string | null
+  address?: string | null
+  status?: $Enums.SupplierStatus
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  qualificationStatus?: $Enums.SupplierQualificationStatus
+  riskLevel?: $Enums.SupplierRiskLevel | null
+  lastReviewedAt?: Date | string | null
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutSupplierInput
+  materialLots?: Prisma.MaterialLotUncheckedCreateNestedManyWithoutSupplierInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedCreateNestedManyWithoutSupplierInput
+  debitNotes?: Prisma.DebitNoteUncheckedCreateNestedManyWithoutSupplierInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutSupplierInput
+}
+
+export type SupplierCreateOrConnectWithoutReviewsInput = {
+  where: Prisma.SupplierWhereUniqueInput
+  create: Prisma.XOR<Prisma.SupplierCreateWithoutReviewsInput, Prisma.SupplierUncheckedCreateWithoutReviewsInput>
+}
+
+export type SupplierUpsertWithoutReviewsInput = {
+  update: Prisma.XOR<Prisma.SupplierUpdateWithoutReviewsInput, Prisma.SupplierUncheckedUpdateWithoutReviewsInput>
+  create: Prisma.XOR<Prisma.SupplierCreateWithoutReviewsInput, Prisma.SupplierUncheckedCreateWithoutReviewsInput>
+  where?: Prisma.SupplierWhereInput
+}
+
+export type SupplierUpdateToOneWithWhereWithoutReviewsInput = {
+  where?: Prisma.SupplierWhereInput
+  data: Prisma.XOR<Prisma.SupplierUpdateWithoutReviewsInput, Prisma.SupplierUncheckedUpdateWithoutReviewsInput>
+}
+
+export type SupplierUpdateWithoutReviewsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  contact?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumSupplierStatusFieldUpdateOperationsInput | $Enums.SupplierStatus
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  qualificationStatus?: Prisma.EnumSupplierQualificationStatusFieldUpdateOperationsInput | $Enums.SupplierQualificationStatus
+  riskLevel?: Prisma.NullableEnumSupplierRiskLevelFieldUpdateOperationsInput | $Enums.SupplierRiskLevel | null
+  lastReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  org?: Prisma.OrganizationUpdateOneRequiredWithoutSuppliersNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutSupplierNestedInput
+  materialLots?: Prisma.MaterialLotUpdateManyWithoutSupplierNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutSupplierNestedInput
+  debitNotes?: Prisma.DebitNoteUpdateManyWithoutSupplierNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutSupplierNestedInput
+}
+
+export type SupplierUncheckedUpdateWithoutReviewsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orgId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  contact?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumSupplierStatusFieldUpdateOperationsInput | $Enums.SupplierStatus
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  qualificationStatus?: Prisma.EnumSupplierQualificationStatusFieldUpdateOperationsInput | $Enums.SupplierQualificationStatus
+  riskLevel?: Prisma.NullableEnumSupplierRiskLevelFieldUpdateOperationsInput | $Enums.SupplierRiskLevel | null
+  lastReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutSupplierNestedInput
+  materialLots?: Prisma.MaterialLotUncheckedUpdateManyWithoutSupplierNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutSupplierNestedInput
+  debitNotes?: Prisma.DebitNoteUncheckedUpdateManyWithoutSupplierNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutSupplierNestedInput
 }
 
 export type SupplierCreateManyOrgInput = {
@@ -723,6 +1338,9 @@ export type SupplierCreateManyOrgInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  qualificationStatus?: $Enums.SupplierQualificationStatus
+  riskLevel?: $Enums.SupplierRiskLevel | null
+  lastReviewedAt?: Date | string | null
 }
 
 export type SupplierUpdateWithoutOrgInput = {
@@ -734,8 +1352,15 @@ export type SupplierUpdateWithoutOrgInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  qualificationStatus?: Prisma.EnumSupplierQualificationStatusFieldUpdateOperationsInput | $Enums.SupplierQualificationStatus
+  riskLevel?: Prisma.NullableEnumSupplierRiskLevelFieldUpdateOperationsInput | $Enums.SupplierRiskLevel | null
+  lastReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutSupplierNestedInput
   materialLots?: Prisma.MaterialLotUpdateManyWithoutSupplierNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUpdateManyWithoutSupplierNestedInput
+  debitNotes?: Prisma.DebitNoteUpdateManyWithoutSupplierNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUpdateManyWithoutSupplierNestedInput
+  reviews?: Prisma.SupplierReviewUpdateManyWithoutSupplierNestedInput
 }
 
 export type SupplierUncheckedUpdateWithoutOrgInput = {
@@ -747,8 +1372,15 @@ export type SupplierUncheckedUpdateWithoutOrgInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  qualificationStatus?: Prisma.EnumSupplierQualificationStatusFieldUpdateOperationsInput | $Enums.SupplierQualificationStatus
+  riskLevel?: Prisma.NullableEnumSupplierRiskLevelFieldUpdateOperationsInput | $Enums.SupplierRiskLevel | null
+  lastReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutSupplierNestedInput
   materialLots?: Prisma.MaterialLotUncheckedUpdateManyWithoutSupplierNestedInput
+  supplierInvoices?: Prisma.SupplierInvoiceUncheckedUpdateManyWithoutSupplierNestedInput
+  debitNotes?: Prisma.DebitNoteUncheckedUpdateManyWithoutSupplierNestedInput
+  supplierPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutSupplierNestedInput
+  reviews?: Prisma.SupplierReviewUncheckedUpdateManyWithoutSupplierNestedInput
 }
 
 export type SupplierUncheckedUpdateManyWithoutOrgInput = {
@@ -760,6 +1392,9 @@ export type SupplierUncheckedUpdateManyWithoutOrgInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  qualificationStatus?: Prisma.EnumSupplierQualificationStatusFieldUpdateOperationsInput | $Enums.SupplierQualificationStatus
+  riskLevel?: Prisma.NullableEnumSupplierRiskLevelFieldUpdateOperationsInput | $Enums.SupplierRiskLevel | null
+  lastReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 
@@ -770,11 +1405,19 @@ export type SupplierUncheckedUpdateManyWithoutOrgInput = {
 export type SupplierCountOutputType = {
   purchaseOrders: number
   materialLots: number
+  supplierInvoices: number
+  debitNotes: number
+  supplierPayments: number
+  reviews: number
 }
 
 export type SupplierCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   purchaseOrders?: boolean | SupplierCountOutputTypeCountPurchaseOrdersArgs
   materialLots?: boolean | SupplierCountOutputTypeCountMaterialLotsArgs
+  supplierInvoices?: boolean | SupplierCountOutputTypeCountSupplierInvoicesArgs
+  debitNotes?: boolean | SupplierCountOutputTypeCountDebitNotesArgs
+  supplierPayments?: boolean | SupplierCountOutputTypeCountSupplierPaymentsArgs
+  reviews?: boolean | SupplierCountOutputTypeCountReviewsArgs
 }
 
 /**
@@ -801,6 +1444,34 @@ export type SupplierCountOutputTypeCountMaterialLotsArgs<ExtArgs extends runtime
   where?: Prisma.MaterialLotWhereInput
 }
 
+/**
+ * SupplierCountOutputType without action
+ */
+export type SupplierCountOutputTypeCountSupplierInvoicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SupplierInvoiceWhereInput
+}
+
+/**
+ * SupplierCountOutputType without action
+ */
+export type SupplierCountOutputTypeCountDebitNotesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DebitNoteWhereInput
+}
+
+/**
+ * SupplierCountOutputType without action
+ */
+export type SupplierCountOutputTypeCountSupplierPaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SupplierPaymentWhereInput
+}
+
+/**
+ * SupplierCountOutputType without action
+ */
+export type SupplierCountOutputTypeCountReviewsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SupplierReviewWhereInput
+}
+
 
 export type SupplierSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -812,9 +1483,16 @@ export type SupplierSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   notes?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  qualificationStatus?: boolean
+  riskLevel?: boolean
+  lastReviewedAt?: boolean
   org?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   purchaseOrders?: boolean | Prisma.Supplier$purchaseOrdersArgs<ExtArgs>
   materialLots?: boolean | Prisma.Supplier$materialLotsArgs<ExtArgs>
+  supplierInvoices?: boolean | Prisma.Supplier$supplierInvoicesArgs<ExtArgs>
+  debitNotes?: boolean | Prisma.Supplier$debitNotesArgs<ExtArgs>
+  supplierPayments?: boolean | Prisma.Supplier$supplierPaymentsArgs<ExtArgs>
+  reviews?: boolean | Prisma.Supplier$reviewsArgs<ExtArgs>
   _count?: boolean | Prisma.SupplierCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["supplier"]>
 
@@ -828,6 +1506,9 @@ export type SupplierSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   notes?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  qualificationStatus?: boolean
+  riskLevel?: boolean
+  lastReviewedAt?: boolean
   org?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["supplier"]>
 
@@ -841,6 +1522,9 @@ export type SupplierSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   notes?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  qualificationStatus?: boolean
+  riskLevel?: boolean
+  lastReviewedAt?: boolean
   org?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["supplier"]>
 
@@ -854,13 +1538,20 @@ export type SupplierSelectScalar = {
   notes?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  qualificationStatus?: boolean
+  riskLevel?: boolean
+  lastReviewedAt?: boolean
 }
 
-export type SupplierOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "orgId" | "name" | "contact" | "address" | "status" | "notes" | "createdAt" | "updatedAt", ExtArgs["result"]["supplier"]>
+export type SupplierOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "orgId" | "name" | "contact" | "address" | "status" | "notes" | "createdAt" | "updatedAt" | "qualificationStatus" | "riskLevel" | "lastReviewedAt", ExtArgs["result"]["supplier"]>
 export type SupplierInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   org?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   purchaseOrders?: boolean | Prisma.Supplier$purchaseOrdersArgs<ExtArgs>
   materialLots?: boolean | Prisma.Supplier$materialLotsArgs<ExtArgs>
+  supplierInvoices?: boolean | Prisma.Supplier$supplierInvoicesArgs<ExtArgs>
+  debitNotes?: boolean | Prisma.Supplier$debitNotesArgs<ExtArgs>
+  supplierPayments?: boolean | Prisma.Supplier$supplierPaymentsArgs<ExtArgs>
+  reviews?: boolean | Prisma.Supplier$reviewsArgs<ExtArgs>
   _count?: boolean | Prisma.SupplierCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type SupplierIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -876,6 +1567,10 @@ export type $SupplierPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     org: Prisma.$OrganizationPayload<ExtArgs>
     purchaseOrders: Prisma.$PurchaseOrderPayload<ExtArgs>[]
     materialLots: Prisma.$MaterialLotPayload<ExtArgs>[]
+    supplierInvoices: Prisma.$SupplierInvoicePayload<ExtArgs>[]
+    debitNotes: Prisma.$DebitNotePayload<ExtArgs>[]
+    supplierPayments: Prisma.$SupplierPaymentPayload<ExtArgs>[]
+    reviews: Prisma.$SupplierReviewPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -887,6 +1582,9 @@ export type $SupplierPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     notes: string | null
     createdAt: Date
     updatedAt: Date
+    qualificationStatus: $Enums.SupplierQualificationStatus
+    riskLevel: $Enums.SupplierRiskLevel | null
+    lastReviewedAt: Date | null
   }, ExtArgs["result"]["supplier"]>
   composites: {}
 }
@@ -1284,6 +1982,10 @@ export interface Prisma__SupplierClient<T, Null = never, ExtArgs extends runtime
   org<T extends Prisma.OrganizationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrganizationDefaultArgs<ExtArgs>>): Prisma.Prisma__OrganizationClient<runtime.Types.Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   purchaseOrders<T extends Prisma.Supplier$purchaseOrdersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Supplier$purchaseOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PurchaseOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   materialLots<T extends Prisma.Supplier$materialLotsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Supplier$materialLotsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MaterialLotPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  supplierInvoices<T extends Prisma.Supplier$supplierInvoicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Supplier$supplierInvoicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SupplierInvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  debitNotes<T extends Prisma.Supplier$debitNotesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Supplier$debitNotesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DebitNotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  supplierPayments<T extends Prisma.Supplier$supplierPaymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Supplier$supplierPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SupplierPaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reviews<T extends Prisma.Supplier$reviewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Supplier$reviewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SupplierReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1322,6 +2024,9 @@ export interface SupplierFieldRefs {
   readonly notes: Prisma.FieldRef<"Supplier", 'String'>
   readonly createdAt: Prisma.FieldRef<"Supplier", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Supplier", 'DateTime'>
+  readonly qualificationStatus: Prisma.FieldRef<"Supplier", 'SupplierQualificationStatus'>
+  readonly riskLevel: Prisma.FieldRef<"Supplier", 'SupplierRiskLevel'>
+  readonly lastReviewedAt: Prisma.FieldRef<"Supplier", 'DateTime'>
 }
     
 
@@ -1768,6 +2473,102 @@ export type Supplier$materialLotsArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   distinct?: Prisma.MaterialLotScalarFieldEnum | Prisma.MaterialLotScalarFieldEnum[]
+}
+
+/**
+ * Supplier.supplierInvoices
+ */
+export type Supplier$supplierInvoicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SupplierInvoice
+   */
+  select?: Prisma.SupplierInvoiceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SupplierInvoice
+   */
+  omit?: Prisma.SupplierInvoiceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SupplierInvoiceInclude<ExtArgs> | null
+  where?: Prisma.SupplierInvoiceWhereInput
+  orderBy?: Prisma.SupplierInvoiceOrderByWithRelationInput | Prisma.SupplierInvoiceOrderByWithRelationInput[]
+  cursor?: Prisma.SupplierInvoiceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SupplierInvoiceScalarFieldEnum | Prisma.SupplierInvoiceScalarFieldEnum[]
+}
+
+/**
+ * Supplier.debitNotes
+ */
+export type Supplier$debitNotesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DebitNote
+   */
+  select?: Prisma.DebitNoteSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DebitNote
+   */
+  omit?: Prisma.DebitNoteOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DebitNoteInclude<ExtArgs> | null
+  where?: Prisma.DebitNoteWhereInput
+  orderBy?: Prisma.DebitNoteOrderByWithRelationInput | Prisma.DebitNoteOrderByWithRelationInput[]
+  cursor?: Prisma.DebitNoteWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DebitNoteScalarFieldEnum | Prisma.DebitNoteScalarFieldEnum[]
+}
+
+/**
+ * Supplier.supplierPayments
+ */
+export type Supplier$supplierPaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SupplierPayment
+   */
+  select?: Prisma.SupplierPaymentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SupplierPayment
+   */
+  omit?: Prisma.SupplierPaymentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SupplierPaymentInclude<ExtArgs> | null
+  where?: Prisma.SupplierPaymentWhereInput
+  orderBy?: Prisma.SupplierPaymentOrderByWithRelationInput | Prisma.SupplierPaymentOrderByWithRelationInput[]
+  cursor?: Prisma.SupplierPaymentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SupplierPaymentScalarFieldEnum | Prisma.SupplierPaymentScalarFieldEnum[]
+}
+
+/**
+ * Supplier.reviews
+ */
+export type Supplier$reviewsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SupplierReview
+   */
+  select?: Prisma.SupplierReviewSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SupplierReview
+   */
+  omit?: Prisma.SupplierReviewOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SupplierReviewInclude<ExtArgs> | null
+  where?: Prisma.SupplierReviewWhereInput
+  orderBy?: Prisma.SupplierReviewOrderByWithRelationInput | Prisma.SupplierReviewOrderByWithRelationInput[]
+  cursor?: Prisma.SupplierReviewWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SupplierReviewScalarFieldEnum | Prisma.SupplierReviewScalarFieldEnum[]
 }
 
 /**

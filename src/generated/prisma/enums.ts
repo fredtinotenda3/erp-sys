@@ -133,7 +133,8 @@ export type FgBatchStatus = (typeof FgBatchStatus)[keyof typeof FgBatchStatus]
 export const FgBatchMovementType = {
   transfer_out: 'transfer_out',
   adjustment: 'adjustment',
-  dispatch: 'dispatch'
+  dispatch: 'dispatch',
+  customer_return: 'customer_return'
 } as const
 
 export type FgBatchMovementType = (typeof FgBatchMovementType)[keyof typeof FgBatchMovementType]
@@ -203,7 +204,8 @@ export const MovementType = {
   adjustment: 'adjustment',
   stock_transfer_out: 'stock_transfer_out',
   stock_transfer_in: 'stock_transfer_in',
-  regrind_generation: 'regrind_generation'
+  regrind_generation: 'regrind_generation',
+  customer_return: 'customer_return'
 } as const
 
 export type MovementType = (typeof MovementType)[keyof typeof MovementType]
@@ -213,7 +215,8 @@ export const ReferenceType = {
   production_job: 'production_job',
   purchase_order: 'purchase_order',
   sales_order: 'sales_order',
-  manual: 'manual'
+  manual: 'manual',
+  credit_note: 'credit_note'
 } as const
 
 export type ReferenceType = (typeof ReferenceType)[keyof typeof ReferenceType]
@@ -354,3 +357,132 @@ export const OverheadBasis = {
 } as const
 
 export type OverheadBasis = (typeof OverheadBasis)[keyof typeof OverheadBasis]
+
+
+export const CreditApplicationStatus = {
+  active: 'active',
+  reversed: 'reversed'
+} as const
+
+export type CreditApplicationStatus = (typeof CreditApplicationStatus)[keyof typeof CreditApplicationStatus]
+
+
+export const CustomerRefundStatus = {
+  draft: 'draft',
+  recorded: 'recorded',
+  void: 'void'
+} as const
+
+export type CustomerRefundStatus = (typeof CustomerRefundStatus)[keyof typeof CustomerRefundStatus]
+
+
+export const MrpConversionKind = {
+  purchase_order: 'purchase_order',
+  production_job: 'production_job'
+} as const
+
+export type MrpConversionKind = (typeof MrpConversionKind)[keyof typeof MrpConversionKind]
+
+
+export const EmailOutboxStatus = {
+  pending: 'pending',
+  sending: 'sending',
+  sent: 'sent',
+  failed: 'failed'
+} as const
+
+export type EmailOutboxStatus = (typeof EmailOutboxStatus)[keyof typeof EmailOutboxStatus]
+
+
+export const SupplierInvoiceStatus = {
+  draft: 'draft',
+  posted: 'posted',
+  void: 'void'
+} as const
+
+export type SupplierInvoiceStatus = (typeof SupplierInvoiceStatus)[keyof typeof SupplierInvoiceStatus]
+
+
+export const DebitNoteStatus = {
+  draft: 'draft',
+  issued: 'issued',
+  void: 'void'
+} as const
+
+export type DebitNoteStatus = (typeof DebitNoteStatus)[keyof typeof DebitNoteStatus]
+
+
+export const SupplierPaymentStatus = {
+  draft: 'draft',
+  recorded: 'recorded',
+  void: 'void'
+} as const
+
+export type SupplierPaymentStatus = (typeof SupplierPaymentStatus)[keyof typeof SupplierPaymentStatus]
+
+
+export const LedgerAccountType = {
+  asset: 'asset',
+  liability: 'liability',
+  equity: 'equity',
+  income: 'income',
+  expense: 'expense'
+} as const
+
+export type LedgerAccountType = (typeof LedgerAccountType)[keyof typeof LedgerAccountType]
+
+
+export const BankAccountKind = {
+  bank: 'bank',
+  cash: 'cash'
+} as const
+
+export type BankAccountKind = (typeof BankAccountKind)[keyof typeof BankAccountKind]
+
+
+export const BankEntryKind = {
+  receipt: 'receipt',
+  payment: 'payment',
+  transfer: 'transfer'
+} as const
+
+export type BankEntryKind = (typeof BankEntryKind)[keyof typeof BankEntryKind]
+
+
+export const BankStatementLineStatus = {
+  unmatched: 'unmatched',
+  matched: 'matched',
+  excluded: 'excluded'
+} as const
+
+export type BankStatementLineStatus = (typeof BankStatementLineStatus)[keyof typeof BankStatementLineStatus]
+
+
+export const PurchaseRequisitionStatus = {
+  draft: 'draft',
+  submitted: 'submitted',
+  approved: 'approved',
+  rejected: 'rejected',
+  cancelled: 'cancelled'
+} as const
+
+export type PurchaseRequisitionStatus = (typeof PurchaseRequisitionStatus)[keyof typeof PurchaseRequisitionStatus]
+
+
+export const SupplierQualificationStatus = {
+  unassessed: 'unassessed',
+  approved: 'approved',
+  conditional: 'conditional',
+  blocked: 'blocked'
+} as const
+
+export type SupplierQualificationStatus = (typeof SupplierQualificationStatus)[keyof typeof SupplierQualificationStatus]
+
+
+export const SupplierRiskLevel = {
+  low: 'low',
+  medium: 'medium',
+  high: 'high'
+} as const
+
+export type SupplierRiskLevel = (typeof SupplierRiskLevel)[keyof typeof SupplierRiskLevel]
