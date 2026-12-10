@@ -312,7 +312,7 @@ async function QualityPlanTab({ ctx, item }: { ctx: Awaited<ReturnType<typeof ge
           <Card key={plan.id}>
             <CardHeader>
               <CardTitle>
-                {plan.name} {!plan.isActive ? <span className="ml-1 font-normal text-muted-foreground">· Inactive</span> : null}
+                {plan.name} <span className="ml-1 font-normal text-muted-foreground">· {plan.stage === "incoming" ? "Incoming" : plan.stage === "final" ? "Final" : "In-process"}</span> {!plan.isActive ? <span className="ml-1 font-normal text-muted-foreground">· Inactive</span> : null}
               </CardTitle>
             </CardHeader>
             {plan.characteristics.length === 0 ? (

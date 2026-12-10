@@ -30,6 +30,8 @@ const characteristicInput = z
 
 const createPlanSchema = z.object({
   name: z.string().trim().min(1).max(100),
+  // Where the plan applies (migration 20261214120000): incoming goods, in-process, or final inspection.
+  stage: z.enum(["incoming", "in_process", "final"]).default("in_process"),
   characteristics: z.array(characteristicInput).min(1).max(100),
 });
 
@@ -62,7 +64,7 @@ export async function createInspectionPlan(session: AuthenticatedSession, itemId
   await assertItemExists(session.orgId, itemId);
 
   return prisma.$transaction(async (tx) => {
-    const plan = await tx.inspectionPlan.create({ data: { orgId: session.orgId, itemId, name: d.name, createdById: session.userId } });
+    const plan = await tx.inspectionPlan.create({ data: { orgId: session.orgId, itemId, name: d.name, stage: d.stage, createdById: session.userId } });
     await tx.inspectionCharacteristic.createMany({
       data: d.characteristics.map((c, i) => ({
         orgId: session.orgId,
@@ -99,7 +101,7 @@ export async function getInspectionPlan(session: AuthenticatedSession, planId: s
 
 export async function updateInspectionPlan(session: AuthenticatedSession, planId: string, input: unknown) {
   assertCapability(session.role, "quality_plan:manage");
-  const parsed = z.object({ name: z.string().trim().min(1).max(100).optional(), isActive: z.boolean().optional() }).refine((d) => d.name !== undefined || d.isActive !== undefined, "Provide at least one field to update").safeParse(input);
+  const parsed = z.object({ name: z.string().trim().min(1).max(100).optional(), isActive: z.boolean().optional(), stage: z.enum(["incoming", "in_process", "final"]).optional() }).refine((d) => d.name !== undefined || d.isActive !== undefined || d.stage !== undefined, "Provide at least one field to update").safeParse(input);
   if (!parsed.success) throw new ValidationError("Invalid update", parsed.error.issues);
 
   const plan = await prisma.inspectionPlan.findFirst({ where: { orgId: session.orgId, id: planId } });

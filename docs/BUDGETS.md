@@ -19,5 +19,11 @@ Screens: `/budgets`, `/budgets/[id]`. API: `/api/v1/budgets/**`.
 `budget:read` (Owner, Operations, Finance; the actuals also need `gl:read`), `budget:manage` (Owner, Finance).
 
 ## Known limits (deliberate)
-- Calendar fiscal year only; no balance-sheet or cash budgets (see the cash-flow forecast); no cost centres or other
-  dimensions; no currency conversion; no seasonality tools beyond "spread evenly" in the grid.
+- Calendar fiscal year only; no balance-sheet or cash budgets (see the cash-flow forecast); one dimension (cost
+  centre) besides branch; no currency conversion; no seasonality tools beyond "spread evenly" in the grid.
+
+## Department budgets (2026-12-14)
+A budget may name a **cost centre** (`docs/GENERAL_LEDGER.md`): its actuals then read only ledger lines tagged with
+that cost centre, and "one approved budget per scope" includes the cost centre, so each department has its own
+approved version. The cost centre is fixed once the budget exists (copy to a new version to change it). Year-end
+closing entries never count as actuals.

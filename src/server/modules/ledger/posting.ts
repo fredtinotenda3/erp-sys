@@ -37,6 +37,7 @@ interface DraftLine {
   debit: Prisma.Decimal;
   credit: Prisma.Decimal;
   memo?: string | null;
+  costCentreId?: string | null;
 }
 
 interface DraftEntry {
@@ -48,8 +49,11 @@ interface DraftEntry {
   lines: DraftLine[];
 }
 
-const dr = (accountId: string, amount: Prisma.Decimal, memo?: string): DraftLine => ({ accountId, debit: amount, credit: ZERO, memo });
-const cr = (accountId: string, amount: Prisma.Decimal, memo?: string): DraftLine => ({ accountId, debit: ZERO, credit: amount, memo });
+const dr = (accountId: string, amount: Prisma.Decimal, memo?: string, costCentreId?: string | null): DraftLine => ({ accountId, debit: amount, credit: ZERO, memo, costCentreId: costCentreId ?? null });
+const cr = (accountId: string, amount: Prisma.Decimal, memo?: string, costCentreId?: string | null): DraftLine => ({ accountId, debit: ZERO, credit: amount, memo, costCentreId: costCentreId ?? null });
+/** Groups amounts by account and cost centre (key "account|costCentre"). */
+const keyOf = (a: string, cc: string | null | undefined) => `${a}|${cc ?? ""}`;
+const splitKey = (k: string) => { const [a, c] = k.split("|"); return { accountId: a!, costCentreId: c || null }; };
 const sum = <T>(xs: T[], f: (x: T) => Prisma.Decimal) => xs.reduce((t, x) => t.add(f(x)), ZERO);
 const utcDay = (d: Date) => new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
 const cashOrBank = (method: string): SystemKey => (method === "cash" ? "cash" : "bank");
@@ -122,25 +126,25 @@ async function buildPostEntry(tx: Prisma.TransactionClient, orgId: string, kind:
       }
       const byAccount = new Map<string, Prisma.Decimal>();
       for (const l of b.lines) {
-        const a = l.accountId ?? acct.purchases;
-        byAccount.set(a, (byAccount.get(a) ?? ZERO).add(l.netAmount));
+        const k = keyOf(l.accountId ?? acct.purchases, l.costCentreId);
+        byAccount.set(k, (byAccount.get(k) ?? ZERO).add(l.netAmount));
       }
       return {
         branchId: b.branchId, date: b.invoiceDate, currency: b.currency.trim(), ref: b.billNumber, memo,
-        lines: [...[...byAccount].map(([a, v]) => dr(a, v)), dr(acct.tax_input, sum(b.lines, (l) => l.taxAmount)), cr(acct.accounts_payable, total)],
+        lines: [...[...byAccount].map(([k, v]) => { const x = splitKey(k); return dr(x.accountId, v, undefined, x.costCentreId); }), dr(acct.tax_input, sum(b.lines, (l) => l.taxAmount)), cr(acct.accounts_payable, total)],
       };
     }
     case "debit_note": {
-      const n = await tx.debitNote.findFirst({ where: { orgId, id }, include: { lines: { include: { supplierInvoiceLine: { select: { accountId: true } } } }, supplier: { select: { name: true } } } });
+      const n = await tx.debitNote.findFirst({ where: { orgId, id }, include: { lines: { include: { supplierInvoiceLine: { select: { accountId: true, costCentreId: true } } } }, supplier: { select: { name: true } } } });
       if (!n || !n.debitNoteNumber || !n.issueDate) return null;
       const byAccount = new Map<string, Prisma.Decimal>();
       for (const l of n.lines) {
-        const a = l.supplierInvoiceLine.accountId ?? acct.purchases;
-        byAccount.set(a, (byAccount.get(a) ?? ZERO).add(l.netAmount));
+        const k = keyOf(l.supplierInvoiceLine.accountId ?? acct.purchases, l.supplierInvoiceLine.costCentreId);
+        byAccount.set(k, (byAccount.get(k) ?? ZERO).add(l.netAmount));
       }
       return {
         branchId: n.branchId, date: n.issueDate, currency: n.currency.trim(), ref: n.debitNoteNumber, memo: `Debit note ${n.debitNoteNumber} — ${n.supplier.name}`,
-        lines: [dr(acct.accounts_payable, sum(n.lines, (l) => l.lineTotal)), ...[...byAccount].map(([a, v]) => cr(a, v)), cr(acct.tax_input, sum(n.lines, (l) => l.taxAmount))],
+        lines: [dr(acct.accounts_payable, sum(n.lines, (l) => l.lineTotal)), ...[...byAccount].map(([k, v]) => { const x = splitKey(k); return cr(x.accountId, v, undefined, x.costCentreId); }), cr(acct.tax_input, sum(n.lines, (l) => l.taxAmount))],
       };
     }
     case "bank_entry": {
@@ -150,8 +154,8 @@ async function buildPostEntry(tx: Prisma.TransactionClient, orgId: string, kind:
       const memo = `Bank entry ${e.entryNumber} — ${e.description}`;
       const base = { branchId: e.bankAccount.branchId, date: e.entryDate, currency: e.currency.trim(), ref: e.entryNumber, memo };
       if (e.kind === "transfer") return { ...base, lines: [dr(e.toBankAccount!.ledgerAccountId, e.amount, `From ${e.bankAccount.name}`), cr(bank, e.amount, `To ${e.toBankAccount!.name}`)] };
-      if (e.kind === "receipt") return { ...base, lines: [dr(bank, e.amount), cr(e.counterAccountId!, e.amount, e.description)] };
-      return { ...base, lines: [dr(e.counterAccountId!, e.amount, e.description), cr(bank, e.amount)] };
+      if (e.kind === "receipt") return { ...base, lines: [dr(bank, e.amount), cr(e.counterAccountId!, e.amount, e.description, e.costCentreId)] };
+      return { ...base, lines: [dr(e.counterAccountId!, e.amount, e.description, e.costCentreId), cr(bank, e.amount)] };
     }
     case "supplier_payment": {
       const p = await tx.supplierPayment.findFirst({ where: { orgId, id }, include: { supplier: { select: { name: true } } } });
@@ -194,7 +198,7 @@ async function insertEntry(
     },
   });
   await tx.journalLine.createMany({
-    data: lines.map((l, i) => ({ orgId, journalEntryId: entry.id, lineNo: i + 1, accountId: l.accountId, debit: l.debit, credit: l.credit, memo: l.memo ?? null })),
+    data: lines.map((l, i) => ({ orgId, journalEntryId: entry.id, lineNo: i + 1, accountId: l.accountId, debit: l.debit, credit: l.credit, memo: l.memo ?? null, costCentreId: l.costCentreId ?? null })),
   });
   return entry;
 }
@@ -202,12 +206,12 @@ async function insertEntry(
 /** Posts one balanced entry for a non-document source (fixed assets, depreciation), keyed for idempotency. */
 export async function postSourcedEntry(
   tx: Prisma.TransactionClient, orgId: string, userId: string | null,
-  e: { branchId: string | null; date: Date; currency: string; ref: string | null; memo: string; lines: { accountId: string; debit?: Prisma.Decimal; credit?: Prisma.Decimal; memo?: string | null }[] },
-  source: { type: "fixed_asset" | "depreciation"; id: string; event: string },
+  e: { branchId: string | null; date: Date; currency: string; ref: string | null; memo: string; lines: { accountId: string; debit?: Prisma.Decimal; credit?: Prisma.Decimal; memo?: string | null; costCentreId?: string | null }[] },
+  source: { type: "fixed_asset" | "depreciation" | "year_end"; id: string; event: string },
 ) {
   const done = await tx.journalEntry.findFirst({ where: { orgId, sourceType: source.type, sourceId: source.id, sourceEvent: source.event } });
   if (done) return done;
-  return insertEntry(tx, orgId, userId, { ...e, lines: e.lines.map((l) => ({ accountId: l.accountId, debit: l.debit ?? ZERO, credit: l.credit ?? ZERO, memo: l.memo ?? null })) }, source);
+  return insertEntry(tx, orgId, userId, { ...e, lines: e.lines.map((l) => ({ accountId: l.accountId, debit: l.debit ?? ZERO, credit: l.credit ?? ZERO, memo: l.memo ?? null, costCentreId: l.costCentreId ?? null })) }, source);
 }
 
 /**
@@ -231,7 +235,7 @@ export async function postLedgerForDocument(tx: Prisma.TransactionClient, orgId:
     tx, orgId, userId,
     {
       branchId: original.branchId, date, currency: original.currency.trim(), ref: original.sourceRef, memo: `Reversal of ${original.entryNumber} (${original.sourceRef ?? ev.kind} voided)`,
-      lines: original.lines.map((l) => ({ accountId: l.accountId, debit: l.credit, credit: l.debit, memo: l.memo })),
+      lines: original.lines.map((l) => ({ accountId: l.accountId, debit: l.credit, credit: l.debit, memo: l.memo, costCentreId: l.costCentreId })),
     },
     { type: ev.kind, id: ev.id, event: "void", reversesEntryId: original.id },
   );

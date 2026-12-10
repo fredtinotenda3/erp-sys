@@ -5,8 +5,11 @@
 //    set of independent statements, one per currency (an organization trading in USD and ZiG gets two).
 //  - Sign conventions: assets and expenses are debit-normal (balance = debit - credit); liabilities,
 //    equity and income are credit-normal (balance = credit - debit).
-//  - The balance sheet has no year-end close yet: income minus expenses up to the date is shown as
-//    "Earnings to date (not yet closed to retained earnings)" inside equity, so it always balances.
+//  - Year-end close (period-close-service.ts) moves a year's income and expenses to Retained earnings with a
+//    'year_end' entry. The income statement leaves those entries out (it reports the year's trading); the
+//    balance sheet includes them, so "Earnings to date" holds only what is not yet closed.
+//  - Cost centres: the income statement can be filtered to one cost centre (lines tagged with it). A
+//    cost-centre slice of a balanced ledger isn't itself balanced, so the other statements don't filter.
 //  - Scope: OWNER_ADMIN sees all entries; other ledger users their branches plus organization-level
 //    entries. Optional branch filter (that branch's entries only). Any subset of balanced entries is
 //    itself balanced, so filtered reports still balance.
@@ -46,7 +49,8 @@ function scopeOf(session: AuthenticatedSession, branchId?: string): Scope {
   return { branchFilter: null, branchIds: session.role === "OWNER_ADMIN" ? null : [...session.branchIds] };
 }
 
-async function aggregate(orgId: string, scope: Scope, from: Date | null, to: Date): Promise<Agg[]> {
+async function aggregate(orgId: string, scope: Scope, from: Date | null, to: Date, opts: { excludeYearEnd?: boolean; costCentreId?: string | null } = {}): Promise<Agg[]> {
+  const cc = opts.costCentreId ?? null;
   const rows = await prisma.$queryRaw<Agg[]>`
     SELECT a.id AS account_id, a.code, a.name, a.type::text AS type, e.currency,
            COALESCE(sum(l.debit), 0) AS debit, COALESCE(sum(l.credit), 0) AS credit
@@ -58,6 +62,8 @@ async function aggregate(orgId: string, scope: Scope, from: Date | null, to: Dat
        AND (${from === null} OR e.entry_date >= ${from ? isoDate(from) : null}::date)
        AND (${scope.branchFilter === null} OR e.branch_id = ${scope.branchFilter}::uuid)
        AND (${scope.branchIds === null} OR e.branch_id IS NULL OR e.branch_id = ANY(${scope.branchIds ?? []}::uuid[]))
+       AND (${!opts.excludeYearEnd} OR e.source_type <> 'year_end')
+       AND (${cc === null} OR l.cost_centre_id = ${cc}::uuid)
      GROUP BY a.id, a.code, a.name, a.type, e.currency
      ORDER BY e.currency, a.code`;
   return rows.map((r) => ({ ...r, currency: r.currency.trim(), debit: D(r.debit), credit: D(r.credit) }));
@@ -100,15 +106,17 @@ export async function getTrialBalance(session: AuthenticatedSession, filter: { a
 }
 
 /** Income and expenses for a period, per currency. */
-export async function getIncomeStatement(session: AuthenticatedSession, filter: { from?: string; to?: string; branchId?: string } = {}) {
+export async function getIncomeStatement(session: AuthenticatedSession, filter: { from?: string; to?: string; branchId?: string; costCentreId?: string } = {}) {
   assertCapability(session.role, "gl:read");
   const to = parseDate(filter.to, "to", todayUtc())!;
   const from = parseDate(filter.from, "from", new Date(Date.UTC(to.getUTCFullYear(), 0, 1)))!;
   if (from.getTime() > to.getTime()) throw new ValidationError("from can't be after to");
-  const rows = await aggregate(session.orgId, scopeOf(session, filter.branchId), from, to);
+  if (filter.costCentreId && !z.string().uuid().safeParse(filter.costCentreId).success) throw new ValidationError("Invalid costCentreId");
+  const rows = await aggregate(session.orgId, scopeOf(session, filter.branchId), from, to, { excludeYearEnd: true, costCentreId: filter.costCentreId ?? null });
   return {
     from: isoDate(from),
     to: isoDate(to),
+    costCentreId: filter.costCentreId ?? null,
     currencies: byCurrency(rows.filter((r) => r.type === "income" || r.type === "expense")).map(([currency, rs]) => {
       const income = rs.filter((r) => r.type === "income").map((r) => ({ r, v: natural(r) })).filter((x) => !x.v.isZero());
       const expenses = rs.filter((r) => r.type === "expense").map((r) => ({ r, v: natural(r) })).filter((x) => !x.v.isZero());

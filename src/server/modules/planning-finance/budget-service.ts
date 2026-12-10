@@ -4,7 +4,7 @@
 // branch: an amount per income/expense account per month. Drafts are edited freely; approval locks a budget
 // and supersedes the previously approved one for the same year / currency / branch. Changing an approved
 // budget means copying it to a new version. Budget-versus-actual reads posted ledger activity in the same
-// currency (and branch) -- no conversion, no allocation, no cost centres.
+// currency (and branch, and cost centre for a department budget) -- no conversion, no allocation.
 import { z } from "zod";
 import { Prisma } from "../../../generated/prisma/client";
 import { prisma } from "../../shared/db";
@@ -25,6 +25,8 @@ const createSchema = z.object({
   fiscalYear: z.number().int().min(2000).max(2200),
   currency: z.string().trim().toUpperCase().length(3),
   branchId: z.string().uuid().optional(),
+  // A department / cost-centre budget (migration 20261214090000); omitted = the whole organization or branch.
+  costCentreId: z.string().uuid().optional(),
   notes: z.string().trim().min(1).max(2000).optional(),
   lines: linesSchema.optional(),
 }).strict();
@@ -61,7 +63,7 @@ async function view(b: Row) {
     });
   const sumType = (t: string) => lines.filter((l) => l.account.type === t).reduce((s, l) => s.add(l.total), ZERO);
   return {
-    id: b.id, name: b.name, fiscalYear: b.fiscalYear, currency: b.currency.trim(), branchId: b.branchId, version: b.version, copiedFromId: b.copiedFromId,
+    id: b.id, name: b.name, fiscalYear: b.fiscalYear, currency: b.currency.trim(), branchId: b.branchId, costCentreId: b.costCentreId, version: b.version, copiedFromId: b.copiedFromId,
     status: b.status, notes: b.notes, approvedAt: b.approvedAt, createdAt: b.createdAt,
     totals: { income: sumType("income").toString(), expense: sumType("expense").toString(), net: sumType("income").sub(sumType("expense")).toString() },
     lines,
@@ -110,10 +112,11 @@ export async function createBudget(session: AuthenticatedSession, input: unknown
   }
   if (!(await prisma.currency.findUnique({ where: { code: d.currency } }))) throw new ValidationError(`Unknown currency "${d.currency}"`);
   if (d.branchId) assertBranchAccess(session, d.branchId);
+  if (d.costCentreId && !(await prisma.costCentre.findFirst({ where: { orgId: session.orgId, id: d.costCentreId, isActive: true } }))) throw new ValidationError("costCentreId is not an active cost centre of this organization");
   const id = await prisma.$transaction(async (tx) => {
-    await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${`budget:${session.orgId}:${d.fiscalYear}:${d.currency}:${d.branchId ?? "org"}`}))`;
-    const last = await tx.budget.aggregate({ where: { orgId: session.orgId, fiscalYear: d.fiscalYear, currency: d.currency, branchId: d.branchId ?? null }, _max: { version: true } });
-    const b = await tx.budget.create({ data: { orgId: session.orgId, name: d.name, fiscalYear: d.fiscalYear, currency: d.currency, branchId: d.branchId ?? null, version: (last._max.version ?? 0) + 1, notes: d.notes ?? null, clientRequestId: d.clientRequestId, createdById: session.userId } });
+    await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${`budget:${session.orgId}:${d.fiscalYear}:${d.currency}:${d.branchId ?? "org"}:${d.costCentreId ?? "all"}`}))`;
+    const last = await tx.budget.aggregate({ where: { orgId: session.orgId, fiscalYear: d.fiscalYear, currency: d.currency, branchId: d.branchId ?? null, costCentreId: d.costCentreId ?? null }, _max: { version: true } });
+    const b = await tx.budget.create({ data: { orgId: session.orgId, name: d.name, fiscalYear: d.fiscalYear, currency: d.currency, branchId: d.branchId ?? null, costCentreId: d.costCentreId ?? null, version: (last._max.version ?? 0) + 1, notes: d.notes ?? null, clientRequestId: d.clientRequestId, createdById: session.userId } });
     if (d.lines?.length) await tx.budgetLine.createMany({ data: await lineRows(session, b.id, d.currency, d.lines) });
     await recordAudit(tx, { orgId: session.orgId, branchId: d.branchId ?? null, actorUserId: session.userId, entityType: "budget", entityId: b.id, action: "create", afterValue: { name: d.name, fiscalYear: d.fiscalYear, currency: d.currency, version: b.version } });
     return b.id;
@@ -150,8 +153,8 @@ export async function approveBudget(session: AuthenticatedSession, id: string) {
   if (b.status !== "draft") throw new ConflictError(`A ${b.status} budget can't be approved`);
   if (!b.lines.length) throw new ConflictError("An empty budget can't be approved");
   await prisma.$transaction(async (tx) => {
-    await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${`budget:${session.orgId}:${b.fiscalYear}:${b.currency.trim()}:${b.branchId ?? "org"}`}))`;
-    const previous = await tx.budget.findFirst({ where: { orgId: session.orgId, fiscalYear: b.fiscalYear, currency: b.currency, branchId: b.branchId, status: "approved" } });
+    await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${`budget:${session.orgId}:${b.fiscalYear}:${b.currency.trim()}:${b.branchId ?? "org"}:${b.costCentreId ?? "all"}`}))`;
+    const previous = await tx.budget.findFirst({ where: { orgId: session.orgId, fiscalYear: b.fiscalYear, currency: b.currency, branchId: b.branchId, costCentreId: b.costCentreId, status: "approved" } });
     if (previous) await tx.budget.update({ where: { id: previous.id }, data: { status: "superseded" } });
     const res = await tx.budget.updateMany({ where: { id: b.id, status: "draft" }, data: { status: "approved", approvedById: session.userId, approvedAt: new Date(), updatedAt: new Date() } });
     if (res.count !== 1) throw new ConflictError("This budget changed meanwhile -- reload");
@@ -173,10 +176,10 @@ export async function copyBudget(session: AuthenticatedSession, id: string, inpu
     return { budget: await getBudget(session, prior.id), replayed: true };
   }
   const newId = await prisma.$transaction(async (tx) => {
-    await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${`budget:${session.orgId}:${b.fiscalYear}:${b.currency.trim()}:${b.branchId ?? "org"}`}))`;
-    const last = await tx.budget.aggregate({ where: { orgId: session.orgId, fiscalYear: b.fiscalYear, currency: b.currency, branchId: b.branchId }, _max: { version: true } });
+    await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${`budget:${session.orgId}:${b.fiscalYear}:${b.currency.trim()}:${b.branchId ?? "org"}:${b.costCentreId ?? "all"}`}))`;
+    const last = await tx.budget.aggregate({ where: { orgId: session.orgId, fiscalYear: b.fiscalYear, currency: b.currency, branchId: b.branchId, costCentreId: b.costCentreId }, _max: { version: true } });
     const version = (last._max.version ?? 0) + 1;
-    const n = await tx.budget.create({ data: { orgId: session.orgId, name: parsed.data.name ?? `${b.name.replace(/ \(v\d+\)$/, "")} (v${version})`, fiscalYear: b.fiscalYear, currency: b.currency, branchId: b.branchId, version, copiedFromId: b.id, notes: b.notes, clientRequestId: parsed.data.clientRequestId, createdById: session.userId } });
+    const n = await tx.budget.create({ data: { orgId: session.orgId, name: parsed.data.name ?? `${b.name.replace(/ \(v\d+\)$/, "")} (v${version})`, fiscalYear: b.fiscalYear, currency: b.currency, branchId: b.branchId, costCentreId: b.costCentreId, version, copiedFromId: b.id, notes: b.notes, clientRequestId: parsed.data.clientRequestId, createdById: session.userId } });
     if (b.lines.length) await tx.budgetLine.createMany({ data: b.lines.map((l) => ({ orgId: session.orgId, budgetId: n.id, accountId: l.accountId, month: l.month, amount: l.amount })) });
     await recordAudit(tx, { orgId: session.orgId, branchId: b.branchId, actorUserId: session.userId, entityType: "budget", entityId: n.id, action: "create", afterValue: { copiedFrom: b.id, version } });
     return n.id;
@@ -218,6 +221,8 @@ export async function getBudgetVsActual(session: AuthenticatedSession, id: strin
      WHERE e.org_id = ${session.orgId}::uuid AND e.currency = ${b.currency.trim()} AND a.type::text IN ('income', 'expense')
        AND e.entry_date BETWEEN make_date(${b.fiscalYear}, 1, 1) AND make_date(${b.fiscalYear}, 12, 31)
        AND (${b.branchId}::uuid IS NULL OR e.branch_id = ${b.branchId}::uuid)
+       AND (${b.costCentreId}::uuid IS NULL OR l.cost_centre_id = ${b.costCentreId}::uuid)
+       AND e.source_type <> 'year_end'
      GROUP BY a.id, a.code, a.name, a.type, month`;
   const actual = new Map<string, Prisma.Decimal[]>();
   const meta = new Map<string, { id: string; code: string; name: string; type: string }>();
@@ -248,7 +253,7 @@ export async function getBudgetVsActual(session: AuthenticatedSession, id: strin
   const tot = (type: string, f: "budgetToDate" | "actualToDate") => lines.filter((l) => l.account.type === type).reduce((t, l) => t.add(l[f]), ZERO);
   const net = (f: "budgetToDate" | "actualToDate") => tot("income", f).sub(tot("expense", f));
   return {
-    budget: { id: budget.id, name: budget.name, fiscalYear: budget.fiscalYear, currency: budget.currency, branchId: budget.branchId, status: budget.status, version: budget.version },
+    budget: { id: budget.id, name: budget.name, fiscalYear: budget.fiscalYear, currency: budget.currency, branchId: budget.branchId, costCentreId: budget.costCentreId, status: budget.status, version: budget.version },
     throughMonth: through,
     lines,
     totals: {

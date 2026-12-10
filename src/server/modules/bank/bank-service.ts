@@ -229,6 +229,8 @@ const entrySchema = z.object({
   bankAccountId: z.string().uuid(),
   toBankAccountId: z.string().uuid().optional(),
   counterAccountId: z.string().uuid().optional(),
+  // Optional cost centre for the counter line (migration 20261214090000).
+  costCentreId: z.string().uuid().optional(),
   entryDate: dateSchema,
   amount: z.number().finite().positive().max(1e10).refine(hasAtMost4dp, "At most 4 decimal places"),
   description: z.string().trim().min(3).max(300),
@@ -284,12 +286,17 @@ async function writeEntry(tx: Prisma.TransactionClient, session: AuthenticatedSe
     if (c.systemKey === "accounts_receivable" || c.systemKey === "accounts_payable") throw new ValidationError(`${c.code} is a control account: record a customer or supplier payment instead`);
     if (c.id === from.ledgerAccountId) throw new ValidationError("The other side can't be the bank account itself");
   }
+  if (d.costCentreId) {
+    if (d.kind === "transfer") throw new ValidationError("A transfer has no cost centre");
+    const cc = await tx.costCentre.findFirst({ where: { orgId: session.orgId, id: d.costCentreId } });
+    if (!cc?.isActive) throw new ValidationError("costCentreId is not an active cost centre of this organization");
+  }
   await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${"bank_entry_number:" + session.orgId}))`;
   const last = await tx.$queryRaw<{ n: number | null }[]>`SELECT MAX(substring(entry_number from '^BE-([0-9]+)$')::int) AS n FROM bank_entry WHERE org_id = ${session.orgId}::uuid`;
   const entryNumber = `BE-${String((last[0]?.n ?? 0) + 1).padStart(6, "0")}`;
   const e = await tx.bankEntry.create({
     data: {
-      orgId: session.orgId, entryNumber, kind: d.kind, bankAccountId: from.id, toBankAccountId: to?.id ?? null, counterAccountId: d.counterAccountId ?? null,
+      orgId: session.orgId, entryNumber, kind: d.kind, bankAccountId: from.id, toBankAccountId: to?.id ?? null, counterAccountId: d.counterAccountId ?? null, costCentreId: d.costCentreId ?? null,
       entryDate, amount: D(d.amount), currency: from.currency.trim(), description: d.description, reference: d.reference ?? null, clientRequestId: d.clientRequestId, createdById: session.userId,
     },
   });
@@ -658,7 +665,7 @@ export async function excludeStatementLine(session: AuthenticatedSession, lineId
 export async function bookStatementLine(session: AuthenticatedSession, lineId: string, input: unknown) {
   assertCapability(session.role, "bank:reconcile");
   assertCapability(session.role, "bank:entry");
-  const parsed = z.object({ counterAccountId: z.string().uuid(), description: z.string().trim().min(3).max(300).optional() }).strict().safeParse(input);
+  const parsed = z.object({ counterAccountId: z.string().uuid(), costCentreId: z.string().uuid().optional(), description: z.string().trim().min(3).max(300).optional() }).strict().safeParse(input);
   if (!parsed.success) throw new ValidationError("Choose the account the money came from or went to", parsed.error.issues);
   const found = await findLine(session, lineId);
   if (!found) throw new NotFoundError("Statement line");
@@ -667,7 +674,7 @@ export async function bookStatementLine(session: AuthenticatedSession, lineId: s
   const account = await findAccount(session, st.bankAccountId);
   const d: z.infer<typeof entrySchema> = {
     clientRequestId: randomUUID(), kind: line.amount.greaterThan(0) ? "receipt" : "payment", bankAccountId: st.bankAccountId,
-    counterAccountId: parsed.data.counterAccountId, entryDate: isoDate(line.txnDate), amount: line.amount.abs().toNumber(),
+    counterAccountId: parsed.data.counterAccountId, costCentreId: parsed.data.costCentreId, entryDate: isoDate(line.txnDate), amount: line.amount.abs().toNumber(),
     description: parsed.data.description ?? line.description.slice(0, 300).padEnd(3, "."), reference: line.reference ?? undefined,
   };
   checkEntryInput(d, account!);

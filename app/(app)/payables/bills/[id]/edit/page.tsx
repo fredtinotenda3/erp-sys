@@ -5,7 +5,7 @@ import { BillForm } from "../../../../../../components/features/payables/payable
 import { PageHeader } from "../../../../../../components/ui/page-header";
 import { AccessDenied, LoadFailure } from "../../../../../../components/ui/states";
 import { getPageContext, load } from "../../../../../../lib/server/page-context";
-import { loadLedgerAccountOptions, loadTaxRateOptions } from "../../../../../../lib/server/lookups";
+import { loadCostCentreOptions, loadLedgerAccountOptions, loadTaxRateOptions } from "../../../../../../lib/server/lookups";
 
 export const metadata = { title: "Edit bill · Operis" };
 
@@ -36,12 +36,13 @@ export default async function EditBillPage({ params }: { params: Promise<{ id: s
         currencies={[b.currency]}
         taxRates={taxRates.map((t) => ({ id: t.id, code: t.code, ratePercent: String(t.ratePercent) }))}
         accounts={accounts.filter((a) => !["accounts_receivable", "accounts_payable", "tax_input", "tax_output", "purchases"].includes(a.systemKey ?? "")).map((a) => ({ id: a.id, label: a.label }))}
+        costCentres={await loadCostCentreOptions(ctx)}
         initial={{
           supplierReference: b.supplierReference, invoiceDate: b.invoiceDate, dueDate: b.dueDate, notes: b.notes, currency: b.currency, pricesIncludeTax: b.pricesIncludeTax,
           lines: b.lines.map((l) => ({
             purchaseOrderLineId: l.purchaseOrderLineId ?? undefined, label: l.poLineNo ? `PO line ${l.poLineNo}${l.sku ? ` · ${l.sku}` : ""}` : undefined,
             maxQty: maxFor(l.purchaseOrderLineId, l.quantity), description: l.description, quantity: l.quantity, unitPrice: l.unitPrice,
-            discountPercent: Number(l.discountPercent) ? l.discountPercent : "", taxRateId: l.taxRateId ?? "", accountId: l.account?.id ?? "",
+            discountPercent: Number(l.discountPercent) ? l.discountPercent : "", taxRateId: l.taxRateId ?? "", accountId: l.account?.id ?? "", costCentreId: l.costCentreId ?? "",
           })),
         }}
       />

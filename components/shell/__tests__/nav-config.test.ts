@@ -33,7 +33,7 @@ describe("getVisibleNavItems", () => {
     expect(labels("VIEWER")).not.toContain("Shop floor");
   });
   it("only offers workflow links the role can actually perform", () => {
-    expect(childLabels("VIEWER", "Inventory")).toEqual(["Stock", "Movements", "Availability & reservations", "Stocktakes", "Warehouses", "Material lots", "Finished goods"]); // read-only views
+    expect(childLabels("VIEWER", "Inventory")).toEqual(["Stock", "Movements", "Availability & reservations", "Stocktakes", "Warehouses", "Material lots", "Finished goods", "Bins"]); // read-only views
     expect(childLabels("INVENTORY_MANAGER", "Inventory")).toContain("Receive stock");
     expect(childLabels("VIEWER", "Production")).not.toContain("New job");
     expect(childLabels("PRODUCTION_MANAGER", "Production")).toContain("New job");
@@ -43,7 +43,7 @@ describe("getVisibleNavItems", () => {
     for (const r of ["PRODUCTION_MANAGER", "INVENTORY_MANAGER", "VIEWER"] as const) expect(labels(r)).not.toContain("Exchange rates");
   });
   it("payables and accounting follow the drafting-vs-committing split", () => {
-    expect(childLabels("FINANCE_MANAGER", "Payables")).toEqual(["Bills", "New bill", "Debit notes", "Supplier payments", "AP aging"]);
+    expect(childLabels("FINANCE_MANAGER", "Payables")).toEqual(["Bills", "New bill", "Debit notes", "Supplier payments", "Payment runs", "AP aging"]);
     expect(childLabels("OPERATIONS_MANAGER", "Payables")).toContain("New bill");
     for (const r of ["PRODUCTION_MANAGER", "INVENTORY_MANAGER", "VIEWER", "PRODUCTION_OPERATOR"] as const) expect(labels(r)).not.toContain("Payables");
     expect(childLabels("FINANCE_MANAGER", "Accounting")).toContain("New journal");
@@ -60,6 +60,17 @@ describe("getVisibleNavItems", () => {
     expect(childLabels("FINANCE_MANAGER", "Receivables")).toEqual(["Invoices", "Credit notes", "Payments", "Refunds", "Record payment", "AR aging"]);
     expect(childLabels("OPERATIONS_MANAGER", "Receivables")).toEqual(["Invoices", "Credit notes", "Payments", "Refunds", "AR aging"]); // no payment:record
     for (const r of ["PRODUCTION_MANAGER", "INVENTORY_MANAGER", "PRODUCTION_OPERATOR", "VIEWER"] as const) expect(labels(r)).not.toContain("Receivables");
+  });
+  it("scheduling, maintenance, quality management and bins reach the shop-floor roles", () => {
+    for (const r of ["OWNER_ADMIN", "OPERATIONS_MANAGER", "PRODUCTION_MANAGER", "INVENTORY_MANAGER", "PRODUCTION_OPERATOR", "VIEWER"] as const) {
+      expect(labels(r)).toContain("Planning & scheduling");
+      expect(labels(r)).toContain("Maintenance");
+    }
+    for (const r of ["FINANCE_MANAGER"] as const) expect(labels(r)).not.toContain("Maintenance");
+    expect(childLabels("VIEWER", "Quality")).toEqual(["Overview", "Inspections", "Incoming inspection", "Non-conformances", "CAPA", "SPC", "Calibration"]);
+    expect(childLabels("INVENTORY_MANAGER", "Inventory")).toEqual(expect.arrayContaining(["Bins", "Scanner"]));
+    expect(childLabels("PRODUCTION_MANAGER", "Inventory")).not.toContain("Scanner");
+    expect(childLabels("FINANCE_MANAGER", "Accounting")).toEqual(expect.arrayContaining(["Cost centres", "Periods & year-end"]));
   });
   it("returns plain serialisable data", () => {
     expect(() => JSON.stringify(getVisibleNavItems("OWNER_ADMIN"))).not.toThrow();

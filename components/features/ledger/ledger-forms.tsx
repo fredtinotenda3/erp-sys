@@ -74,12 +74,12 @@ export function AccountEditor({ account }: { account: { id: string; code: string
   );
 }
 
-interface JLine { key: string; accountId: string; debit: string; credit: string; memo: string }
+interface JLine { key: string; accountId: string; debit: string; credit: string; memo: string; costCentreId: string }
 let seq = 0;
-const blank = (): JLine => ({ key: `j${++seq}`, accountId: "", debit: "", credit: "", memo: "" });
+const blank = (): JLine => ({ key: `j${++seq}`, accountId: "", debit: "", credit: "", memo: "", costCentreId: "" });
 
 /** A balanced manual journal in one currency. Control accounts (AR/AP) are not offered. */
-export function ManualJournalForm({ accounts, currencies, branches }: { accounts: { id: string; label: string }[]; currencies: { code: string; decimals: number }[]; branches: { id: string; label: string }[] }) {
+export function ManualJournalForm({ accounts, currencies, branches, costCentres = [] }: { accounts: { id: string; label: string }[]; currencies: { code: string; decimals: number }[]; branches: { id: string; label: string }[]; costCentres?: { id: string; label: string }[] }) {
   const router = useRouter();
   const sub = useSubmission();
   const idem = useRef(new IdempotentRequest());
@@ -106,7 +106,7 @@ export function ManualJournalForm({ accounts, currencies, branches }: { accounts
       if (l.debit.trim() && l.credit.trim()) return sub.fail(`Line ${i + 1}: enter a debit or a credit, not both.`);
       const v = parseDecimalInput(side === "debit" ? l.debit : l.credit, { maxDecimals: dp, min: "positive", label: `Line ${i + 1} ${side}` });
       if (!v.ok) return sub.fail(v.message);
-      out.push({ accountId: l.accountId, [side]: v.value, ...(l.memo.trim() ? { memo: l.memo.trim() } : {}) });
+      out.push({ accountId: l.accountId, [side]: v.value, ...(l.memo.trim() ? { memo: l.memo.trim() } : {}), ...(l.costCentreId ? { costCentreId: l.costCentreId } : {}) });
     }
     if (out.length < 2) return sub.fail("A journal needs at least two lines.");
     if (diff !== 0) return sub.fail(`The journal doesn't balance: debits ${formatMoney(String(dr), currency)}, credits ${formatMoney(String(crd), currency)}.`);
@@ -128,7 +128,7 @@ export function ManualJournalForm({ accounts, currencies, branches }: { accounts
       </Card>
       <Card>
         <Table>
-          <THead><tr><TH>Account</TH><TH className="w-36 text-right">Debit</TH><TH className="w-36 text-right">Credit</TH><TH>Line memo</TH><TH className="w-10"><span className="sr-only">Remove</span></TH></tr></THead>
+          <THead><tr><TH>Account</TH><TH className="w-36 text-right">Debit</TH><TH className="w-36 text-right">Credit</TH><TH>Line memo</TH>{costCentres.length ? <TH>Cost centre</TH> : null}<TH className="w-10"><span className="sr-only">Remove</span></TH></tr></THead>
           <TBody>
             {lines.map((l, i) => (
               <TR key={l.key}>
@@ -136,10 +136,11 @@ export function ManualJournalForm({ accounts, currencies, branches }: { accounts
                 <TD><Input aria-label={`Line ${i + 1} debit`} inputMode="decimal" className="text-right" value={l.debit} onChange={(e) => update(l.key, { debit: e.target.value })} /></TD>
                 <TD><Input aria-label={`Line ${i + 1} credit`} inputMode="decimal" className="text-right" value={l.credit} onChange={(e) => update(l.key, { credit: e.target.value })} /></TD>
                 <TD><Input aria-label={`Line ${i + 1} memo`} maxLength={200} value={l.memo} onChange={(e) => update(l.key, { memo: e.target.value })} /></TD>
+                {costCentres.length ? <TD><Select aria-label={`Line ${i + 1} cost centre`} value={l.costCentreId} onChange={(e) => update(l.key, { costCentreId: e.target.value })}><option value="">—</option>{costCentres.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}</Select></TD> : null}
                 <TD>{lines.length > 2 ? <Button type="button" variant="ghost" aria-label={`Remove line ${i + 1}`} onClick={() => setLines((ls) => ls.filter((x) => x.key !== l.key))}><Trash2 /></Button> : null}</TD>
               </TR>
             ))}
-            <TR className="font-medium"><TD className="text-right">Totals</TD><TD className="text-right">{formatMoney(String(dr), currency)}</TD><TD className="text-right">{formatMoney(String(crd), currency)}</TD><TD className={diff === 0 ? "text-muted-foreground" : "text-destructive"}>{diff === 0 ? "Balanced" : `Out by ${formatMoney(String(Math.abs(diff)), currency)}`}</TD><TD /></TR>
+            <TR className="font-medium"><TD className="text-right">Totals</TD><TD className="text-right">{formatMoney(String(dr), currency)}</TD><TD className="text-right">{formatMoney(String(crd), currency)}</TD><TD className={diff === 0 ? "text-muted-foreground" : "text-destructive"}>{diff === 0 ? "Balanced" : `Out by ${formatMoney(String(Math.abs(diff)), currency)}`}</TD>{costCentres.length ? <TD /> : null}<TD /></TR>
           </TBody>
         </Table>
         <div className="border-t border-border p-3"><Button type="button" variant="outline" onClick={() => setLines((ls) => [...ls, blank()])}><Plus /> Add line</Button></div>

@@ -7,6 +7,7 @@ import { Plus, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Field, describedBy } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { Select } from "@/components/ui/select";
 import { FormError, SubmitButton } from "@/components/features/shared/form-bits";
 import { useSubmission } from "@/components/features/shared/use-submission";
 import { apiRequest } from "@/lib/api-client";
@@ -29,6 +30,7 @@ export function InspectionPlanForm({ itemId }: { itemId: string }) {
   const router = useRouter();
   const sub = useSubmission();
   const [name, setName] = useState("");
+  const [stage, setStage] = useState<"incoming" | "in_process" | "final">("in_process");
   const [nextKey, setNextKey] = useState(1);
   const [rows, setRows] = useState<CharRow[]>([{ key: 0, name: "", uom: "", minValue: "", targetValue: "", maxValue: "" }]);
   const [rowErrors, setRowErrors] = useState<Record<number, { name?: string; bounds?: string }>>({});
@@ -59,7 +61,7 @@ export function InspectionPlanForm({ itemId }: { itemId: string }) {
     setRowErrors(errs);
     if (nameErr || Object.keys(errs).length > 0) return sub.fail(nameErr ?? "Fix the highlighted characteristics and try again.");
 
-    const result = await sub.run(() => apiRequest(`/api/v1/items/${itemId}/inspection-plans`, { method: "POST", body: { name: name.trim(), characteristics } }));
+    const result = await sub.run(() => apiRequest(`/api/v1/items/${itemId}/inspection-plans`, { method: "POST", body: { name: name.trim(), stage, characteristics } }));
     if (result?.ok) {
       setName("");
       setRows([{ key: nextKey, name: "", uom: "", minValue: "", targetValue: "", maxValue: "" }]);
@@ -73,6 +75,13 @@ export function InspectionPlanForm({ itemId }: { itemId: string }) {
       <FormError message={sub.error} />
       <Field id="plan-name" label="Plan name" required error={sub.fieldErrors.name}>
         <Input id="plan-name" value={name} onChange={(e) => setName(e.target.value)} aria-invalid={Boolean(sub.fieldErrors.name) || undefined} aria-describedby={describedBy("plan-name", { error: sub.fieldErrors.name })} />
+      </Field>
+      <Field id="plan-stage" label="Inspection stage" hint="Incoming plans are used to inspect goods receipts; in-process and final plans for job inspections.">
+        <Select id="plan-stage" value={stage} onChange={(e) => setStage(e.target.value as typeof stage)}>
+          <option value="incoming">Incoming (goods receipt)</option>
+          <option value="in_process">In-process</option>
+          <option value="final">Final</option>
+        </Select>
       </Field>
 
       <ul className="space-y-3">

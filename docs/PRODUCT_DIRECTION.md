@@ -33,8 +33,13 @@ currently the only fully implemented, industry vertical. Other verticals stay op
    (`docs/SUPPLIER_MANAGEMENT.md`), fixed assets with depreciation (`docs/FIXED_ASSETS.md`), budgets
    (`docs/BUDGETS.md`), cash-flow forecast (`docs/CASH_FLOW.md`) — done. All of it posts through, or reads from, the one
    GL posting model: no finance screen keeps a second set of numbers.
-3. **Lower:** finite scheduling; perpetual-inventory GL postings, periods/year-end close, FX revaluation; additional
-   industry verticals (only on clear demand).
+   **Operations depth (Phase C, 2026-12-14):** payment runs, periods and year-end close, cost centres and department
+   budgets (finance); production calendar, routings and the finite scheduler (`docs/SCHEDULING.md`); preventive
+   maintenance (`docs/MAINTENANCE.md`); quality management — inspection stages, NCR, CAPA, SPC, calibration
+   (`docs/QUALITY_MANAGEMENT.md`); OEE and live monitoring (`docs/OEE_MONITORING.md`); warehouse bins and barcode
+   scanning (`docs/WAREHOUSE_BINS.md`) — done.
+3. **Lower:** perpetual-inventory GL postings, FX revaluation, automatic rescheduling on events, bin capacity and
+   wave picking; additional industry verticals (only on clear demand).
 
 ## Industry profiles
 - Keep the existing compile-time registry (`src/server/modules/industry/profile-registry.ts`).

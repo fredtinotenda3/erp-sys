@@ -1548,6 +1548,7 @@ enum MovementType {
   // regrind exists to be correct; it already excludes it by construction.
   regrind_generation
   customer_return // goods back from a customer on a credit note (positive, at the dispatch cost)
+  maintenance_issue // spare parts taken for a maintenance work order (negative; migration 20261214110000)
 }
 
 enum ReferenceType {
@@ -1556,6 +1557,7 @@ enum ReferenceType {
   sales_order
   manual
   credit_note // goods returned on a credit note (migration 20261211100000)
+  maintenance_work_order // spare parts issued to a maintenance work order (migration 20261214110000)
 }
 
 model StockMovement {
@@ -2007,6 +2009,8 @@ model InspectionPlan {
   characteristics InspectionCharacteristic[]
   qualityRecords  QualityRecord[]
 
+  // incoming | in_process | final (migration 20261214120000)
+  stage           String   @default("in_process")
   @@unique([orgId, id])
   @@index([itemId])
   @@map("inspection_plan")
@@ -3156,6 +3160,7 @@ model SupplierInvoiceLine {
 
   debitNoteLines DebitNoteLine[]
 
+  costCentreId String? @map("cost_centre_id") @db.Uuid
   @@unique([orgId, id])
   @@unique([supplierInvoiceId, lineNo])
   @@index([purchaseOrderLineId])
@@ -3373,6 +3378,7 @@ model JournalLine {
   memo           String?
 
   bankMatches    BankMatch[]
+  costCentreId   String?       @map("cost_centre_id") @db.Uuid
   @@unique([orgId, id])
   @@unique([journalEntryId, lineNo])
   @@index([accountId])
@@ -3479,6 +3485,7 @@ model BankEntry {
   voidedById       String?        @map("voided_by") @db.Uuid
   voidReason       String?        @map("void_reason")
 
+  costCentreId String? @map("cost_centre_id") @db.Uuid
   @@unique([orgId, id])
   @@unique([orgId, entryNumber])
   @@unique([orgId, clientRequestId])
@@ -3754,6 +3761,7 @@ model Budget {
 
   lines BudgetLine[]
 
+  costCentreId String? @map("cost_centre_id") @db.Uuid
   @@unique([orgId, id])
   @@unique([orgId, clientRequestId])
   @@map("budget")
@@ -3789,4 +3797,501 @@ model CashForecastItem {
 
   @@index([orgId, currency], map: "cash_forecast_item_org_idx")
   @@map("cash_forecast_item")
+}
+
+
+// ---------------------------------------------------------------------------
+// CLOSING THE BOOKS, COST CENTRES, PAYMENT RUNS (migration 20261214090000).
+// See docs/GENERAL_LEDGER.md (periods, year-end, cost centres) and docs/ACCOUNTS_PAYABLE.md (payment runs).
+// ---------------------------------------------------------------------------
+model LedgerLock {
+  id            String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orgId         String    @map("org_id") @db.Uuid
+  closedThrough DateTime? @map("closed_through") @db.Date
+  reason        String
+  createdById   String?   @map("created_by") @db.Uuid
+  createdAt     DateTime  @default(dbgenerated("clock_timestamp()")) @map("created_at")
+
+  @@index([orgId, createdAt(sort: Desc)], map: "ledger_lock_org_idx")
+  @@map("ledger_lock")
+}
+
+model FiscalYearClose {
+  id           String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orgId        String    @map("org_id") @db.Uuid
+  fiscalYear   Int       @map("fiscal_year")
+  currency     String    @db.Char(3)
+  status       String    @default("closed") // closed | reopened
+  netIncome    Decimal   @map("net_income") @db.Decimal(14, 4)
+  createdById  String?   @map("created_by") @db.Uuid
+  createdAt    DateTime  @default(now()) @map("created_at")
+  reopenedById String?   @map("reopened_by") @db.Uuid
+  reopenedAt   DateTime? @map("reopened_at")
+  reopenReason String?   @map("reopen_reason")
+
+  @@unique([orgId, id])
+  @@map("fiscal_year_close")
+}
+
+model CostCentre {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orgId       String   @map("org_id") @db.Uuid
+  code        String
+  name        String
+  branchId    String?  @map("branch_id") @db.Uuid
+  isActive    Boolean  @default(true) @map("is_active")
+  createdById String?  @map("created_by") @db.Uuid
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@unique([orgId, id])
+  @@map("cost_centre")
+}
+
+model SupplierPaymentRun {
+  id              String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orgId           String    @map("org_id") @db.Uuid
+  branchId        String    @map("branch_id") @db.Uuid
+  runNumber       String    @map("run_number")
+  currency        String    @db.Char(3)
+  bankAccountId   String?   @map("bank_account_id") @db.Uuid
+  method          String
+  payDate         DateTime  @map("pay_date") @db.Date
+  status          String    @default("draft") // draft | approved | executed | cancelled
+  notes           String?
+  clientRequestId String    @map("client_request_id") @db.Uuid
+  createdById     String?   @map("created_by") @db.Uuid
+  approvedById    String?   @map("approved_by") @db.Uuid
+  approvedAt      DateTime? @map("approved_at")
+  executedAt      DateTime? @map("executed_at")
+  cancelledReason String?   @map("cancelled_reason")
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+
+  lines SupplierPaymentRunLine[]
+
+  @@unique([orgId, id])
+  @@unique([orgId, runNumber])
+  @@unique([orgId, clientRequestId])
+  @@map("supplier_payment_run")
+}
+
+model SupplierPaymentRunLine {
+  id                String             @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orgId             String             @map("org_id") @db.Uuid
+  runId             String             @map("run_id") @db.Uuid
+  run               SupplierPaymentRun @relation(fields: [orgId, runId], references: [orgId, id])
+  supplierInvoiceId String             @map("supplier_invoice_id") @db.Uuid
+  supplierId        String             @map("supplier_id") @db.Uuid
+  amount            Decimal            @db.Decimal(14, 4)
+  supplierPaymentId String?            @map("supplier_payment_id") @db.Uuid
+  outcome           String?
+
+  @@unique([runId, supplierInvoiceId], map: "supplier_payment_run_line_bill_key")
+  @@map("supplier_payment_run_line")
+}
+
+
+// ---------------------------------------------------------------------------
+// PRODUCTION CALENDAR, ROUTINGS, FINITE SCHEDULING (migration 20261214100000). See docs/SCHEDULING.md.
+// ---------------------------------------------------------------------------
+model BranchCalendar {
+  branchId  String   @id @map("branch_id") @db.Uuid
+  orgId     String   @map("org_id") @db.Uuid
+  timeZone  String   @default("UTC") @map("time_zone")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("branch_calendar")
+}
+
+model Shift {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orgId       String   @map("org_id") @db.Uuid
+  branchId    String   @map("branch_id") @db.Uuid
+  name        String
+  startMinute Int      @map("start_minute")
+  endMinute   Int      @map("end_minute")
+  weekdays    Int[]    @db.SmallInt
+  isActive    Boolean  @default(true) @map("is_active")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@unique([orgId, id])
+  @@index([branchId], map: "shift_branch_idx")
+  @@map("shift")
+}
+
+model CalendarException {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orgId        String   @map("org_id") @db.Uuid
+  branchId     String   @map("branch_id") @db.Uuid
+  workCentreId String?  @map("work_centre_id") @db.Uuid
+  machineId    String?  @map("machine_id") @db.Uuid
+  kind         String // holiday | shutdown | other
+  startsAt     DateTime @map("starts_at")
+  endsAt       DateTime @map("ends_at")
+  reason       String
+  createdById  String?  @map("created_by") @db.Uuid
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  @@index([branchId, startsAt], map: "calendar_exception_branch_idx")
+  @@map("calendar_exception")
+}
+
+model Routing {
+  id            String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orgId         String    @map("org_id") @db.Uuid
+  productItemId String    @map("product_item_id") @db.Uuid
+  version       Int
+  status        String    @default("draft") // draft | active | archived
+  notes         String?
+  createdById   String?   @map("created_by") @db.Uuid
+  activatedAt   DateTime? @map("activated_at")
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+
+  operations RoutingOperation[]
+
+  @@unique([orgId, id])
+  @@unique([productItemId, version], map: "routing_item_version_key")
+  @@map("routing")
+}
+
+model RoutingOperation {
+  id                String  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orgId             String  @map("org_id") @db.Uuid
+  routingId         String  @map("routing_id") @db.Uuid
+  routing           Routing @relation(fields: [orgId, routingId], references: [orgId, id], onDelete: Cascade)
+  seq               Int
+  name              String
+  workCentreId      String  @map("work_centre_id") @db.Uuid
+  setupMinutes      Int     @default(0) @map("setup_minutes")
+  runMinutesPerUnit Decimal @map("run_minutes_per_unit") @db.Decimal(12, 4)
+  notes             String?
+
+  @@unique([orgId, id])
+  @@unique([routingId, seq], map: "routing_operation_seq_key")
+  @@map("routing_operation")
+}
+
+model ProductionSchedule {
+  id             String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orgId          String    @map("org_id") @db.Uuid
+  branchId       String    @map("branch_id") @db.Uuid
+  status         String    @default("draft") // draft | published | superseded
+  rule           String // due_date | priority | shortest
+  groupByProduct Boolean   @default(false) @map("group_by_product")
+  horizonStart   DateTime  @map("horizon_start")
+  horizonEnd     DateTime  @map("horizon_end")
+  unscheduled    Json      @default("[]")
+  createdById    String?   @map("created_by") @db.Uuid
+  createdAt      DateTime  @default(now()) @map("created_at")
+  publishedById  String?   @map("published_by") @db.Uuid
+  publishedAt    DateTime? @map("published_at")
+
+  operations ScheduleOperation[]
+
+  @@unique([orgId, id])
+  @@map("production_schedule")
+}
+
+model ScheduleOperation {
+  id                 String             @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orgId              String             @map("org_id") @db.Uuid
+  scheduleId         String             @map("schedule_id") @db.Uuid
+  schedule           ProductionSchedule @relation(fields: [orgId, scheduleId], references: [orgId, id], onDelete: Cascade)
+  jobId              String             @map("job_id") @db.Uuid
+  routingOperationId String             @map("routing_operation_id") @db.Uuid
+  seq                Int
+  operationName      String             @map("operation_name")
+  workCentreId       String             @map("work_centre_id") @db.Uuid
+  machineId          String             @map("machine_id") @db.Uuid
+  quantity           Decimal            @db.Decimal(14, 4)
+  plannedStart       DateTime           @map("planned_start")
+  plannedEnd         DateTime           @map("planned_end")
+  setupMinutes       Int                @map("setup_minutes")
+  runMinutes         Int                @map("run_minutes")
+  changeoverSaved    Boolean            @default(false) @map("changeover_saved")
+  jobSequence        Int                @map("job_sequence")
+
+  @@index([scheduleId, machineId, plannedStart], map: "schedule_operation_schedule_idx")
+  @@index([jobId], map: "schedule_operation_job_idx")
+  @@map("schedule_operation")
+}
+
+// ---------------------------------------------------------------------------
+// MAINTENANCE (migration 20261214110000). See docs/MAINTENANCE.md.
+// ---------------------------------------------------------------------------
+model MaintenancePlan {
+  id               String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orgId            String    @map("org_id") @db.Uuid
+  machineId        String    @map("machine_id") @db.Uuid
+  name             String
+  tasks            String
+  intervalDays     Int?      @map("interval_days")
+  intervalRunHours Decimal?  @map("interval_run_hours") @db.Decimal(10, 2)
+  estimatedMinutes Int       @map("estimated_minutes")
+  startDate        DateTime  @map("start_date") @db.Date
+  lastDoneOn       DateTime? @map("last_done_on") @db.Date
+  lastDoneRunHours Decimal?  @map("last_done_run_hours") @db.Decimal(12, 2)
+  isActive         Boolean   @default(true) @map("is_active")
+  createdById      String?   @map("created_by") @db.Uuid
+  createdAt        DateTime  @default(now()) @map("created_at")
+  updatedAt        DateTime  @updatedAt @map("updated_at")
+
+  @@unique([orgId, id])
+  @@index([machineId], map: "maintenance_plan_machine_idx")
+  @@map("maintenance_plan")
+}
+
+model MaintenanceWorkOrder {
+  id                String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orgId             String    @map("org_id") @db.Uuid
+  branchId          String    @map("branch_id") @db.Uuid
+  woNumber          String    @map("wo_number")
+  machineId         String    @map("machine_id") @db.Uuid
+  planId            String?   @map("plan_id") @db.Uuid
+  kind              String // preventive | corrective
+  priority          String    @default("normal")
+  title             String
+  description       String?
+  status            String    @default("open") // open | scheduled | in_progress | completed | cancelled
+  dueDate           DateTime? @map("due_date") @db.Date
+  plannedStart      DateTime? @map("planned_start")
+  plannedEnd        DateTime? @map("planned_end")
+  startedAt         DateTime? @map("started_at")
+  completedAt       DateTime? @map("completed_at")
+  downtimeRecordId  String?   @map("downtime_record_id") @db.Uuid
+  failureCode       String?   @map("failure_code")
+  rootCause         String?   @map("root_cause")
+  resolution        String?
+  labourMinutes     Int?      @map("labour_minutes")
+  currency          String?   @db.Char(3)
+  labourRatePerHour Decimal?  @map("labour_rate_per_hour") @db.Decimal(14, 4)
+  contractorCost    Decimal?  @map("contractor_cost") @db.Decimal(14, 4)
+  assignedToId      String?   @map("assigned_to") @db.Uuid
+  completedById     String?   @map("completed_by") @db.Uuid
+  cancelledReason   String?   @map("cancelled_reason")
+  clientRequestId   String    @map("client_request_id") @db.Uuid
+  createdById       String?   @map("created_by") @db.Uuid
+  createdAt         DateTime  @default(now()) @map("created_at")
+  updatedAt         DateTime  @updatedAt @map("updated_at")
+
+  parts MaintenancePartIssue[]
+
+  @@unique([orgId, id])
+  @@unique([orgId, woNumber], map: "maintenance_work_order_number_key")
+  @@unique([orgId, clientRequestId], map: "maintenance_work_order_crid_key")
+  @@index([machineId, status], map: "maintenance_work_order_machine_idx")
+  @@map("maintenance_work_order")
+}
+
+model MaintenancePartIssue {
+  id              String               @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orgId           String               @map("org_id") @db.Uuid
+  workOrderId     String               @map("work_order_id") @db.Uuid
+  workOrder       MaintenanceWorkOrder @relation(fields: [orgId, workOrderId], references: [orgId, id])
+  itemId          String               @map("item_id") @db.Uuid
+  warehouseId     String               @map("warehouse_id") @db.Uuid
+  quantity        Decimal              @db.Decimal(14, 4)
+  stockMovementId String               @map("stock_movement_id") @db.Uuid
+  unitCost        Decimal?             @map("unit_cost") @db.Decimal(14, 4)
+  currency        String?              @db.Char(3)
+  clientRequestId String               @map("client_request_id") @db.Uuid
+  createdById     String?              @map("created_by") @db.Uuid
+  createdAt       DateTime             @default(now()) @map("created_at")
+
+  @@unique([orgId, clientRequestId], map: "maintenance_part_issue_crid_key")
+  @@index([workOrderId], map: "maintenance_part_issue_wo_idx")
+  @@map("maintenance_part_issue")
+}
+
+
+// ---------------------------------------------------------------------------
+// QUALITY MANAGEMENT (migration 20261214120000). See docs/QUALITY_MANAGEMENT.md.
+// ---------------------------------------------------------------------------
+model MeasuringInstrument {
+  id               String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orgId            String    @map("org_id") @db.Uuid
+  code             String
+  name             String
+  location         String?
+  intervalDays     Int       @map("interval_days")
+  status           String    @default("in_service") // in_service | out_of_service | retired
+  lastCalibratedOn DateTime? @map("last_calibrated_on") @db.Date
+  nextDueOn        DateTime? @map("next_due_on") @db.Date
+  createdById      String?   @map("created_by") @db.Uuid
+  createdAt        DateTime  @default(now()) @map("created_at")
+  updatedAt        DateTime  @updatedAt @map("updated_at")
+
+  calibrations CalibrationRecord[]
+
+  @@unique([orgId, id])
+  @@map("measuring_instrument")
+}
+
+model CalibrationRecord {
+  id             String              @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orgId          String              @map("org_id") @db.Uuid
+  instrumentId   String              @map("instrument_id") @db.Uuid
+  instrument     MeasuringInstrument @relation(fields: [orgId, instrumentId], references: [orgId, id])
+  calibratedOn   DateTime            @map("calibrated_on") @db.Date
+  result         String // pass | adjusted | fail
+  performedBy    String              @map("performed_by")
+  certificateRef String?             @map("certificate_ref")
+  notes          String?
+  nextDueOn      DateTime?           @map("next_due_on") @db.Date
+  createdById    String?             @map("created_by") @db.Uuid
+  createdAt      DateTime            @default(now()) @map("created_at")
+
+  @@index([instrumentId, calibratedOn], map: "calibration_record_instrument_idx")
+  @@map("calibration_record")
+}
+
+model Nonconformance {
+  id              String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orgId           String    @map("org_id") @db.Uuid
+  branchId        String    @map("branch_id") @db.Uuid
+  ncrNumber       String    @map("ncr_number")
+  source          String // incoming | in_process | final | customer | supplier | internal
+  severity        String    @default("minor")
+  title           String
+  description     String
+  itemId          String?   @map("item_id") @db.Uuid
+  lotRef          String?   @map("lot_ref")
+  quantity        Decimal?  @db.Decimal(14, 4)
+  uom             String?
+  goodsReceiptId  String?   @map("goods_receipt_id") @db.Uuid
+  jobId           String?   @map("job_id") @db.Uuid
+  qualityRecordId String?   @map("quality_record_id") @db.Uuid
+  supplierId      String?   @map("supplier_id") @db.Uuid
+  customerId      String?   @map("customer_id") @db.Uuid
+  status          String    @default("open") // open | investigating | dispositioned | closed | cancelled
+  containment     String?
+  rootCause       String?   @map("root_cause")
+  disposition     String?
+  dispositionNote String?   @map("disposition_note")
+  closedById      String?   @map("closed_by") @db.Uuid
+  closedAt        DateTime? @map("closed_at")
+  cancelledReason String?   @map("cancelled_reason")
+  clientRequestId String    @map("client_request_id") @db.Uuid
+  createdById     String?   @map("created_by") @db.Uuid
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+
+  capas Capa[]
+
+  @@unique([orgId, id])
+  @@unique([orgId, ncrNumber], map: "nonconformance_number_key")
+  @@unique([orgId, clientRequestId], map: "nonconformance_crid_key")
+  @@map("nonconformance")
+}
+
+model Capa {
+  id               String          @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orgId            String          @map("org_id") @db.Uuid
+  capaNumber       String          @map("capa_number")
+  ncrId            String?         @map("ncr_id") @db.Uuid
+  ncr              Nonconformance? @relation(fields: [orgId, ncrId], references: [orgId, id])
+  kind             String // corrective | preventive
+  title            String
+  description      String
+  ownerUserId      String          @map("owner_user_id") @db.Uuid
+  dueDate          DateTime        @map("due_date") @db.Date
+  status           String          @default("open") // open | implemented | verified | cancelled
+  actionTaken      String?         @map("action_taken")
+  implementedById  String?         @map("implemented_by") @db.Uuid
+  implementedAt    DateTime?       @map("implemented_at")
+  verificationNote String?         @map("verification_note")
+  verifiedById     String?         @map("verified_by") @db.Uuid
+  verifiedAt       DateTime?       @map("verified_at")
+  cancelledReason  String?         @map("cancelled_reason")
+  clientRequestId  String          @map("client_request_id") @db.Uuid
+  createdById      String?         @map("created_by") @db.Uuid
+  createdAt        DateTime        @default(now()) @map("created_at")
+  updatedAt        DateTime        @updatedAt @map("updated_at")
+
+  @@unique([orgId, id])
+  @@unique([orgId, capaNumber], map: "capa_number_key")
+  @@unique([orgId, clientRequestId], map: "capa_crid_key")
+  @@map("capa")
+}
+
+model ReceiptInspection {
+  id                 String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orgId              String   @map("org_id") @db.Uuid
+  goodsReceiptLineId String   @map("goods_receipt_line_id") @db.Uuid
+  planId             String?  @map("plan_id") @db.Uuid
+  sampleQty          Decimal  @map("sample_qty") @db.Decimal(14, 4)
+  defectiveQty       Decimal  @default(0) @map("defective_qty") @db.Decimal(14, 4)
+  result             String // pass | fail
+  notes              String?
+  ncrId              String?  @map("ncr_id") @db.Uuid
+  inspectorUserId    String?  @map("inspector_user_id") @db.Uuid
+  clientRequestId    String   @map("client_request_id") @db.Uuid
+  createdAt          DateTime @default(now()) @map("created_at")
+
+  measurements ReceiptInspectionMeasurement[]
+
+  @@unique([orgId, id])
+  @@unique([orgId, clientRequestId], map: "receipt_inspection_crid_key")
+  @@map("receipt_inspection")
+}
+
+model ReceiptInspectionMeasurement {
+  id                 String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orgId              String            @map("org_id") @db.Uuid
+  inspectionId       String            @map("inspection_id") @db.Uuid
+  inspection         ReceiptInspection @relation(fields: [orgId, inspectionId], references: [orgId, id])
+  characteristicId   String            @map("characteristic_id") @db.Uuid
+  characteristicName String            @map("characteristic_name")
+  minValue           Decimal?          @map("min_value") @db.Decimal(14, 4)
+  maxValue           Decimal?          @map("max_value") @db.Decimal(14, 4)
+  measuredValue      Decimal           @map("measured_value") @db.Decimal(14, 4)
+  passed             Boolean
+  instrumentId       String?           @map("instrument_id") @db.Uuid
+  recordedAt         DateTime          @default(now()) @map("recorded_at")
+
+  @@index([characteristicId, recordedAt], map: "rim_characteristic_idx")
+  @@map("receipt_inspection_measurement")
+}
+
+// Warehouse bins (migration 20261214130000). A sub-ledger of WHERE stock sits; stock-core stays the truth of
+// how much. See docs/WAREHOUSE_BINS.md.
+model WarehouseLocation {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orgId       String   @map("org_id") @db.Uuid
+  warehouseId String   @map("warehouse_id") @db.Uuid
+  code        String
+  name        String?
+  kind        String   @default("storage") // receiving | storage | picking | shipping | quarantine
+  isActive    Boolean  @default(true) @map("is_active")
+  createdById String?  @map("created_by") @db.Uuid
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @default(now()) @map("updated_at")
+
+  @@unique([orgId, id])
+  @@index([warehouseId], map: "warehouse_location_warehouse_idx")
+  @@map("warehouse_location")
+}
+
+model BinMovement {
+  id              String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orgId           String   @map("org_id") @db.Uuid
+  warehouseId     String   @map("warehouse_id") @db.Uuid
+  itemId          String   @map("item_id") @db.Uuid
+  lotId           String?  @map("lot_id") @db.Uuid
+  fromLocationId  String?  @map("from_location_id") @db.Uuid
+  toLocationId    String?  @map("to_location_id") @db.Uuid
+  quantity        Decimal  @db.Decimal(14, 4)
+  kind            String // putaway | move | pick | unbin
+  reference       String?
+  createdById     String?  @map("created_by") @db.Uuid
+  clientRequestId String?  @map("client_request_id") @db.Uuid
+  createdAt       DateTime @default(now()) @map("created_at")
+
+  @@unique([orgId, id])
+  @@unique([orgId, clientRequestId], map: "bin_movement_client_request_key")
+  @@index([warehouseId, itemId], map: "bin_movement_balance_idx")
+  @@map("bin_movement")
 }

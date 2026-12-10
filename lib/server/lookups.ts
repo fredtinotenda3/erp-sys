@@ -121,3 +121,11 @@ export async function loadBankAccountOptions(ctx: PageContext): Promise<{ id: st
   const r = await load<Awaited<ReturnType<typeof listBankAccounts>>>(() => listBankAccounts(ctx.session));
   return r.ok ? r.data.map((a) => ({ id: a.id, name: a.name, currency: a.currency, kind: a.kind })) : [];
 }
+
+/** Active cost centres for forms (journal lines, bill lines, bank entries, budgets); empty if none or no access. */
+export async function loadCostCentreOptions(ctx: PageContext): Promise<{ id: string; label: string }[]> {
+  if (!["gl:read", "budget:read", "bill:create", "bank:entry", "cost_centre:manage"].some((c) => ctx.can(c as Parameters<PageContext["can"]>[0]))) return [];
+  const { listCostCentres } = await import("../../src/server/modules/ledger/cost-centre-service");
+  const r = await load<Awaited<ReturnType<typeof listCostCentres>>>(() => listCostCentres(ctx.session));
+  return r.ok ? r.data.map((c) => ({ id: c.id, label: `${c.code} · ${c.name}` })) : [];
+}

@@ -81,3 +81,16 @@ payment** (`supplier_payment`), with the usual one-currency threshold; the appro
 
 ## Bank account on payments (2026-12-13)
 Payments and refunds can name the **bank or cash account** the money went through (optional; same currency only — service and database). The ledger posting then uses that account's ledger account instead of the system Cash / Bank account, and the payment appears in that account's cashbook and can be matched on its bank statement. See `docs/BANK_AND_CASH.md`.
+
+## Payment runs (2026-12-14)
+Code: `payables/payment-run-service.ts`. Migration `20261214090000_close_books_cost_centres_payment_runs`. Screens:
+`/payables/payment-runs/**`. API: `/api/v1/payables/payment-runs/**`.
+
+- **Propose**: open bills of a branch in one currency, due by a date, with what is still payable on each after other
+  live runs' holds. **Create** a draft run (RUN-00001) choosing bills and amounts (part-payments allowed).
+- **Approve**: `payment_run:approve` (Owner, Finance) and **not the person who prepared it** (database-enforced).
+  An approved run can go back to draft for changes, or be cancelled.
+- **Execute**: one ordinary supplier payment per supplier (same allocation, ledger and bank-account rules as a single
+  payment), each with a deterministic idempotency key, so re-running an interrupted execution never pays twice. A
+  bill paid meanwhile is skipped and reported per line ("already paid — skipped" / "not paid: reason").
+- Limits: no bank file export (pay through your bank, then the payments are already recorded); one currency per run.

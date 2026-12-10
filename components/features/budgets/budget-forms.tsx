@@ -19,7 +19,7 @@ import { parseDecimalInput } from "../../../lib/validate";
 interface Option { id: string; label: string }
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-export function NewBudgetForm({ currencies, branches, defaultYear }: { currencies: string[]; branches: Option[]; defaultYear: number }) {
+export function NewBudgetForm({ currencies, branches, defaultYear, costCentres = [] }: { currencies: string[]; branches: Option[]; defaultYear: number; costCentres?: Option[] }) {
   const router = useRouter();
   const sub = useSubmission();
   const idem = useRef(new IdempotentRequest());
@@ -27,12 +27,13 @@ export function NewBudgetForm({ currencies, branches, defaultYear }: { currencie
   const [fiscalYear, setYear] = useState(String(defaultYear));
   const [currency, setCurrency] = useState(currencies.includes("USD") ? "USD" : currencies[0] ?? "");
   const [branchId, setBranchId] = useState("");
+  const [costCentreId, setCostCentreId] = useState("");
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
     const y = Number.parseInt(fiscalYear, 10);
     if (!(y >= 2000 && y <= 2200)) return sub.fail("Enter a year between 2000 and 2200.");
     if (!name.trim()) return sub.fail("Give the budget a name.");
-    const body = { name: name.trim(), fiscalYear: y, currency, ...(branchId ? { branchId } : {}) };
+    const body = { name: name.trim(), fiscalYear: y, currency, ...(branchId ? { branchId } : {}), ...(costCentreId ? { costCentreId } : {}) };
     const prepared = idem.current.prepare(body);
     if (!prepared.ok) return sub.fail(prepared.reason);
     const r = await sub.run(() => apiRequest<{ id: string }>("/api/v1/budgets", { method: "POST", body: { clientRequestId: prepared.clientRequestId, ...body } }), { idempotency: idem.current });
@@ -40,12 +41,13 @@ export function NewBudgetForm({ currencies, branches, defaultYear }: { currencie
   }
   return (
     <form onSubmit={onSubmit} noValidate>
-      <Card className="grid gap-4 p-4 sm:grid-cols-5">
-        <div className="sm:col-span-5"><FormError message={sub.error} /></div>
+      <Card className="grid gap-4 p-4 sm:grid-cols-6">
+        <div className="sm:col-span-6"><FormError message={sub.error} /></div>
         <Field id="b-name" label="Name" required><Input id="b-name" maxLength={120} value={name} onChange={(e) => setName(e.target.value)} /></Field>
         <Field id="b-year" label="Year" required hint="Calendar year."><Input id="b-year" inputMode="numeric" value={fiscalYear} onChange={(e) => setYear(e.target.value)} /></Field>
         <Field id="b-cur" label="Currency" required><Select id="b-cur" value={currency} onChange={(e) => setCurrency(e.target.value)}>{currencies.map((c) => <option key={c} value={c}>{c}</option>)}</Select></Field>
         <Field id="b-branch" label="Branch"><Select id="b-branch" value={branchId} onChange={(e) => setBranchId(e.target.value)}><option value="">Organization-wide</option>{branches.map((b) => <option key={b.id} value={b.id}>{b.label}</option>)}</Select></Field>
+        <Field id="b-cc" label="Department / cost centre" hint="Optional."><Select id="b-cc" value={costCentreId} onChange={(e) => setCostCentreId(e.target.value)}><option value="">All</option>{costCentres.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}</Select></Field>
         <div className="flex items-end"><SubmitButton pending={sub.pending} pendingLabel="Creating…"><Plus /> Create draft</SubmitButton></div>
       </Card>
     </form>

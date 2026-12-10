@@ -88,10 +88,34 @@ only. Bill clerks (`bill:create`) can list accounts to choose a bill line's acco
 
 ## Known limits (deliberate, documented)
 - Per-currency books; no functional-currency translation, no FX gains/losses, no revaluation.
-- No periods, period locking or year-end close (earnings to date stay in equity until a manual closing journal).
+- Periods are a single "books closed through" lock date and calendar-year close (below); no fiscal years other than
+  January–December, no 13th period, no per-module locks.
 - One tax payable and one tax recoverable account (no per-rate tax accounts); no tax return report.
 - Multiple bank and cash accounts and bank reconciliation: see `docs/BANK_AND_CASH.md` (each bank account is carried on
   one asset ledger account; payments that name no bank account still post to the system Cash / Bank account).
-- No cost centres, departments or other dimensions; branch is the only segment.
+- One analysis dimension, the cost centre (below), besides branch; no project / product / region dimensions.
 - Inventory and COGS are not posted automatically (periodic method above). Payroll: manual journals (or bank entries).
 - Budgets read the ledger (`docs/BUDGETS.md`); they never post.
+
+## Periods, year-end close and cost centres (2026-12-14)
+
+Code: `ledger/period-close-service.ts`, `ledger/cost-centre-service.ts`. Migration
+`20261214090000_close_books_cost_centres_payment_runs`. Tests: `ledger/__tests__/close-books.test.ts`.
+Screens: `/ledger/close`, `/ledger/cost-centres`. API: `/api/v1/ledger/books`, `/ledger/year-end`,
+`/ledger/year-end/reopen`, `/ledger/cost-centres/**`.
+
+- **Books closed through.** One lock date per organization (append-only history in `ledger_lock`). The database
+  refuses any journal entry dated on or before it (`journal_entry_period_open` trigger), whatever posts it: invoices,
+  payments, bills, bank entries, depreciation, manual journals and reversals all follow. Post corrections into an open
+  period. Moving the lock **forward** needs `gl:close` (Owner, Finance); moving it **back** is Owner only and needs a
+  reason. The lock is shown on the close screen with who set it and why.
+- **Year-end close** (calendar year, every currency at once): preview shows each income and expense account's balance
+  per currency; closing posts one closing entry per currency, dated 31 December, source `year_end`, moving every
+  income and expense balance (by account and cost centre) into **Retained earnings**, then locks the books through
+  31 December. Income statements exclude `year_end` entries, so a closed year still shows its real result; the
+  balance sheet includes them. **Reopen** (Owner only, reason required, and only after the lock was first moved
+  before 31 December) reverses the closing entries; close again after correcting.
+- **Cost centres** (departments): code + name, optionally a branch, activate/deactivate (never deleted). Tag bill
+  lines, bank entries and manual-journal lines; the tag rides through to the journal lines (control-account lines
+  stay untagged). The income statement filters by cost centre, and budgets can be per cost centre
+  (`docs/BUDGETS.md`). Permission `cost_centre:manage` (Owner, Finance).

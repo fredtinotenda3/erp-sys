@@ -40,6 +40,7 @@ interface BillLineState {
   discountPercent: string;
   taxRateId: string;
   accountId: string;
+  costCentreId?: string;
 }
 
 export interface BillableLine { purchaseOrderLineId: string; lineNo: number; sku: string; description: string; uom: string; billableQty: string; unitPrice: string }
@@ -58,6 +59,7 @@ export function BillForm({
   currencies,
   taxRates,
   accounts,
+  costCentres = [],
   initial,
 }: {
   mode: "create" | "edit";
@@ -68,6 +70,7 @@ export function BillForm({
   currencies: string[];
   taxRates: TaxOption[];
   accounts: Option[];
+  costCentres?: Option[];
   initial?: { supplierReference: string; invoiceDate: string | null; dueDate: string | null; notes: string | null; currency: string; pricesIncludeTax: boolean; lines: (Omit<BillLineState, "key" | "include">)[] };
 }) {
   const router = useRouter();
@@ -109,7 +112,7 @@ export function BillForm({
       out.push({
         ...(l.purchaseOrderLineId ? { purchaseOrderLineId: l.purchaseOrderLineId } : { description: l.description.trim() }),
         quantity: q.value, unitPrice: p.value, ...(d.value ? { discountPercent: d.value } : {}),
-        taxRateId: l.taxRateId || null, accountId: l.accountId || null,
+        taxRateId: l.taxRateId || null, accountId: l.accountId || null, costCentreId: l.costCentreId || null,
       });
     }
     if (out.length === 0) return sub.fail("Include at least one line.");
@@ -162,7 +165,7 @@ export function BillForm({
       </Card>
       <Card>
         <Table>
-          <THead><tr><TH className="w-8"><span className="sr-only">Include</span></TH><TH>Description</TH><TH className="w-28 text-right">Qty</TH><TH className="w-32 text-right">Unit price</TH><TH className="w-24 text-right">Disc. %</TH><TH className="w-36">Tax</TH><TH className="w-48">Account</TH><TH className="w-10"><span className="sr-only">Remove</span></TH></tr></THead>
+          <THead><tr><TH className="w-8"><span className="sr-only">Include</span></TH><TH>Description</TH><TH className="w-28 text-right">Qty</TH><TH className="w-32 text-right">Unit price</TH><TH className="w-24 text-right">Disc. %</TH><TH className="w-36">Tax</TH><TH className="w-48">Account</TH>{costCentres.length ? <TH className="w-40">Cost centre</TH> : null}<TH className="w-10"><span className="sr-only">Remove</span></TH></tr></THead>
           <TBody>
             {lines.map((l, i) => (
               <TR key={l.key}>
@@ -187,6 +190,14 @@ export function BillForm({
                     {accounts.map((a) => <option key={a.id} value={a.id}>{a.label}</option>)}
                   </Select>
                 </TD>
+                {costCentres.length ? (
+                  <TD>
+                    <Select aria-label={`Line ${i + 1} cost centre`} value={l.costCentreId ?? ""} onChange={(e) => update(l.key, { costCentreId: e.target.value })}>
+                      <option value="">—</option>
+                      {costCentres.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}
+                    </Select>
+                  </TD>
+                ) : null}
                 <TD>{!l.purchaseOrderLineId ? <Button type="button" variant="ghost" aria-label={`Remove line ${i + 1}`} onClick={() => setLines((ls) => ls.filter((x) => x.key !== l.key))}><Trash2 /></Button> : null}</TD>
               </TR>
             ))}

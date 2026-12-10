@@ -21,6 +21,8 @@ export const MOVEMENT_LABELS: Record<MovementType, string> = {
   stock_transfer_out: "Transfer out",
   stock_transfer_in: "Transfer in",
   regrind_generation: "Regrind generated",
+  customer_return: "Customer return",
+  maintenance_issue: "Issued to maintenance",
 };
 
 /** Item types a job can produce (job-service enforces this too). */

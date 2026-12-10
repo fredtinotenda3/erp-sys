@@ -90,3 +90,10 @@ overhead allocation (always UNAVAILABLE) · dashboard "needs attention" tiles th
 ## December 2026 additions
 
 Tax, credit notes, stocktakes, reservations, attachments, notifications/approvals, overhead rates and MRP: see [CORE_OPS_EXTENSIONS.md](CORE_OPS_EXTENSIONS.md#endpoints).
+
+## Phase C additions (2026-12-14)
+Payment runs, periods / year-end, cost centres: `docs/ACCOUNTS_PAYABLE.md`, `docs/GENERAL_LEDGER.md`. Calendar,
+routings, schedules: `docs/SCHEDULING.md`. OEE, board, adherence: `docs/OEE_MONITORING.md`. Maintenance:
+`docs/MAINTENANCE.md`. NCR / CAPA / incoming inspection / SPC / calibration: `docs/QUALITY_MANAGEMENT.md`. Bins and
+scanning: `docs/WAREHOUSE_BINS.md`. All follow the usual envelope (`{ data }`, errors `{ error: { code, message } }`);
+creates that take a `clientRequestId` answer 201 first time and 200 with `replayed: true` on a retry.

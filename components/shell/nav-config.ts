@@ -11,7 +11,7 @@
 // screen ships; once everything has shipped, delete the field.
 import { hasCapability, type Capability, type Role } from "../../src/server/shared/authz";
 
-export type NavIcon = "currency" | "dashboard" | "production" | "inventory" | "catalog" | "orders" | "customers" | "suppliers" | "purchasing" | "quality" | "reports" | "receivables" | "settings" | "approvals" | "planning" | "payables" | "ledger";
+export type NavIcon = "currency" | "dashboard" | "production" | "inventory" | "catalog" | "orders" | "customers" | "suppliers" | "purchasing" | "quality" | "reports" | "receivables" | "settings" | "approvals" | "planning" | "payables" | "ledger" | "maintenance" | "monitoring";
 
 export interface NavChild {
   label: string;
@@ -72,6 +72,33 @@ export const NAV_ITEMS: readonly NavItem[] = [
       { label: "Moulds", href: "/production/moulds", capabilities: ["mould:read"] },
     ],
   },
+  // Finite scheduling (calendar, routings, the scheduler) and production monitoring (live board, OEE).
+  {
+    label: "Planning & scheduling",
+    href: "/scheduling",
+    icon: "planning",
+    capabilities: ["schedule:read"],
+    implemented: true,
+    children: [
+      { label: "Schedules", href: "/scheduling", capabilities: ["schedule:read"] },
+      { label: "Production calendar", href: "/scheduling/calendar", capabilities: ["schedule:read"] },
+      { label: "Routings", href: "/scheduling/routings", capabilities: ["schedule:read"] },
+      { label: "Live board", href: "/monitoring", capabilities: ["schedule:read"] },
+      { label: "OEE", href: "/monitoring/oee", capabilities: ["schedule:read"] },
+    ],
+  },
+  {
+    label: "Maintenance",
+    href: "/maintenance/work-orders",
+    icon: "maintenance",
+    capabilities: ["maintenance:read"],
+    implemented: true,
+    children: [
+      { label: "Work orders", href: "/maintenance/work-orders", capabilities: ["maintenance:read"] },
+      { label: "Preventive plans", href: "/maintenance/plans", capabilities: ["maintenance:read"] },
+      { label: "KPIs", href: "/maintenance/kpis", capabilities: ["maintenance:read"] },
+    ],
+  },
   // Basic MRP: what to make and buy. Its own entry because Inventory roles plan purchases too.
   { label: "Material planning", href: "/planning/mrp", icon: "planning", capabilities: ["mrp:read"], implemented: true },
   {
@@ -92,6 +119,8 @@ export const NAV_ITEMS: readonly NavItem[] = [
       { label: "Return from job", href: "/inventory/return", capabilities: ["material:issue"] },
       { label: "Material lots", href: "/inventory/lots", capabilities: ["lot:read"] },
       { label: "Finished goods", href: "/inventory/finished-goods", capabilities: ["finished_goods:read"] },
+      { label: "Bins", href: "/inventory/bins", capabilities: ["wms:read"] },
+      { label: "Scanner", href: "/inventory/scan", capabilities: ["wms:move"] },
     ],
   },
   {
@@ -132,6 +161,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
       { label: "New bill", href: "/payables/bills/new", capabilities: ["bill:create"] },
       { label: "Debit notes", href: "/payables/debit-notes", capabilities: ["payable:read"] },
       { label: "Supplier payments", href: "/payables/payments", capabilities: ["payable:read"] },
+      { label: "Payment runs", href: "/payables/payment-runs", capabilities: ["payable:read"] },
       { label: "AP aging", href: "/payables/aging", capabilities: ["payable:read"] },
     ],
   },
@@ -148,6 +178,8 @@ export const NAV_ITEMS: readonly NavItem[] = [
       { label: "Journals", href: "/ledger/journals", capabilities: ["gl:read"] },
       { label: "New journal", href: "/ledger/journals/new", capabilities: ["gl:journal"] },
       { label: "Chart of accounts", href: "/ledger/accounts", capabilities: ["gl:read"] },
+      { label: "Cost centres", href: "/ledger/cost-centres", capabilities: ["gl:read"] },
+      { label: "Periods & year-end", href: "/ledger/close", capabilities: ["gl:read"] },
     ],
   },
   // Bank & cash, planning and the asset register. Parent href is the page every member role can open
@@ -193,6 +225,11 @@ export const NAV_ITEMS: readonly NavItem[] = [
     children: [
       { label: "Overview", href: "/quality", capabilities: ["quality:read"] },
       { label: "Inspections", href: "/quality/inspections", capabilities: ["quality:read"] },
+      { label: "Incoming inspection", href: "/quality/incoming", capabilities: ["quality:read"] },
+      { label: "Non-conformances", href: "/quality/ncrs", capabilities: ["quality:read"] },
+      { label: "CAPA", href: "/quality/capas", capabilities: ["quality:read"] },
+      { label: "SPC", href: "/quality/spc", capabilities: ["quality:read"] },
+      { label: "Calibration", href: "/quality/instruments", capabilities: ["quality:read"] },
     ],
   },
   {

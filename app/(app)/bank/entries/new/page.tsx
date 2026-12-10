@@ -3,7 +3,7 @@ import { BankEntryForm } from "../../../../../components/features/bank/bank-form
 import { PageHeader } from "../../../../../components/ui/page-header";
 import { AccessDenied, EmptyState, LoadFailure } from "../../../../../components/ui/states";
 import { getPageContext, load, param } from "../../../../../lib/server/page-context";
-import { loadLedgerAccountOptions } from "../../../../../lib/server/lookups";
+import { loadCostCentreOptions, loadLedgerAccountOptions } from "../../../../../lib/server/lookups";
 
 export const metadata = { title: "New bank entry · Operis" };
 const CONTROL = ["accounts_receivable", "accounts_payable"];
@@ -21,7 +21,7 @@ export default async function NewBankEntryPage({ searchParams }: { searchParams:
     <>
       <PageHeader title="New bank entry" crumbs={[{ label: "Bank & cash", href: "/bank" }, { label: "Entries", href: "/bank/entries" }, { label: "New" }]} />
       {res.data.length === 0 ? <EmptyState title="No bank accounts">Add a bank or cash account first.</EmptyState> : (
-        <BankEntryForm accounts={res.data.map((a) => ({ id: a.id, name: a.name, currency: a.currency }))} counterAccounts={counter.map((a) => ({ id: a.id, label: a.label }))} defaultAccountId={param(sp.bankAccountId)} />
+        <BankEntryForm accounts={res.data.map((a) => ({ id: a.id, name: a.name, currency: a.currency }))} counterAccounts={counter.map((a) => ({ id: a.id, label: a.label }))} defaultAccountId={param(sp.bankAccountId)} costCentres={await loadCostCentreOptions(ctx)} />
       )}
     </>
   );

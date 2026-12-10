@@ -213,6 +213,8 @@ const manualSchema = z.object({
     debit: amount.optional(),
     credit: amount.optional(),
     memo: z.string().trim().min(1).max(200).optional(),
+    // Optional cost centre / department (migration 20261214090000).
+    costCentreId: z.string().uuid().optional(),
   }).strict().refine((l) => ((l.debit ?? 0) > 0) !== ((l.credit ?? 0) > 0), "Each line is either a debit or a credit (one of them greater than zero)")).min(2, "A journal needs at least two lines").max(100),
 }).strict();
 
@@ -263,12 +265,16 @@ export async function createManualJournal(session: AuthenticatedSession, input: 
           throw new ValidationError(`Account ${a.code} (${a.name}) is a control account: it must equal the ${a.systemKey === "accounts_receivable" ? "receivables" : "payables"} sub-ledger, so change it with a ${a.systemKey === "accounts_receivable" ? "credit note" : "debit note"} instead`);
         }
       }
+      const ccIds = [...new Set(d.lines.map((l) => l.costCentreId).filter((x): x is string => !!x))];
+      if (ccIds.length && (await tx.costCentre.count({ where: { orgId: session.orgId, id: { in: ccIds }, isActive: true } })) !== ccIds.length) {
+        throw new ValidationError("A cost centre is unknown or inactive");
+      }
       const entryNumber = await nextEntryNumber(tx, session.orgId);
       const e = await tx.journalEntry.create({
         data: { orgId: session.orgId, branchId: d.branchId ?? null, entryNumber, entryDate, currency, sourceType: "manual", memo: d.memo, clientRequestId: d.clientRequestId, createdById: session.userId },
       });
       await tx.journalLine.createMany({
-        data: d.lines.map((l, i) => ({ orgId: session.orgId, journalEntryId: e.id, lineNo: i + 1, accountId: l.accountId, debit: D(l.debit ?? 0), credit: D(l.credit ?? 0), memo: l.memo ?? null })),
+        data: d.lines.map((l, i) => ({ orgId: session.orgId, journalEntryId: e.id, lineNo: i + 1, accountId: l.accountId, debit: D(l.debit ?? 0), credit: D(l.credit ?? 0), memo: l.memo ?? null, costCentreId: l.costCentreId ?? null })),
       });
       await recordAudit(tx, {
         orgId: session.orgId, branchId: d.branchId ?? null, actorUserId: session.userId, entityType: "journal_entry", entityId: e.id, action: "create",
@@ -308,7 +314,7 @@ export async function reverseJournal(session: AuthenticatedSession, id: string, 
           reversesEntryId: e.id, memo: `Reversal of ${e.entryNumber}: ${parsed.data.reason}`, createdById: session.userId,
         },
       });
-      await tx.journalLine.createMany({ data: e.lines.map((l) => ({ orgId: session.orgId, journalEntryId: r.id, lineNo: l.lineNo, accountId: l.accountId, debit: l.credit, credit: l.debit, memo: l.memo })) });
+      await tx.journalLine.createMany({ data: e.lines.map((l) => ({ orgId: session.orgId, journalEntryId: r.id, lineNo: l.lineNo, accountId: l.accountId, debit: l.credit, credit: l.debit, memo: l.memo, costCentreId: l.costCentreId })) });
       await recordAudit(tx, {
         orgId: session.orgId, branchId: e.branchId, actorUserId: session.userId, entityType: "journal_entry", entityId: r.id, action: "create",
         afterValue: { entryNumber, reverses: e.entryNumber, entryDate: isoDate(entryDate) }, reason: parsed.data.reason,

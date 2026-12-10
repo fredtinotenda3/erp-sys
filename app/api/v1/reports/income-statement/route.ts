@@ -7,7 +7,7 @@ export async function GET(req: NextRequest) {
   try {
     const session = await requireSession(req);
     const p = req.nextUrl.searchParams;
-    return NextResponse.json({ data: await getIncomeStatement(session, { from: p.get("from") ?? undefined, to: p.get("to") ?? undefined, branchId: p.get("branchId") ?? undefined }) });
+    return NextResponse.json({ data: await getIncomeStatement(session, { from: p.get("from") ?? undefined, to: p.get("to") ?? undefined, branchId: p.get("branchId") ?? undefined, costCentreId: p.get("costCentreId") ?? undefined }) });
   } catch (err) {
     return errorResponse(err);
   }

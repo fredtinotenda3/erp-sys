@@ -75,7 +75,7 @@ export function NewBankAccountForm({ assetAccounts, currencies, branches }: { as
 }
 
 /** A receipt, payment or transfer that no other document records. */
-export function BankEntryForm({ accounts, counterAccounts, defaultAccountId }: { accounts: BankOpt[]; counterAccounts: Option[]; defaultAccountId?: string }) {
+export function BankEntryForm({ accounts, counterAccounts, defaultAccountId, costCentres = [] }: { accounts: BankOpt[]; counterAccounts: Option[]; defaultAccountId?: string; costCentres?: Option[] }) {
   const router = useRouter();
   const sub = useSubmission();
   const idem = useRef(new IdempotentRequest());
@@ -87,6 +87,7 @@ export function BankEntryForm({ accounts, counterAccounts, defaultAccountId }: {
   const [amount, setAmount] = useState("");
   const [description, setDescription] = useState("");
   const [reference, setReference] = useState("");
+  const [costCentreId, setCostCentreId] = useState("");
   const from = accounts.find((a) => a.id === bankAccountId);
   const targets = accounts.filter((a) => a.id !== bankAccountId && a.currency === from?.currency);
 
@@ -100,7 +101,7 @@ export function BankEntryForm({ accounts, counterAccounts, defaultAccountId }: {
     if (kind !== "transfer" && !counterAccountId) return sub.fail(kind === "receipt" ? "Choose where the money came from." : "Choose what the money was for.");
     const body = {
       kind, bankAccountId, entryDate, amount: a.value, description: description.trim(),
-      ...(kind === "transfer" ? { toBankAccountId } : { counterAccountId }), ...(reference.trim() ? { reference: reference.trim() } : {}),
+      ...(kind === "transfer" ? { toBankAccountId } : { counterAccountId, ...(costCentreId ? { costCentreId } : {}) }), ...(reference.trim() ? { reference: reference.trim() } : {}),
     };
     const prepared = idem.current.prepare(body);
     if (!prepared.ok) return sub.fail(prepared.reason);
@@ -120,6 +121,7 @@ export function BankEntryForm({ accounts, counterAccounts, defaultAccountId }: {
         )}
         <Field id="be-date" label="Date" required><Input id="be-date" type="date" max={isoDateFromToday()} value={entryDate} onChange={(e) => setDate(e.target.value)} /></Field>
         <Field id="be-amount" label={`Amount${from ? ` (${from.currency})` : ""}`} required><Input id="be-amount" inputMode="decimal" className="text-right" value={amount} onChange={(e) => setAmount(e.target.value)} /></Field>
+        {kind !== "transfer" && costCentres.length ? <Field id="be-cc" label="Cost centre" hint="Optional."><Select id="be-cc" value={costCentreId} onChange={(e) => setCostCentreId(e.target.value)}><option value="">—</option>{costCentres.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}</Select></Field> : null}
         <Field id="be-ref" label="Reference" hint="Optional."><Input id="be-ref" maxLength={100} value={reference} onChange={(e) => setReference(e.target.value)} /></Field>
         <div className="sm:col-span-2"><Field id="be-desc" label="Description" required><Input id="be-desc" maxLength={300} value={description} onChange={(e) => setDescription(e.target.value)} placeholder="e.g. Monthly service fee" /></Field></div>
         <p className="text-sm text-muted-foreground sm:col-span-2">Posting is immediate. A mistake is voided (the ledger posting is reversed), never edited.</p>

@@ -344,7 +344,26 @@ export type Capability =
   | "budget:manage"
   // Cash-flow forecast: Owner + Finance (cashflow:manage -- planned items such as payroll and rent).
   | "cashflow:read"
-  | "cashflow:manage";
+  | "cashflow:manage"
+  // Phase C (migrations 20261214*): closing the books (gl:close), cost centres, payment runs (prepare and
+  // approve -- never one's own run), production calendar / routings / finite scheduling, preventive
+  // maintenance, QMS (non-conformances, CAPA -- verification by someone else, calibration), WMS bins.
+  | "gl:close"
+  | "cost_centre:manage"
+  | "payment_run:prepare"
+  | "payment_run:approve"
+  | "schedule:read"
+  | "schedule:manage"
+  | "routing:manage"
+  | "maintenance:read"
+  | "maintenance:manage"
+  | "maintenance:execute"
+  | "qms:manage"
+  | "capa:verify"
+  | "calibration:manage"
+  | "wms:read"
+  | "wms:manage"
+  | "wms:move";
 
 // Deliberately NOT granting user:update_role to anyone but OWNER_ADMIN.
 // Role changes are the one IAM action with privilege-escalation potential
@@ -498,6 +517,22 @@ const CAPABILITIES_BY_ROLE: Readonly<Record<Role, ReadonlySet<Capability>>> = {
     "budget:manage",
     "cashflow:read",
     "cashflow:manage",
+    "gl:close",
+    "cost_centre:manage",
+    "payment_run:prepare",
+    "payment_run:approve",
+    "schedule:read",
+    "schedule:manage",
+    "routing:manage",
+    "maintenance:read",
+    "maintenance:manage",
+    "maintenance:execute",
+    "qms:manage",
+    "capa:verify",
+    "calibration:manage",
+    "wms:read",
+    "wms:manage",
+    "wms:move",
   ]),
   OPERATIONS_MANAGER: new Set<Capability>([
     "branch:create",
@@ -591,6 +626,18 @@ const CAPABILITIES_BY_ROLE: Readonly<Record<Role, ReadonlySet<Capability>>> = {
     "supplier:evaluate",
     "asset:read",
     "budget:read",
+    "schedule:read",
+    "schedule:manage",
+    "routing:manage",
+    "maintenance:read",
+    "maintenance:manage",
+    "maintenance:execute",
+    "qms:manage",
+    "capa:verify",
+    "calibration:manage",
+    "wms:read",
+    "wms:manage",
+    "wms:move",
   ]),
   PRODUCTION_MANAGER: new Set<Capability>([
     "requisition:create",
@@ -640,6 +687,15 @@ const CAPABILITIES_BY_ROLE: Readonly<Record<Role, ReadonlySet<Capability>>> = {
     "reservation:manage",
     // Plans production and purchasing needs.
     "mrp:read",
+    "schedule:read",
+    "schedule:manage",
+    "routing:manage",
+    "maintenance:read",
+    "maintenance:manage",
+    "maintenance:execute",
+    "qms:manage",
+    "calibration:manage",
+    "wms:read",
   ]),
   // purchase_order:confirm is deliberately NOT granted here, unlike
   // purchase_order:create/update (which mirror the same reasoning as
@@ -716,6 +772,12 @@ const CAPABILITIES_BY_ROLE: Readonly<Record<Role, ReadonlySet<Capability>>> = {
     "reservation:manage",
     // Plans purchasing needs.
     "mrp:read",
+    "schedule:read",
+    "maintenance:read",
+    "qms:manage",
+    "wms:read",
+    "wms:manage",
+    "wms:move",
   ]),
   PRODUCTION_OPERATOR: new Set<Capability>([
     "branch:read",
@@ -746,6 +808,9 @@ const CAPABILITIES_BY_ROLE: Readonly<Record<Role, ReadonlySet<Capability>>> = {
     // existing lack of machine:manage/lot:manage.
     "mould:read",
     "plastics_process:record",
+    "schedule:read",
+    "maintenance:read",
+    "maintenance:execute",
   ]),
   FINANCE_MANAGER: new Set<Capability>([
     "branch:read",
@@ -816,6 +881,10 @@ const CAPABILITIES_BY_ROLE: Readonly<Record<Role, ReadonlySet<Capability>>> = {
     "budget:manage",
     "cashflow:read",
     "cashflow:manage",
+    "gl:close",
+    "cost_centre:manage",
+    "payment_run:prepare",
+    "payment_run:approve",
   ]),
   VIEWER: new Set<Capability>([
     "branch:read",
@@ -836,6 +905,9 @@ const CAPABILITIES_BY_ROLE: Readonly<Record<Role, ReadonlySet<Capability>>> = {
     "mould:read",
     // cost:read intentionally omitted — approved choice, docs/UX_UI_ARCHITECTURE.md
     // §15.1: Viewer sees every module read-only except cost/margin data.
+    "schedule:read",
+    "maintenance:read",
+    "wms:read",
   ]),
 };
 

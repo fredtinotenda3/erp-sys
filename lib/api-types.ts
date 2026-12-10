@@ -316,7 +316,9 @@ export type MovementType =
   // Milestone 6 (Plastics Manufacturing Vertical) -- see stock-core.ts's
   // PostableMovementType comment for why this is its own movement type
   // rather than "purchase_receipt".
-  | "regrind_generation";
+  | "regrind_generation"
+  | "customer_return"
+  | "maintenance_issue";
 
 export interface StockMovement {
   id: string;
@@ -838,6 +840,8 @@ export interface InspectionPlanView {
   id: string;
   itemId: string;
   name: string;
+  /** incoming | in_process | final (migration 20261214120000). */
+  stage: string;
   isActive: boolean;
   createdById: string | null;
   createdAt: string;

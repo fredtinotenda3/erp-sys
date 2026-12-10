@@ -59,6 +59,8 @@ const lineSchema = z
     taxRateId: z.string().uuid().nullable().optional(),
     // General ledger: the expense/asset account this line debits; omitted = the Purchases account.
     accountId: z.string().uuid().nullable().optional(),
+    // Optional cost centre / department the line's cost belongs to (migration 20261214090000).
+    costCentreId: z.string().uuid().nullable().optional(),
   })
   .strict()
   .refine((l) => l.purchaseOrderLineId !== undefined || (l.description !== undefined && l.unitPrice !== undefined), "A line not taken from the purchase order needs a description and a unit price");
@@ -194,6 +196,7 @@ function toView(session: AuthenticatedSession, row: BillRow, asOf: Date = todayU
       taxAmount: l.taxAmount.toString(),
       lineTotal: l.lineTotal.toString(),
       account: l.account ? { id: l.account.id, code: l.account.code, name: l.account.name } : null,
+      costCentreId: l.costCentreId,
     })),
     subtotal: sum((l) => l.grossAmount),
     discountTotal: sum((l) => l.discountAmount),
@@ -368,6 +371,15 @@ async function resolveLineAccount(db: Db, orgId: string, accountId: string | nul
   return accountId;
 }
 
+/** Resolves an optional cost centre for a bill line (must be an active cost centre of the organization). */
+async function resolveCostCentre(db: Db, orgId: string, costCentreId: string | null | undefined): Promise<string | null> {
+  if (!costCentreId) return null;
+  const c = await db.costCentre.findFirst({ where: { orgId, id: costCentreId }, select: { isActive: true, code: true } });
+  if (!c) throw new ValidationError("costCentreId does not refer to a cost centre of this organization");
+  if (!c.isActive) throw new ValidationError(`Cost centre ${c.code} is inactive`);
+  return costCentreId;
+}
+
 /** Builds the lines to write; for PO lines, checks billable quantity NOW (inside the PO's billing lock). */
 async function buildLines(
   tx: Prisma.TransactionClient, orgId: string, po: PoWithLines | null, requested: LineInput[], currency: string, decimals: number, inclusive: boolean,
@@ -406,7 +418,7 @@ async function buildLines(
       orgId, lineNo: i + 1, purchaseOrderLineId: r.purchaseOrderLineId ?? null, itemId, description, quantity: D(r.quantity), uom, unitPrice,
       grossAmount: amounts.gross, discountPercent: D(r.discountPercent ?? 0), discountAmount: amounts.discount, netAmount: amounts.net,
       taxRateId: rate?.id ?? null, taxCode: rate?.code ?? null, taxPercent: rate ? rate.ratePercent : ZERO, taxAmount: amounts.tax,
-      lineTotal: amounts.total, currency, priceIncludesTax: inclusive, accountId: await resolveLineAccount(tx, orgId, r.accountId),
+      lineTotal: amounts.total, currency, priceIncludesTax: inclusive, accountId: await resolveLineAccount(tx, orgId, r.accountId), costCentreId: await resolveCostCentre(tx, orgId, r.costCentreId),
     });
   }
   return out;

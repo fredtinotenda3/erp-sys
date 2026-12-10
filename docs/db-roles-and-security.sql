@@ -275,6 +275,52 @@ GRANT SELECT, INSERT, DELETE ON budget_line TO mops_runtime;
 GRANT UPDATE (amount) ON budget_line TO mops_runtime;
 GRANT SELECT, INSERT ON cash_forecast_item TO mops_runtime;
 GRANT UPDATE (description, amount, first_date, recurrence, end_date, is_active, updated_at) ON cash_forecast_item TO mops_runtime;
+-- 20261214090000_close_books_cost_centres_payment_runs
+GRANT SELECT, INSERT ON ledger_lock TO mops_runtime;
+GRANT SELECT, INSERT ON fiscal_year_close TO mops_runtime;
+GRANT UPDATE (status, reopened_by, reopened_at, reopen_reason) ON fiscal_year_close TO mops_runtime;
+GRANT SELECT, INSERT ON cost_centre TO mops_runtime;
+GRANT UPDATE (code, name, branch_id, is_active, updated_at) ON cost_centre TO mops_runtime;
+GRANT UPDATE (cost_centre_id) ON supplier_invoice_line TO mops_runtime;
+GRANT SELECT, INSERT ON supplier_payment_run TO mops_runtime;
+GRANT UPDATE (status, notes, bank_account_id, method, pay_date, approved_by, approved_at, executed_at, cancelled_reason, updated_at) ON supplier_payment_run TO mops_runtime;
+GRANT SELECT, INSERT, DELETE ON supplier_payment_run_line TO mops_runtime;
+GRANT UPDATE (supplier_payment_id, outcome) ON supplier_payment_run_line TO mops_runtime;
+-- 20261214100000_calendar_routing_scheduling
+GRANT SELECT, INSERT ON branch_calendar TO mops_runtime;
+GRANT UPDATE (time_zone, updated_at) ON branch_calendar TO mops_runtime;
+GRANT SELECT, INSERT ON shift TO mops_runtime;
+GRANT UPDATE (name, start_minute, end_minute, weekdays, is_active, updated_at) ON shift TO mops_runtime;
+GRANT SELECT, INSERT, DELETE ON calendar_exception TO mops_runtime;
+GRANT SELECT, INSERT, DELETE ON routing TO mops_runtime;
+GRANT UPDATE (status, notes, activated_at, updated_at) ON routing TO mops_runtime;
+GRANT SELECT, INSERT, DELETE ON routing_operation TO mops_runtime;
+GRANT UPDATE (seq, name, work_centre_id, setup_minutes, run_minutes_per_unit, notes) ON routing_operation TO mops_runtime;
+GRANT SELECT, INSERT, DELETE ON production_schedule TO mops_runtime;
+GRANT UPDATE (status, published_by, published_at) ON production_schedule TO mops_runtime;
+GRANT SELECT, INSERT, DELETE ON schedule_operation TO mops_runtime;
+-- 20261214110000_maintenance
+GRANT SELECT, INSERT ON maintenance_plan TO mops_runtime;
+GRANT UPDATE (name, tasks, interval_days, interval_run_hours, estimated_minutes, start_date, last_done_on, last_done_run_hours, is_active, updated_at) ON maintenance_plan TO mops_runtime;
+GRANT SELECT, INSERT ON maintenance_work_order TO mops_runtime;
+GRANT UPDATE (priority, title, description, status, due_date, planned_start, planned_end, started_at, completed_at, downtime_record_id, failure_code, root_cause, resolution, labour_minutes, currency, labour_rate_per_hour, contractor_cost, assigned_to, completed_by, cancelled_reason, updated_at) ON maintenance_work_order TO mops_runtime;
+GRANT SELECT, INSERT ON maintenance_part_issue TO mops_runtime;
+-- 20261214120000_qms
+GRANT UPDATE (stage) ON inspection_plan TO mops_runtime;
+GRANT SELECT, INSERT ON measuring_instrument TO mops_runtime;
+GRANT UPDATE (name, location, interval_days, status, last_calibrated_on, next_due_on, updated_at) ON measuring_instrument TO mops_runtime;
+GRANT SELECT, INSERT ON calibration_record TO mops_runtime;
+GRANT SELECT, INSERT ON nonconformance TO mops_runtime;
+GRANT UPDATE (severity, title, description, status, containment, root_cause, disposition, disposition_note, closed_by, closed_at, cancelled_reason, updated_at) ON nonconformance TO mops_runtime;
+GRANT SELECT, INSERT ON capa TO mops_runtime;
+GRANT UPDATE (title, description, owner_user_id, due_date, status, action_taken, implemented_by, implemented_at, verification_note, verified_by, verified_at, cancelled_reason, updated_at) ON capa TO mops_runtime;
+GRANT SELECT, INSERT ON receipt_inspection TO mops_runtime;
+GRANT UPDATE (ncr_id) ON receipt_inspection TO mops_runtime;
+GRANT SELECT, INSERT ON receipt_inspection_measurement TO mops_runtime;
+-- 20261214130000_wms_bins
+GRANT SELECT, INSERT ON warehouse_location TO mops_runtime;
+GRANT UPDATE (name, kind, is_active, updated_at) ON warehouse_location TO mops_runtime;
+GRANT SELECT, INSERT ON bin_movement TO mops_runtime;
 
 -- ----------------------------------------------------------------------------
 -- The append-only immutability triggers (prevent_mutation() and its four

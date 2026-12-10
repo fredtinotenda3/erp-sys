@@ -177,6 +177,21 @@ system Cash / Bank accounts, every supplier starts "not assessed", and the four 
 (1500, 1510, 6500, 6510) are created the first time they're needed. To start reconciling an account that already has
 history, set its **Reconcile from** date (Finance → Bank & cash → the account) so older ledger items count as cleared.
 
+### 4d. After upgrading to Phase C — close, scheduling, maintenance, quality, OEE, bins (2026-12-14)
+
+Five migrations (`20261214090000` … `20261214130000`); each grants its own runtime privileges, and
+`docs/db-roles-and-security.sql` lists them too. Nothing to backfill, but a few things to set up before the new
+screens show numbers (they show "—" / unavailable until then, never zero):
+
+1. **Production calendar** (Planning & scheduling → Production calendar): set each branch's time zone and add its
+   shifts. Without shifts there is no planned time, so nothing can be scheduled and availability / OEE are unavailable.
+2. **Routings** (Planning & scheduling → Routings): one active routing per made product, operations on work centres.
+   Jobs of products without one are listed as unscheduled with that reason.
+3. **Inspection plans**: existing plans default to the *in-process* stage. Set a plan to *Incoming* (item page) for
+   goods-receipt inspection.
+4. **Instruments** (Quality → Calibration) and **bin locations** (Inventory → Bins) as needed.
+5. Closing the books is opt-in: nothing is locked until someone sets a "books closed through" date.
+
 ## 5. Apply the schema
 
 Copy `prisma/schema.prisma` from this delivery into your project's `prisma/` folder.

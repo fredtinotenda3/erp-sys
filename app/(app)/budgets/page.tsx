@@ -9,7 +9,8 @@ import { AccessDenied, EmptyState, LoadFailure } from "../../../components/ui/st
 import { BudgetStatusBadge } from "../../../components/ui/status-badge";
 import { Table, TBody, TD, TH, THead, TR } from "../../../components/ui/table";
 import { getPageContext, load } from "../../../lib/server/page-context";
-import { loadCurrencies } from "../../../lib/server/lookups";
+import { loadCostCentreOptions, loadCurrencies } from "../../../lib/server/lookups";
+import { listCostCentres } from "../../../src/server/modules/ledger/cost-centre-service";
 
 export const metadata = { title: "Budgets · Operis" };
 
@@ -18,10 +19,13 @@ export default async function BudgetsPage() {
   if (!ctx.can("budget:read")) return <AccessDenied what="budgets" />;
   const res = await load<BudgetView[]>(() => listBudgets(ctx.session));
   const currencies = ctx.can("budget:manage") ? await loadCurrencies() : [];
+  const costCentres = await loadCostCentreOptions(ctx);
+  const ccAll = await load<Awaited<ReturnType<typeof listCostCentres>>>(() => listCostCentres(ctx.session, { includeInactive: true }));
+  const ccName = new Map((ccAll.ok ? ccAll.data : []).map((c) => [c.id, `${c.code} · ${c.name}`]));
   return (
     <>
       <PageHeader title="Budgets" description="Income and expense plans per account and month, in one currency, compared with what the ledger actually shows." />
-      {ctx.can("budget:manage") ? <div className="mb-6"><NewBudgetForm currencies={currencies.map((c) => c.code)} branches={ctx.me.branches.map((b) => ({ id: b.id, label: b.name }))} defaultYear={new Date().getUTCFullYear()} /></div> : null}
+      {ctx.can("budget:manage") ? <div className="mb-6"><NewBudgetForm currencies={currencies.map((c) => c.code)} branches={ctx.me.branches.map((b) => ({ id: b.id, label: b.name }))} defaultYear={new Date().getUTCFullYear()} costCentres={costCentres} /></div> : null}
       {!res.ok ? <LoadFailure status={res.status} message={res.message} what="budgets" /> : res.data.length === 0 ? <EmptyState title="No budgets yet" /> : (
         <Card><Table>
           <THead><tr><TH>Budget</TH><TH>Year</TH><TH>Scope</TH><TH>Version</TH><TH>Status</TH><TH className="text-right">Income</TH><TH className="text-right">Expense</TH><TH className="text-right">Net</TH></tr></THead>
@@ -29,7 +33,7 @@ export default async function BudgetsPage() {
             <TR key={b.id}>
               <TD><Link href={`/budgets/${b.id}`} className="font-medium text-primary hover:underline">{b.name}</Link></TD>
               <TD>{b.fiscalYear}</TD>
-              <TD>{b.branchId ? ctx.branchName(b.branchId) : "Organization"} · {b.currency}</TD>
+              <TD>{b.branchId ? ctx.branchName(b.branchId) : "Organization"}{b.costCentreId ? ` · ${ccName.get(b.costCentreId) ?? "cost centre"}` : ""} · {b.currency}</TD>
               <TD>v{b.version}</TD>
               <TD><BudgetStatusBadge status={b.status} /></TD>
               <TD className="text-right"><Money amount={b.totals.income} currency={b.currency} /></TD>

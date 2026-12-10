@@ -4,7 +4,7 @@ import { PageHeader } from "../../../../../components/ui/page-header";
 import { Notice } from "../../../../../components/ui/notice";
 import { AccessDenied, LoadFailure } from "../../../../../components/ui/states";
 import { getPageContext, load, param } from "../../../../../lib/server/page-context";
-import { loadCurrencies, loadLedgerAccountOptions, loadSuppliers, loadTaxRateOptions } from "../../../../../lib/server/lookups";
+import { loadCostCentreOptions, loadCurrencies, loadLedgerAccountOptions, loadSuppliers, loadTaxRateOptions } from "../../../../../lib/server/lookups";
 
 export const metadata = { title: "New bill · Operis" };
 
@@ -34,6 +34,7 @@ export default async function NewBillPage({ searchParams }: { searchParams: Prom
         currencies={currencies.map((c) => c.code)}
         taxRates={taxRates.map((t) => ({ id: t.id, code: t.code, ratePercent: String(t.ratePercent) }))}
         accounts={pickable.map((a) => ({ id: a.id, label: a.label }))}
+        costCentres={await loadCostCentreOptions(ctx)}
       />
     </>
   );

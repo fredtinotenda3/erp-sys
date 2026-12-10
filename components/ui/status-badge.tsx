@@ -4,10 +4,12 @@ import {
   CircleCheck,
   CircleDashed,
   CirclePlay,
+  Clock,
   CircleX,
   Lock,
   Pause,
   Send,
+  ShieldCheck,
   TriangleAlert,
   Truck,
   type LucideIcon,
@@ -409,4 +411,65 @@ export const BudgetStatusBadge = makeBadge({
   draft: { variant: "status-neutral", icon: CircleDashed, label: "Draft" },
   approved: { variant: "status-success", icon: Lock, label: "Approved" },
   superseded: { variant: "status-neutral", icon: Ban, label: "Superseded" },
+});
+
+// Payment runs, scheduling, maintenance, quality management (Phase C migrations 20261214*).
+export const PaymentRunStatusBadge = makeBadge({
+  draft: { variant: "status-neutral", icon: CircleDashed, label: "Draft" },
+  approved: { variant: "status-info", icon: ShieldCheck, label: "Approved" },
+  executed: { variant: "status-success", icon: CircleCheck, label: "Executed" },
+  cancelled: { variant: "status-neutral", icon: Ban, label: "Cancelled" },
+});
+export const ScheduleStatusBadge = makeBadge({
+  draft: { variant: "status-neutral", icon: CircleDashed, label: "Draft" },
+  published: { variant: "status-success", icon: CircleCheck, label: "Published" },
+  superseded: { variant: "status-neutral", icon: Ban, label: "Superseded" },
+});
+export const RoutingStatusBadge = makeBadge({
+  draft: { variant: "status-neutral", icon: CircleDashed, label: "Draft" },
+  active: { variant: "status-success", icon: CirclePlay, label: "Active" },
+  archived: { variant: "status-neutral", icon: Ban, label: "Archived" },
+});
+export const MaintenanceWorkOrderStatusBadge = makeBadge({
+  open: { variant: "status-warning", icon: CircleDashed, label: "Open" },
+  scheduled: { variant: "status-info", icon: Clock, label: "Scheduled" },
+  in_progress: { variant: "status-info", icon: CirclePlay, label: "In progress" },
+  completed: { variant: "status-success", icon: CircleCheck, label: "Completed" },
+  cancelled: { variant: "status-neutral", icon: Ban, label: "Cancelled" },
+});
+export const MaintenancePlanStateBadge = makeBadge({
+  ok: { variant: "status-success", icon: CircleCheck, label: "OK" },
+  due_soon: { variant: "status-warning", icon: Clock, label: "Due soon" },
+  overdue: { variant: "status-danger", icon: TriangleAlert, label: "Overdue" },
+  inactive: { variant: "status-neutral", icon: Ban, label: "Inactive" },
+});
+export const NcrStatusBadge = makeBadge({
+  open: { variant: "status-warning", icon: CircleDashed, label: "Open" },
+  investigating: { variant: "status-info", icon: Clock, label: "Investigating" },
+  dispositioned: { variant: "status-info", icon: ShieldCheck, label: "Dispositioned" },
+  closed: { variant: "status-success", icon: CircleCheck, label: "Closed" },
+  cancelled: { variant: "status-neutral", icon: Ban, label: "Cancelled" },
+});
+export const SeverityBadge = makeBadge({
+  minor: { variant: "status-neutral", icon: CircleDashed, label: "Minor" },
+  major: { variant: "status-warning", icon: TriangleAlert, label: "Major" },
+  critical: { variant: "status-danger", icon: TriangleAlert, label: "Critical" },
+});
+export const CapaStatusBadge = makeBadge({
+  open: { variant: "status-warning", icon: CircleDashed, label: "Open" },
+  implemented: { variant: "status-info", icon: Clock, label: "Awaiting verification" },
+  verified: { variant: "status-success", icon: CircleCheck, label: "Verified" },
+  cancelled: { variant: "status-neutral", icon: Ban, label: "Cancelled" },
+});
+export const CalibrationStateBadge = makeBadge({
+  ok: { variant: "status-success", icon: CircleCheck, label: "Calibrated" },
+  due_soon: { variant: "status-warning", icon: Clock, label: "Due soon" },
+  overdue: { variant: "status-danger", icon: TriangleAlert, label: "Overdue" },
+  never_calibrated: { variant: "status-danger", icon: TriangleAlert, label: "Never calibrated" },
+  out_of_service: { variant: "status-danger", icon: Ban, label: "Out of service" },
+  retired: { variant: "status-neutral", icon: Ban, label: "Retired" },
+});
+export const InspectionResultBadge = makeBadge({
+  pass: { variant: "status-success", icon: CircleCheck, label: "Pass" },
+  fail: { variant: "status-danger", icon: TriangleAlert, label: "Fail" },
 });
