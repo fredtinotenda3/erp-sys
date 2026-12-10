@@ -24,6 +24,7 @@
 //    allocations of non-void payments (payment-service.ts), never stored.
 //  - SCOPE. Invoices are branch-scoped (the order's branch). Out of scope ->
 //    "not found", never "forbidden", same as every other module.
+import { postLedgerForDocument } from "../ledger/posting";
 import { notifyCreator } from "../approvals/notification-service";
 import { z } from "zod";
 import { Prisma } from "../../../generated/prisma/client";
@@ -177,7 +178,9 @@ function toView(session: AuthenticatedSession, row: InvoiceRow, asOf: Date = tod
     status: row.status as InvoiceStatus,
     branchId: row.branchId,
     customer: { id: row.customer.id, name: row.customer.name },
-    salesOrder: { id: row.salesOrder.id, orderNumber: row.salesOrder.orderNumber },
+    // Null for an opening-balance invoice (data import): it bills no order.
+    salesOrder: row.salesOrder ? { id: row.salesOrder.id, orderNumber: row.salesOrder.orderNumber } : null,
+    isOpeningBalance: row.isOpeningBalance,
     currency: row.currency.trim(),
     issueDate: row.issueDate ? isoDate(row.issueDate) : null,
     dueDate: row.dueDate ? isoDate(row.dueDate) : null,
@@ -188,7 +191,7 @@ function toView(session: AuthenticatedSession, row: InvoiceRow, asOf: Date = tod
       lineNo: l.lineNo,
       salesOrderLineId: l.salesOrderLineId,
       itemId: l.itemId,
-      sku: l.item.sku,
+      sku: l.item?.sku ?? null,
       description: l.description,
       quantity: l.quantity.toString(),
       uom: l.uom,
@@ -618,6 +621,7 @@ export async function updateInvoiceDraft(session: AuthenticatedSession, id: stri
   const existing = await findInvoiceInScope(session, id);
   if (!existing) throw new NotFoundError("Invoice");
   if (existing.status !== "draft") throw new ConflictError(`Only draft invoices can be edited; this invoice is ${existing.status}`);
+  if (!existing.salesOrderId) throw new ConflictError("Opening-balance invoices come from data import and can't be edited");
   const order = await findOrderInScope(session, existing.salesOrderId);
   if (!order) throw new NotFoundError("Sales order");
   const decimals = await currencyDecimals(prisma, existing.currency.trim());
@@ -663,6 +667,14 @@ export async function updateInvoiceDraft(session: AuthenticatedSession, id: stri
   return getInvoice(session, existing.id);
 }
 
+/** Gap-free INV- numbering per organisation (lock held to the end of the transaction). Exported for data import. */
+export async function nextInvoiceNumber(tx: Prisma.TransactionClient, orgId: string): Promise<string> {
+  await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${"invoice_number:" + orgId}))`;
+  const last = await tx.$queryRaw<{ n: number | null }[]>`
+    SELECT MAX(substring(invoice_number from '^INV-([0-9]+)$')::int) AS n FROM invoice WHERE org_id = ${orgId}::uuid`;
+  return `INV-${String((last[0]?.n ?? 0) + 1).padStart(6, "0")}`;
+}
+
 export async function issueInvoice(session: AuthenticatedSession, id: string, input: unknown) {
   assertCapability(session.role, "invoice:issue");
   const parsed = issueSchema.safeParse(input);
@@ -685,11 +697,7 @@ export async function issueInvoice(session: AuthenticatedSession, id: string, in
     await prisma.$transaction(async (tx) => {
       // Gap-free numbering per organisation: highest issued number + 1, under a lock held to the
       // end of this transaction (same pattern as SO-/PO-/JOB- numbering). Drafts never consume one.
-      await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${"invoice_number:" + session.orgId}))`;
-      const last = await tx.$queryRaw<{ n: number | null }[]>`
-        SELECT MAX(substring(invoice_number from '^INV-([0-9]+)$')::int) AS n
-          FROM invoice WHERE org_id = ${session.orgId}::uuid`;
-      const invoiceNumber = `INV-${String((last[0]?.n ?? 0) + 1).padStart(6, "0")}`;
+      const invoiceNumber = await nextInvoiceNumber(tx, session.orgId);
       const res = await tx.invoice.updateMany({
         where: { orgId: session.orgId, id: existing.id, status: "draft" },
         data: { status: "issued", invoiceNumber, issueDate, dueDate, issuedAt: new Date(), issuedById: session.userId },
@@ -705,6 +713,7 @@ export async function issueInvoice(session: AuthenticatedSession, id: string, in
         beforeValue: { status: "draft" },
         afterValue: { status: "issued", invoiceNumber, issueDate: isoDate(issueDate), dueDate: isoDate(dueDate), total: amountsOf(existing).total.toString() },
       });
+      await postLedgerForDocument(tx, session.orgId, session.userId, { kind: "invoice", id: existing.id, event: "post" });
     });
   } catch (err) {
     throw mapReceivablesDbError(err);
@@ -748,6 +757,7 @@ export async function voidInvoice(session: AuthenticatedSession, id: string, inp
         afterValue: { status: "void" },
         reason: parsed.data.reason,
       });
+      await postLedgerForDocument(tx, session.orgId, session.userId, { kind: "invoice", id: existing.id, event: "void" });
       await notifyCreator(tx, session.orgId, {
         creatorId: existing.createdById, actorId: session.userId, type: "invoice_voided",
         title: `Invoice ${existing.invoiceNumber ?? "(draft)"} was voided`, body: `Reason: ${parsed.data.reason}`, link: `/invoices/${existing.id}`,

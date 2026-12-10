@@ -28,7 +28,7 @@ import type { AuthenticatedSession } from "../iam/session-service";
 export const SUPPLIER_STATUS_VALUES = ["active", "inactive"] as const;
 export type SupplierStatus = (typeof SUPPLIER_STATUS_VALUES)[number];
 
-const createSupplierSchema = z.object({
+export const createSupplierSchema = z.object({
   name: z.string().trim().min(1).max(200),
   contact: z.string().trim().max(200).optional(),
   address: z.string().trim().max(500).optional(),

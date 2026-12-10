@@ -4,9 +4,10 @@
 export interface InvoiceLineView {
   id: string;
   lineNo: number;
-  salesOrderLineId: string;
-  itemId: string;
-  sku: string;
+  /** Null on an opening-balance line. */
+  salesOrderLineId: string | null;
+  itemId: string | null;
+  sku: string | null;
   description: string;
   quantity: string;
   uom: string;
@@ -47,7 +48,9 @@ export interface InvoiceView {
   status: "draft" | "issued" | "void";
   branchId: string;
   customer: { id: string; name: string };
-  salesOrder: { id: string; orderNumber: string };
+  /** Null for an opening-balance invoice (data import): it bills no order. */
+  salesOrder: { id: string; orderNumber: string } | null;
+  isOpeningBalance: boolean;
   currency: string;
   issueDate: string | null;
   dueDate: string | null;

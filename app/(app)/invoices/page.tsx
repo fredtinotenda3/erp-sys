@@ -104,7 +104,7 @@ export default async function InvoicesPage({ searchParams }: { searchParams: Pro
                 <TR key={i.id}>
                   <TD><Link href={`/invoices/${i.id}`} className="font-medium text-primary underline-offset-2 hover:underline">{i.invoiceNumber ?? "Draft"}</Link></TD>
                   <TD>{i.customer.name}</TD>
-                  <TD>{ctx.can("sales_order:read") ? <Link href={`/orders/${i.salesOrder.id}`} className="text-primary hover:underline">{i.salesOrder.orderNumber}</Link> : i.salesOrder.orderNumber}</TD>
+                  <TD>{!i.salesOrder ? <span className="text-muted-foreground">Opening balance</span> : ctx.can("sales_order:read") ? <Link href={`/orders/${i.salesOrder.id}`} className="text-primary hover:underline">{i.salesOrder.orderNumber}</Link> : i.salesOrder.orderNumber}</TD>
                   {multiBranch ? <TD>{ctx.branchName(i.branchId)}</TD> : null}
                   <TD>
                     <span className="flex flex-wrap items-center gap-1">

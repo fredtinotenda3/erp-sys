@@ -45,10 +45,12 @@ export async function smtpTransportFromEnv(): Promise<EmailTransport | null> {
 export function setEmailTransport(t: EmailTransport | null) {
   transport = t;
 }
-async function currentTransport() {
+/** The configured transport (SMTP from env unless one was set); null when email is not configured. */
+export async function currentEmailTransport(): Promise<EmailTransport | null> {
   if (transport === undefined) transport = await smtpTransportFromEnv();
   return transport;
 }
+const currentTransport = currentEmailTransport;
 
 const oneLine = (s: string) => s.replace(/[\r\n\t]+/g, " ").replace(/\s+/g, " ").trim();
 

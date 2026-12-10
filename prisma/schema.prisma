@@ -109,6 +109,9 @@ model Organization {
   taxRates   TaxRate[]
   exchangeRates ExchangeRate[]
 
+  ledgerAccounts LedgerAccount[]
+  journalEntries JournalEntry[]
+  dataImports    DataImport[]
   @@map("organization")
 }
 
@@ -145,6 +148,10 @@ model Branch {
   creditApplications CreditApplication[]
   customerRefunds    CustomerRefund[]
   mrpConversions MrpConversion[]
+  supplierInvoices  SupplierInvoice[]
+  debitNotes        DebitNote[]
+  supplierPayments  SupplierPayment[]
+  journalEntries     JournalEntry[]
   @@unique([orgId, name])
   @@unique([orgId, id]) // lets children do composite FK (orgId, branchId) -> Branch(orgId, id)
   @@map("branch")
@@ -288,6 +295,10 @@ model Currency {
 
   creditApplications CreditApplication[]
   customerRefunds    CustomerRefund[]
+  supplierInvoices SupplierInvoice[]
+  debitNotes       DebitNote[]
+  supplierPayments SupplierPayment[]
+  journalEntries     JournalEntry[]
   @@map("currency")
 }
 
@@ -375,6 +386,7 @@ model Item {
 
   /// Days from releasing an order to having the goods; null = unknown (MRP never assumes 0).
   leadTimeDays Int? @map("lead_time_days")
+  supplierInvoiceLines SupplierInvoiceLine[]
   @@unique([orgId, sku])
   @@unique([orgId, id])
   @@map("item")
@@ -511,6 +523,9 @@ model Supplier {
   purchaseOrders PurchaseOrder[]
   materialLots   MaterialLot[]
 
+  supplierInvoices SupplierInvoice[]
+  debitNotes       DebitNote[]
+  supplierPayments SupplierPayment[]
   @@unique([orgId, id])
   @@map("supplier")
 }
@@ -593,6 +608,7 @@ model PurchaseOrder {
   goodsReceipts GoodsReceipt[]
 
   mrpConversions MrpConversion[]
+  supplierInvoices SupplierInvoice[]
   @@unique([orgId, poNumber])
   @@unique([orgId, id])
   @@index([branchId, status])
@@ -618,6 +634,7 @@ model PurchaseOrderLine {
 
   goodsReceiptLines GoodsReceiptLine[]
 
+  supplierInvoiceLines SupplierInvoiceLine[]
   @@unique([orgId, id])
   @@unique([poId, lineNo])
   @@index([poId])
@@ -2321,8 +2338,10 @@ model Invoice {
   invoiceNumber     String?       @map("invoice_number") // INV-000001, assigned at issue
   customerId        String        @map("customer_id") @db.Uuid
   customer          Customer      @relation(fields: [orgId, customerId], references: [orgId, id])
-  salesOrderId      String        @map("sales_order_id") @db.Uuid
-  salesOrder        SalesOrder    @relation(fields: [orgId, salesOrderId], references: [orgId, id])
+  /// Opening-balance invoice (data import): no sales order, one untaxed line, posts to Opening balance equity.
+  isOpeningBalance  Boolean       @default(false) @map("is_opening_balance")
+  salesOrderId      String?       @map("sales_order_id") @db.Uuid
+  salesOrder        SalesOrder?   @relation(fields: [orgId, salesOrderId], references: [orgId, id])
   status            InvoiceStatus @default(draft)
   currency          String        @db.Char(3)
   // Prices on this invoice include tax (fixed at creation; migration 20261211090000).
@@ -2363,10 +2382,10 @@ model InvoiceLine {
   invoiceId        String         @map("invoice_id") @db.Uuid
   invoice          Invoice        @relation(fields: [orgId, invoiceId], references: [orgId, id], onDelete: Cascade)
   lineNo           Int            @map("line_no")
-  salesOrderLineId String         @map("sales_order_line_id") @db.Uuid
-  salesOrderLine   SalesOrderLine @relation(fields: [orgId, salesOrderLineId], references: [orgId, id])
-  itemId           String         @map("item_id") @db.Uuid
-  item             Item           @relation(fields: [orgId, itemId], references: [orgId, id])
+  salesOrderLineId String?         @map("sales_order_line_id") @db.Uuid
+  salesOrderLine   SalesOrderLine? @relation(fields: [orgId, salesOrderLineId], references: [orgId, id])
+  itemId           String?         @map("item_id") @db.Uuid
+  item             Item?           @relation(fields: [orgId, itemId], references: [orgId, id])
   description      String // item name, frozen at creation
   quantity         Decimal        @db.Decimal(14, 4)
   uom              String
@@ -2473,6 +2492,7 @@ model TaxRate {
   invoiceLineTaxes    InvoiceLineTax[]
   creditNoteLineTaxes CreditNoteLineTax[]
 
+  supplierInvoiceLines SupplierInvoiceLine[]
   @@unique([orgId, code])
   @@unique([orgId, id])
   @@map("tax_rate")
@@ -3017,4 +3037,340 @@ model EmailOutbox {
   @@index([status, nextAttemptAt])
   @@index([orgId, createdAt])
   @@map("email_outbox")
+}
+
+// ---------------------------------------------------------------------------
+// Accounts Payable (migration 20261212090000). Mirrors Receivables: a supplier
+// invoice ("bill") is draft -> posted (BILL-000001) -> void; debit notes credit a
+// posted bill's lines; supplier payments are draft -> recorded (PAY-000001) -> void
+// with append-only allocations. Balance = total - issued debit notes - allocations
+// of recorded payments (SQL supplier_invoice_balance). DB triggers enforce the rules.
+// ---------------------------------------------------------------------------
+enum SupplierInvoiceStatus {
+  draft
+  posted
+  void
+}
+
+enum DebitNoteStatus {
+  draft
+  issued
+  void
+}
+
+enum SupplierPaymentStatus {
+  draft
+  recorded
+  void
+}
+
+model SupplierInvoice {
+  id                String                @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orgId             String                @map("org_id") @db.Uuid
+  branchId          String                @map("branch_id") @db.Uuid
+  branch            Branch                @relation(fields: [orgId, branchId], references: [orgId, id])
+  billNumber        String?               @map("bill_number") // BILL-000001, assigned at posting
+  supplierId        String                @map("supplier_id") @db.Uuid
+  supplier          Supplier              @relation(fields: [orgId, supplierId], references: [orgId, id])
+  purchaseOrderId   String?               @map("purchase_order_id") @db.Uuid
+  purchaseOrder     PurchaseOrder?        @relation(fields: [orgId, purchaseOrderId], references: [orgId, id])
+  // The supplier's own invoice number: required, unique per supplier among non-void bills.
+  supplierReference String                @map("supplier_reference")
+  isOpeningBalance  Boolean               @default(false) @map("is_opening_balance")
+  status            SupplierInvoiceStatus @default(draft)
+  currency          String                @db.Char(3)
+  currencyRef       Currency              @relation(fields: [currency], references: [code])
+  pricesIncludeTax  Boolean               @default(false) @map("prices_include_tax")
+  invoiceDate       DateTime?             @map("invoice_date") @db.Date
+  dueDate           DateTime?             @map("due_date") @db.Date
+  notes             String?
+  clientRequestId   String                @map("client_request_id") @db.Uuid
+  createdById       String?               @map("created_by") @db.Uuid
+  postedAt          DateTime?             @map("posted_at")
+  postedById        String?               @map("posted_by") @db.Uuid
+  voidedAt          DateTime?             @map("voided_at")
+  voidedById        String?               @map("voided_by") @db.Uuid
+  voidReason        String?               @map("void_reason")
+  createdAt         DateTime              @default(now()) @map("created_at")
+  updatedAt         DateTime              @updatedAt @map("updated_at")
+
+  lines       SupplierInvoiceLine[]
+  debitNotes  DebitNote[]
+  allocations SupplierPaymentAllocation[]
+
+  @@unique([orgId, id])
+  @@unique([orgId, billNumber])
+  @@unique([orgId, clientRequestId])
+  @@index([orgId, supplierId])
+  @@index([orgId, purchaseOrderId])
+  @@map("supplier_invoice")
+}
+
+model SupplierInvoiceLine {
+  id                  String             @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orgId               String             @map("org_id") @db.Uuid
+  supplierInvoiceId   String             @map("supplier_invoice_id") @db.Uuid
+  supplierInvoice     SupplierInvoice    @relation(fields: [orgId, supplierInvoiceId], references: [orgId, id], onDelete: Cascade)
+  lineNo              Int                @map("line_no")
+  purchaseOrderLineId String?            @map("purchase_order_line_id") @db.Uuid
+  purchaseOrderLine   PurchaseOrderLine? @relation(fields: [orgId, purchaseOrderLineId], references: [orgId, id])
+  itemId              String?            @map("item_id") @db.Uuid
+  item                Item?              @relation(fields: [orgId, itemId], references: [orgId, id])
+  description         String
+  quantity            Decimal            @db.Decimal(14, 4)
+  uom                 String?
+  unitPrice           Decimal            @map("unit_price") @db.Decimal(14, 4)
+  grossAmount         Decimal            @map("gross_amount") @db.Decimal(14, 4)
+  discountPercent     Decimal            @default(0) @map("discount_percent") @db.Decimal(7, 4)
+  discountAmount      Decimal            @map("discount_amount") @db.Decimal(14, 4)
+  netAmount           Decimal            @map("net_amount") @db.Decimal(14, 4)
+  taxRateId           String?            @map("tax_rate_id") @db.Uuid
+  taxRate             TaxRate?           @relation(fields: [orgId, taxRateId], references: [orgId, id])
+  taxCode             String?            @map("tax_code")
+  taxPercent          Decimal            @default(0) @map("tax_percent") @db.Decimal(7, 4)
+  taxAmount           Decimal            @map("tax_amount") @db.Decimal(14, 4)
+  lineTotal           Decimal            @map("line_total") @db.Decimal(14, 4)
+  currency            String             @db.Char(3)
+  priceIncludesTax    Boolean            @default(false) @map("price_includes_tax")
+  /// The ledger account this line debits (migration 20261212100000); null = Purchases.
+  accountId           String?            @map("account_id") @db.Uuid
+  account             LedgerAccount?     @relation(fields: [orgId, accountId], references: [orgId, id])
+
+  debitNoteLines DebitNoteLine[]
+
+  @@unique([orgId, id])
+  @@unique([supplierInvoiceId, lineNo])
+  @@index([purchaseOrderLineId])
+  @@map("supplier_invoice_line")
+}
+
+model DebitNote {
+  id                String          @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orgId             String          @map("org_id") @db.Uuid
+  branchId          String          @map("branch_id") @db.Uuid
+  branch            Branch          @relation(fields: [orgId, branchId], references: [orgId, id])
+  debitNoteNumber   String?         @map("debit_note_number") // DN-000001, assigned at issue
+  supplierInvoiceId String          @map("supplier_invoice_id") @db.Uuid
+  supplierInvoice   SupplierInvoice @relation(fields: [orgId, supplierInvoiceId], references: [orgId, id])
+  supplierId        String          @map("supplier_id") @db.Uuid
+  supplier          Supplier        @relation(fields: [orgId, supplierId], references: [orgId, id])
+  status            DebitNoteStatus @default(draft)
+  currency          String          @db.Char(3)
+  currencyRef       Currency        @relation(fields: [currency], references: [code])
+  issueDate         DateTime?       @map("issue_date") @db.Date
+  reason            String
+  // The supplier's own credit-note number, when they send one.
+  supplierReference String?         @map("supplier_reference")
+  clientRequestId   String          @map("client_request_id") @db.Uuid
+  createdById       String?         @map("created_by") @db.Uuid
+  issuedAt          DateTime?       @map("issued_at")
+  issuedById        String?         @map("issued_by") @db.Uuid
+  voidedAt          DateTime?       @map("voided_at")
+  voidedById        String?         @map("voided_by") @db.Uuid
+  voidReason        String?         @map("void_reason")
+  createdAt         DateTime        @default(now()) @map("created_at")
+  updatedAt         DateTime        @updatedAt @map("updated_at")
+
+  lines DebitNoteLine[]
+
+  @@unique([orgId, id])
+  @@unique([orgId, debitNoteNumber])
+  @@unique([orgId, clientRequestId])
+  @@index([orgId, supplierInvoiceId])
+  @@map("debit_note")
+}
+
+model DebitNoteLine {
+  id                    String              @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orgId                 String              @map("org_id") @db.Uuid
+  debitNoteId           String              @map("debit_note_id") @db.Uuid
+  debitNote             DebitNote           @relation(fields: [orgId, debitNoteId], references: [orgId, id], onDelete: Cascade)
+  lineNo                Int                 @map("line_no")
+  supplierInvoiceLineId String              @map("supplier_invoice_line_id") @db.Uuid
+  supplierInvoiceLine   SupplierInvoiceLine @relation(fields: [orgId, supplierInvoiceLineId], references: [orgId, id])
+  description           String
+  quantity              Decimal             @db.Decimal(14, 4)
+  unitPrice             Decimal             @map("unit_price") @db.Decimal(14, 4)
+  grossAmount           Decimal             @map("gross_amount") @db.Decimal(14, 4)
+  discountPercent       Decimal             @default(0) @map("discount_percent") @db.Decimal(7, 4)
+  discountAmount        Decimal             @map("discount_amount") @db.Decimal(14, 4)
+  netAmount             Decimal             @map("net_amount") @db.Decimal(14, 4)
+  taxRateId             String?             @map("tax_rate_id") @db.Uuid
+  taxCode               String?             @map("tax_code")
+  taxPercent            Decimal             @default(0) @map("tax_percent") @db.Decimal(7, 4)
+  taxAmount             Decimal             @map("tax_amount") @db.Decimal(14, 4)
+  lineTotal             Decimal             @map("line_total") @db.Decimal(14, 4)
+  currency              String              @db.Char(3)
+  priceIncludesTax      Boolean             @default(false) @map("price_includes_tax")
+
+  @@unique([orgId, id])
+  @@unique([debitNoteId, lineNo])
+  @@index([supplierInvoiceLineId])
+  @@map("debit_note_line")
+}
+
+model SupplierPayment {
+  id              String                @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orgId           String                @map("org_id") @db.Uuid
+  branchId        String                @map("branch_id") @db.Uuid
+  branch          Branch                @relation(fields: [orgId, branchId], references: [orgId, id])
+  paymentNumber   String?               @map("payment_number") // PAY-000001, assigned when recorded
+  supplierId      String                @map("supplier_id") @db.Uuid
+  supplier        Supplier              @relation(fields: [orgId, supplierId], references: [orgId, id])
+  status          SupplierPaymentStatus @default(draft)
+  paidOn          DateTime?             @map("paid_on") @db.Date
+  amount          Decimal               @db.Decimal(14, 4)
+  currency        String                @db.Char(3)
+  currencyRef     Currency              @relation(fields: [currency], references: [code])
+  method          PaymentMethod
+  reference       String?
+  notes           String?
+  clientRequestId String                @map("client_request_id") @db.Uuid
+  createdById     String?               @map("created_by") @db.Uuid
+  recordedAt      DateTime?             @map("recorded_at")
+  recordedById    String?               @map("recorded_by") @db.Uuid
+  voidedAt        DateTime?             @map("voided_at")
+  voidedById      String?               @map("voided_by") @db.Uuid
+  voidReason      String?               @map("void_reason")
+  createdAt       DateTime              @default(now()) @map("created_at")
+  updatedAt       DateTime              @updatedAt @map("updated_at")
+
+  allocations SupplierPaymentAllocation[]
+
+  @@unique([orgId, id])
+  @@unique([orgId, paymentNumber])
+  @@unique([orgId, clientRequestId])
+  @@index([orgId, supplierId])
+  @@map("supplier_payment")
+}
+
+model SupplierPaymentAllocation {
+  id                String          @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orgId             String          @map("org_id") @db.Uuid
+  paymentId         String          @map("payment_id") @db.Uuid
+  payment           SupplierPayment @relation(fields: [orgId, paymentId], references: [orgId, id])
+  supplierInvoiceId String          @map("supplier_invoice_id") @db.Uuid
+  supplierInvoice   SupplierInvoice @relation(fields: [orgId, supplierInvoiceId], references: [orgId, id])
+  amount            Decimal         @db.Decimal(14, 4)
+  clientRequestId   String?         @map("client_request_id") @db.Uuid
+  createdById       String?         @map("created_by") @db.Uuid
+  createdAt         DateTime        @default(now()) @map("created_at")
+
+  @@unique([orgId, id])
+  @@unique([orgId, clientRequestId])
+  @@index([paymentId])
+  @@index([supplierInvoiceId])
+  @@map("supplier_payment_allocation")
+}
+
+// ---------------------------------------------------------------------------
+// General ledger (migration 20261212100000). One chart per organization; balanced,
+// append-only, single-currency journal entries (JE-000001); automatic postings keyed by
+// (sourceType, sourceId, sourceEvent) so a document event posts exactly once. Reports
+// are per currency (no implicit conversion). See docs/GENERAL_LEDGER.md.
+// ---------------------------------------------------------------------------
+enum LedgerAccountType {
+  asset
+  liability
+  equity
+  income
+  expense
+}
+
+model LedgerAccount {
+  id          String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orgId       String            @map("org_id") @db.Uuid
+  org         Organization      @relation(fields: [orgId], references: [id])
+  code        String
+  name        String
+  type        LedgerAccountType
+  /// Set on the accounts the system posts to automatically (cash, bank, accounts_receivable, ...).
+  systemKey   String?           @map("system_key")
+  description String?
+  isActive    Boolean           @default(true) @map("is_active")
+  createdById String?           @map("created_by") @db.Uuid
+  createdAt   DateTime          @default(now()) @map("created_at")
+  updatedAt   DateTime          @updatedAt @map("updated_at")
+
+  journalLines         JournalLine[]
+  supplierInvoiceLines SupplierInvoiceLine[]
+
+  @@unique([orgId, id])
+  @@unique([orgId, code])
+  @@unique([orgId, systemKey])
+  @@map("ledger_account")
+}
+
+model JournalEntry {
+  id              String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orgId           String        @map("org_id") @db.Uuid
+  org             Organization  @relation(fields: [orgId], references: [id])
+  branchId        String?       @map("branch_id") @db.Uuid
+  branch          Branch?       @relation(fields: [orgId, branchId], references: [orgId, id])
+  entryNumber     String        @map("entry_number") // JE-000001
+  entryDate       DateTime      @map("entry_date") @db.Date
+  currency        String        @db.Char(3)
+  currencyRef     Currency      @relation(fields: [currency], references: [code])
+  /// manual | invoice | credit_note | customer_payment | customer_refund | supplier_invoice | debit_note | supplier_payment
+  sourceType      String        @map("source_type")
+  sourceId        String?       @map("source_id") @db.Uuid
+  /// post | void (automatic entries); null for manual journals.
+  sourceEvent     String?       @map("source_event")
+  /// The document's number at posting time (INV-000001, BILL-000004, ...), for display.
+  sourceRef       String?       @map("source_ref")
+  reversesEntryId String?       @map("reverses_entry_id") @db.Uuid
+  reversesEntry   JournalEntry? @relation("reversal", fields: [orgId, reversesEntryId], references: [orgId, id])
+  reversedBy      JournalEntry? @relation("reversal")
+  memo            String?
+  clientRequestId String?       @map("client_request_id") @db.Uuid
+  createdById     String?       @map("created_by") @db.Uuid
+  createdAt       DateTime      @default(now()) @map("created_at")
+
+  lines JournalLine[]
+
+  @@unique([orgId, id])
+  @@unique([orgId, entryNumber])
+  @@unique([orgId, clientRequestId])
+  @@unique([orgId, reversesEntryId])
+  @@unique([orgId, sourceType, sourceId, sourceEvent], map: "journal_entry_source_event_key")
+  @@index([orgId, entryDate])
+  @@map("journal_entry")
+}
+
+model JournalLine {
+  id             String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orgId          String        @map("org_id") @db.Uuid
+  journalEntryId String        @map("journal_entry_id") @db.Uuid
+  journalEntry   JournalEntry  @relation(fields: [orgId, journalEntryId], references: [orgId, id])
+  lineNo         Int           @map("line_no")
+  accountId      String        @map("account_id") @db.Uuid
+  account        LedgerAccount @relation(fields: [orgId, accountId], references: [orgId, id])
+  debit          Decimal       @default(0) @db.Decimal(14, 4)
+  credit         Decimal       @default(0) @db.Decimal(14, 4)
+  memo           String?
+
+  @@unique([orgId, id])
+  @@unique([journalEntryId, lineNo])
+  @@index([accountId])
+  @@map("journal_line")
+}
+
+// One committed CSV import (migration 20261212110000): immutable, keyed by clientRequestId so a
+// retried upload never imports twice. `summary` lists what was created.
+model DataImport {
+  id              String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orgId           String       @map("org_id") @db.Uuid
+  org             Organization @relation(fields: [orgId], references: [id])
+  /// items | customers | suppliers | opening_stock | opening_receivables | opening_payables
+  kind            String
+  fileName        String?      @map("file_name")
+  rowCount        Int          @map("row_count")
+  clientRequestId String       @map("client_request_id") @db.Uuid
+  summary         Json
+  createdById     String?      @map("created_by") @db.Uuid
+  createdAt       DateTime     @default(now()) @map("created_at")
+
+  @@unique([orgId, clientRequestId])
+  @@index([orgId, createdAt])
+  @@map("data_import")
 }

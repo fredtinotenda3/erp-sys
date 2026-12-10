@@ -89,7 +89,7 @@ export default async function ProfitabilityPage({ searchParams }: { searchParams
           <a href={`/api/v1/reports/profitability/export?${exportQ.toString()}`} download className={buttonVariants({ variant: "outline" })} data-print-hide><Download /> Export CSV</a></>}
       />
       <Notice tone="info" className="mb-4">
-        The &ldquo;quoted amount&rdquo; is what the job was quoted, not recognised revenue — nothing here is invoiced or booked. Profit is <strong>gross profit before overhead</strong>: quote minus recorded material and labour cost. Figures are never converted between currencies.
+        The &ldquo;quoted amount&rdquo; is what the job was quoted, not recognised revenue — nothing here is invoiced or booked (for margin on what was actually invoiced, see <Link href="/reports/profitability-invoiced" className="text-primary hover:underline">profitability on invoiced revenue</Link>). Profit is <strong>gross profit before overhead</strong>: quote minus recorded material and labour cost. Figures are never converted between currencies.
       </Notice>
       <FilterBar resetHref="/reports/profitability">
         <FilterField id="from" label="Completed from"><Input id="from" name="from" type="date" defaultValue={from ?? ""} /></FilterField>

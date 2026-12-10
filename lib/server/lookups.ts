@@ -104,3 +104,12 @@ export async function loadPricesIncludeTaxDefault(ctx: PageContext) {
   const r = await load<Awaited<ReturnType<typeof getTaxSettings>>>(() => getTaxSettings(ctx.session));
   return r.ok ? r.data.pricesIncludeTaxDefault : false;
 }
+
+/** Ledger accounts for pickers ("1000 · Cash on hand"); empty when the caller can't read the chart. */
+export async function loadLedgerAccountOptions(ctx: PageContext, types?: string[]) {
+  if (!ctx.can("gl:read") && !ctx.can("bill:create")) return [];
+  const { listAccounts } = await import("../../src/server/modules/ledger/ledger-service");
+  const r = await load<Awaited<ReturnType<typeof listAccounts>>>(() => listAccounts(ctx.session));
+  if (!r.ok) return [];
+  return r.data.filter((a) => !types || types.includes(a.type)).map((a) => ({ id: a.id, label: `${a.code} · ${a.name}`, type: a.type, systemKey: a.systemKey }));
+}

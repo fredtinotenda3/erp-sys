@@ -14,6 +14,7 @@ import { z } from "zod";
 import { prisma } from "../../shared/db";
 import { RateLimitError, UnauthorizedError, ValidationError } from "../../shared/errors";
 import { hashPassword, verifyPassword } from "../../shared/password";
+import { currentEmailTransport } from "../approvals/email-outbox";
 import { recordAudit } from "./audit-service";
 import { assertNotThrottled, throttleClear, throttleHit, throttleKey, type Limit } from "./auth-throttle";
 import type { AuthenticatedSession } from "./session-service";
@@ -44,23 +45,70 @@ export type PasswordResetMailer = (message: ResetMessage) => Promise<void>;
 
 let mailer: PasswordResetMailer | null = null;
 
-/** Production wiring point: register a function that emails the link. Nothing else sends mail. */
+/** Override the delivery (tests, or a deployment that sends another way). null = back to the default. */
 export function setPasswordResetMailer(m: PasswordResetMailer | null): void {
   mailer = m;
 }
 
-// Development-only fallback: with NODE_ENV=development AND PASSWORD_RESET_DEV_OUTBOX=1, the reset link
-// is appended to .dev-outbox/password-reset.log on the developer's machine. It is impossible to turn on
-// in production, and the token never appears in a response or in console output.
+/** The absolute reset link; null when APP_BASE_URL is missing or not http(s) (a relative link is useless in an email). */
+export function resetLink(token: string): string | null {
+  const raw = process.env.APP_BASE_URL?.trim().replace(/\/+$/, "");
+  if (!raw) return null;
+  try {
+    const u = new URL(raw);
+    if (u.protocol !== "https:" && u.protocol !== "http:") return null;
+  } catch {
+    return null;
+  }
+  return `${raw}/reset-password?token=${encodeURIComponent(token)}`;
+}
+
+/** Plain text only; the subject is fixed, so nothing user-typed reaches a header. */
+export function composeResetEmail(m: ResetMessage, link: string): { subject: string; text: string } {
+  const minutes = Math.round(RESET_TOKEN_TTL_MS / 60000);
+  return {
+    subject: "Reset your Operis password",
+    text: [
+      `Someone asked to reset the password for ${m.email} in the organization "${m.organizationSlug}".`,
+      "",
+      `To choose a new password, open this link within ${minutes} minutes:`,
+      link,
+      "",
+      "The link works once. If you didn't ask for this, ignore this email: your password stays the same.",
+    ].join("\n"),
+  };
+}
+
+// Default delivery: the same SMTP transport as notification emails (SMTP_URL + EMAIL_FROM), sent
+// directly and NOT through the email outbox -- the outbox stores message bodies in the database, and the
+// reset link must exist only as its SHA-256 there. Needs APP_BASE_URL for the absolute link.
+async function smtpResetMailer(): Promise<PasswordResetMailer | null> {
+  const transport = await currentEmailTransport();
+  if (!transport) return null;
+  return async (m) => {
+    const link = resetLink(m.token);
+    if (!link) throw new Error("APP_BASE_URL is not set");
+    const { subject, text } = composeResetEmail(m, link);
+    await transport.send({ to: m.email, subject, text });
+  };
+}
+
+// Development-only fallback when no SMTP is configured: with NODE_ENV=development AND
+// PASSWORD_RESET_DEV_OUTBOX=1, the link is appended to .dev-outbox/password-reset.log. It cannot be
+// turned on in production, and the token never appears in a response or in console output.
 async function devOutboxMailer(m: ResetMessage): Promise<void> {
   await mkdir(".dev-outbox", { recursive: true });
-  const base = process.env.APP_BASE_URL ?? "http://localhost:3000";
-  const url = `${base}/reset-password?token=${encodeURIComponent(m.token)}`;
+  const url = resetLink(m.token) ?? `http://localhost:3000/reset-password?token=${encodeURIComponent(m.token)}`;
   await appendFile(".dev-outbox/password-reset.log", `${new Date().toISOString()} ${m.email} (${m.organizationSlug}) ${url}\n`);
 }
 
-function activeMailer(): PasswordResetMailer | null {
+async function activeMailer(): Promise<PasswordResetMailer | null> {
   if (mailer) return mailer;
+  const smtp = await smtpResetMailer();
+  if (smtp) {
+    // A link can't be built without APP_BASE_URL: don't mint a token nobody can use.
+    return resetLink("x") ? smtp : null;
+  }
   if (process.env.NODE_ENV === "development" && process.env.PASSWORD_RESET_DEV_OUTBOX === "1") return devOutboxMailer;
   return null;
 }
@@ -99,10 +147,10 @@ export async function requestPasswordReset(input: unknown, context: RequestConte
   const user = await prisma.user.findFirst({ where: { orgId: org.id, email } });
   if (!user || !user.isActive) return;
 
-  const send = activeMailer();
+  const send = await activeMailer();
   if (!send) {
     // No way to deliver, so do not mint a token nobody can use. No email, token or user id in the log.
-    console.warn("Password reset requested but no mail transport is configured; no token was created.");
+    console.warn("Password reset requested but email is not configured (SMTP_URL, EMAIL_FROM, APP_BASE_URL); no token was created.");
     return;
   }
 

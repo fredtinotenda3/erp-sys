@@ -68,13 +68,15 @@ Same segregation-of-duties precedent as `exchange_rate:create` / `cost:adjust`: 
 
 ## Known limits (deliberate, documented)
 
-- **No tax or discounts yet** (next priority). Lines carry quantity × order price only; adding tax will be
-  additive (new line columns + a tax-rate table), and the frozen line total stays the pre-tax amount.
-- **No credit notes.** Correcting an issued invoice = void (after voiding any applied payment) and re-invoice.
-- **No partial un-allocation.** To move money between invoices, void the payment and record it again.
-- **No cross-currency settlement.** A ZAR receipt can't pay a USD invoice; that needs an explicit,
-  rate-cited FX step, which is not invented here.
-- **Invoices only from shipped sales-order lines.** Advance/deposit invoices and service-only invoices
-  aren't supported yet.
+Updated 2026-12-12 — tax, discounts, credit notes (with returns to stock), refunds and credit applications now exist
+(`CORE_OPS_EXTENSIONS.md`), and every issue/void/payment posts to the general ledger (`GENERAL_LEDGER.md`).
+
+- **No partial un-allocation.** To move money between invoices, void the payment and record it again (credit balances can
+  be moved with a credit application).
+- **No cross-currency settlement.** A ZAR receipt can't pay a USD invoice; that needs an explicit, rate-cited FX step,
+  which is not invented here.
+- **Invoices bill shipped sales-order lines** (plus opening-balance invoices from data import, `DATA_IMPORT.md`).
+  Advance/deposit invoices and service-only invoices aren't supported yet.
 - **Dates are UTC calendar dates** (no organization time zone setting exists yet).
-- Invoicing doesn't change the sales order's status, and profitability still uses quotes, not invoiced revenue.
+- Invoicing doesn't change the sales order's status. Job profitability uses quotes; margin on invoiced revenue is a
+  separate report (`/reports/profitability-invoiced`).

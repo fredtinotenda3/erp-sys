@@ -121,10 +121,12 @@ Also copy `prisma.config.ts` (included in this delivery) to your project root �
 ### 4a. Optional services (all off unless configured; nothing is faked when they are off)
 
 ```
-# Links in emails (absolute URLs). Without it, emails carry app-relative links.
+# Links in emails (absolute URLs). Required for password-reset emails; notification emails without it
+# carry app-relative links.
 APP_BASE_URL="https://erp.example.com"
 
-# Email notifications (approvals + key status changes). Without SMTP, emails queue and wait.
+# Email: notifications (approvals + key status changes; without SMTP they queue and wait) AND
+# password-reset links (sent directly; without SMTP + APP_BASE_URL no reset token is created).
 SMTP_URL="smtps://user:password@smtp.example.com:465"
 EMAIL_FROM="Operis <no-reply@example.com>"
 
@@ -157,6 +159,16 @@ curl -fsS -X POST -H "Authorization: Bearer $INTERNAL_JOB_SECRET" "$APP_BASE_URL
 curl -fsS -X POST -H "Authorization: Bearer $INTERNAL_JOB_SECRET" "$APP_BASE_URL/api/v1/internal/attachments/move-to-object-storage?limit=100"
 ```
 ---
+
+### 4b. After upgrading an existing database to the general ledger (2026-12-12)
+
+Documents committed before the ledger existed (issued invoices, payments, credit notes, refunds) have no
+journal entries yet. Post them once, oldest first (idempotent; safe to repeat), from **Accounting → Chart of
+accounts → "Post them now"**, or:
+
+```bash
+curl -fsS -X POST -b "mops_session=<an Owner/Finance session>" "$APP_BASE_URL/api/v1/ledger/backfill" -H "content-type: application/json" -d '{}'
+```
 
 ## 5. Apply the schema
 
@@ -250,6 +262,12 @@ The isolation tests create and tear down their own organizations/branches/users 
 ---
 
 ## 9. npm audit — the 5 high-severity warnings
+
+> **Status 2026-12-12:** Next.js 16.5.1 (fixes the critical image-optimizer / `use cache` advisories),
+> zod 4.6.7, fast-uri and mysql2 updated. Remaining, deliberately not "fixed" by `npm audit fix --force`:
+> `effect` via the Prisma CLI (build/migrate-time only; npm's only offer is a downgrade to Prisma 6), and
+> `tinypool` via Vitest 3 (dev-only test runner; the fix is Vitest 5, which requires Node 22.12+ — upgrade
+> it together with Node). Nothing remaining ships in the application runtime.
 
 I don't have your actual audit output (no project zip was ever uploaded to this session — see `ARCHITECTURE.md` Section 0). Run:
 

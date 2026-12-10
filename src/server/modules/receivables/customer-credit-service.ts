@@ -11,6 +11,7 @@
 // Balances use ONE definition, SQL invoice_balance() / payment_unallocated() (migration
 // 20261211110000), read under row locks here and re-checked by triggers. Nothing converts currency.
 // Capabilities: credit:apply, refund:record, refund:void (Owner, Finance); reading needs payment:read.
+import { postLedgerForDocument } from "../ledger/posting";
 import { notifyCreator } from "../approvals/notification-service";
 import { z } from "zod";
 import { Prisma } from "../../../generated/prisma/client";
@@ -373,6 +374,7 @@ export async function recordRefund(session: AuthenticatedSession, id: string, in
         orgId: session.orgId, branchId: r.branchId, actorUserId: session.userId, entityType: "customer_refund", entityId: r.id, action: "transition",
         beforeValue: { status: "draft" }, afterValue: { status: "recorded", refundNumber, amount: r.amount.toString(), currency: r.currency.trim(), refundedOn: isoDate(refundedOn) },
       });
+      await postLedgerForDocument(tx, session.orgId, session.userId, { kind: "customer_refund", id: r.id, event: "post" });
       await notifyCreator(tx, session.orgId, {
         creatorId: r.createdById, actorId: session.userId, type: "refund_recorded",
         title: `Refund ${refundNumber} to ${r.customer.name} was recorded`, link: `/refunds/${r.id}`,
@@ -402,6 +404,7 @@ export async function voidRefund(session: AuthenticatedSession, id: string, inpu
         orgId: session.orgId, branchId: r.branchId, actorUserId: session.userId, entityType: "customer_refund", entityId: r.id, action: "transition",
         beforeValue: { status: r.status, refundNumber: r.refundNumber }, afterValue: { status: "void" }, reason: parsed.data.reason,
       });
+      await postLedgerForDocument(tx, session.orgId, session.userId, { kind: "customer_refund", id: r.id, event: "void" });
     });
   } catch (err) {
     throw mapCreditDbError(err);

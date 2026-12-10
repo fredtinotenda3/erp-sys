@@ -74,7 +74,7 @@ const baseItemFields = {
 
 // itemType and sku are create-only — see updateItemSchema's header comment
 // for why they are deliberately not part of the update path.
-const createItemSchema = z
+export const createItemSchema = z
   .object({
     sku: z.string().trim().min(1).max(64),
     itemType: z.enum(ITEM_TYPE_VALUES),

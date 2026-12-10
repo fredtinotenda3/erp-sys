@@ -18,11 +18,11 @@ What is **implemented and tested in this repository**, what is **documentation o
 | Every other API route | A test imports every `route.ts` and proves it answers 401 with no cookie and with a forged cookie |
 
 ### Email delivery: required before production use
-No mail provider exists in this repository. **Until one is wired, production password reset cannot deliver links**, and the code deliberately creates no token in that case (warning logged without email or token).
+Password-reset emails use the same SMTP transport as notification emails (2026-12-12). Set `SMTP_URL`, `EMAIL_FROM` and `APP_BASE_URL` (your https origin, used for the absolute reset link) — see `SETUP_COMMANDS.md` §4a. The reset email is sent **directly**, not through the email outbox: the outbox stores message bodies in the database, and the reset token must exist there only as its SHA-256. If SMTP is not configured, or `APP_BASE_URL` is missing, **no token is created** (a warning without email or token is logged), so nothing undeliverable is ever minted. A failed send is logged without details and answers the same way as a successful one (no account enumeration).
 
-To enable it: at server start call `setPasswordResetMailer(async ({ email, organizationSlug, token, expiresAt }) => { … })` from `src/server/modules/iam/password-service.ts`, send a link of the form `${APP_BASE_URL}/reset-password?token=<token>` over your provider (SMTP/Resend/SES …), and never log the message body. Set `APP_BASE_URL` to your https origin.
+A deployment that sends mail another way can still register its own sender with `setPasswordResetMailer(...)` (`src/server/modules/iam/password-service.ts`); it takes precedence.
 
-Development: set `NODE_ENV=development` and `PASSWORD_RESET_DEV_OUTBOX=1`; links are appended to `.dev-outbox/password-reset.log` (git-ignored). This is impossible to enable when `NODE_ENV=production`.
+Development without SMTP: set `NODE_ENV=development` and `PASSWORD_RESET_DEV_OUTBOX=1`; links are appended to `.dev-outbox/password-reset.log` (git-ignored). This is impossible to enable when `NODE_ENV=production`.
 
 ### Rate limiting: how it works and its limits
 Counters live in the `auth_throttle` table (atomic upsert), because in-memory counters do not work on serverless hosting. Identifiers are hashed. The client address is **fail-closed**: forwarding headers are ordinary request headers a caller can forge, so `clientIp()` (`src/server/shared/http.ts`) trusts them only where the deployment guarantees they are overwritten: on Vercel (`VERCEL` is set by the platform) it uses `x-vercel-forwarded-for`, then `x-real-ip`; anywhere else it uses only the single header named in `TRUSTED_CLIENT_IP_HEADER` (e.g. `x-real-ip` behind nginx, `cf-connecting-ip` behind Cloudflare), and `x-forwarded-for` is never accepted because proxies append to it. The value must be a literal IP address. With no trusted source the address is `undefined`: the per-address counters (login, reset request/confirm) are skipped and the per-account counters still apply, so a forged header can never buy fresh attempts and anonymous callers are never pooled into one shared bucket. Sessions then record no IP. Rows older than a day can be purged with `purgeExpiredThrottles()` (run it from a scheduled job; not scheduled by this repo).
@@ -69,7 +69,7 @@ Recommended and required before real data:
 1. [ ] Roles: `mops_migrator` and `mops_runtime` exist with **different usernames**; runtime URL cannot run DDL (try `CREATE TABLE` as that role in a scratch database; it must fail).
 2. [ ] Secrets set in the host's secret store only: `MIGRATION_DATABASE_URL` (pipeline), `RUNTIME_DATABASE_URL`, `SESSION_SECRET`, `APP_BASE_URL`. No `.env` file deployed.
 3. [ ] `NODE_ENV=production`; `ORG_BOOTSTRAP_TOKEN` **unset** (or set only during onboarding).
-4. [ ] Mail provider wired through `setPasswordResetMailer`; a real reset email received and the link worked once and then failed.
+4. [ ] `SMTP_URL`, `EMAIL_FROM` and `APP_BASE_URL` set; a real reset email received and the link worked once and then failed.
 5. [ ] HTTPS only; confirm the session cookie is `Secure; HttpOnly; SameSite=Lax`.
 6. [ ] Client address: on Vercel nothing to do. Elsewhere set `TRUSTED_CLIENT_IP_HEADER` to a header your proxy **overwrites on every request**, and confirm a request with a forged `X-Real-IP`/`X-Forwarded-For` does not change the address the app sees. If unset, per-address limits are off (per-account limits remain).
 7. [ ] Migrations reviewed, rehearsed on a Neon branch, applied by the pipeline.

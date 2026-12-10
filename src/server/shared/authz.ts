@@ -289,7 +289,35 @@ export type Capability =
   | "overhead:manage"
   // Basic MRP (read-only planning report): the planning roles -- OWNER_ADMIN,
   // OPERATIONS_MANAGER, PRODUCTION_MANAGER, INVENTORY_MANAGER.
-  | "mrp:read";
+  | "mrp:read"
+  // Accounts Payable (migration 20261212090000). Mirrors receivables:
+  // payable:read -- bills, debit notes, supplier payments, AP aging: OWNER_ADMIN,
+  //   OPERATIONS_MANAGER, FINANCE_MANAGER (finance data, same set as invoice:read).
+  // bill:create / debit_note:create -- drafting: also OPERATIONS_MANAGER, who runs purchasing.
+  // bill:post / bill:void / debit_note:issue / debit_note:void -- the binding acts: OWNER_ADMIN +
+  //   FINANCE_MANAGER only, so the person who drafts is not automatically the one who commits.
+  // supplier_payment:record / supplier_payment:void -- money paid out (drafting, recording and
+  //   allocating it; reversing it): OWNER_ADMIN + FINANCE_MANAGER only.
+  | "payable:read"
+  | "bill:create"
+  | "bill:post"
+  | "bill:void"
+  | "debit_note:create"
+  | "debit_note:issue"
+  | "debit_note:void"
+  | "supplier_payment:record"
+  | "supplier_payment:void"
+  // General ledger (migration 20261212100000). Accounting data and policy: OWNER_ADMIN +
+  // FINANCE_MANAGER only. gl:read -- chart of accounts, journals, trial balance and statements.
+  // gl:manage -- the chart of accounts and its control-account mapping, and posting journals for
+  // documents that predate the ledger. gl:journal -- manual journals (post and reverse).
+  | "gl:read"
+  | "gl:manage"
+  | "gl:journal"
+  // Data import (CSV): OWNER_ADMIN, OPERATIONS_MANAGER, FINANCE_MANAGER. Each import ALSO needs
+  // the capability its records need (item:create, customer:create, supplier:create, stock:adjust,
+  // invoice:issue for opening receivables, bill:post for opening payables).
+  | "data:import";
 
 // Deliberately NOT granting user:update_role to anyone but OWNER_ADMIN.
 // Role changes are the one IAM action with privilege-escalation potential
@@ -416,6 +444,19 @@ const CAPABILITIES_BY_ROLE: Readonly<Record<Role, ReadonlySet<Capability>>> = {
     "approval_policy:manage",
     "overhead:manage",
     "mrp:read",
+    "payable:read",
+    "bill:create",
+    "bill:post",
+    "bill:void",
+    "debit_note:create",
+    "debit_note:issue",
+    "debit_note:void",
+    "supplier_payment:record",
+    "supplier_payment:void",
+    "gl:read",
+    "gl:manage",
+    "gl:journal",
+    "data:import",
   ]),
   OPERATIONS_MANAGER: new Set<Capability>([
     "branch:create",
@@ -499,6 +540,10 @@ const CAPABILITIES_BY_ROLE: Readonly<Record<Role, ReadonlySet<Capability>>> = {
     // Decides approvals (never its own) and plans; not approval_policy:manage / overhead:manage.
     "approval:decide",
     "mrp:read",
+    "payable:read",
+    "bill:create",
+    "debit_note:create",
+    "data:import",
   ]),
   PRODUCTION_MANAGER: new Set<Capability>([
     "branch:read",
@@ -694,6 +739,19 @@ const CAPABILITIES_BY_ROLE: Readonly<Record<Role, ReadonlySet<Capability>>> = {
     // Decides approvals (never its own); owns overhead costing policy.
     "approval:decide",
     "overhead:manage",
+    "payable:read",
+    "bill:create",
+    "bill:post",
+    "bill:void",
+    "debit_note:create",
+    "debit_note:issue",
+    "debit_note:void",
+    "supplier_payment:record",
+    "supplier_payment:void",
+    "gl:read",
+    "gl:manage",
+    "gl:journal",
+    "data:import",
   ]),
   VIEWER: new Set<Capability>([
     "branch:read",

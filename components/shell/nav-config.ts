@@ -11,7 +11,7 @@
 // screen ships; once everything has shipped, delete the field.
 import { hasCapability, type Capability, type Role } from "../../src/server/shared/authz";
 
-export type NavIcon = "currency" | "dashboard" | "production" | "inventory" | "catalog" | "orders" | "customers" | "suppliers" | "purchasing" | "quality" | "reports" | "receivables" | "settings" | "approvals" | "planning";
+export type NavIcon = "currency" | "dashboard" | "production" | "inventory" | "catalog" | "orders" | "customers" | "suppliers" | "purchasing" | "quality" | "reports" | "receivables" | "settings" | "approvals" | "planning" | "payables" | "ledger";
 
 export interface NavChild {
   label: string;
@@ -121,6 +121,35 @@ export const NAV_ITEMS: readonly NavItem[] = [
       { label: "AR aging", href: "/receivables/aging", capabilities: ["invoice:read"] },
     ],
   },
+  {
+    label: "Payables",
+    href: "/payables/bills",
+    icon: "payables",
+    capabilities: ["payable:read"],
+    implemented: true,
+    children: [
+      { label: "Bills", href: "/payables/bills", capabilities: ["payable:read"] },
+      { label: "New bill", href: "/payables/bills/new", capabilities: ["bill:create"] },
+      { label: "Debit notes", href: "/payables/debit-notes", capabilities: ["payable:read"] },
+      { label: "Supplier payments", href: "/payables/payments", capabilities: ["payable:read"] },
+      { label: "AP aging", href: "/payables/aging", capabilities: ["payable:read"] },
+    ],
+  },
+  {
+    label: "Accounting",
+    href: "/ledger/trial-balance",
+    icon: "ledger",
+    capabilities: ["gl:read"],
+    implemented: true,
+    children: [
+      { label: "Trial balance", href: "/ledger/trial-balance", capabilities: ["gl:read"] },
+      { label: "Income statement", href: "/ledger/income-statement", capabilities: ["gl:read"] },
+      { label: "Balance sheet", href: "/ledger/balance-sheet", capabilities: ["gl:read"] },
+      { label: "Journals", href: "/ledger/journals", capabilities: ["gl:read"] },
+      { label: "New journal", href: "/ledger/journals/new", capabilities: ["gl:journal"] },
+      { label: "Chart of accounts", href: "/ledger/accounts", capabilities: ["gl:read"] },
+    ],
+  },
   { label: "Exchange rates", href: "/costing/exchange-rates", icon: "currency", capabilities: ["exchange_rate:read"], implemented: true },
   // Everyone who can commit a gated document sees their own requests; deciders see the queue.
   { label: "Approvals", href: "/approvals", icon: "approvals", capabilities: ["approval:decide", "purchase_order:confirm", "credit_note:issue", "stocktake:post"], implemented: true },
@@ -157,6 +186,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
     children: [
       { label: "Job costs", href: "/reports/job-costs", capabilities: ["cost:read"] },
       { label: "Profitability", href: "/reports/profitability", capabilities: ["cost:read"] },
+      { label: "Profitability (invoiced)", href: "/reports/profitability-invoiced", capabilities: ["cost:read"] },
       { label: "WIP valuation", href: "/reports/wip-valuation", capabilities: ["cost:read"] },
       { label: "Overhead rates", href: "/costing/overhead", capabilities: ["cost:read"] },
       { label: "Finished-goods valuation", href: "/reports/fg-valuation", capabilities: ["finished_goods:read"] },
@@ -171,7 +201,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
     // defensive widening pattern used throughout this file. In practice
     // this changes nothing today: industry_profile:manage is OWNER_ADMIN-
     // only, and OWNER_ADMIN already holds user:read.
-    capabilities: ["user:read", "audit_log:read", "industry_profile:manage", "tax_rate:manage", "approval_policy:manage"],
+    capabilities: ["user:read", "audit_log:read", "industry_profile:manage", "tax_rate:manage", "approval_policy:manage", "data:import"],
     implemented: true,
     children: [
       { label: "Users", href: "/settings/users", capabilities: ["user:read"] },
@@ -180,6 +210,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
       { label: "Manufacturing profile", href: "/settings/industry-profile", capabilities: ["industry_profile:manage"] },
       { label: "Tax rates", href: "/settings/tax-rates", capabilities: ["tax_rate:manage"] },
       { label: "Approval rules", href: "/settings/approvals", capabilities: ["approval_policy:manage"] },
+      { label: "Data import", href: "/settings/import", capabilities: ["data:import"] },
     ],
   },
 ] as const;

@@ -173,6 +173,14 @@ Migrations `20261210090000` … `20261210150000` and `20261211090000` … `20261
   confirms a purchase order, completes a job, issues a credit note, records a refund, posts a stocktake or
   voids an invoice. Users switch email off under Account → Notification settings (the bell is unaffected).
 
+## 11. Accounts payable, general ledger, invoiced profitability, data import (2026-12-12)
+
+See `ACCOUNTS_PAYABLE.md`, `GENERAL_LEDGER.md` and `DATA_IMPORT.md`. Invoiced-revenue profitability
+(`/reports/profitability-invoiced`, `GET /api/v1/reports/profitability-invoiced?from&to&groupBy=order_line|customer|product`):
+revenue = net of issued invoices less issued credit notes in the period; cost = the stamped cost of the goods dispatched on
+each order line (average per line), less returns at their own cost; margin only when cost is known and in the revenue's
+currency (otherwise null with the reason). Needs `invoice:read` + `cost:read`.
+
 ## Endpoints
 
 | Area | Endpoints |

@@ -267,3 +267,64 @@ describe("rate limits cannot be dodged with forged forwarding headers", () => {
     }
   });
 });
+
+describe("password reset over the notification SMTP transport", () => {
+  const prevBase = process.env.APP_BASE_URL;
+  afterEach(async () => {
+    const { setEmailTransport } = await import("../../approvals/email-outbox");
+    setEmailTransport(null);
+    if (prevBase === undefined) delete process.env.APP_BASE_URL;
+    else process.env.APP_BASE_URL = prevBase;
+  });
+
+  it("emails an absolute single-use link directly (never via the outbox) that resets the password", async () => {
+    const { setEmailTransport } = await import("../../approvals/email-outbox");
+    const sent: { to: string; subject: string; text: string }[] = [];
+    setEmailTransport({ send: async (e) => void sent.push(e) });
+    process.env.APP_BASE_URL = "https://ops.example.test/";
+    const org = await createTestOrg("pw-smtp");
+    const { email } = await userWith(org);
+
+    await requestPasswordReset({ organizationSlug: await slugOf(org), email }, { ipAddress: uniqueIp() });
+    expect(sent).toHaveLength(1);
+    expect(sent[0].to).toBe(email);
+    expect(sent[0].subject).toBe("Reset your Operis password");
+    const link = sent[0].text.match(/https:\/\/ops\.example\.test\/reset-password\?token=(\S+)/);
+    expect(link).not.toBeNull();
+    const token = decodeURIComponent(link![1]);
+    // The token exists in the database only as its hash, and the outbox never saw the email.
+    expect(await prisma.emailOutbox.count({ where: { orgId: org.organizationId } })).toBe(0);
+    const stored = await prisma.$queryRaw<{ n: bigint }[]>`SELECT count(*) AS n FROM password_reset_token WHERE token_hash = ${createHash("sha256").update(token).digest("hex")}`;
+    expect(Number(stored[0].n)).toBe(1);
+
+    await confirmPasswordReset({ token, newPassword: NEW_PASSWORD }, { ipAddress: uniqueIp() });
+    expect((await login({ organizationId: org.organizationId, email, password: NEW_PASSWORD })).session).toBeTruthy();
+    await expect(confirmPasswordReset({ token, newPassword: "Yet-Another-Passw0rd!" }, { ipAddress: uniqueIp() })).rejects.toBeInstanceOf(ValidationError);
+  });
+
+  it("mints no token when SMTP is configured but APP_BASE_URL is missing (a relative link can't be emailed)", async () => {
+    const { setEmailTransport } = await import("../../approvals/email-outbox");
+    const sent: unknown[] = [];
+    setEmailTransport({ send: async (e) => void sent.push(e) });
+    delete process.env.APP_BASE_URL;
+    const org = await createTestOrg("pw-smtp-nobase");
+    const { email, user } = await userWith(org);
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    await requestPasswordReset({ organizationSlug: await slugOf(org), email }, { ipAddress: uniqueIp() });
+    warn.mockRestore();
+    expect(sent).toHaveLength(0);
+    expect(await prisma.passwordResetToken.count({ where: { userId: user.id } })).toBe(0);
+  });
+
+  it("answers the same way when the send fails and logs no address or link", async () => {
+    const { setEmailTransport } = await import("../../approvals/email-outbox");
+    setEmailTransport({ send: async () => { throw new Error("smtp down for someone@example.test"); } });
+    process.env.APP_BASE_URL = "https://ops.example.test";
+    const org = await createTestOrg("pw-smtp-fail");
+    const { email } = await userWith(org);
+    const err = vi.spyOn(console, "error").mockImplementation(() => {});
+    await expect(requestPasswordReset({ organizationSlug: await slugOf(org), email }, { ipAddress: uniqueIp() })).resolves.toBeUndefined();
+    expect(err).toHaveBeenCalledWith("Password reset delivery failed.");
+    err.mockRestore();
+  });
+});

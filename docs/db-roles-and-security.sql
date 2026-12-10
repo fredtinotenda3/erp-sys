@@ -223,6 +223,25 @@ GRANT UPDATE (status, attempts, next_attempt_at, claimed_at, sent_at, last_error
 -- 20261211140000_attachment_object_storage_and_scanning
 GRANT UPDATE (storage_backend, storage_key, scan_status, scan_engine, scan_signature, scanned_at) ON attachment TO mops_runtime;
 GRANT DELETE ON attachment_blob TO mops_runtime;
+-- Accounts payable, general ledger, data import (migrations 20261212090000..20261212110000, which
+-- also grant themselves, guarded). Column-scoped UPDATE includes updated_at wherever Prisma writes it.
+-- 20261212090000_accounts_payable
+GRANT SELECT, INSERT ON supplier_invoice TO mops_runtime;
+GRANT UPDATE (status, bill_number, supplier_reference, invoice_date, due_date, notes, posted_at, posted_by, voided_at, voided_by, void_reason, updated_at) ON supplier_invoice TO mops_runtime;
+GRANT SELECT, INSERT, DELETE ON supplier_invoice_line TO mops_runtime;
+GRANT SELECT, INSERT ON debit_note TO mops_runtime;
+GRANT UPDATE (status, debit_note_number, issue_date, reason, supplier_reference, issued_at, issued_by, voided_at, voided_by, void_reason, updated_at) ON debit_note TO mops_runtime;
+GRANT SELECT, INSERT, DELETE ON debit_note_line TO mops_runtime;
+GRANT SELECT, INSERT ON supplier_payment TO mops_runtime;
+GRANT UPDATE (status, payment_number, paid_on, amount, method, reference, notes, recorded_at, recorded_by, voided_at, voided_by, void_reason, updated_at) ON supplier_payment TO mops_runtime;
+GRANT SELECT, INSERT ON supplier_payment_allocation TO mops_runtime;
+-- 20261212100000_general_ledger (journal_entry / journal_line: INSERT + SELECT only, append-only)
+GRANT SELECT, INSERT ON ledger_account TO mops_runtime;
+GRANT UPDATE (code, name, type, description, is_active, updated_at) ON ledger_account TO mops_runtime;
+GRANT SELECT, INSERT ON journal_entry TO mops_runtime;
+GRANT SELECT, INSERT ON journal_line TO mops_runtime;
+-- 20261212110000_data_import_and_opening_balances
+GRANT SELECT, INSERT ON data_import TO mops_runtime;
 
 -- ----------------------------------------------------------------------------
 -- The append-only immutability triggers (prevent_mutation() and its four

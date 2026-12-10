@@ -351,3 +351,22 @@ export const RefundStatusBadge = makeBadge({
   recorded: { variant: "status-success", icon: CircleCheck, label: "Recorded" },
   void: { variant: "status-danger", icon: Ban, label: "Void" },
 });
+
+// Accounts payable (migration 20261212090000).
+export const BillStatusBadge = makeBadge({
+  draft: { variant: "status-neutral", icon: CircleDashed, label: "Draft" },
+  posted: { variant: "status-info", icon: CircleCheck, label: "Posted" },
+  void: { variant: "status-danger", icon: Ban, label: "Void" },
+});
+
+export const DebitNoteStatusBadge = makeBadge({
+  draft: { variant: "status-neutral", icon: CircleDashed, label: "Draft" },
+  issued: { variant: "status-info", icon: CircleCheck, label: "Issued" },
+  void: { variant: "status-danger", icon: Ban, label: "Void" },
+});
+
+export const SupplierPaymentStatusBadge = makeBadge({
+  draft: { variant: "status-neutral", icon: CircleDashed, label: "Draft" },
+  recorded: { variant: "status-success", icon: CircleCheck, label: "Recorded" },
+  void: { variant: "status-danger", icon: Ban, label: "Void" },
+});

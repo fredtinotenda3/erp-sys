@@ -36,7 +36,7 @@ import type { AuthenticatedSession } from "../iam/session-service";
 export const CUSTOMER_STATUS_VALUES = ["active", "inactive"] as const;
 export type CustomerStatus = (typeof CUSTOMER_STATUS_VALUES)[number];
 
-const createCustomerSchema = z.object({
+export const createCustomerSchema = z.object({
   name: z.string().trim().min(1).max(200),
   contact: z.string().trim().max(200).optional(),
   address: z.string().trim().max(500).optional(),

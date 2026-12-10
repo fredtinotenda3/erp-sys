@@ -78,10 +78,14 @@ export function returnableQty(list: ReturnableAllocation[] | undefined) {
 export async function postCreditNoteReturns(
   tx: Prisma.TransactionClient,
   session: AuthenticatedSession,
-  cn: { id: string; creditNoteNumber: string; lines: { id: string; lineNo: number; quantity: Prisma.Decimal; returnToStock: boolean; salesOrderLineId: string; sku: string }[] },
+  cn: { id: string; creditNoteNumber: string; lines: { id: string; lineNo: number; quantity: Prisma.Decimal; returnToStock: boolean; salesOrderLineId: string | null; sku: string | null }[] },
 ) {
-  const lines = cn.lines.filter((l) => l.returnToStock);
-  if (lines.length === 0) return 0;
+  const marked = cn.lines.filter((l) => l.returnToStock);
+  if (marked.length === 0) return 0;
+  // An opening-balance line billed no goods: nothing can come back into stock against it.
+  const noGoods = marked.find((l) => l.salesOrderLineId === null);
+  if (noGoods) throw new ConflictError(`Line ${noGoods.lineNo}: an opening-balance amount has no goods to return to stock`);
+  const lines = marked.map((l) => ({ ...l, salesOrderLineId: l.salesOrderLineId as string, sku: l.sku ?? "" }));
   // Serialise returns against the same dispatches (the trigger locks each allocation row as well).
   const soLineIds = [...new Set(lines.map((l) => l.salesOrderLineId))];
   for (const id of soLineIds.sort()) await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${"credit_return:" + id}))`;

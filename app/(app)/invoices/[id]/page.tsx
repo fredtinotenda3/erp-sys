@@ -40,7 +40,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
         crumbs={[{ label: "Invoices", href: "/invoices" }, { label: title }]}
         meta={<>
           <span>Customer: {ctx.can("customer:read") ? <Link href={`/customers/${inv.customer.id}`} className="text-primary hover:underline">{inv.customer.name}</Link> : inv.customer.name}</span>
-          <span>Order: {ctx.can("sales_order:read") ? <Link href={`/orders/${inv.salesOrder.id}`} className="text-primary hover:underline">{inv.salesOrder.orderNumber}</Link> : inv.salesOrder.orderNumber}</span>
+          {inv.salesOrder ? <span>Order: {ctx.can("sales_order:read") ? <Link href={`/orders/${inv.salesOrder.id}`} className="text-primary hover:underline">{inv.salesOrder.orderNumber}</Link> : inv.salesOrder.orderNumber}</span> : <span>Opening balance (imported)</span>}
           <span>Branch: {ctx.branchName(inv.branchId)}</span>
           {inv.issueDate ? <span>Issued: {formatDate(inv.issueDate)}</span> : null}
           {inv.dueDate ? <span>Due: {formatDate(inv.dueDate)}</span> : null}

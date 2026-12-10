@@ -23,7 +23,7 @@ describe("getVisibleNavItems", () => {
     expect(labels("FINANCE_MANAGER")).toContain("Reports");
   });
   it("settings tabs follow the capability behind each one", () => {
-    expect(childLabels("OWNER_ADMIN", "Settings")).toEqual(["Users", "Branches", "Audit log", "Manufacturing profile", "Tax rates", "Approval rules"]);
+    expect(childLabels("OWNER_ADMIN", "Settings")).toEqual(["Users", "Branches", "Audit log", "Manufacturing profile", "Tax rates", "Approval rules", "Data import"]);
     expect(childLabels("OPERATIONS_MANAGER", "Settings")).not.toContain("Manufacturing profile"); // OWNER_ADMIN only
     expect(childLabels("FINANCE_MANAGER", "Settings")).toContain("Audit log");
     expect(childLabels("PRODUCTION_MANAGER", "Settings")).not.toContain("Audit log");
@@ -41,6 +41,14 @@ describe("getVisibleNavItems", () => {
   it("exchange rates are visible to those who may read them, and only to them", () => {
     for (const r of ["OWNER_ADMIN", "OPERATIONS_MANAGER", "FINANCE_MANAGER"] as const) expect(labels(r)).toContain("Exchange rates");
     for (const r of ["PRODUCTION_MANAGER", "INVENTORY_MANAGER", "VIEWER"] as const) expect(labels(r)).not.toContain("Exchange rates");
+  });
+  it("payables and accounting follow the drafting-vs-committing split", () => {
+    expect(childLabels("FINANCE_MANAGER", "Payables")).toEqual(["Bills", "New bill", "Debit notes", "Supplier payments", "AP aging"]);
+    expect(childLabels("OPERATIONS_MANAGER", "Payables")).toContain("New bill");
+    for (const r of ["PRODUCTION_MANAGER", "INVENTORY_MANAGER", "VIEWER", "PRODUCTION_OPERATOR"] as const) expect(labels(r)).not.toContain("Payables");
+    expect(childLabels("FINANCE_MANAGER", "Accounting")).toContain("New journal");
+    for (const r of ["OPERATIONS_MANAGER", "PRODUCTION_MANAGER", "VIEWER"] as const) expect(labels(r)).not.toContain("Accounting");
+    expect(childLabels("INVENTORY_MANAGER", "Settings")).not.toContain("Data import");
   });
   it("receivables are finance-and-management only, and recording money is Owner/Finance only", () => {
     expect(childLabels("FINANCE_MANAGER", "Receivables")).toEqual(["Invoices", "Credit notes", "Payments", "Refunds", "Record payment", "AR aging"]);

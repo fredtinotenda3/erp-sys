@@ -15,6 +15,7 @@
 // (shown on the invoice and in AR as money owed to them; refunds are out of scope).
 // Financial only: a credit note never moves stock. Reading needs invoice:read; drafting
 // credit_note:create; issuing/voiding credit_note:issue / credit_note:void.
+import { postLedgerForDocument } from "../ledger/posting";
 import { notifyCreator } from "../approvals/notification-service";
 import { z } from "zod";
 import { Prisma } from "../../../generated/prisma/client";
@@ -91,7 +92,7 @@ function toView(row: Row) {
       lineNo: l.lineNo,
       invoiceLineId: l.invoiceLineId,
       invoiceLineNo: l.invoiceLine.lineNo,
-      sku: l.invoiceLine.item.sku,
+      sku: l.invoiceLine.item?.sku ?? null,
       description: l.description,
       quantity: l.quantity.toString(),
       uom: l.uom,
@@ -172,7 +173,7 @@ export async function getCreditableLines(session: AuthenticatedSession, invoiceI
   const inv = await findInvoiceInScope(session, invoiceId);
   if (!inv) throw new NotFoundError("Invoice");
   const credited = await creditedByLine(prisma, inv.id);
-  const returnable = await returnableAllocations(prisma, session.orgId, inv.lines.map((l) => l.salesOrderLineId));
+  const returnable = await returnableAllocations(prisma, session.orgId, inv.lines.flatMap((l) => (l.salesOrderLineId ? [l.salesOrderLineId] : [])));
   return {
     invoice: { id: inv.id, invoiceNumber: inv.invoiceNumber, status: inv.status, currency: inv.currency.trim(), customer: inv.customer },
     creditable: inv.status === "issued",
@@ -181,7 +182,7 @@ export async function getCreditableLines(session: AuthenticatedSession, invoiceI
       return {
         invoiceLineId: l.id,
         lineNo: l.lineNo,
-        sku: l.item.sku,
+        sku: l.item?.sku ?? null,
         description: l.description,
         quantity: l.quantity.toString(),
         uom: l.uom,
@@ -194,7 +195,7 @@ export async function getCreditableLines(session: AuthenticatedSession, invoiceI
         remainingCreditable: Prisma.Decimal.max(l.lineTotal.sub(c), ZERO).toString(),
         priceIncludesTax: l.priceIncludesTax,
         // How much of what was dispatched for this order line can still come back into stock.
-        returnableQty: returnableQty(returnable.get(l.salesOrderLineId)).toString(),
+        returnableQty: l.salesOrderLineId ? returnableQty(returnable.get(l.salesOrderLineId)).toString() : "0",
       };
     }),
   };
@@ -388,7 +389,7 @@ export async function issueCreditNote(session: AuthenticatedSession, id: string,
       const returned = await postCreditNoteReturns(tx, session, {
         id: existing.id,
         creditNoteNumber,
-        lines: existing.lines.map((l) => ({ id: l.id, lineNo: l.lineNo, quantity: l.quantity, returnToStock: l.returnToStock, salesOrderLineId: l.invoiceLine.salesOrderLineId, sku: l.invoiceLine.item.sku })),
+        lines: existing.lines.map((l) => ({ id: l.id, lineNo: l.lineNo, quantity: l.quantity, returnToStock: l.returnToStock, salesOrderLineId: l.invoiceLine.salesOrderLineId, sku: l.invoiceLine.item?.sku ?? null })),
       });
       await recordAudit(tx, {
         orgId: session.orgId,
@@ -400,6 +401,7 @@ export async function issueCreditNote(session: AuthenticatedSession, id: string,
         beforeValue: { status: "draft" },
         afterValue: { status: "issued", creditNoteNumber, issueDate: isoDate(issueDate), total: total.toString(), invoiceNumber: existing.invoice.invoiceNumber, stockReturnMovements: returned },
       });
+      await postLedgerForDocument(tx, session.orgId, session.userId, { kind: "credit_note", id: existing.id, event: "post" });
       await notifyCreator(tx, session.orgId, {
         creatorId: existing.createdById, actorId: session.userId, type: "credit_note_issued",
         title: `Credit note ${creditNoteNumber} was issued`, body: `Against ${existing.invoice.invoiceNumber} for ${existing.customer.name}.`, link: `/credit-notes/${existing.id}`,
@@ -437,6 +439,7 @@ export async function voidCreditNote(session: AuthenticatedSession, id: string, 
         afterValue: { status: "void", stockReturnsReversed: reversed },
         reason: parsed.data.reason,
       });
+      await postLedgerForDocument(tx, session.orgId, session.userId, { kind: "credit_note", id: existing.id, event: "void" });
     });
   } catch (err) {
     throw mapReceivablesDbError(mapStockTriggerError(err));

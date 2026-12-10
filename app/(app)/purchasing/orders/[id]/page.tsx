@@ -63,6 +63,7 @@ export default async function PurchaseOrderPage({ params }: { params: Promise<{ 
         actions={<>
           {o.status === "draft" && ctx.can("purchase_order:update") ? <Link href={`/purchasing/orders/${o.id}/edit`} className={buttonVariants({ variant: "outline" })}><Pencil /> Edit draft</Link> : null}
           {canReceive && hasOutstanding ? <Link href={`/purchasing/orders/${o.id}/receive`} className={buttonVariants()}><Truck /> Receive goods</Link> : null}
+          {ctx.can("bill:create") && ["confirmed", "partially_received", "received", "closed"].includes(o.status) ? <Link href={`/payables/bills/new?purchaseOrderId=${o.id}`} className={buttonVariants({ variant: "outline" })}>Enter supplier bill</Link> : null}
           {o.status === "draft" && ctx.can("purchase_order:confirm") && (await isApprovalPolicyActive(ctx.session, "purchase_order")) ? (
             <PostAction path="/api/v1/approvals" label="Send for approval" icon={<ShieldCheck />} variant="outline" title="Send this order for approval?" description="Your organization requires approval to confirm purchase orders above its threshold. Approvers in this branch are notified; once approved you can confirm it." extraBody={{ entityType: "purchase_order", entityId: o.id }} reason={{ field: "note", label: "Note for the approver", minLength: 0, hint: "Optional." }} confirmLabel="Send for approval" />
           ) : null}

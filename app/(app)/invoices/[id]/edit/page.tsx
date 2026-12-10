@@ -18,8 +18,10 @@ export default async function EditInvoicePage({ params }: { params: Promise<{ id
   if (!res.ok) return <LoadFailure status={res.status} message={res.message} what="this invoice" />;
   const inv = res.data;
   if (inv.status !== "draft") redirect(`/invoices/${id}`); // only drafts are editable
+  const order = inv.salesOrder;
+  if (!order) redirect(`/invoices/${id}`); // opening balances come from data import, not edited here
 
-  const billing = await load<Invoiceable>(() => getInvoiceableLines(ctx.session, inv.salesOrder.id));
+  const billing = await load<Invoiceable>(() => getInvoiceableLines(ctx.session, order.id));
   if (!billing.ok) return <LoadFailure status={billing.status} message={billing.message} what="the order's billing position" />;
 
   // This draft's own quantities count as "already invoiced" in the order's position; add them back
@@ -37,12 +39,12 @@ export default async function EditInvoicePage({ params }: { params: Promise<{ id
       <PageHeader
         title="Edit draft invoice"
         crumbs={[{ label: "Invoices", href: "/invoices" }, { label: "Draft invoice", href: `/invoices/${id}` }, { label: "Edit" }]}
-        description={`For ${inv.customer.name}, order ${inv.salesOrder.orderNumber}.`}
+        description={`For ${inv.customer.name}, order ${order.orderNumber}.`}
       />
       <InvoiceForm
         mode="edit"
         invoiceId={inv.id}
-        salesOrderId={inv.salesOrder.id}
+        salesOrderId={order.id}
         currency={inv.currency}
         lines={lines}
         taxRates={await loadTaxRateOptions(ctx)}

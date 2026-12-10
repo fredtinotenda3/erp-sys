@@ -21,13 +21,15 @@ currently the only fully implemented, industry vertical. Other verticals stay op
 ## Priority order
 1. **Highest — what every manufacturer needs**
    1. Invoicing + basic Accounts Receivable — **done 2026-12-09** (`src/server/modules/receivables/`, `docs/RECEIVABLES.md`)
-   2. Tax and discounts
-   3. Stocktakes / cycle counts
-   4. Stock reservations (against sales orders and jobs)
+   2. Tax and discounts — done 2026-12-10/11
+   3. Stocktakes / cycle counts — done 2026-12-10
+   4. Stock reservations (against sales orders and jobs) — done 2026-12-10 (hard 2026-12-11)
 2. **Next:** attachments / document storage; simple notifications and approval workflows; basic
-   overhead allocation; material requirements planning (MRP).
-3. **Lower:** finite scheduling; full general ledger / accounts payable; additional industry verticals
-   (only on clear demand).
+   overhead allocation; material requirements planning (MRP) — all done 2026-12-10/11.
+   **Enterprise completeness (Phase A, 2026-12-12):** accounts payable (`docs/ACCOUNTS_PAYABLE.md`), general-ledger
+   foundation (`docs/GENERAL_LEDGER.md`), invoiced-revenue profitability, data import (`docs/DATA_IMPORT.md`) — done.
+3. **Lower:** finite scheduling; perpetual-inventory GL postings, periods/year-end close, FX revaluation; additional
+   industry verticals (only on clear demand).
 
 ## Industry profiles
 - Keep the existing compile-time registry (`src/server/modules/industry/profile-registry.ts`).

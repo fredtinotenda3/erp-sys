@@ -16,6 +16,7 @@
 //    once: they remain on record but stop counting, so the invoices it paid
 //    become outstanding again. Nothing is edited or deleted.
 //  - Branch-scoped like invoices; out of scope -> "not found".
+import { postLedgerForDocument } from "../ledger/posting";
 import { z } from "zod";
 import { Prisma } from "../../../generated/prisma/client";
 import type { DecimalInput } from "./ar-math";
@@ -308,6 +309,7 @@ export async function recordPayment(session: AuthenticatedSession, input: unknow
         action: "create",
         afterValue: { paymentNumber, customerId: d.customerId, amount: payment.amount.toString(), currency: d.currency, method: d.method, receivedOn: d.receivedOn, allocations: written },
       });
+      await postLedgerForDocument(tx, session.orgId, session.userId, { kind: "customer_payment", id: payment.id, event: "post" });
       return payment.id;
     });
     return { payment: await getPayment(session, id), replayed: false };
@@ -404,6 +406,7 @@ export async function voidPayment(session: AuthenticatedSession, id: string, inp
         afterValue: { status: "void", releasedAllocations: payment.allocations.map((a) => ({ invoiceNumber: a.invoice.invoiceNumber, amount: a.amount.toString() })) },
         reason: parsed.data.reason,
       });
+      await postLedgerForDocument(tx, session.orgId, session.userId, { kind: "customer_payment", id: payment.id, event: "void" });
     });
   } catch (err) {
     throw mapReceivablesDbError(err);

@@ -1,7 +1,7 @@
 // Simple approvals for gated actions (core, industry-agnostic).
 //
 // Gated actions: confirming a purchase order, issuing a credit note, posting a
-// stocktake. An organization switches a gate on with an ApprovalPolicy (optionally
+// stocktake, recording a customer refund, posting a supplier bill, recording a supplier payment. An organization switches a gate on with an ApprovalPolicy (optionally
 // only at or above an amount in a currency). When the gate applies, the action's
 // service calls assertApproved(): it passes only if an APPROVED request exists for
 // that exact record at that exact amount and currency -- edit the record after
@@ -26,7 +26,7 @@ import { recordAudit } from "../iam/audit-service";
 import type { AuthenticatedSession } from "../iam/session-service";
 import { createNotifications } from "./notification-service";
 
-export const APPROVAL_ENTITY_TYPES = ["purchase_order", "credit_note", "stocktake", "customer_refund"] as const;
+export const APPROVAL_ENTITY_TYPES = ["purchase_order", "credit_note", "stocktake", "customer_refund", "supplier_invoice", "supplier_payment"] as const;
 export type ApprovalEntityType = (typeof APPROVAL_ENTITY_TYPES)[number];
 
 const ACTION: Record<ApprovalEntityType, { capability: Capability; label: string; verb: string; path: string }> = {
@@ -34,6 +34,8 @@ const ACTION: Record<ApprovalEntityType, { capability: Capability; label: string
   credit_note: { capability: "credit_note:issue", label: "credit note", verb: "issued", path: "/credit-notes" },
   stocktake: { capability: "stocktake:post", label: "stocktake", verb: "posted", path: "/inventory/stocktakes" },
   customer_refund: { capability: "refund:record", label: "customer refund", verb: "recorded", path: "/refunds" },
+  supplier_invoice: { capability: "bill:post", label: "supplier bill", verb: "posted", path: "/payables/bills" },
+  supplier_payment: { capability: "supplier_payment:record", label: "supplier payment", verb: "recorded", path: "/payables/payments" },
 };
 
 const D = (v: Prisma.Decimal | string | number) => new Prisma.Decimal(v);
@@ -71,6 +73,17 @@ async function loadSubject(db: Db, session: AuthenticatedSession, entityType: Ap
     const rf = await db.customerRefund.findFirst({ where: { orgId: session.orgId, id: entityId, ...scope(session) }, include: { customer: { select: { name: true } } } });
     if (!rf) return null;
     return { branchId: rf.branchId, amount: rf.amount, currency: rf.currency.trim(), summary: `Refund to ${rf.customer.name}`, actionable: rf.status === "draft" };
+  }
+  if (entityType === "supplier_invoice") {
+    const b = await db.supplierInvoice.findFirst({ where: { orgId: session.orgId, id: entityId, ...scope(session) }, include: { lines: { select: { lineTotal: true } }, supplier: { select: { name: true } } } });
+    if (!b) return null;
+    const total = b.lines.reduce((t, l) => t.add(l.lineTotal), ZERO);
+    return { branchId: b.branchId, amount: total, currency: b.currency.trim(), summary: `Bill ${b.supplierReference} from ${b.supplier.name}`, actionable: b.status === "draft" };
+  }
+  if (entityType === "supplier_payment") {
+    const p = await db.supplierPayment.findFirst({ where: { orgId: session.orgId, id: entityId, ...scope(session) }, include: { supplier: { select: { name: true } } } });
+    if (!p) return null;
+    return { branchId: p.branchId, amount: p.amount, currency: p.currency.trim(), summary: `Payment to ${p.supplier.name}`, actionable: p.status === "draft" };
   }
   const st = await db.stocktake.findFirst({ where: { orgId: session.orgId, id: entityId, ...scope(session) }, include: { warehouse: { select: { name: true } } } });
   if (!st) return null;
