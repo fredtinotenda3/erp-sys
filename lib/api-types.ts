@@ -68,6 +68,9 @@ export interface Supplier {
   id: string;
   name: string;
   status: "active" | "inactive";
+  // Supplier management (migration 20261213110000).
+  qualificationStatus?: "unassessed" | "approved" | "conditional" | "blocked";
+  riskLevel?: "low" | "medium" | "high" | null;
 }
 
 export interface Warehouse {

@@ -242,6 +242,39 @@ GRANT SELECT, INSERT ON journal_entry TO mops_runtime;
 GRANT SELECT, INSERT ON journal_line TO mops_runtime;
 -- 20261212110000_data_import_and_opening_balances
 GRANT SELECT, INSERT ON data_import TO mops_runtime;
+-- Bank & cash, requisitions, supplier management, fixed assets, budgets and planned cash items
+-- (migrations 20261213090000..20261213130000, which also grant themselves, guarded).
+-- 20261213090000_bank_and_cash
+GRANT SELECT, INSERT ON bank_account TO mops_runtime;
+GRANT UPDATE (name, bank_name, account_reference, branch_id, reconcile_from, is_active, updated_at) ON bank_account TO mops_runtime;
+GRANT UPDATE (bank_account_id) ON customer_refund TO mops_runtime;
+GRANT UPDATE (bank_account_id) ON supplier_payment TO mops_runtime;
+GRANT SELECT, INSERT ON bank_entry TO mops_runtime;
+GRANT UPDATE (status, voided_at, voided_by, void_reason) ON bank_entry TO mops_runtime;
+GRANT SELECT, INSERT ON bank_statement TO mops_runtime;
+GRANT UPDATE (reconciled_at, reconciled_by) ON bank_statement TO mops_runtime;
+GRANT SELECT, INSERT ON bank_statement_line TO mops_runtime;
+GRANT UPDATE (status, exclude_reason, updated_at) ON bank_statement_line TO mops_runtime;
+GRANT SELECT, INSERT ON bank_match TO mops_runtime;
+GRANT UPDATE (unmatched_at, unmatched_by) ON bank_match TO mops_runtime;
+-- 20261213100000_purchase_requisitions
+GRANT SELECT, INSERT ON purchase_requisition TO mops_runtime;
+GRANT UPDATE (status, purpose, branch_id, needed_by, submitted_at, decided_by, decided_at, decision_note, cancelled_reason, updated_at) ON purchase_requisition TO mops_runtime;
+GRANT SELECT, INSERT, DELETE ON purchase_requisition_line TO mops_runtime;
+GRANT SELECT, INSERT ON purchase_requisition_conversion TO mops_runtime;
+-- 20261213110000_supplier_management
+GRANT SELECT, INSERT ON supplier_review TO mops_runtime;
+-- 20261213120000_fixed_assets
+GRANT SELECT, INSERT ON fixed_asset TO mops_runtime;
+GRANT UPDATE (name, category, description, branch_id, machine_id, status, disposed_on, disposal_proceeds, proceeds_account_id, disposal_note, updated_at) ON fixed_asset TO mops_runtime;
+GRANT SELECT, INSERT ON fixed_asset_depreciation TO mops_runtime;
+-- 20261213130000_budgets_and_cash_forecast
+GRANT SELECT, INSERT, DELETE ON budget TO mops_runtime;
+GRANT UPDATE (name, notes, status, approved_by, approved_at, updated_at) ON budget TO mops_runtime;
+GRANT SELECT, INSERT, DELETE ON budget_line TO mops_runtime;
+GRANT UPDATE (amount) ON budget_line TO mops_runtime;
+GRANT SELECT, INSERT ON cash_forecast_item TO mops_runtime;
+GRANT UPDATE (description, amount, first_date, recurrence, end_date, is_active, updated_at) ON cash_forecast_item TO mops_runtime;
 
 -- ----------------------------------------------------------------------------
 -- The append-only immutability triggers (prevent_mutation() and its four

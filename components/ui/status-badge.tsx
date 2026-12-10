@@ -370,3 +370,43 @@ export const SupplierPaymentStatusBadge = makeBadge({
   recorded: { variant: "status-success", icon: CircleCheck, label: "Recorded" },
   void: { variant: "status-danger", icon: Ban, label: "Void" },
 });
+
+// Bank and cash (migration 20261213090000).
+export const BankEntryStatusBadge = makeBadge({
+  posted: { variant: "status-success", icon: CircleCheck, label: "Posted" },
+  void: { variant: "status-danger", icon: Ban, label: "Void" },
+});
+
+export const StatementLineStatusBadge = makeBadge({
+  unmatched: { variant: "status-warning", icon: CircleDashed, label: "Unmatched" },
+  matched: { variant: "status-success", icon: CircleCheck, label: "Matched" },
+  excluded: { variant: "status-neutral", icon: Ban, label: "Excluded" },
+});
+
+// Purchase requisitions (migration 20261213100000).
+export const RequisitionStatusBadge = makeBadge({
+  draft: { variant: "status-neutral", icon: CircleDashed, label: "Draft" },
+  submitted: { variant: "status-info", icon: Send, label: "Awaiting approval" },
+  approved: { variant: "status-success", icon: CircleCheck, label: "Approved" },
+  rejected: { variant: "status-danger", icon: CircleX, label: "Rejected" },
+  cancelled: { variant: "status-neutral", icon: Ban, label: "Cancelled" },
+});
+
+// Supplier management (migration 20261213110000).
+export const SupplierQualificationBadge = makeBadge({
+  unassessed: { variant: "status-neutral", icon: CircleDashed, label: "Not assessed" },
+  approved: { variant: "status-success", icon: CircleCheck, label: "Approved" },
+  conditional: { variant: "status-warning", icon: TriangleAlert, label: "Conditional" },
+  blocked: { variant: "status-danger", icon: Ban, label: "Blocked" },
+});
+
+// Fixed assets and budgets (migrations 20261213120000, 20261213130000).
+export const AssetStatusBadge = makeBadge({
+  active: { variant: "status-success", icon: CirclePlay, label: "In use" },
+  disposed: { variant: "status-neutral", icon: Ban, label: "Disposed" },
+});
+export const BudgetStatusBadge = makeBadge({
+  draft: { variant: "status-neutral", icon: CircleDashed, label: "Draft" },
+  approved: { variant: "status-success", icon: Lock, label: "Approved" },
+  superseded: { variant: "status-neutral", icon: Ban, label: "Superseded" },
+});

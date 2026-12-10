@@ -14,6 +14,8 @@
 //                          (opening-balance bill: Dr Opening balance equity, Cr Accounts payable)
 //   debit note issued      Dr Accounts payable                  Cr bill line's account (net), Cr Input tax
 //   supplier payment       Dr Accounts payable                  Cr Cash / Bank
+//   bank entry             receipt: Dr bank Cr counter account; payment: Dr counter Cr bank; transfer: Dr to-bank Cr from-bank
+//   (Cash / Bank = the bank account the payment names, else the system Cash or Bank account by method)
 // A void posts the exact reversal of the original entry, dated the day of the void. A document
 // voided before it was ever posted (a draft) posts nothing. Credit applications move credit between
 // two receivables of one customer and post nothing (the control account doesn't change).
@@ -21,8 +23,8 @@ import { Prisma } from "../../../generated/prisma/client";
 import { ZERO } from "../receivables/ar-math";
 import { ensureDefaultChart, type SystemKey } from "./chart";
 
-export type PostableKind = "invoice" | "credit_note" | "customer_payment" | "customer_refund" | "supplier_invoice" | "debit_note" | "supplier_payment";
-export const POSTABLE_KINDS: readonly PostableKind[] = ["invoice", "credit_note", "customer_payment", "customer_refund", "supplier_invoice", "debit_note", "supplier_payment"];
+export type PostableKind = "invoice" | "credit_note" | "customer_payment" | "customer_refund" | "supplier_invoice" | "debit_note" | "supplier_payment" | "bank_entry";
+export const POSTABLE_KINDS: readonly PostableKind[] = ["invoice", "credit_note", "customer_payment", "customer_refund", "supplier_invoice", "debit_note", "supplier_payment", "bank_entry"];
 
 export interface DocumentEvent {
   kind: PostableKind;
@@ -51,6 +53,15 @@ const cr = (accountId: string, amount: Prisma.Decimal, memo?: string): DraftLine
 const sum = <T>(xs: T[], f: (x: T) => Prisma.Decimal) => xs.reduce((t, x) => t.add(f(x)), ZERO);
 const utcDay = (d: Date) => new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
 const cashOrBank = (method: string): SystemKey => (method === "cash" ? "cash" : "bank");
+
+/** The ledger account money moved through: the named bank account's, else the system Cash / Bank account by method. */
+async function moneyAccount(tx: Prisma.TransactionClient, acct: Record<SystemKey, string>, bankAccountId: string | null, method: string): Promise<string> {
+  if (bankAccountId) {
+    const ba = await tx.bankAccount.findUnique({ where: { id: bankAccountId }, select: { ledgerAccountId: true } });
+    if (ba) return ba.ledgerAccountId;
+  }
+  return acct[cashOrBank(method)];
+}
 
 /** Gap-free JE- numbering per organization, under a lock held to the end of the transaction. */
 export async function nextEntryNumber(tx: Prisma.TransactionClient, orgId: string): Promise<string> {
@@ -90,7 +101,7 @@ async function buildPostEntry(tx: Prisma.TransactionClient, orgId: string, kind:
       if (!p) return null;
       return {
         branchId: p.branchId, date: p.receivedOn, currency: p.currency.trim(), ref: p.paymentNumber, memo: `Receipt ${p.paymentNumber} — ${p.customer.name}`,
-        lines: [dr(acct[cashOrBank(p.method)], p.amount), cr(acct.accounts_receivable, p.amount)],
+        lines: [dr(await moneyAccount(tx, acct, p.bankAccountId, p.method), p.amount), cr(acct.accounts_receivable, p.amount)],
       };
     }
     case "customer_refund": {
@@ -98,7 +109,7 @@ async function buildPostEntry(tx: Prisma.TransactionClient, orgId: string, kind:
       if (!r || !r.refundNumber || !r.refundedOn) return null;
       return {
         branchId: r.branchId, date: r.refundedOn, currency: r.currency.trim(), ref: r.refundNumber, memo: `Refund ${r.refundNumber} — ${r.customer.name}`,
-        lines: [dr(acct.accounts_receivable, r.amount), cr(acct[cashOrBank(r.method)], r.amount)],
+        lines: [dr(acct.accounts_receivable, r.amount), cr(await moneyAccount(tx, acct, r.bankAccountId, r.method), r.amount)],
       };
     }
     case "supplier_invoice": {
@@ -132,12 +143,22 @@ async function buildPostEntry(tx: Prisma.TransactionClient, orgId: string, kind:
         lines: [dr(acct.accounts_payable, sum(n.lines, (l) => l.lineTotal)), ...[...byAccount].map(([a, v]) => cr(a, v)), cr(acct.tax_input, sum(n.lines, (l) => l.taxAmount))],
       };
     }
+    case "bank_entry": {
+      const e = await tx.bankEntry.findFirst({ where: { orgId, id }, include: { bankAccount: true, toBankAccount: true } });
+      if (!e) return null;
+      const bank = e.bankAccount.ledgerAccountId;
+      const memo = `Bank entry ${e.entryNumber} — ${e.description}`;
+      const base = { branchId: e.bankAccount.branchId, date: e.entryDate, currency: e.currency.trim(), ref: e.entryNumber, memo };
+      if (e.kind === "transfer") return { ...base, lines: [dr(e.toBankAccount!.ledgerAccountId, e.amount, `From ${e.bankAccount.name}`), cr(bank, e.amount, `To ${e.toBankAccount!.name}`)] };
+      if (e.kind === "receipt") return { ...base, lines: [dr(bank, e.amount), cr(e.counterAccountId!, e.amount, e.description)] };
+      return { ...base, lines: [dr(e.counterAccountId!, e.amount, e.description), cr(bank, e.amount)] };
+    }
     case "supplier_payment": {
       const p = await tx.supplierPayment.findFirst({ where: { orgId, id }, include: { supplier: { select: { name: true } } } });
       if (!p || !p.paymentNumber || !p.paidOn) return null;
       return {
         branchId: p.branchId, date: p.paidOn, currency: p.currency.trim(), ref: p.paymentNumber, memo: `Payment ${p.paymentNumber} — ${p.supplier.name}`,
-        lines: [dr(acct.accounts_payable, p.amount), cr(acct[cashOrBank(p.method)], p.amount)],
+        lines: [dr(acct.accounts_payable, p.amount), cr(await moneyAccount(tx, acct, p.bankAccountId, p.method), p.amount)],
       };
     }
   }
@@ -153,6 +174,7 @@ async function voidedOn(tx: Prisma.TransactionClient, orgId: string, kind: Posta
     : kind === "customer_refund" ? await tx.customerRefund.findFirst(pick)
     : kind === "supplier_invoice" ? await tx.supplierInvoice.findFirst(pick)
     : kind === "debit_note" ? await tx.debitNote.findFirst(pick)
+    : kind === "bank_entry" ? await tx.bankEntry.findFirst(pick)
     : await tx.supplierPayment.findFirst(pick);
   return row?.voidedAt ? utcDay(row.voidedAt) : null;
 }
@@ -175,6 +197,17 @@ async function insertEntry(
     data: lines.map((l, i) => ({ orgId, journalEntryId: entry.id, lineNo: i + 1, accountId: l.accountId, debit: l.debit, credit: l.credit, memo: l.memo ?? null })),
   });
   return entry;
+}
+
+/** Posts one balanced entry for a non-document source (fixed assets, depreciation), keyed for idempotency. */
+export async function postSourcedEntry(
+  tx: Prisma.TransactionClient, orgId: string, userId: string | null,
+  e: { branchId: string | null; date: Date; currency: string; ref: string | null; memo: string; lines: { accountId: string; debit?: Prisma.Decimal; credit?: Prisma.Decimal; memo?: string | null }[] },
+  source: { type: "fixed_asset" | "depreciation"; id: string; event: string },
+) {
+  const done = await tx.journalEntry.findFirst({ where: { orgId, sourceType: source.type, sourceId: source.id, sourceEvent: source.event } });
+  if (done) return done;
+  return insertEntry(tx, orgId, userId, { ...e, lines: e.lines.map((l) => ({ accountId: l.accountId, debit: l.debit ?? ZERO, credit: l.credit ?? ZERO, memo: l.memo ?? null })) }, source);
 }
 
 /**

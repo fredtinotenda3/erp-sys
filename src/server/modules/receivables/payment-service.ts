@@ -16,6 +16,7 @@
 //    once: they remain on record but stop counting, so the invoices it paid
 //    become outstanding again. Nothing is edited or deleted.
 //  - Branch-scoped like invoices; out of scope -> "not found".
+import { assertUsableBankAccount } from "../bank/bank-service";
 import { postLedgerForDocument } from "../ledger/posting";
 import { z } from "zod";
 import { Prisma } from "../../../generated/prisma/client";
@@ -49,6 +50,8 @@ const recordSchema = z
     amount: amountSchema,
     receivedOn: z.string(), // YYYY-MM-DD
     method: z.enum(PAYMENT_METHOD_VALUES),
+    // The bank or cash account the money went into (optional; same currency). Decides the ledger account.
+    bankAccountId: z.string().uuid().optional(),
     reference: z.string().trim().min(1).max(100).optional(),
     notes: z.string().trim().min(1).max(2000).optional(),
     allocations: z
@@ -94,6 +97,7 @@ function toView(session: AuthenticatedSession, row: PaymentRow) {
     amount: row.amount.toString(),
     currency: row.currency.trim(),
     method: row.method,
+    bankAccountId: row.bankAccountId,
     reference: row.reference,
     notes: row.notes,
     // A void payment allocates nothing any more and has nothing left to allocate.
@@ -276,6 +280,7 @@ export async function recordPayment(session: AuthenticatedSession, input: unknow
         SELECT MAX(substring(payment_number from '^RCPT-([0-9]+)$')::int) AS n
           FROM customer_payment WHERE org_id = ${session.orgId}::uuid`;
       const paymentNumber = `RCPT-${String((last[0]?.n ?? 0) + 1).padStart(6, "0")}`;
+      if (d.bankAccountId) await assertUsableBankAccount(tx, session, d.bankAccountId, d.currency);
       const payment = await tx.customerPayment.create({
         data: {
           orgId: session.orgId,
@@ -287,6 +292,7 @@ export async function recordPayment(session: AuthenticatedSession, input: unknow
           amount: D(d.amount),
           currency: d.currency,
           method: d.method,
+          bankAccountId: d.bankAccountId ?? null,
           reference: d.reference ?? null,
           notes: d.notes ?? null,
           clientRequestId: d.clientRequestId,

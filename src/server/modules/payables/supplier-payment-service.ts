@@ -9,6 +9,7 @@
 //    money between bills, void the payment and record it again. Unallocated money stays on the
 //    supplier's account as a prepayment/advance and can be allocated later.
 //  - Records a payment made by other means (bank transfer, cash...); it does not move money.
+import { assertUsableBankAccount } from "../bank/bank-service";
 import { z } from "zod";
 import { Prisma } from "../../../generated/prisma/client";
 import { prisma, type Db } from "../../shared/db";
@@ -37,12 +38,15 @@ const createSchema = z.object({
   currency: z.string().trim().length(3),
   amount: amountSchema,
   method: z.enum(METHODS),
+  // The bank or cash account the money leaves from (optional; same currency). Decides the ledger account.
+  bankAccountId: z.string().uuid().optional(),
   reference: z.string().trim().min(1).max(100).optional(),
   notes: z.string().trim().min(1).max(2000).optional(),
 }).strict();
 const updateSchema = z.object({
   amount: amountSchema.optional(),
   method: z.enum(METHODS).optional(),
+  bankAccountId: z.string().uuid().nullable().optional(),
   reference: z.string().trim().min(1).max(100).nullable().optional(),
   notes: z.string().trim().min(1).max(2000).nullable().optional(),
 }).strict().refine((d) => Object.values(d).some((v) => v !== undefined), "No fields supplied to update");
@@ -77,6 +81,7 @@ function toView(r: Row) {
     amount: r.amount.toString(),
     currency: r.currency.trim(),
     method: r.method,
+    bankAccountId: r.bankAccountId,
     reference: r.reference,
     notes: r.notes,
     allocated: allocated.toString(),
@@ -157,9 +162,10 @@ export async function createSupplierPaymentDraft(session: AuthenticatedSession, 
   if (!fitsCurrency(d.amount, await decimalsOf(prisma, currency))) throw new ValidationError(`The amount has more decimal places than ${currency} allows`);
   try {
     const id = await prisma.$transaction(async (tx) => {
+      if (d.bankAccountId) await assertUsableBankAccount(tx, session, d.bankAccountId, currency);
       const p = await tx.supplierPayment.create({
         data: {
-          orgId: session.orgId, branchId: d.branchId, supplierId: d.supplierId, status: "draft", amount: D(d.amount), currency, method: d.method,
+          orgId: session.orgId, branchId: d.branchId, supplierId: d.supplierId, status: "draft", amount: D(d.amount), currency, method: d.method, bankAccountId: d.bankAccountId ?? null,
           reference: d.reference ?? null, notes: d.notes ?? null, clientRequestId: d.clientRequestId, createdById: session.userId,
         },
       });
@@ -188,9 +194,11 @@ export async function updateSupplierPaymentDraft(session: AuthenticatedSession, 
   if (p.status !== "draft") throw new ConflictError(`Only a draft payment can be edited; this one is ${p.status}`);
   if (parsed.data.amount !== undefined && !fitsCurrency(parsed.data.amount, await decimalsOf(prisma, p.currency.trim()))) throw new ValidationError("The amount has more decimal places than the currency allows");
   await prisma.$transaction(async (tx) => {
+    if (parsed.data.bankAccountId) await assertUsableBankAccount(tx, session, parsed.data.bankAccountId, p.currency.trim());
     const res = await tx.supplierPayment.updateMany({
       where: { id: p.id, status: "draft" },
       data: {
+        ...(parsed.data.bankAccountId !== undefined ? { bankAccountId: parsed.data.bankAccountId } : {}),
         ...(parsed.data.amount !== undefined ? { amount: D(parsed.data.amount) } : {}),
         ...(parsed.data.method !== undefined ? { method: parsed.data.method } : {}),
         ...(parsed.data.reference !== undefined ? { reference: parsed.data.reference } : {}),

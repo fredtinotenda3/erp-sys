@@ -1,5 +1,6 @@
 "use client";
 
+import { BankAccountField, type BankAccountOption } from "../bank/bank-account-field";
 import { useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 
@@ -75,12 +76,13 @@ export function ApplyCreditForm({
 }
 
 /** Drafts a refund out of a payment's unallocated cash or an invoice's credit balance. */
-export function NewRefundForm({ source, currency, available }: { source: { paymentId?: string; invoiceId?: string; label: string }; currency: string; available: string }) {
+export function NewRefundForm({ source, currency, available, bankAccounts = [] }: { source: { paymentId?: string; invoiceId?: string; label: string }; currency: string; available: string; bankAccounts?: BankAccountOption[] }) {
   const router = useRouter();
   const sub = useSubmission();
   const idem = useRef(new IdempotentRequest());
   const [amount, setAmount] = useState(available);
   const [method, setMethod] = useState("bank_transfer");
+  const [bankAccountId, setBankAccountId] = useState("");
   const [reference, setReference] = useState("");
   const [notes, setNotes] = useState("");
 
@@ -91,7 +93,7 @@ export function NewRefundForm({ source, currency, available }: { source: { payme
     if (a.value > Number(available)) return sub.fail(`At most ${formatMoney(available, currency)} is available to refund.`);
     const body = {
       ...(source.paymentId ? { paymentId: source.paymentId } : { invoiceId: source.invoiceId }),
-      amount: a.value, method, ...(reference.trim() ? { reference: reference.trim() } : {}), ...(notes.trim() ? { notes: notes.trim() } : {}),
+      amount: a.value, method, ...(bankAccountId ? { bankAccountId } : {}), ...(reference.trim() ? { reference: reference.trim() } : {}), ...(notes.trim() ? { notes: notes.trim() } : {}),
     };
     const prepared = idem.current.prepare(body);
     if (!prepared.ok) return sub.fail(prepared.reason);
@@ -112,6 +114,7 @@ export function NewRefundForm({ source, currency, available }: { source: { payme
             {Object.entries(PAYMENT_METHOD_LABELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
           </Select>
         </Field>
+        <BankAccountField id="rf-bank" label="Paid from" accounts={bankAccounts} currency={currency} value={bankAccountId} onChange={setBankAccountId} />
         <Field id="rf-ref" label="Reference" hint="Optional — e.g. the bank transfer reference.">
           <Input id="rf-ref" maxLength={100} value={reference} onChange={(e) => setReference(e.target.value)} />
         </Field>

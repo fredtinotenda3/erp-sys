@@ -150,6 +150,22 @@ export const NAV_ITEMS: readonly NavItem[] = [
       { label: "Chart of accounts", href: "/ledger/accounts", capabilities: ["gl:read"] },
     ],
   },
+  // Bank & cash, planning and the asset register. Parent href is the page every member role can open
+  // (budget:read is held by Owner, Operations and Finance; bank and cash flow are Owner/Finance only).
+  {
+    label: "Finance",
+    href: "/budgets",
+    icon: "currency",
+    capabilities: ["bank:read", "cashflow:read", "budget:read", "asset:read"],
+    implemented: true,
+    children: [
+      { label: "Bank & cash", href: "/bank", capabilities: ["bank:read"] },
+      { label: "Bank entries", href: "/bank/entries", capabilities: ["bank:read"] },
+      { label: "Cash-flow forecast", href: "/cash-flow", capabilities: ["cashflow:read"] },
+      { label: "Budgets", href: "/budgets", capabilities: ["budget:read"] },
+      { label: "Fixed assets", href: "/assets", capabilities: ["asset:read"] },
+    ],
+  },
   { label: "Exchange rates", href: "/costing/exchange-rates", icon: "currency", capabilities: ["exchange_rate:read"], implemented: true },
   // Everyone who can commit a gated document sees their own requests; deciders see the queue.
   { label: "Approvals", href: "/approvals", icon: "approvals", capabilities: ["approval:decide", "purchase_order:confirm", "credit_note:issue", "stocktake:post"], implemented: true },
@@ -159,9 +175,11 @@ export const NAV_ITEMS: readonly NavItem[] = [
     label: "Purchasing",
     href: "/purchasing/orders",
     icon: "purchasing",
-    capabilities: ["purchase_order:read", "goods_receipt:read"],
+    capabilities: ["purchase_order:read", "goods_receipt:read", "requisition:read"],
     implemented: true,
     children: [
+      { label: "Requisitions", href: "/purchasing/requisitions", capabilities: ["requisition:read"] },
+      { label: "New requisition", href: "/purchasing/requisitions/new", capabilities: ["requisition:create"] },
       { label: "Purchase orders", href: "/purchasing/orders", capabilities: ["purchase_order:read"] },
       { label: "New purchase order", href: "/purchasing/orders/new", capabilities: ["purchase_order:create"] },
     ],

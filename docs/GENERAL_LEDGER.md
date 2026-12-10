@@ -4,10 +4,12 @@ Core, industry-agnostic foundation. Code: `src/server/modules/ledger/`. Schema: 
 Tests: `src/server/modules/ledger/__tests__/ledger.test.ts` (+ ledger assertions in the payables and import suites).
 
 ## Model
-- **Chart of accounts** per organization: code, name, type (`asset`, `liability`, `equity`, `income`, `expense`). Ten
+- **Chart of accounts** per organization: code, name, type (`asset`, `liability`, `equity`, `income`, `expense`). Fourteen
   **system accounts** are created on first use and are what automatic posting uses: Cash on hand (1000), Bank (1010),
   Accounts receivable (1100), Tax recoverable / input tax (1200), Accounts payable (2000), Tax payable / output tax
-  (2100), Opening balance equity (3000), Retained earnings (3100), Sales revenue (4000), Purchases (5000). Their code and
+  (2100), Opening balance equity (3000), Retained earnings (3100), Sales revenue (4000), Purchases (5000), and for fixed
+  assets (migration `20261213120000`): Property, plant and equipment (1500), Accumulated depreciation (1510, an asset
+  account with a credit balance), Depreciation (6500), Loss (gain) on disposal of assets (6510). Their code and
   name can change; their role, type and active status can't. Accounts are never deleted (deactivate instead); an account
   with postings keeps its type.
 - **Journal entries**: one currency each, dated, gap-free `JE-000001`, at least two lines, each line a debit or a credit,
@@ -23,13 +25,17 @@ Tests: `src/server/modules/ledger/__tests__/ledger.test.ts` (+ ledger assertions
 | Invoice issued | Accounts receivable (total) | Sales revenue (net), Output tax (tax) |
 | Opening-balance invoice (import) | Accounts receivable | Opening balance equity |
 | Credit note issued | Sales revenue (net), Output tax (tax) | Accounts receivable (total) |
-| Customer payment recorded | Cash (method = cash) / Bank (any other method) | Accounts receivable |
-| Customer refund recorded | Accounts receivable | Cash / Bank |
+| Customer payment recorded | The named bank account's ledger account; else Cash (method = cash) / Bank (other methods) | Accounts receivable |
+| Customer refund recorded | Accounts receivable | Named bank account / Cash / Bank |
 | Bill posted | Line account (net; default Purchases), Input tax (tax) | Accounts payable (total) |
 | Opening-balance bill (import) | Opening balance equity | Accounts payable |
 | Debit note issued | Accounts payable (total) | Bill line's account (net), Input tax (tax) |
-| Supplier payment recorded | Accounts payable | Cash / Bank |
-| **Any of the above voided** | the exact reversal of its entry, dated the day of the void | |
+| Supplier payment recorded | Accounts payable | Named bank account / Cash / Bank |
+| Bank entry: receipt / payment / transfer (`docs/BANK_AND_CASH.md`) | Bank / counter account / destination bank | Counter account / bank / source bank |
+| Fixed asset acquired (`docs/FIXED_ASSETS.md`) | Asset account (cost) | Purchases or the bill's account / paid-from account / Opening balance equity + accumulated depreciation |
+| Monthly depreciation | Depreciation expense | Accumulated depreciation |
+| Asset disposed | Accumulated depreciation, proceeds account, loss | Asset account (cost), gain |
+| **Any document above voided** | the exact reversal of its entry, dated the day of the void | |
 
 Credit applications (moving credit between two invoices of one customer) post nothing: the control account doesn't move.
 Each (document, event) posts **at most once** (unique key), so retries can never double-post.
@@ -84,6 +90,8 @@ only. Bill clerks (`bill:create`) can list accounts to choose a bill line's acco
 - Per-currency books; no functional-currency translation, no FX gains/losses, no revaluation.
 - No periods, period locking or year-end close (earnings to date stay in equity until a manual closing journal).
 - One tax payable and one tax recoverable account (no per-rate tax accounts); no tax return report.
-- One Cash and one Bank account for automatic postings (no multiple bank accounts, no bank reconciliation).
+- Multiple bank and cash accounts and bank reconciliation: see `docs/BANK_AND_CASH.md` (each bank account is carried on
+  one asset ledger account; payments that name no bank account still post to the system Cash / Bank account).
 - No cost centres, departments or other dimensions; branch is the only segment.
-- Inventory and COGS are not posted automatically (periodic method above). Payroll, fixed assets: manual journals.
+- Inventory and COGS are not posted automatically (periodic method above). Payroll: manual journals (or bank entries).
+- Budgets read the ledger (`docs/BUDGETS.md`); they never post.

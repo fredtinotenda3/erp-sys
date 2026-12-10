@@ -140,8 +140,8 @@ describe("chart of accounts and backfill", () => {
   it("creates the system accounts once, protects them, and keeps an account's meaning once used", async () => {
     const w = await world("gl-chart");
     const [a1, a2] = await Promise.all([listAccounts(w.owner), listAccounts(w.owner)]);
-    expect(a1.filter((a) => a.systemKey)).toHaveLength(10);
-    expect(a2.filter((a) => a.systemKey)).toHaveLength(10);
+    expect(a1.filter((a) => a.systemKey)).toHaveLength(14);
+    expect(a2.filter((a) => a.systemKey)).toHaveLength(14);
     await expect(createAccount(w.owner, { code: "1000", name: "Petty cash", type: "asset" })).rejects.toThrow(/already used/);
     const bank = await acct(w, "bank");
     await expect(updateAccount(w.owner, bank.id, { isActive: false })).rejects.toThrow(/can't be deactivated/);

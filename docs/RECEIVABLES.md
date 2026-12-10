@@ -80,3 +80,6 @@ Updated 2026-12-12 — tax, discounts, credit notes (with returns to stock), ref
 - **Dates are UTC calendar dates** (no organization time zone setting exists yet).
 - Invoicing doesn't change the sales order's status. Job profitability uses quotes; margin on invoiced revenue is a
   separate report (`/reports/profitability-invoiced`).
+
+## Bank account on payments (2026-12-13)
+Payments and refunds can name the **bank or cash account** the money went through (optional; same currency only — service and database). The ledger posting then uses that account's ledger account instead of the system Cash / Bank account, and the payment appears in that account's cashbook and can be matched on its bank statement. See `docs/BANK_AND_CASH.md`.

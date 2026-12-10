@@ -1,6 +1,6 @@
 // Chart of accounts: the system accounts automatic posting needs, created on first use.
 //
-// An organization's chart starts with ten system accounts (one per system key). They are
+// An organization's chart starts with fourteen system accounts (one per system key). They are
 // configuration, not data: codes and names can be changed and more accounts added at any time, but
 // a system account keeps its key and type and can't be deactivated (DB guard). ensureDefaultChart is
 // idempotent and serialised per organization, so concurrent first postings create each account once.
@@ -17,6 +17,11 @@ export const SYSTEM_ACCOUNTS = [
   { key: "retained_earnings", code: "3100", name: "Retained earnings", type: "equity" },
   { key: "sales_revenue", code: "4000", name: "Sales revenue", type: "income" },
   { key: "purchases", code: "5000", name: "Purchases", type: "expense" },
+  // Fixed assets (migration 20261213120000).
+  { key: "fixed_assets", code: "1500", name: "Property, plant and equipment", type: "asset" },
+  { key: "accumulated_depreciation", code: "1510", name: "Accumulated depreciation", type: "asset" },
+  { key: "depreciation_expense", code: "6500", name: "Depreciation", type: "expense" },
+  { key: "asset_disposal", code: "6510", name: "Loss (gain) on disposal of assets", type: "expense" },
 ] as const;
 
 export type SystemKey = (typeof SYSTEM_ACCOUNTS)[number]["key"];

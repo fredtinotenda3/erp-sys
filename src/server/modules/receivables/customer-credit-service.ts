@@ -11,6 +11,7 @@
 // Balances use ONE definition, SQL invoice_balance() / payment_unallocated() (migration
 // 20261211110000), read under row locks here and re-checked by triggers. Nothing converts currency.
 // Capabilities: credit:apply, refund:record, refund:void (Owner, Finance); reading needs payment:read.
+import { assertUsableBankAccount } from "../bank/bank-service";
 import { postLedgerForDocument } from "../ledger/posting";
 import { notifyCreator } from "../approvals/notification-service";
 import { z } from "zod";
@@ -214,6 +215,7 @@ const createRefundSchema = z
     invoiceId: z.string().uuid().optional(),
     amount: amountSchema,
     method: z.enum(PAYMENT_METHOD_VALUES),
+    bankAccountId: z.string().uuid().optional(),
     reference: z.string().trim().min(1).max(100).optional(),
     notes: z.string().trim().min(1).max(2000).optional(),
   })
@@ -317,9 +319,10 @@ export async function createRefundDraft(session: AuthenticatedSession, input: un
 
   try {
     const id = await prisma.$transaction(async (tx) => {
+      if (d.bankAccountId) await assertUsableBankAccount(tx, session, d.bankAccountId, src.currency);
       const r = await tx.customerRefund.create({
         data: {
-          orgId: session.orgId, branchId: src.branchId, customerId: src.customerId, currency: src.currency, amount, method: d.method,
+          orgId: session.orgId, branchId: src.branchId, customerId: src.customerId, currency: src.currency, amount, method: d.method, bankAccountId: d.bankAccountId ?? null,
           sourcePaymentId: d.paymentId ?? null, sourceInvoiceId: d.invoiceId ?? null, reference: d.reference ?? null, notes: d.notes ?? null,
           clientRequestId: d.clientRequestId, createdById: session.userId,
         },

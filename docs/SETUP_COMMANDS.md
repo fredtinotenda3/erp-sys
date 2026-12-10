@@ -170,6 +170,13 @@ accounts → "Post them now"**, or:
 curl -fsS -X POST -b "mops_session=<an Owner/Finance session>" "$APP_BASE_URL/api/v1/ledger/backfill" -H "content-type: application/json" -d '{}'
 ```
 
+### 4c. After upgrading to bank & cash, requisitions, supplier management, fixed assets, budgets (2026-12-13)
+
+Five migrations (`20261213090000` … `20261213130000`). Nothing to backfill: existing payments keep posting to the
+system Cash / Bank accounts, every supplier starts "not assessed", and the four fixed-asset system accounts
+(1500, 1510, 6500, 6510) are created the first time they're needed. To start reconciling an account that already has
+history, set its **Reconcile from** date (Finance → Bank & cash → the account) so older ledger items count as cleared.
+
 ## 5. Apply the schema
 
 Copy `prisma/schema.prisma` from this delivery into your project's `prisma/` folder.

@@ -137,6 +137,7 @@ export function journalScope(session: AuthenticatedSession): Prisma.JournalEntry
 const SOURCE_PATH: Record<string, string> = {
   invoice: "/invoices", credit_note: "/credit-notes", customer_payment: "/payments", customer_refund: "/refunds",
   supplier_invoice: "/payables/bills", debit_note: "/payables/debit-notes", supplier_payment: "/payables/payments",
+  bank_entry: "/bank/entries", fixed_asset: "/assets",
 };
 
 function journalView(e: JournalRow) {
@@ -339,6 +340,7 @@ async function pendingDocuments(orgId: string, limit: number): Promise<Pending[]
       UNION ALL SELECT 'supplier_invoice', id, status = 'void', invoice_date, created_at FROM supplier_invoice b WHERE org_id = ${orgId}::uuid AND bill_number IS NOT NULL AND EXISTS (SELECT 1 FROM supplier_invoice_line l WHERE l.supplier_invoice_id = b.id AND l.line_total <> 0)
       UNION ALL SELECT 'debit_note', id, status = 'void', issue_date, created_at FROM debit_note n WHERE org_id = ${orgId}::uuid AND debit_note_number IS NOT NULL AND EXISTS (SELECT 1 FROM debit_note_line l WHERE l.debit_note_id = n.id AND l.line_total <> 0)
       UNION ALL SELECT 'supplier_payment', id, status = 'void', paid_on, created_at FROM supplier_payment WHERE org_id = ${orgId}::uuid AND payment_number IS NOT NULL
+      UNION ALL SELECT 'bank_entry', id, status = 'void', entry_date, created_at FROM bank_entry WHERE org_id = ${orgId}::uuid
     )
     SELECT kind, id, voided FROM docs x
      WHERE NOT EXISTS (SELECT 1 FROM journal_entry j WHERE j.org_id = ${orgId}::uuid AND j.source_type = x.kind AND j.source_id = x.id AND j.source_event = 'post')

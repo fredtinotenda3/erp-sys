@@ -155,6 +155,8 @@ async function validateRefs(session: AuthenticatedSession, refs: { supplierId?: 
     const supplier = await prisma.supplier.findFirst({ where: { orgId: session.orgId, id: refs.supplierId } });
     if (!supplier) throw new ValidationError("supplierId does not belong to this organization");
     if (supplier.status !== "active") throw new ValidationError("Cannot place a purchase order with an inactive supplier");
+    // Supplier management (migration 20261213110000): the database refuses it too.
+    if (supplier.qualificationStatus === "blocked") throw new ConflictError(`${supplier.name} is blocked (supplier review): no new orders`);
   }
   if (refs.currency) {
     const c = await prisma.currency.findUnique({ where: { code: refs.currency } });

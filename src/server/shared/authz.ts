@@ -317,7 +317,34 @@ export type Capability =
   // Data import (CSV): OWNER_ADMIN, OPERATIONS_MANAGER, FINANCE_MANAGER. Each import ALSO needs
   // the capability its records need (item:create, customer:create, supplier:create, stock:adjust,
   // invoice:issue for opening receivables, bill:post for opening payables).
-  | "data:import";
+  | "data:import"
+  // Bank and cash (migration 20261213090000): Owner + Finance. bank:read -- bank/cash accounts, cashbooks,
+  // statements and reconciliation status. bank:manage -- setting up bank accounts. bank:entry -- bank entries
+  // (charges, interest, transfers). bank:reconcile -- importing statements, matching, completing reconciliations.
+  | "bank:read"
+  | "bank:manage"
+  | "bank:entry"
+  | "bank:reconcile"
+  // Purchase requisitions (migration 20261213100000). requisition:create -- anyone who needs materials
+  // planned (Owner, Ops, Production, Inventory); requisition:read adds Finance; requisition:approve --
+  // Owner, Ops, Finance, never one's own request. Converting to a PO also needs purchase_order:create.
+  | "requisition:create"
+  | "requisition:read"
+  | "requisition:approve"
+  // Supplier evaluation (qualification, risk, reviews): Owner, Ops, Finance. The scorecard reads with
+  // supplier:read + purchase_order:read.
+  | "supplier:evaluate"
+  // Fixed assets (migration 20261213120000): asset:read -- Owner, Ops, Finance; asset:manage -- register,
+  // depreciate, dispose, transfer: Owner + Finance.
+  | "asset:read"
+  | "asset:manage"
+  // Budgets (migration 20261213130000): budget:read -- Owner, Ops, Finance; budget:manage -- prepare,
+  // approve, version: Owner + Finance.
+  | "budget:read"
+  | "budget:manage"
+  // Cash-flow forecast: Owner + Finance (cashflow:manage -- planned items such as payroll and rent).
+  | "cashflow:read"
+  | "cashflow:manage";
 
 // Deliberately NOT granting user:update_role to anyone but OWNER_ADMIN.
 // Role changes are the one IAM action with privilege-escalation potential
@@ -457,6 +484,20 @@ const CAPABILITIES_BY_ROLE: Readonly<Record<Role, ReadonlySet<Capability>>> = {
     "gl:manage",
     "gl:journal",
     "data:import",
+    "bank:read",
+    "bank:manage",
+    "bank:entry",
+    "bank:reconcile",
+    "requisition:create",
+    "requisition:read",
+    "requisition:approve",
+    "supplier:evaluate",
+    "asset:read",
+    "asset:manage",
+    "budget:read",
+    "budget:manage",
+    "cashflow:read",
+    "cashflow:manage",
   ]),
   OPERATIONS_MANAGER: new Set<Capability>([
     "branch:create",
@@ -544,8 +585,16 @@ const CAPABILITIES_BY_ROLE: Readonly<Record<Role, ReadonlySet<Capability>>> = {
     "bill:create",
     "debit_note:create",
     "data:import",
+    "requisition:create",
+    "requisition:read",
+    "requisition:approve",
+    "supplier:evaluate",
+    "asset:read",
+    "budget:read",
   ]),
   PRODUCTION_MANAGER: new Set<Capability>([
+    "requisition:create",
+    "requisition:read",
     "branch:read",
     "user:read",
     "item:read",
@@ -610,6 +659,8 @@ const CAPABILITIES_BY_ROLE: Readonly<Record<Role, ReadonlySet<Capability>>> = {
   // which this role already holds; it creates no new financial commitment,
   // only records what physically arrived.
   INVENTORY_MANAGER: new Set<Capability>([
+    "requisition:create",
+    "requisition:read",
     "branch:read",
     "user:read",
     "item:create",
@@ -752,6 +803,19 @@ const CAPABILITIES_BY_ROLE: Readonly<Record<Role, ReadonlySet<Capability>>> = {
     "gl:manage",
     "gl:journal",
     "data:import",
+    "bank:read",
+    "bank:manage",
+    "bank:entry",
+    "bank:reconcile",
+    "requisition:read",
+    "requisition:approve",
+    "supplier:evaluate",
+    "asset:read",
+    "asset:manage",
+    "budget:read",
+    "budget:manage",
+    "cashflow:read",
+    "cashflow:manage",
   ]),
   VIEWER: new Set<Capability>([
     "branch:read",

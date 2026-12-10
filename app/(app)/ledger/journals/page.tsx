@@ -17,7 +17,7 @@ import { getPageContext, load, param } from "../../../../lib/server/page-context
 
 export const metadata = { title: "Journals · Operis" };
 const PAGE_SIZE = 50;
-const SOURCES = ["manual", "invoice", "credit_note", "customer_payment", "customer_refund", "supplier_invoice", "debit_note", "supplier_payment"];
+const SOURCES = ["manual", "invoice", "credit_note", "customer_payment", "customer_refund", "supplier_invoice", "debit_note", "supplier_payment", "bank_entry", "fixed_asset", "depreciation"];
 
 export default async function JournalsPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const ctx = await getPageContext();

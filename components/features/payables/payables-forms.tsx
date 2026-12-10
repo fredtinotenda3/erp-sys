@@ -1,5 +1,6 @@
 "use client";
 
+import { BankAccountField, type BankAccountOption } from "../bank/bank-account-field";
 import { useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { Plus, Trash2 } from "lucide-react";
@@ -280,7 +281,7 @@ export function DebitNoteForm({ billId, billNumber, currency, lines }: { billId:
 // Supplier payments
 // ---------------------------------------------------------------------------
 
-export function NewSupplierPaymentForm({ suppliers, branches, currencies, defaults }: { suppliers: Option[]; branches: Option[]; currencies: string[]; defaults?: { supplierId?: string; currency?: string; amount?: string; branchId?: string } }) {
+export function NewSupplierPaymentForm({ suppliers, branches, currencies, defaults, bankAccounts = [] }: { suppliers: Option[]; branches: Option[]; currencies: string[]; bankAccounts?: BankAccountOption[]; defaults?: { supplierId?: string; currency?: string; amount?: string; branchId?: string } }) {
   const router = useRouter();
   const sub = useSubmission();
   const idem = useRef(new IdempotentRequest());
@@ -289,6 +290,7 @@ export function NewSupplierPaymentForm({ suppliers, branches, currencies, defaul
   const [currency, setCurrency] = useState(defaults?.currency ?? currencies[0] ?? "USD");
   const [amount, setAmount] = useState(defaults?.amount ?? "");
   const [method, setMethod] = useState("bank_transfer");
+  const [bankAccountId, setBankAccountId] = useState("");
   const [reference, setReference] = useState("");
   const [notes, setNotes] = useState("");
 
@@ -296,7 +298,8 @@ export function NewSupplierPaymentForm({ suppliers, branches, currencies, defaul
     e.preventDefault();
     const a = parseDecimalInput(amount, { maxDecimals: 2, min: "positive", label: "Amount" });
     if (!a.ok) return sub.fail(a.message);
-    const body = { supplierId, branchId, currency, amount: a.value, method, ...(reference.trim() ? { reference: reference.trim() } : {}), ...(notes.trim() ? { notes: notes.trim() } : {}) };
+    const bank = bankAccounts.find((b) => b.id === bankAccountId && b.currency === currency);
+    const body = { supplierId, branchId, currency, amount: a.value, method, ...(bank ? { bankAccountId: bank.id } : {}), ...(reference.trim() ? { reference: reference.trim() } : {}), ...(notes.trim() ? { notes: notes.trim() } : {}) };
     const prepared = idem.current.prepare(body);
     if (!prepared.ok) return sub.fail(prepared.reason);
     const r = await sub.run(() => apiRequest<{ id: string }>("/api/v1/payables/payments", { method: "POST", body: { clientRequestId: prepared.clientRequestId, ...body } }), { idempotency: idem.current });
@@ -312,6 +315,7 @@ export function NewSupplierPaymentForm({ suppliers, branches, currencies, defaul
         <Field id="sp-currency" label="Currency" required><Select id="sp-currency" value={currency} onChange={(e) => setCurrency(e.target.value)}>{currencies.map((c) => <option key={c} value={c}>{c}</option>)}</Select></Field>
         <Field id="sp-amount" label="Amount" required><Input id="sp-amount" inputMode="decimal" className="text-right" value={amount} onChange={(e) => setAmount(e.target.value)} /></Field>
         <Field id="sp-method" label="Paid by" required><Select id="sp-method" value={method} onChange={(e) => setMethod(e.target.value)}>{Object.entries(PAYMENT_METHOD_LABELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</Select></Field>
+        <BankAccountField id="sp-bank" label="Paid from" accounts={bankAccounts} currency={currency} value={bankAccountId} onChange={setBankAccountId} />
         <Field id="sp-ref" label="Reference" hint="Optional — e.g. the transfer reference."><Input id="sp-ref" maxLength={100} value={reference} onChange={(e) => setReference(e.target.value)} /></Field>
         <div className="sm:col-span-2"><Field id="sp-notes" label="Notes" hint="Optional."><Textarea id="sp-notes" rows={2} maxLength={2000} value={notes} onChange={(e) => setNotes(e.target.value)} /></Field></div>
         <p className="text-sm text-muted-foreground sm:col-span-2">This saves a draft. Record it once the money has actually gone out (approval may be required).</p>

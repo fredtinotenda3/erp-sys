@@ -1,5 +1,6 @@
 "use client";
 
+import { BankAccountField, type BankAccountOption } from "../bank/bank-account-field";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 
@@ -39,12 +40,14 @@ export function PaymentForm({
   currencies,
   defaultBranchId,
   defaultCustomerId,
+  bankAccounts = [],
 }: {
   customers: { id: string; name: string }[];
   branches: { id: string; name: string }[];
   currencies: Currency[];
   defaultBranchId: string | null;
   defaultCustomerId?: string;
+  bankAccounts?: BankAccountOption[];
 }) {
   const router = useRouter();
   const sub = useSubmission();
@@ -55,6 +58,7 @@ export function PaymentForm({
   const [amount, setAmount] = useState("");
   const [receivedOn, setReceivedOn] = useState(isoDateFromToday());
   const [method, setMethod] = useState("bank_transfer");
+  const [bankAccountId, setBankAccountId] = useState("");
   const [reference, setReference] = useState("");
   const [notes, setNotes] = useState("");
   // Fetched open invoices and the amounts typed against them both belong to ONE
@@ -137,6 +141,7 @@ export function PaymentForm({
       amount: amt.ok ? amt.value : 0,
       receivedOn,
       method,
+      bankAccountId: bankAccounts.find((b) => b.id === bankAccountId && b.currency === currency)?.id,
       reference: reference.trim() || undefined,
       notes: notes.trim() || undefined,
       allocations: allocations.length ? allocations : undefined,
@@ -185,6 +190,7 @@ export function PaymentForm({
             {Object.entries(PAYMENT_METHOD_LABELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
           </Select>
         </Field>
+        <BankAccountField id="pay-bank" label="Paid into" accounts={bankAccounts} currency={currency} value={bankAccountId} onChange={setBankAccountId} />
         <Field id="pay-ref" label="Reference" hint="Optional — bank or mobile-money transaction reference.">
           <Input id="pay-ref" value={reference} maxLength={100} onChange={(e) => setReference(e.target.value)} />
         </Field>

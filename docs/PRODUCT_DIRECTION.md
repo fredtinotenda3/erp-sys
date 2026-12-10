@@ -28,6 +28,11 @@ currently the only fully implemented, industry vertical. Other verticals stay op
    overhead allocation; material requirements planning (MRP) — all done 2026-12-10/11.
    **Enterprise completeness (Phase A, 2026-12-12):** accounts payable (`docs/ACCOUNTS_PAYABLE.md`), general-ledger
    foundation (`docs/GENERAL_LEDGER.md`), invoiced-revenue profitability, data import (`docs/DATA_IMPORT.md`) — done.
+   **Enterprise completeness (Phase B, 2026-12-13):** bank & cash management with statement import and reconciliation
+   (`docs/BANK_AND_CASH.md`), purchase requisitions (`docs/PURCHASE_REQUISITIONS.md`), supplier management
+   (`docs/SUPPLIER_MANAGEMENT.md`), fixed assets with depreciation (`docs/FIXED_ASSETS.md`), budgets
+   (`docs/BUDGETS.md`), cash-flow forecast (`docs/CASH_FLOW.md`) — done. All of it posts through, or reads from, the one
+   GL posting model: no finance screen keeps a second set of numbers.
 3. **Lower:** finite scheduling; perpetual-inventory GL postings, periods/year-end close, FX revaluation; additional
    industry verticals (only on clear demand).
 

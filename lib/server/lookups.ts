@@ -113,3 +113,11 @@ export async function loadLedgerAccountOptions(ctx: PageContext, types?: string[
   if (!r.ok) return [];
   return r.data.filter((a) => !types || types.includes(a.type)).map((a) => ({ id: a.id, label: `${a.code} · ${a.name}`, type: a.type, systemKey: a.systemKey }));
 }
+
+/** Active bank and cash accounts for payment forms; empty when there are none or the caller can't use them. */
+export async function loadBankAccountOptions(ctx: PageContext): Promise<{ id: string; name: string; currency: string; kind: "bank" | "cash" }[]> {
+  if (!ctx.can("bank:read") && !ctx.can("payment:record") && !ctx.can("supplier_payment:record") && !ctx.can("refund:record")) return [];
+  const { listBankAccounts } = await import("../../src/server/modules/bank/bank-service");
+  const r = await load<Awaited<ReturnType<typeof listBankAccounts>>>(() => listBankAccounts(ctx.session));
+  return r.ok ? r.data.map((a) => ({ id: a.id, name: a.name, currency: a.currency, kind: a.kind })) : [];
+}

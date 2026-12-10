@@ -78,3 +78,6 @@ payment** (`supplier_payment`), with the usual one-currency threshold; the appro
 - **No cross-currency settlement**, no withholding tax, no payment runs/batches, no bank file export.
 - Payments record money paid by other means; Operis does not move money.
 - Dates are UTC calendar dates.
+
+## Bank account on payments (2026-12-13)
+Payments and refunds can name the **bank or cash account** the money went through (optional; same currency only — service and database). The ledger posting then uses that account's ledger account instead of the system Cash / Bank account, and the payment appears in that account's cashbook and can be matched on its bank statement. See `docs/BANK_AND_CASH.md`.

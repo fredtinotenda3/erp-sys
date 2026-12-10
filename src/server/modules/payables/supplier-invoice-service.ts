@@ -475,9 +475,10 @@ export async function createBillDraft(session: AuthenticatedSession, input: unkn
     assertBranchAccess(session, branchId);
     const branch = await prisma.branch.findFirst({ where: { orgId: session.orgId, id: branchId }, select: { isActive: true } });
     if (!branch) throw new NotFoundError("Branch");
-    const supplier = await prisma.supplier.findFirst({ where: { orgId: session.orgId, id: supplierId }, select: { status: true } });
+    const supplier = await prisma.supplier.findFirst({ where: { orgId: session.orgId, id: supplierId }, select: { status: true, qualificationStatus: true, name: true } });
     if (!supplier) throw new NotFoundError("Supplier");
     if (supplier.status !== "active") throw new ValidationError("Cannot bill from an inactive supplier");
+    if (supplier.qualificationStatus === "blocked") throw new ConflictError(`${supplier.name} is blocked (supplier review): only bills against earlier purchase orders are accepted`);
   }
   const decimals = await currencyDecimals(prisma, currency);
 

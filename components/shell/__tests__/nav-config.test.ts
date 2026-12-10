@@ -50,6 +50,12 @@ describe("getVisibleNavItems", () => {
     for (const r of ["OPERATIONS_MANAGER", "PRODUCTION_MANAGER", "VIEWER"] as const) expect(labels(r)).not.toContain("Accounting");
     expect(childLabels("INVENTORY_MANAGER", "Settings")).not.toContain("Data import");
   });
+  it("finance: bank and cash flow are Owner/Finance; budgets and assets also visible to Operations; requisitions for requesters", () => {
+    expect(childLabels("FINANCE_MANAGER", "Finance")).toEqual(["Bank & cash", "Bank entries", "Cash-flow forecast", "Budgets", "Fixed assets"]);
+    expect(childLabels("OPERATIONS_MANAGER", "Finance")).toEqual(["Budgets", "Fixed assets"]);
+    for (const r of ["PRODUCTION_MANAGER", "INVENTORY_MANAGER", "VIEWER", "PRODUCTION_OPERATOR"] as const) expect(labels(r)).not.toContain("Finance");
+    expect(childLabels("PRODUCTION_MANAGER", "Purchasing")).toEqual(expect.arrayContaining(["Requisitions", "New requisition"]));
+  });
   it("receivables are finance-and-management only, and recording money is Owner/Finance only", () => {
     expect(childLabels("FINANCE_MANAGER", "Receivables")).toEqual(["Invoices", "Credit notes", "Payments", "Refunds", "Record payment", "AR aging"]);
     expect(childLabels("OPERATIONS_MANAGER", "Receivables")).toEqual(["Invoices", "Credit notes", "Payments", "Refunds", "AR aging"]); // no payment:record

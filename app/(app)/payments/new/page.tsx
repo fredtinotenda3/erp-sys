@@ -3,7 +3,7 @@ import { PageHeader } from "../../../../components/ui/page-header";
 import { AccessDenied, ErrorState } from "../../../../components/ui/states";
 import { isUuid } from "../../../../lib/validate";
 import { getPageContext, param } from "../../../../lib/server/page-context";
-import { loadCurrencies, loadCustomers } from "../../../../lib/server/lookups";
+import { loadBankAccountOptions, loadCurrencies, loadCustomers } from "../../../../lib/server/lookups";
 
 export const metadata = { title: "Record payment · Operis" };
 
@@ -12,7 +12,7 @@ export default async function NewPaymentPage({ searchParams }: { searchParams: P
   if (!ctx.can("payment:record")) return <AccessDenied what="recording payments" />;
   const sp = await searchParams;
   const cParam = param(sp.customerId);
-  const [customers, currencies] = await Promise.all([loadCustomers(ctx), loadCurrencies()]);
+  const [customers, currencies, bankAccounts] = await Promise.all([loadCustomers(ctx), loadCurrencies(), loadBankAccountOptions(ctx)]);
   if (!customers.available) return <ErrorState message="The customer list couldn't be loaded. Try again in a moment." />;
 
   return (
@@ -23,6 +23,7 @@ export default async function NewPaymentPage({ searchParams }: { searchParams: P
         description="Record money the customer has actually paid. Apply it to open invoices now, or leave it on their account and allocate it later."
       />
       <PaymentForm
+        bankAccounts={bankAccounts}
         customers={customers.list.map((c) => ({ id: c.id, name: c.name }))}
         branches={ctx.me.branches}
         currencies={currencies}

@@ -1,4 +1,5 @@
 import { getInvoice } from "../../../../src/server/modules/receivables/invoice-service";
+import { loadBankAccountOptions } from "../../../../lib/server/lookups";
 import { getPayment } from "../../../../src/server/modules/receivables/payment-service";
 import { NewRefundForm } from "../../../../components/features/receivables/customer-credit-forms";
 import { Notice } from "../../../../components/ui/notice";
@@ -39,7 +40,7 @@ export default async function NewRefundPage({ searchParams }: { searchParams: Pr
   return (
     <>
       <PageHeader title="New refund" crumbs={[{ label: "Refunds", href: "/refunds" }, { label: "New" }]} description={`Money paid back to ${customer}. It is saved as a draft; recording it numbers it and takes the money off the customer's credit.`} />
-      {Number(available) > 0 ? <NewRefundForm source={source} currency={currency} available={available} /> : <Notice tone="info">Nothing is available to refund from {source.label}.</Notice>}
+      {Number(available) > 0 ? <NewRefundForm source={source} currency={currency} available={available} bankAccounts={await loadBankAccountOptions(ctx)} /> : <Notice tone="info">Nothing is available to refund from {source.label}.</Notice>}
     </>
   );
 }
