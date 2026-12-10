@@ -248,6 +248,10 @@ export type Capability =
   | "payment:read"
   | "payment:record"
   | "payment:void"
+  // Customer credit (core): move an invoice's credit balance onto another invoice; refunds.
+  | "credit:apply"
+  | "refund:record"
+  | "refund:void"
   // Tax rates (migration 20261210090000). Managing the org's tax table is a
   // financial-integrity act: OWNER_ADMIN + FINANCE_MANAGER only (same narrowing
   // as exchange_rate:create). Reading rates needs invoice:read or this.
@@ -396,6 +400,9 @@ const CAPABILITIES_BY_ROLE: Readonly<Record<Role, ReadonlySet<Capability>>> = {
     "payment:read",
     "payment:record",
     "payment:void",
+    "credit:apply",
+    "refund:record",
+    "refund:void",
     // Tax, credit notes, stocktakes, reservations (2026-12-10).
     "tax_rate:manage",
     "credit_note:create",
@@ -675,6 +682,9 @@ const CAPABILITIES_BY_ROLE: Readonly<Record<Role, ReadonlySet<Capability>>> = {
     "payment:read",
     "payment:record",
     "payment:void",
+    "credit:apply",
+    "refund:record",
+    "refund:void",
     // Owns tax and credit notes; approves (posts) stocktake variances but does not count.
     "tax_rate:manage",
     "credit_note:create",

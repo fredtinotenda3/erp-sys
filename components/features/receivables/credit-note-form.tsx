@@ -30,6 +30,8 @@ export interface CreditableLine {
   taxPercent: string;
   lineTotal: string;
   remainingCreditable: string;
+  /** How much of what was dispatched for this order line can still come back into stock. */
+  returnableQty: string;
 }
 
 interface Row {
@@ -37,6 +39,8 @@ interface Row {
   quantity: string;
   /** "" = the invoiced price (a returned/short quantity); lower = a price correction. */
   unitPrice: string;
+  /** The goods physically came back: they re-enter stock when the credit note is issued. */
+  returnToStock: boolean;
 }
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
@@ -59,7 +63,7 @@ export function CreditNoteForm({
   /** For edit, remainingCreditable must already include this draft's own amounts. */
   lines: CreditableLine[];
   creditNoteId?: string;
-  initial?: { reason: string; rows: Record<string, { quantity: string; unitPrice: string }> };
+  initial?: { reason: string; rows: Record<string, { quantity: string; unitPrice: string; returnToStock: boolean }> };
 }) {
   const router = useRouter();
   const sub = useSubmission();
@@ -68,7 +72,7 @@ export function CreditNoteForm({
     Object.fromEntries(
       lines.map((l) => {
         const i = initial?.rows[l.invoiceLineId];
-        return [l.invoiceLineId, { included: Boolean(i), quantity: i?.quantity ?? "", unitPrice: i && i.unitPrice !== l.unitPrice ? i.unitPrice : "" }];
+        return [l.invoiceLineId, { included: Boolean(i), quantity: i?.quantity ?? "", unitPrice: i && i.unitPrice !== l.unitPrice ? i.unitPrice : "", returnToStock: i?.returnToStock ?? false }];
       }),
     ),
   );
@@ -90,7 +94,7 @@ export function CreditNoteForm({
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const problems: Record<string, string> = {};
-    const payload: { invoiceLineId: string; quantity: number; unitPrice?: number }[] = [];
+    const payload: { invoiceLineId: string; quantity: number; unitPrice?: number; returnToStock?: boolean }[] = [];
     for (const l of lines) {
       const r = rows[l.invoiceLineId]!;
       if (!r.included) continue;
@@ -104,7 +108,11 @@ export function CreditNoteForm({
         if (p.value > Number(l.unitPrice)) { problems[`${l.invoiceLineId}.unitPrice`] = `At most the invoiced ${formatMoney(l.unitPrice, currency)}.`; continue; }
         unitPrice = p.value;
       }
-      payload.push({ invoiceLineId: l.invoiceLineId, quantity: q.value, ...(unitPrice !== undefined ? { unitPrice } : {}) });
+      if (r.returnToStock) {
+        if (unitPrice !== undefined) { problems[`${l.invoiceLineId}.unitPrice`] = "Returned goods are credited at the invoiced price."; continue; }
+        if (q.value > Number(l.returnableQty)) { problems[`${l.invoiceLineId}.quantity`] = `Only ${formatQuantity(l.returnableQty, l.uom)} can come back into stock.`; continue; }
+      }
+      payload.push({ invoiceLineId: l.invoiceLineId, quantity: q.value, ...(unitPrice !== undefined ? { unitPrice } : {}), ...(r.returnToStock ? { returnToStock: true } : {}) });
     }
     if (reason.trim().length < 5) problems.reason = "Give a reason of at least 5 characters.";
     if (payload.length === 0 && !Object.keys(problems).some((k) => k.includes("."))) problems.form = "Include at least one line.";
@@ -137,6 +145,7 @@ export function CreditNoteForm({
               <TH className="text-right">Left to credit</TH>
               <TH className="text-right">Credit quantity</TH>
               <TH className="text-right">Credit unit price</TH>
+              <TH>Back into stock</TH>
             </tr>
           </THead>
           <TBody>
@@ -169,6 +178,13 @@ export function CreditNoteForm({
                       </Field>
                       <span className="text-xs text-muted-foreground">blank = invoiced price</span>
                     </div>
+                  </TD>
+                  <TD>
+                    <label className="flex items-center gap-1.5 text-xs">
+                      <input type="checkbox" className="size-4" checked={r.returnToStock} disabled={!r.included || Number(l.returnableQty) <= 0 || r.unitPrice.trim() !== ""}
+                        onChange={(e) => setRow(l.invoiceLineId, { returnToStock: e.target.checked })} />
+                      {Number(l.returnableQty) > 0 ? `up to ${formatQuantity(l.returnableQty, l.uom)}` : "nothing to return"}
+                    </label>
                   </TD>
                 </TR>
               );

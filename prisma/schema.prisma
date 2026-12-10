@@ -96,6 +96,8 @@ model Organization {
   // constrained at the DB level to always be a JSON array (see migration).
   industryProfile       IndustryProfile @default(general) @map("industry_profile")
   industryProfileModules Json           @default("[]") @map("industry_profile_modules")
+  // Default for new invoices: entered prices include tax.
+  pricesIncludeTaxDefault Boolean @default(false) @map("prices_include_tax_default")
 
   branches  Branch[]
   users     User[]
@@ -140,6 +142,9 @@ model Branch {
   // Milestone 6 additions
   moulds               Mould[]
 
+  creditApplications CreditApplication[]
+  customerRefunds    CustomerRefund[]
+  mrpConversions MrpConversion[]
   @@unique([orgId, name])
   @@unique([orgId, id]) // lets children do composite FK (orgId, branchId) -> Branch(orgId, id)
   @@map("branch")
@@ -164,6 +169,9 @@ model User {
   passwordResetTokens PasswordResetToken[]
   auditActions        AuditLog[]
 
+  /// Also email me my notifications (migration 20261211130000). Default on.
+  emailNotifications Boolean @default(true) @map("email_notifications")
+  emails             EmailOutbox[]
   @@unique([orgId, email])
   @@unique([orgId, id])
   @@map("app_user")
@@ -278,6 +286,8 @@ model Currency {
   creditNotes          CreditNote[]
   overheadRates        OverheadRate[]
 
+  creditApplications CreditApplication[]
+  customerRefunds    CustomerRefund[]
   @@map("currency")
 }
 
@@ -363,6 +373,8 @@ model Item {
   plasticsProductSpec        PlasticsProductSpec?
   compatibleMoulds           Mould[]
 
+  /// Days from releasing an order to having the goods; null = unknown (MRP never assumes 0).
+  leadTimeDays Int? @map("lead_time_days")
   @@unique([orgId, sku])
   @@unique([orgId, id])
   @@map("item")
@@ -454,6 +466,8 @@ model Customer {
   payments       CustomerPayment[]
   creditNotes    CreditNote[]
 
+  creditApplications CreditApplication[]
+  refunds            CustomerRefund[]
   @@unique([orgId, id])
   @@map("customer")
 }
@@ -578,6 +592,7 @@ model PurchaseOrder {
   lines         PurchaseOrderLine[]
   goodsReceipts GoodsReceipt[]
 
+  mrpConversions MrpConversion[]
   @@unique([orgId, poNumber])
   @@unique([orgId, id])
   @@index([branchId, status])
@@ -908,6 +923,7 @@ enum FgBatchMovementType {
   // additive migration just to add a value an already-designed feature will
   // need.
   dispatch
+  customer_return // goods back on a credit note (positive)
 }
 
 model FinishedGoodsBatch {
@@ -1288,6 +1304,7 @@ model ProductionJob {
   // which is the unrelated M1 "returned unused material" lineage).
   regrindSpawnedLots   MaterialLot[]          @relation("LotRegrindJob")
 
+  mrpConversions MrpConversion[]
   @@unique([orgId, jobNumber])
   @@unique([orgId, id])
   @@unique([orgId, salesOrderLineId]) // backs the 1:1 FK above
@@ -1501,6 +1518,7 @@ enum MovementType {
   // to answer "how much material did we buy" must never need to know
   // regrind exists to be correct; it already excludes it by construction.
   regrind_generation
+  customer_return // goods back from a customer on a credit note (positive, at the dispatch cost)
 }
 
 enum ReferenceType {
@@ -1508,6 +1526,7 @@ enum ReferenceType {
   purchase_order
   sales_order
   manual
+  credit_note // goods returned on a credit note (migration 20261211100000)
 }
 
 model StockMovement {
@@ -2306,6 +2325,8 @@ model Invoice {
   salesOrder        SalesOrder    @relation(fields: [orgId, salesOrderId], references: [orgId, id])
   status            InvoiceStatus @default(draft)
   currency          String        @db.Char(3)
+  // Prices on this invoice include tax (fixed at creation; migration 20261211090000).
+  pricesIncludeTax Boolean @default(false) @map("prices_include_tax")
   currencyRef       Currency      @relation(fields: [currency], references: [code])
   issueDate         DateTime?     @map("issue_date") @db.Date
   dueDate           DateTime?     @map("due_date") @db.Date
@@ -2325,6 +2346,9 @@ model Invoice {
   allocations PaymentAllocation[]
   creditNotes CreditNote[]
 
+  creditAppliedOut CreditApplication[] @relation("creditSource")
+  creditAppliedIn  CreditApplication[] @relation("creditTarget")
+  refunds          CustomerRefund[]
   @@unique([orgId, invoiceNumber])
   @@unique([orgId, id])
   @@unique([orgId, clientRequestId])
@@ -2360,6 +2384,9 @@ model InvoiceLine {
   taxPercent       Decimal        @default(0) @map("tax_percent") @db.Decimal(7, 4) // snapshot of the rate's percent
   taxAmount        Decimal        @default(0) @map("tax_amount") @db.Decimal(14, 4)
   lineTotal        Decimal        @map("line_total") @db.Decimal(14, 4) // net + tax: what the customer owes for this line
+  // Copy of the invoice's mode (migration 20261211090000): unit price includes tax.
+  priceIncludesTax Boolean        @default(false) @map("price_includes_tax")
+  taxes            InvoiceLineTax[]
   currency         String         @db.Char(3)
 
   creditNoteLines CreditNoteLine[]
@@ -2395,6 +2422,7 @@ model CustomerPayment {
 
   allocations PaymentAllocation[]
 
+  refunds CustomerRefund[]
   @@unique([orgId, paymentNumber])
   @@unique([orgId, id])
   @@unique([orgId, clientRequestId])
@@ -2442,6 +2470,8 @@ model TaxRate {
   updatedAt   DateTime     @updatedAt @map("updated_at")
 
   invoiceLines InvoiceLine[]
+  invoiceLineTaxes    InvoiceLineTax[]
+  creditNoteLineTaxes CreditNoteLineTax[]
 
   @@unique([orgId, code])
   @@unique([orgId, id])
@@ -2488,6 +2518,7 @@ model CreditNote {
   createdAt        DateTime         @default(now()) @map("created_at")
   updatedAt        DateTime         @updatedAt @map("updated_at")
 
+  returns           CreditNoteReturn[]
   lines CreditNoteLine[]
 
   @@unique([orgId, creditNoteNumber])
@@ -2517,6 +2548,11 @@ model CreditNoteLine {
   taxPercent      Decimal     @map("tax_percent") @db.Decimal(7, 4)
   taxAmount       Decimal     @map("tax_amount") @db.Decimal(14, 4)
   lineTotal       Decimal     @map("line_total") @db.Decimal(14, 4) // net + tax credited
+  priceIncludesTax Boolean    @default(false) @map("price_includes_tax")
+  taxes           CreditNoteLineTax[]
+  // Goods come back into stock when the credit note is issued (migration 20261211100000).
+  returnToStock   Boolean     @default(false) @map("return_to_stock")
+  returns         CreditNoteReturn[]
   currency        String      @db.Char(3)
 
   @@unique([orgId, id])
@@ -2657,6 +2693,14 @@ model Attachment {
 
   blob AttachmentBlob?
 
+  /// Where the bytes live: postgres (attachment_blob) | s3 (storage_key). Migration 20261211140000.
+  storageBackend String    @default("postgres") @map("storage_backend")
+  storageKey     String?   @map("storage_key")
+  /// not_scanned | clean | infected | error
+  scanStatus     String    @default("not_scanned") @map("scan_status")
+  scanEngine     String?   @map("scan_engine")
+  scanSignature  String?   @map("scan_signature")
+  scannedAt      DateTime? @map("scanned_at")
   @@unique([orgId, id])
   @@index([orgId, entityType, entityId])
   @@map("attachment")
@@ -2687,6 +2731,7 @@ model Notification {
   createdAt DateTime  @default(now()) @map("created_at")
   readAt    DateTime? @map("read_at")
 
+  emails EmailOutbox[]
   @@index([orgId, userId, readAt])
   @@map("notification")
 }
@@ -2768,4 +2813,208 @@ model OverheadRate {
   @@unique([orgId, id])
   @@index([orgId, effectiveFrom])
   @@map("overhead_rate")
+}
+
+// One tax charged on an invoice line (several allowed). Snapshot of the rate; immutable once issued.
+model InvoiceLineTax {
+  id            String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orgId         String      @map("org_id") @db.Uuid
+  invoiceLineId String      @map("invoice_line_id") @db.Uuid
+  invoiceLine   InvoiceLine @relation(fields: [invoiceLineId], references: [id], onDelete: Cascade)
+  seq           Int
+  taxRateId     String      @map("tax_rate_id") @db.Uuid
+  taxRate       TaxRate     @relation(fields: [orgId, taxRateId], references: [orgId, id])
+  taxCode       String      @map("tax_code")
+  taxPercent    Decimal     @map("tax_percent") @db.Decimal(7, 4)
+  taxAmount     Decimal     @map("tax_amount") @db.Decimal(14, 4)
+
+  @@unique([invoiceLineId, seq])
+  @@unique([invoiceLineId, taxRateId])
+  @@map("invoice_line_tax")
+}
+
+model CreditNoteLineTax {
+  id               String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orgId            String         @map("org_id") @db.Uuid
+  creditNoteLineId String         @map("credit_note_line_id") @db.Uuid
+  creditNoteLine   CreditNoteLine @relation(fields: [creditNoteLineId], references: [id], onDelete: Cascade)
+  seq              Int
+  taxRateId        String         @map("tax_rate_id") @db.Uuid
+  taxRate          TaxRate        @relation(fields: [orgId, taxRateId], references: [orgId, id])
+  taxCode          String         @map("tax_code")
+  taxPercent       Decimal        @map("tax_percent") @db.Decimal(7, 4)
+  taxAmount        Decimal        @map("tax_amount") @db.Decimal(14, 4)
+
+  @@unique([creditNoteLineId, seq])
+  @@map("credit_note_line_tax")
+}
+
+// Goods returned to a finished-goods batch on an issued credit note; reversed once if it is voided.
+model CreditNoteReturn {
+  id                         String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orgId                      String         @map("org_id") @db.Uuid
+  creditNoteId               String         @map("credit_note_id") @db.Uuid
+  creditNote                 CreditNote     @relation(fields: [orgId, creditNoteId], references: [orgId, id])
+  creditNoteLineId           String         @map("credit_note_line_id") @db.Uuid
+  creditNoteLine             CreditNoteLine @relation(fields: [orgId, creditNoteLineId], references: [orgId, id])
+  dispatchBatchAllocationId  String         @map("dispatch_batch_allocation_id") @db.Uuid
+  batchId                    String         @map("batch_id") @db.Uuid
+  warehouseId                String         @map("warehouse_id") @db.Uuid
+  quantity                   Decimal        @db.Decimal(14, 4)
+  unitCost                   Decimal        @map("unit_cost") @db.Decimal(14, 4)
+  currency                   String         @db.Char(3)
+  stockMovementId            String         @map("stock_movement_id") @db.Uuid
+  fgBatchMovementId          String         @map("fg_batch_movement_id") @db.Uuid
+  reversalMovementId         String?        @map("reversal_movement_id") @db.Uuid
+  reversalFgBatchMovementId  String?        @map("reversal_fg_batch_movement_id") @db.Uuid
+  reversedAt                 DateTime?      @map("reversed_at")
+  createdAt                  DateTime       @default(now()) @map("created_at")
+
+  @@index([creditNoteId])
+  @@index([dispatchBatchAllocationId])
+  @@map("credit_note_return")
+}
+
+// ---------------------------------------------------------------------------
+// CUSTOMER CREDIT (migration 20261211110000_refunds_and_credit_applications).
+// Invoice balance = total - issued credits - payments + applied out - applied in + refunds out.
+// ---------------------------------------------------------------------------
+enum CreditApplicationStatus {
+  active
+  reversed
+}
+
+enum CustomerRefundStatus {
+  draft
+  recorded
+  void
+}
+
+/// Moves an invoice's credit balance onto another open invoice (same customer, branch, currency).
+model CreditApplication {
+  id              String                  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orgId           String                  @map("org_id") @db.Uuid
+  branchId        String                  @map("branch_id") @db.Uuid
+  branch          Branch                  @relation(fields: [orgId, branchId], references: [orgId, id])
+  customerId      String                  @map("customer_id") @db.Uuid
+  customer        Customer                @relation(fields: [orgId, customerId], references: [orgId, id])
+  currency        String                  @db.Char(3)
+  currencyRef     Currency                @relation(fields: [currency], references: [code])
+  sourceInvoiceId String                  @map("source_invoice_id") @db.Uuid
+  sourceInvoice   Invoice                 @relation("creditSource", fields: [orgId, sourceInvoiceId], references: [orgId, id])
+  targetInvoiceId String                  @map("target_invoice_id") @db.Uuid
+  targetInvoice   Invoice                 @relation("creditTarget", fields: [orgId, targetInvoiceId], references: [orgId, id])
+  amount          Decimal                 @db.Decimal(14, 4)
+  appliedOn       DateTime                @map("applied_on") @db.Date
+  status          CreditApplicationStatus @default(active)
+  clientRequestId String                  @map("client_request_id") @db.Uuid
+  createdById     String?                 @map("created_by") @db.Uuid
+  createdAt       DateTime                @default(now()) @map("created_at")
+  reversedAt      DateTime?               @map("reversed_at")
+  reversedById    String?                 @map("reversed_by") @db.Uuid
+  reverseReason   String?                 @map("reverse_reason")
+
+  @@unique([orgId, id])
+  @@unique([orgId, clientRequestId])
+  @@index([sourceInvoiceId])
+  @@index([targetInvoiceId])
+  @@index([orgId, customerId])
+  @@map("credit_application")
+}
+
+/// Money paid back to a customer out of a payment's unallocated cash or an invoice's credit balance.
+model CustomerRefund {
+  id              String               @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orgId           String               @map("org_id") @db.Uuid
+  branchId        String               @map("branch_id") @db.Uuid
+  branch          Branch               @relation(fields: [orgId, branchId], references: [orgId, id])
+  customerId      String               @map("customer_id") @db.Uuid
+  customer        Customer             @relation(fields: [orgId, customerId], references: [orgId, id])
+  refundNumber    String?              @map("refund_number") // RF-000001, assigned when recorded
+  status          CustomerRefundStatus @default(draft)
+  currency        String               @db.Char(3)
+  currencyRef     Currency             @relation(fields: [currency], references: [code])
+  amount          Decimal              @db.Decimal(14, 4)
+  method          PaymentMethod
+  sourcePaymentId String?              @map("source_payment_id") @db.Uuid
+  sourcePayment   CustomerPayment?     @relation(fields: [orgId, sourcePaymentId], references: [orgId, id])
+  sourceInvoiceId String?              @map("source_invoice_id") @db.Uuid
+  sourceInvoice   Invoice?             @relation(fields: [orgId, sourceInvoiceId], references: [orgId, id])
+  refundedOn      DateTime?            @map("refunded_on") @db.Date
+  reference       String?
+  notes           String?
+  clientRequestId String               @map("client_request_id") @db.Uuid
+  createdById     String?              @map("created_by") @db.Uuid
+  createdAt       DateTime             @default(now()) @map("created_at")
+  updatedAt       DateTime             @updatedAt @map("updated_at")
+  recordedAt      DateTime?            @map("recorded_at")
+  recordedById    String?              @map("recorded_by") @db.Uuid
+  voidedAt        DateTime?            @map("voided_at")
+  voidedById      String?              @map("voided_by") @db.Uuid
+  voidReason      String?              @map("void_reason")
+
+  @@unique([orgId, id])
+  @@unique([orgId, clientRequestId])
+  @@unique([orgId, refundNumber])
+  @@index([orgId, customerId])
+  @@index([sourcePaymentId])
+  @@index([sourceInvoiceId])
+  @@map("customer_refund")
+}
+
+// MRP CONVERSIONS (migration 20261211120000): the trail of drafts created from MRP suggestions.
+enum MrpConversionKind {
+  purchase_order
+  production_job
+}
+
+model MrpConversion {
+  id              String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orgId           String            @map("org_id") @db.Uuid
+  branchId        String            @map("branch_id") @db.Uuid
+  branch          Branch            @relation(fields: [orgId, branchId], references: [orgId, id])
+  kind            MrpConversionKind
+  purchaseOrderId String?           @map("purchase_order_id") @db.Uuid
+  purchaseOrder   PurchaseOrder?    @relation(fields: [orgId, purchaseOrderId], references: [orgId, id])
+  productionJobId String?           @map("production_job_id") @db.Uuid
+  productionJob   ProductionJob?    @relation(fields: [orgId, productionJobId], references: [orgId, id])
+  clientRequestId String            @map("client_request_id") @db.Uuid
+  basis           Json
+  createdById     String?           @map("created_by") @db.Uuid
+  createdAt       DateTime          @default(now()) @map("created_at")
+
+  @@unique([orgId, clientRequestId])
+  @@index([orgId, createdAt])
+  @@map("mrp_conversion")
+}
+
+// EMAIL OUTBOX (migration 20261211130000): queued with the event, sent by the dispatcher.
+enum EmailOutboxStatus {
+  pending
+  sending
+  sent
+  failed
+}
+
+model EmailOutbox {
+  id             String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  orgId          String            @map("org_id") @db.Uuid
+  userId         String            @map("user_id") @db.Uuid
+  user           User              @relation(fields: [orgId, userId], references: [orgId, id])
+  notificationId String?           @map("notification_id") @db.Uuid
+  notification   Notification?     @relation(fields: [notificationId], references: [id])
+  toAddress      String            @map("to_address")
+  subject        String
+  body           String
+  status         EmailOutboxStatus @default(pending)
+  attempts       Int               @default(0)
+  nextAttemptAt  DateTime          @default(now()) @map("next_attempt_at")
+  claimedAt      DateTime?         @map("claimed_at")
+  sentAt         DateTime?         @map("sent_at")
+  lastError      String?           @map("last_error")
+  createdAt      DateTime          @default(now()) @map("created_at")
+
+  @@index([status, nextAttemptAt])
+  @@index([orgId, createdAt])
+  @@map("email_outbox")
 }

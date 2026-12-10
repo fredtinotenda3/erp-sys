@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { Undo2 } from "lucide-react";
+import { buttonVariants } from "../../../../components/ui/button";
 
 import { getPayment } from "../../../../src/server/modules/receivables/payment-service";
 import { listInvoices } from "../../../../src/server/modules/receivables/invoice-service";
@@ -48,6 +50,7 @@ export default async function PaymentPage({ params }: { params: Promise<{ id: st
           <span>Recorded {formatDateTimeLocal(p.createdAt)}</span>
         </>}
         actions={<>
+          {isRecorded && Number(p.unallocated) > 0 && ctx.can("refund:record") ? <Link href={`/refunds/new?paymentId=${p.id}`} className={buttonVariants({ variant: "outline" })}><Undo2 /> Refund</Link> : null}
           {canAllocate ? <AllocatePaymentAction paymentId={p.id} currency={p.currency} unallocated={p.unallocated} openInvoices={candidates} /> : null}
           {isRecorded && ctx.can("payment:void") ? <VoidPaymentAction paymentId={p.id} /> : null}
         </>}
@@ -85,6 +88,25 @@ export default async function PaymentPage({ params }: { params: Promise<{ id: st
               </Table>
             </Card>
           )}
+        </section>
+      ) : null}
+      {p.refunds.length > 0 ? (
+        <section aria-labelledby="refunds-h" className="mt-5">
+          <h2 id="refunds-h" className="mb-2 text-sm font-semibold">Refunded out of this payment</h2>
+          <Card>
+            <Table>
+              <THead><tr><TH>Refund</TH><TH>Refunded</TH><TH className="text-right">Amount</TH></tr></THead>
+              <TBody>
+                {p.refunds.map((f) => (
+                  <TR key={f.id}>
+                    <TD><Link href={`/refunds/${f.id}`} className="font-medium text-primary hover:underline">{f.refundNumber}</Link></TD>
+                    <TD>{f.refundedOn ? formatDate(f.refundedOn) : "—"}</TD>
+                    <TD className="text-right"><Money amount={f.amount} currency={p.currency} /></TD>
+                  </TR>
+                ))}
+              </TBody>
+            </Table>
+          </Card>
         </section>
       ) : null}
     </>

@@ -24,6 +24,8 @@ export interface Item {
   isSellable: boolean;
   isActive: boolean;
   reorderThreshold: Dec | null;
+  /** Days from releasing an order to having the goods (MRP); null = unknown. */
+  leadTimeDays: number | null;
   createdAt: string;
   updatedAt: string;
   // cost:read only

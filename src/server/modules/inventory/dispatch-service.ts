@@ -65,6 +65,7 @@ import type { AuthenticatedSession } from "../iam/session-service";
 import { findOrderInScope } from "../sales/sales-order-service";
 import { findWarehouseInScope } from "./warehouse-service";
 import { postMovementInTransaction } from "./stock-core";
+import { assertNotTakingReservedStock } from "./reservation-service";
 import { isBalanceCreationRace, mapStockTriggerError } from "./stock-errors";
 import { remainingOfBatch, resolveCostLines } from "./finished-goods-service";
 
@@ -468,6 +469,8 @@ export async function createDispatch(session: AuthenticatedSession, salesOrderId
               });
             },
           });
+          // Hard reservations: this dispatch may use its own line's reservation, never another's.
+          await assertNotTakingReservedStock(tx, session.orgId, { itemId: orderLine.itemId, warehouseId: warehouse.id, mine: { salesOrderLineId: orderLine.id } });
           primaryClientRequestIdUsed = true;
         }
       }

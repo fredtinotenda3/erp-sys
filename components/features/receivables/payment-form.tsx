@@ -26,6 +26,13 @@ import { isoDateFromToday, PAYMENT_METHOD_LABELS, type InvoicePage, type Invoice
  * applied stays on the customer's account (unapplied) and can be allocated
  * later from the payment's page. The server re-checks every amount under a lock.
  */
+/** Oldest first: due date, then issue date, then number (gap-free, so it follows issue order). */
+function oldestFirst(a: InvoiceView, b: InvoiceView): number {
+  return (a.dueDate ?? "").localeCompare(b.dueDate ?? "")
+    || (a.issueDate ?? "").localeCompare(b.issueDate ?? "")
+    || (a.invoiceNumber ?? "").localeCompare(b.invoiceNumber ?? "");
+}
+
 export function PaymentForm({
   customers,
   branches,
@@ -77,7 +84,7 @@ export function PaymentForm({
       if (ctrl.signal.aborted) return;
       setLoaded(
         r.ok
-          ? { key: selectionKey, rows: [...r.data.rows].sort((a, b) => (a.dueDate ?? "").localeCompare(b.dueDate ?? "")), error: null }
+          ? { key: selectionKey, rows: [...r.data.rows].sort(oldestFirst), error: null }
           : { key: selectionKey, rows: null, error: r.error.message },
       );
     });

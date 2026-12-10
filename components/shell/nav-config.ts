@@ -116,6 +116,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
       { label: "Invoices", href: "/invoices", capabilities: ["invoice:read"] },
       { label: "Credit notes", href: "/credit-notes", capabilities: ["invoice:read"] },
       { label: "Payments", href: "/payments", capabilities: ["payment:read"] },
+      { label: "Refunds", href: "/refunds", capabilities: ["payment:read"] },
       { label: "Record payment", href: "/payments/new", capabilities: ["payment:record"] },
       { label: "AR aging", href: "/receivables/aging", capabilities: ["invoice:read"] },
     ],

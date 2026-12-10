@@ -26,13 +26,14 @@ import { recordAudit } from "../iam/audit-service";
 import type { AuthenticatedSession } from "../iam/session-service";
 import { createNotifications } from "./notification-service";
 
-export const APPROVAL_ENTITY_TYPES = ["purchase_order", "credit_note", "stocktake"] as const;
+export const APPROVAL_ENTITY_TYPES = ["purchase_order", "credit_note", "stocktake", "customer_refund"] as const;
 export type ApprovalEntityType = (typeof APPROVAL_ENTITY_TYPES)[number];
 
 const ACTION: Record<ApprovalEntityType, { capability: Capability; label: string; verb: string; path: string }> = {
   purchase_order: { capability: "purchase_order:confirm", label: "purchase order", verb: "confirmed", path: "/purchasing/orders" },
   credit_note: { capability: "credit_note:issue", label: "credit note", verb: "issued", path: "/credit-notes" },
   stocktake: { capability: "stocktake:post", label: "stocktake", verb: "posted", path: "/inventory/stocktakes" },
+  customer_refund: { capability: "refund:record", label: "customer refund", verb: "recorded", path: "/refunds" },
 };
 
 const D = (v: Prisma.Decimal | string | number) => new Prisma.Decimal(v);
@@ -65,6 +66,11 @@ async function loadSubject(db: Db, session: AuthenticatedSession, entityType: Ap
     if (!cn) return null;
     const total = cn.lines.reduce((t, l) => t.add(l.lineTotal), ZERO);
     return { branchId: cn.branchId, amount: total, currency: cn.currency.trim(), summary: `Credit note against ${cn.invoice.invoiceNumber} — ${cn.customer.name}`, actionable: cn.status === "draft" };
+  }
+  if (entityType === "customer_refund") {
+    const rf = await db.customerRefund.findFirst({ where: { orgId: session.orgId, id: entityId, ...scope(session) }, include: { customer: { select: { name: true } } } });
+    if (!rf) return null;
+    return { branchId: rf.branchId, amount: rf.amount, currency: rf.currency.trim(), summary: `Refund to ${rf.customer.name}`, actionable: rf.status === "draft" };
   }
   const st = await db.stocktake.findFirst({ where: { orgId: session.orgId, id: entityId, ...scope(session) }, include: { warehouse: { select: { name: true } } } });
   if (!st) return null;

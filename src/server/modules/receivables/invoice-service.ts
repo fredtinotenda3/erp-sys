@@ -24,6 +24,7 @@
 //    allocations of non-void payments (payment-service.ts), never stored.
 //  - SCOPE. Invoices are branch-scoped (the order's branch). Out of scope ->
 //    "not found", never "forbidden", same as every other module.
+import { notifyCreator } from "../approvals/notification-service";
 import { z } from "zod";
 import { Prisma } from "../../../generated/prisma/client";
 import type { DecimalInput } from "./ar-math";
@@ -33,8 +34,8 @@ import { ConflictError, NotFoundError, ValidationError } from "../../shared/erro
 import { recordAudit } from "../iam/audit-service";
 import type { AuthenticatedSession } from "../iam/session-service";
 import { findOrderInScope } from "../sales/sales-order-service";
-import { computeLine, daysOverdue, isoDate, parseIsoDate, paymentState, todayUtc, ZERO, type PaymentState } from "./ar-math";
-import { resolveTaxRate } from "../tax/tax-rate-service";
+import { computeTaxedLine, daysOverdue, isoDate, parseIsoDate, paymentState, todayUtc, ZERO, type PaymentState } from "./ar-math";
+import { resolveTaxRates } from "../tax/tax-rate-service";
 import { mapReceivablesDbError } from "./receivables-errors";
 
 export const INVOICE_STATUS_VALUES = ["draft", "issued", "void"] as const;
@@ -53,7 +54,9 @@ const lineInputSchema = z.object({
   discountPercent: z.number().finite().min(0, "Discount can't be negative").max(100, "Discount can't exceed 100%").refine(hasAtMost4dp, "Discount supports at most 4 decimal places").optional(),
   // undefined = the organization's default tax rate (if any); null = no tax on this line.
   taxRateId: z.string().uuid().nullable().optional(),
-});
+  // Several taxes on one line, in order ([] or null = no tax). Wins over taxRateId.
+  taxRateIds: z.array(z.string().uuid()).max(5, "At most 5 taxes per line").nullable().optional(),
+}).refine((l) => l.taxRateId === undefined || l.taxRateIds === undefined, "Give taxRateId or taxRateIds, not both");
 
 const linesSchema = z
   .array(lineInputSchema)
@@ -71,6 +74,8 @@ const createSchema = z
     lines: linesSchema.optional(),
     customerReference: optionalText(100).optional(),
     notes: optionalText(2000).optional(),
+    // Prices include tax. Omitted = the organization's default. Fixed once the draft exists.
+    pricesIncludeTax: z.boolean().optional(),
   })
   .strict();
 
@@ -99,7 +104,7 @@ const voidSchema = z.object({ reason: z.string().trim().min(5, "Give a reason of
 const INCLUDE = {
   customer: { select: { id: true, name: true } },
   salesOrder: { select: { id: true, orderNumber: true } },
-  lines: { orderBy: { lineNo: "asc" }, include: { item: { select: { sku: true } } } },
+  lines: { orderBy: { lineNo: "asc" }, include: { item: { select: { sku: true } }, taxes: { orderBy: { seq: "asc" } } } },
   allocations: {
     orderBy: [{ createdAt: "asc" }, { id: "asc" }],
     include: { payment: { select: { id: true, paymentNumber: true, receivedOn: true, status: true, method: true } } },
@@ -109,6 +114,10 @@ const INCLUDE = {
     orderBy: [{ createdAt: "asc" }, { id: "asc" }],
     select: { id: true, creditNoteNumber: true, status: true, issueDate: true, lines: { select: { lineTotal: true } } },
   },
+  // Customer credit (migration 20261211110000): moved out of / into this invoice, and refunds paid out of it.
+  creditAppliedOut: { where: { status: "active" }, select: { id: true, amount: true, appliedOn: true, targetInvoice: { select: { id: true, invoiceNumber: true } } } },
+  creditAppliedIn: { where: { status: "active" }, select: { id: true, amount: true, appliedOn: true, sourceInvoice: { select: { id: true, invoiceNumber: true } } } },
+  refunds: { where: { status: "recorded" }, select: { id: true, refundNumber: true, amount: true, refundedOn: true } },
 } satisfies Prisma.InvoiceInclude;
 
 type InvoiceRow = Prisma.InvoiceGetPayload<{ include: typeof INCLUDE }>;
@@ -128,6 +137,12 @@ export interface InvoiceAmounts {
   /** Sum of ISSUED credit notes against this invoice. */
   credited: Prisma.Decimal;
   paid: Prisma.Decimal;
+  /** Credit moved onto this invoice from another one (pays it like cash). */
+  appliedIn: Prisma.Decimal;
+  /** Credit moved off this invoice onto another one. */
+  appliedOut: Prisma.Decimal;
+  /** Refunds paid out of this invoice's credit balance. */
+  refunded: Prisma.Decimal;
   /** What is still owed (never below zero). */
   outstanding: Prisma.Decimal;
   /** When credits + payments exceed the total, the customer is owed this much (never below zero). */
@@ -135,21 +150,26 @@ export interface InvoiceAmounts {
 }
 
 /** Total and amount paid (allocations from RECORDED payments only) for one invoice row. */
-export function amountsOf(row: Pick<InvoiceRow, "lines" | "allocations" | "creditNotes">): InvoiceAmounts {
+export function amountsOf(row: Pick<InvoiceRow, "lines" | "allocations" | "creditNotes"> & Partial<Pick<InvoiceRow, "creditAppliedIn" | "creditAppliedOut" | "refunds">>): InvoiceAmounts {
   const total = row.lines.reduce((t, l) => t.add(l.lineTotal), ZERO);
   const credited = row.creditNotes
     .filter((c) => c.status === "issued")
     .reduce((t, c) => t.add(c.lines.reduce((s, l) => s.add(l.lineTotal), ZERO)), ZERO);
   const paid = row.allocations.filter((a) => a.payment.status === "recorded").reduce((t, a) => t.add(a.amount), ZERO);
-  const balance = total.sub(credited).sub(paid);
-  return { total, credited, paid, outstanding: Prisma.Decimal.max(balance, ZERO), creditBalance: Prisma.Decimal.max(balance.neg(), ZERO) };
+  const sum = (xs: { amount: Prisma.Decimal }[] | undefined) => (xs ?? []).reduce((t, x) => t.add(x.amount), ZERO);
+  const appliedIn = sum(row.creditAppliedIn);
+  const appliedOut = sum(row.creditAppliedOut);
+  const refunded = sum(row.refunds);
+  // Same definition as SQL invoice_balance() (migration 20261211110000).
+  const balance = total.sub(credited).sub(paid).add(appliedOut).sub(appliedIn).add(refunded);
+  return { total, credited, paid, appliedIn, appliedOut, refunded, outstanding: Prisma.Decimal.max(balance, ZERO), creditBalance: Prisma.Decimal.max(balance.neg(), ZERO) };
 }
 
 function toView(session: AuthenticatedSession, row: InvoiceRow, asOf: Date = todayUtc()) {
-  const { total, credited, paid, outstanding, creditBalance } = amountsOf(row);
+  const { total, credited, paid, appliedIn, appliedOut, refunded, outstanding, creditBalance } = amountsOf(row);
   const isIssued = row.status === "issued";
-  // Payment state is judged against what is owed after credits.
-  const state: PaymentState | null = isIssued ? paymentState(total.sub(credited), paid) : null;
+  // Payment state is judged against what is owed after credits; credit applied in settles like cash.
+  const state: PaymentState | null = isIssued ? paymentState(total.sub(credited), paid.add(appliedIn)) : null;
   const overdue = isIssued && outstanding.greaterThan(0) && !!row.dueDate && row.dueDate.getTime() < asOf.getTime();
   return {
     id: row.id,
@@ -182,7 +202,10 @@ function toView(session: AuthenticatedSession, row: InvoiceRow, asOf: Date = tod
       taxPercent: l.taxPercent.toString(),
       taxAmount: l.taxAmount.toString(),
       lineTotal: l.lineTotal.toString(),
+      priceIncludesTax: l.priceIncludesTax,
+      taxes: l.taxes.map(taxView),
     })),
+    pricesIncludeTax: row.pricesIncludeTax,
     ...documentTotals(row.lines),
     total: total.toString(),
     // Paid / outstanding only mean something once issued: a draft owes nothing yet, a void owes nothing.
@@ -190,6 +213,14 @@ function toView(session: AuthenticatedSession, row: InvoiceRow, asOf: Date = tod
     paid: isIssued ? paid.toString() : null,
     outstanding: isIssued ? outstanding.toString() : null,
     creditBalance: isIssued ? creditBalance.toString() : null,
+    creditAppliedIn: isIssued ? appliedIn.toString() : null,
+    creditAppliedOut: isIssued ? appliedOut.toString() : null,
+    refunded: isIssued ? refunded.toString() : null,
+    creditMovements: [
+      ...(row.creditAppliedIn ?? []).map((a) => ({ id: a.id, direction: "in" as const, amount: a.amount.toString(), date: isoDate(a.appliedOn), otherInvoice: a.sourceInvoice })),
+      ...(row.creditAppliedOut ?? []).map((a) => ({ id: a.id, direction: "out" as const, amount: a.amount.toString(), date: isoDate(a.appliedOn), otherInvoice: a.targetInvoice })),
+    ],
+    refunds: (row.refunds ?? []).map((f) => ({ id: f.id, refundNumber: f.refundNumber, amount: f.amount.toString(), refundedOn: f.refundedOn ? isoDate(f.refundedOn) : null })),
     creditNotes: row.creditNotes.map((c) => ({
       id: c.id,
       creditNoteNumber: c.creditNoteNumber,
@@ -230,17 +261,33 @@ export type InvoiceView = ReturnType<typeof toView>;
  * Document-level sums of frozen line amounts, plus the tax summary a tax invoice
  * must show (taxable amount and tax per rate). Exported for credit notes.
  */
+export function taxView(t: { taxRateId: string; taxCode: string; taxPercent: Prisma.Decimal; taxAmount: Prisma.Decimal; seq: number }) {
+  return { seq: t.seq, taxRateId: t.taxRateId, taxCode: t.taxCode, taxPercent: t.taxPercent.toString(), taxAmount: t.taxAmount.toString() };
+}
+
 export function documentTotals(
-  lines: { grossAmount: Prisma.Decimal; discountAmount: Prisma.Decimal; netAmount: Prisma.Decimal; taxAmount: Prisma.Decimal; taxCode: string | null; taxPercent: Prisma.Decimal }[],
+  lines: {
+    grossAmount: Prisma.Decimal;
+    discountAmount: Prisma.Decimal;
+    netAmount: Prisma.Decimal;
+    taxAmount: Prisma.Decimal;
+    taxes: { taxCode: string; taxPercent: Prisma.Decimal; taxAmount: Prisma.Decimal }[];
+  }[],
 ) {
   const sum = (f: (l: (typeof lines)[number]) => Prisma.Decimal) => lines.reduce((t, l) => t.add(f(l)), ZERO).toString();
+  // One row per tax charged (code + %): taxable amount = net of every line carrying it. Lines with
+  // no tax form a "no tax" row. A line with two taxes counts in both rows' taxable amounts.
   const byRate = new Map<string, { taxCode: string | null; taxPercent: string; taxableAmount: Prisma.Decimal; taxAmount: Prisma.Decimal }>();
-  for (const l of lines) {
-    const k = `${l.taxCode ?? ""}|${l.taxPercent.toString()}`;
-    const e = byRate.get(k) ?? { taxCode: l.taxCode, taxPercent: l.taxPercent.toString(), taxableAmount: ZERO, taxAmount: ZERO };
-    e.taxableAmount = e.taxableAmount.add(l.netAmount);
-    e.taxAmount = e.taxAmount.add(l.taxAmount);
+  const add = (code: string | null, pct: Prisma.Decimal, taxable: Prisma.Decimal, tax: Prisma.Decimal) => {
+    const k = `${code ?? ""}|${pct.toString()}`;
+    const e = byRate.get(k) ?? { taxCode: code, taxPercent: pct.toString(), taxableAmount: ZERO, taxAmount: ZERO };
+    e.taxableAmount = e.taxableAmount.add(taxable);
+    e.taxAmount = e.taxAmount.add(tax);
     byRate.set(k, e);
+  };
+  for (const l of lines) {
+    if (l.taxes.length === 0) add(null, ZERO, l.netAmount, ZERO);
+    for (const t of l.taxes) add(t.taxCode, t.taxPercent, l.netAmount, t.taxAmount);
   }
   return {
     subtotal: sum((l) => l.grossAmount),
@@ -285,11 +332,7 @@ async function openInvoiceIds(orgId: string, overdueOnly: boolean, asOf: Date): 
      WHERE i.org_id = ${orgId}::uuid
        AND i.status = 'issued'
        AND (${!overdueOnly} OR i.due_date < ${isoDate(asOf)}::date)
-       AND (SELECT COALESCE(sum(l.line_total), 0) FROM invoice_line l WHERE l.invoice_id = i.id)
-         - (SELECT COALESCE(sum(cl.line_total), 0) FROM credit_note_line cl JOIN credit_note c ON c.id = cl.credit_note_id
-             WHERE c.invoice_id = i.id AND c.status = 'issued')
-         > (SELECT COALESCE(sum(a.amount), 0) FROM payment_allocation a JOIN customer_payment p ON p.id = a.payment_id
-             WHERE a.invoice_id = i.id AND p.status = 'recorded')`;
+       AND invoice_balance(i.id) > 0`;
   return rows.map((r) => r.id);
 }
 
@@ -405,21 +448,23 @@ async function buildLines(
   tx: Prisma.TransactionClient,
   orgId: string,
   order: OrderWithLines,
-  requested: { salesOrderLineId: string; quantity: number; discountPercent?: number; taxRateId?: string | null }[] | undefined,
+  requested: { salesOrderLineId: string; quantity: number; discountPercent?: number; taxRateId?: string | null; taxRateIds?: string[] | null }[] | undefined,
   decimals: number,
+  inclusive: boolean,
 ) {
   const { dispatched, invoiced } = await billingPosition(tx, orgId, order.lines.map((l) => l.id));
   const billableOf = (lineId: string) => Prisma.Decimal.max((dispatched.get(lineId) ?? ZERO).sub(invoiced.get(lineId) ?? ZERO), ZERO);
   const byId = new Map(order.lines.map((l) => [l.id, l]));
 
-  const wanted: { soLine: OrderWithLines["lines"][number]; quantity: Prisma.Decimal; discountPercent: number; taxRateId: string | null | undefined }[] = requested
+  type Wanted = { soLine: OrderWithLines["lines"][number]; quantity: Prisma.Decimal; discountPercent: number; taxRateId: string | null | undefined; taxRateIds: string[] | null | undefined };
+  const wanted: Wanted[] = requested
     ? requested.map((r) => {
         const soLine = byId.get(r.salesOrderLineId);
         if (!soLine) throw new ValidationError("salesOrderLineId does not belong to this order");
-        return { soLine, quantity: D(r.quantity), discountPercent: r.discountPercent ?? 0, taxRateId: r.taxRateId };
+        return { soLine, quantity: D(r.quantity), discountPercent: r.discountPercent ?? 0, taxRateId: r.taxRateId, taxRateIds: r.taxRateIds };
       })
     : order.lines
-        .map((l) => ({ soLine: l, quantity: billableOf(l.id), discountPercent: 0, taxRateId: undefined as string | null | undefined }))
+        .map((l): Wanted => ({ soLine: l, quantity: billableOf(l.id), discountPercent: 0, taxRateId: undefined, taxRateIds: undefined }))
         .filter((w) => w.quantity.greaterThan(0));
 
   if (wanted.length === 0) throw new ConflictError("Nothing on this order is billable: every dispatched quantity has already been invoiced");
@@ -438,8 +483,8 @@ async function buildLines(
   wanted.sort((a, b) => a.soLine.lineNo - b.soLine.lineNo);
   const out = [];
   for (const [i, w] of wanted.entries()) {
-    const rate = await resolveTaxRate(tx, orgId, w.taxRateId);
-    const amounts = computeLine(w.quantity, w.soLine.unitPrice, w.discountPercent, rate?.ratePercent ?? 0, decimals);
+    const rates = await resolveTaxRates(tx, orgId, w.taxRateId, w.taxRateIds);
+    const amounts = computeTaxedLine(w.quantity, w.soLine.unitPrice, w.discountPercent, rates.map((x) => x.ratePercent), decimals, inclusive);
     out.push({
       orgId,
       lineNo: i + 1,
@@ -453,15 +498,33 @@ async function buildLines(
       discountPercent: D(w.discountPercent),
       discountAmount: amounts.discount,
       netAmount: amounts.net,
-      taxRateId: rate?.id ?? null,
-      taxCode: rate?.code ?? null,
-      taxPercent: rate?.ratePercent ?? ZERO,
+      // Single tax: cite it on the line too (back-compatible reads). Several: codes joined, no single id.
+      taxRateId: rates.length === 1 ? rates[0]!.id : null,
+      taxCode: rates.length === 0 ? null : rates.map((x) => x.code).join("+"),
+      taxPercent: rates.reduce((t, x) => t.add(x.ratePercent), ZERO),
       taxAmount: amounts.tax,
       lineTotal: amounts.total,
       currency: order.currency.trim(),
+      priceIncludesTax: inclusive,
+      taxRows: rates.map((x, k) => ({ orgId, seq: k + 1, taxRateId: x.id, taxCode: x.code, taxPercent: x.ratePercent, taxAmount: amounts.taxes[k]! })),
     });
   }
   return out;
+}
+
+/** A built line minus its tax rows (written separately). Exported for credit-note-service. */
+export function withoutTaxRows<T extends { taxRows: unknown }>(l: T): Omit<T, "taxRows"> {
+  const c: Partial<T> = { ...l };
+  delete c.taxRows;
+  return c as Omit<T, "taxRows">;
+}
+
+/** Writes built lines and their tax rows (the deferred DB check verifies them at commit). */
+async function writeLines(tx: Prisma.TransactionClient, invoiceId: string, lines: Awaited<ReturnType<typeof buildLines>>) {
+  const created = await tx.invoiceLine.createManyAndReturn({ data: lines.map((l) => ({ ...withoutTaxRows(l), invoiceId })), select: { id: true, lineNo: true } });
+  const idByNo = new Map(created.map((c) => [c.lineNo, c.id]));
+  const rows = lines.flatMap((l) => l.taxRows.map((t) => ({ ...t, invoiceLineId: idByNo.get(l.lineNo)! })));
+  if (rows.length) await tx.invoiceLineTax.createMany({ data: rows });
 }
 
 async function lockOrderForInvoicing(tx: Prisma.TransactionClient, orgId: string, salesOrderId: string) {
@@ -501,7 +564,8 @@ export async function createInvoiceDraft(session: AuthenticatedSession, input: u
   try {
     const id = await prisma.$transaction(async (tx) => {
       await lockOrderForInvoicing(tx, session.orgId, order.id);
-      const lines = await buildLines(tx, session.orgId, order, d.lines, decimals);
+      const inclusive = d.pricesIncludeTax ?? (await tx.organization.findUnique({ where: { id: session.orgId }, select: { pricesIncludeTaxDefault: true } }))?.pricesIncludeTaxDefault ?? false;
+      const lines = await buildLines(tx, session.orgId, order, d.lines, decimals, inclusive);
       const invoice = await tx.invoice.create({
         data: {
           orgId: session.orgId,
@@ -510,13 +574,14 @@ export async function createInvoiceDraft(session: AuthenticatedSession, input: u
           salesOrderId: order.id,
           status: "draft",
           currency,
+          pricesIncludeTax: inclusive,
           customerReference: d.customerReference ?? null,
           notes: d.notes ?? null,
           clientRequestId: d.clientRequestId,
           createdById: session.userId,
         },
       });
-      await tx.invoiceLine.createMany({ data: lines.map((l) => ({ ...l, invoiceId: invoice.id })) });
+      await writeLines(tx, invoice.id, lines);
       await recordAudit(tx, {
         orgId: session.orgId,
         branchId: order.branchId,
@@ -566,8 +631,8 @@ export async function updateInvoiceDraft(session: AuthenticatedSession, id: stri
       if (d.lines) {
         // Remove this draft's own lines first so its own claim doesn't count against itself.
         await tx.invoiceLine.deleteMany({ where: { orgId: session.orgId, invoiceId: existing.id } });
-        const lines = await buildLines(tx, session.orgId, order, d.lines, decimals);
-        await tx.invoiceLine.createMany({ data: lines.map((l) => ({ ...l, invoiceId: existing.id })) });
+        const lines = await buildLines(tx, session.orgId, order, d.lines, decimals, existing.pricesIncludeTax);
+        await writeLines(tx, existing.id, lines);
         newTotal = lines.reduce((t, l) => t.add(l.lineTotal), ZERO).toString();
       }
       await tx.invoice.update({
@@ -661,6 +726,9 @@ export async function voidInvoice(session: AuthenticatedSession, id: string, inp
   if (existing.creditNotes.some((c) => c.status !== "void")) {
     throw new ConflictError("This invoice has credit notes; void them before voiding the invoice");
   }
+  if (existing.creditAppliedIn.length || existing.creditAppliedOut.length || existing.refunds.length) {
+    throw new ConflictError("This invoice has credit applied to or from it, or refunds paid out of it; reverse those before voiding the invoice");
+  }
 
   try {
     await prisma.$transaction(async (tx) => {
@@ -679,6 +747,10 @@ export async function voidInvoice(session: AuthenticatedSession, id: string, inp
         beforeValue: { status: existing.status, invoiceNumber: existing.invoiceNumber },
         afterValue: { status: "void" },
         reason: parsed.data.reason,
+      });
+      await notifyCreator(tx, session.orgId, {
+        creatorId: existing.createdById, actorId: session.userId, type: "invoice_voided",
+        title: `Invoice ${existing.invoiceNumber ?? "(draft)"} was voided`, body: `Reason: ${parsed.data.reason}`, link: `/invoices/${existing.id}`,
       });
     });
   } catch (err) {

@@ -13,7 +13,8 @@ import { confirmPurchaseOrder, createPurchaseOrder } from "../../purchasing/purc
 import { createJob } from "../../production/job-service";
 import { createWarehouse } from "../../inventory/warehouse-service";
 import { adjustStock, receiveStock } from "../../inventory/stock-service";
-import { mrpToCsv, runMrp } from "../mrp-service";
+import { convertToProductionJob, convertToPurchaseOrder, listMrpConversions, mrpToCsv, runMrp } from "../mrp-service";
+import { prisma } from "../../../shared/db";
 import { ForbiddenError } from "../../../shared/errors";
 
 async function setup(label: string) {
@@ -50,7 +51,7 @@ describe("MRP", () => {
     await updateItem(t.owner, resin.id, { reorderThreshold: 50 });
 
     const r: any = await runMrp(t.owner);
-    expect(r.basis).toBe("not_time_phased");
+    expect(r.basis).toBe("time_phased");
     const P = row(r, p.product.id);
     expect(P).toMatchObject({ level: 0, action: "make", demand: { salesOrders: "30", total: "30" }, supply: { onHand: "5", openJobs: "10", total: "15" }, projected: "-15", suggestedQty: "15", reason: "shortage" });
     expect(P.references).toMatchObject({ salesOrders: [so.orderNumber], jobs: [job.jobNumber] });
@@ -65,7 +66,7 @@ describe("MRP", () => {
 
     expect((await runMrp(t.owner, { onlySuggestions: true })).rows).toHaveLength(3);
     const csv = mrpToCsv(r);
-    expect(csv.split("\r\n")[0]).toBe("sku,name,uom,level,action,salesOrders,jobMaterials,plannedProduction,onHand,openPurchaseOrders,openJobs,projected,reorderThreshold,suggestedQty,reason");
+    expect(csv.split("\r\n")[0]).toBe("sku,name,uom,level,action,leadTimeDays,salesOrders,jobMaterials,plannedProduction,onHand,openPurchaseOrders,openJobs,projected,reorderThreshold,suggestedQty,firstNeedDate,firstReleaseDate,lateOrders,expedites,reason");
     expect(csv).toContain(",-31.75,"); // negative numbers stay numbers
   });
 
@@ -86,7 +87,83 @@ describe("MRP", () => {
   });
 
   it("neutralises spreadsheet formulas in CSV", () => {
-    const csv = mrpToCsv({ rows: [{ sku: "=HYPERLINK(1)", name: 'a,"b"', uom: "ea", level: 0, action: "buy", demand: { salesOrders: "1", jobMaterials: "0", plannedProduction: "0" }, supply: { onHand: "0", openPurchaseOrders: "0", openJobs: "0" }, projected: "-1", reorderThreshold: null, suggestedQty: "1", reason: "shortage" }] } as any);
-    expect(csv.split("\r\n")[1]).toBe(`'=HYPERLINK(1),"a,""b""",ea,0,buy,1,0,0,0,0,0,-1,,1,shortage`);
+    const csv = mrpToCsv({ rows: [{ sku: "=HYPERLINK(1)", name: 'a,"b"', uom: "ea", level: 0, action: "buy", leadTimeDays: null, demand: { salesOrders: "1", jobMaterials: "0", plannedProduction: "0" }, supply: { onHand: "0", openPurchaseOrders: "0", openJobs: "0" }, projected: "-1", reorderThreshold: null, suggestedQty: "1", plannedOrders: [{ needDate: "2027-01-05", releaseDate: "2027-01-05", quantity: "1", late: false }], exceptions: [], reason: "shortage" }] } as any);
+    expect(csv.split("\r\n")[1]).toBe(`'=HYPERLINK(1),"a,""b""",ea,0,buy,,1,0,0,0,0,0,-1,,1,2027-01-05,2027-01-05,0,0,shortage`);
+  });
+});
+
+const day = (n: number) => new Date(Date.now() + n * 86_400_000).toISOString().slice(0, 10);
+
+describe("MRP: dates, lead times and conversion to drafts", () => {
+  it("dates planned orders by need, offsets release by lead time, flags late and undated", async () => {
+    const t = await setup("mrp-dates");
+    const p = await productWithActiveBom(t.owner, [{ bomQty: 2, uom: "kg" }]);
+    const resin = p.materialItems[0]!;
+    await updateItem(t.owner, p.product.id, { leadTimeDays: 2 });
+    await updateItem(t.owner, resin.id, { leadTimeDays: 10 });
+    const so: any = await createSalesOrder(t.owner, { branchId: t.org.branchId, customerId: t.customer.id, currency: "USD", requestedDeliveryDate: day(5), lines: [{ itemId: p.product.id, quantity: 10, unitPrice: 9 }] });
+    await confirmSalesOrder(t.owner, so.id);
+
+    const r: any = await runMrp(t.owner);
+    const P = row(r, p.product.id);
+    expect(P).toMatchObject({ leadTimeDays: 2, suggestedQty: "10", firstShortageDate: day(5), flags: { undatedDocuments: false, leadTimeUnknown: false } });
+    expect(P.plannedOrders).toEqual([{ needDate: day(5), releaseDate: day(3), quantity: "10", late: false }]);
+    // Resin is needed when production starts (day 3); with 10 days' lead time it should have been ordered already.
+    const R = row(r, resin.id);
+    expect(R.plannedOrders).toEqual([{ needDate: day(3), releaseDate: day(-7), quantity: "20", late: true }]);
+    expect(r.summary.lateOrders).toBe(1);
+
+    // An undated order counts as due today and is flagged; unknown lead time plans with no offset.
+    const x: any = await createItem(t.owner, { sku: `X-${Date.now().toString(36)}`, itemType: "finished_good", name: "Bought-in", uom: "ea" });
+    const so2: any = await createSalesOrder(t.owner, { branchId: t.org.branchId, customerId: t.customer.id, currency: "USD", lines: [{ itemId: x.id, quantity: 3, unitPrice: 1 }] });
+    await confirmSalesOrder(t.owner, so2.id);
+    const X = row(await runMrp(t.owner), x.id);
+    expect(X).toMatchObject({ action: "buy", flags: { undatedDocuments: true, leadTimeUnknown: true } });
+    expect(X.plannedOrders).toEqual([{ needDate: day(0), releaseDate: day(0), quantity: "3", late: false }]);
+  });
+
+  it("pulls in supply that arrives too late as an expedite, instead of ordering again", async () => {
+    const t = await setup("mrp-exp");
+    const p = await productWithActiveBom(t.owner, [{ bomQty: 2, uom: "kg" }]);
+    const resin = p.materialItems[0]!;
+    // A job starting on day 2 needs 10 kg; the only resin is a PO due on day 10.
+    await createJob(t.owner, { branchId: t.org.branchId, productItemId: p.product.id, plannedQty: 5, plannedStart: day(2), plannedEnd: day(4) });
+    const po: any = await createPurchaseOrder(t.owner, { branchId: t.org.branchId, supplierId: t.supplier.id, currency: "USD", requestedDeliveryDate: day(10), lines: [{ itemId: resin.id, quantity: 10, uom: "kg", unitPrice: 1 }] });
+    await confirmPurchaseOrder(t.owner, po.id);
+    const R = row(await runMrp(t.owner), resin.id);
+    expect(R).toMatchObject({ suggestedQty: "0", plannedOrders: [] });
+    expect(R.exceptions).toEqual([{ type: "expedite", reference: po.poNumber, kind: "purchase_order", scheduledDate: day(10), neededBy: day(2), quantity: "10" }]);
+  });
+
+  it("turns suggestions into draft POs and jobs, once per request, with a trail", async () => {
+    const t = await setup("mrp-conv");
+    const p = await productWithActiveBom(t.owner, [{ bomQty: 2, uom: "kg" }]);
+    const resin = p.materialItems[0]!;
+    await updateItem(t.owner, p.product.id, { leadTimeDays: 1 });
+    const so: any = await createSalesOrder(t.owner, { branchId: t.org.branchId, customerId: t.customer.id, currency: "USD", requestedDeliveryDate: day(20), lines: [{ itemId: p.product.id, quantity: 4, unitPrice: 9 }] });
+    await confirmSalesOrder(t.owner, so.id);
+
+    const key = randomUUID();
+    const body = { clientRequestId: key, branchId: t.org.branchId, supplierId: t.supplier.id, currency: "USD", lines: [{ itemId: resin.id, quantity: 8, unitPrice: 2.5 }] };
+    const { purchaseOrder, replayed } = await convertToPurchaseOrder(t.owner, body);
+    expect(replayed).toBe(false);
+    expect(purchaseOrder).toMatchObject({ status: "draft", requestedDeliveryDate: day(19) }); // resin needed at the job's release
+    expect((await convertToPurchaseOrder(t.owner, body)).purchaseOrder.id).toBe(purchaseOrder.id);
+    expect(await prisma.purchaseOrder.count({ where: { orgId: t.org.organizationId } })).toBe(1);
+
+    const { job } = (await convertToProductionJob(t.owner, { clientRequestId: randomUUID(), branchId: t.org.branchId, productItemId: p.product.id, plannedQty: 4 })) as any;
+    expect(job).toMatchObject({ status: "planned" });
+    expect(new Date(job.plannedStart).toISOString().slice(0, 10)).toBe(day(19));
+    expect(new Date(job.plannedEnd).toISOString().slice(0, 10)).toBe(day(20));
+    await expect(convertToProductionJob(t.owner, { clientRequestId: randomUUID(), branchId: t.org.branchId, productItemId: resin.id, plannedQty: 1 })).rejects.toThrow(/buy it instead|active bill/);
+    await expect(convertToProductionJob(t.owner, { clientRequestId: key, branchId: t.org.branchId, productItemId: p.product.id, plannedQty: 4 })).rejects.toThrow(/different conversion/);
+
+    const trailRows = await listMrpConversions(t.owner);
+    expect(trailRows.map((c) => c.kind).sort()).toEqual(["production_job", "purchase_order"]);
+    await expect(prisma.mrpConversion.delete({ where: { id: (await prisma.mrpConversion.findFirstOrThrow({ where: { orgId: t.org.organizationId } })).id } })).rejects.toThrow();
+
+    // Each conversion needs the create right for what it makes.
+    const prod = await sessionWithRole(t.owner, t.org.organizationId, "PRODUCTION_MANAGER", "mrp-pm", [t.org.branchId]);
+    await expect(convertToPurchaseOrder(prod, { ...body, clientRequestId: randomUUID() })).rejects.toBeInstanceOf(ForbiddenError);
   });
 });

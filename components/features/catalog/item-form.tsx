@@ -36,6 +36,7 @@ export function ItemForm({ currencies, canSeeCost }: { currencies: Currency[]; c
   const [description, setDescription] = useState("");
   const [uom, setUom] = useState("pcs");
   const [reorder, setReorder] = useState("");
+  const [leadTime, setLeadTime] = useState("");
   const [cost, setCost] = useState("");
   const [costCurrency, setCostCurrency] = useState("");
   const [isSellable, setIsSellable] = useState(false);
@@ -64,6 +65,11 @@ export function ItemForm({ currencies, canSeeCost }: { currencies: Currency[]; c
       if (r.ok) body.reorderThreshold = r.value;
       else problems.reorderThreshold = r.message;
     }
+    if (leadTime.trim()) {
+      const n = Number(leadTime);
+      if (Number.isInteger(n) && n >= 0 && n <= 3650) body.leadTimeDays = n;
+      else problems.leadTimeDays = "Whole days, 0 to 3650.";
+    }
     if (canSeeCost && (cost.trim() || costCurrency)) {
       const c = parseDecimalInput(cost, { maxDecimals: 4, min: "nonnegative", label: "Standard cost" });
       if (!c.ok) problems.standardCost = c.message;
@@ -89,7 +95,7 @@ export function ItemForm({ currencies, canSeeCost }: { currencies: Currency[]; c
     }
 
     const result = await sub.run(() => apiRequest<Item>("/api/v1/items", { method: "POST", body }), {
-      visibleFields: ["sku", "name", "uom", "reorderThreshold", "standardCost", "standardCostCurrency", "sellingPrice", "sellingPriceCurrency"],
+      visibleFields: ["sku", "name", "uom", "reorderThreshold", "leadTimeDays", "standardCost", "standardCostCurrency", "sellingPrice", "sellingPriceCurrency"],
     });
     if (result?.ok) {
       router.push(`/catalog/items/${result.data.id}`);
@@ -137,6 +143,9 @@ export function ItemForm({ currencies, canSeeCost }: { currencies: Currency[]; c
         </Field>
         <Field id="reorder" label="Reorder level" error={errors.reorderThreshold} hint="Stock below this shows as Low. Leave blank for none.">
           <Input id="reorder" inputMode="decimal" value={reorder} onChange={(e) => setReorder(e.target.value)} aria-invalid={Boolean(errors.reorderThreshold) || undefined} aria-describedby={describedBy("reorder", { error: errors.reorderThreshold, hint: "x" })} />
+        </Field>
+        <Field id="lead-time" label="Lead time (days)" error={errors.leadTimeDays} hint="From ordering (or starting production) to having it. Used by material planning; blank = unknown.">
+          <Input id="lead-time" inputMode="numeric" value={leadTime} onChange={(e) => setLeadTime(e.target.value)} aria-invalid={Boolean(errors.leadTimeDays) || undefined} />
         </Field>
       </div>
 

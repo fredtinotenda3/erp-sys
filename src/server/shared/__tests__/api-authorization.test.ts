@@ -22,6 +22,9 @@ const METHODS = ["GET", "POST", "PUT", "PATCH", "DELETE"] as const;
 // logout is idempotent and only acts on the caller's own cookie; organizations/bootstrap is gated by its
 // own token + rate limit (tested below).
 const PUBLIC_ROUTES = new Set(["auth/login", "auth/logout", "auth/password-reset/request", "auth/password-reset/confirm", "health", "organizations/bootstrap"]);
+// Scheduler-only jobs: no session at all, a shared bearer secret instead (shared/internal-jobs.ts).
+// Checked separately below: anything but the right secret gets 404.
+const INTERNAL_JOB_ROUTES = new Set(["internal/email/dispatch", "internal/attachments/rescan", "internal/attachments/move-to-object-storage"]);
 
 function routeFiles(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
@@ -53,7 +56,7 @@ describe("every API route requires a valid session unless it is deliberately pub
     let checked = 0;
     for (const file of files) {
       const name = routeName(file);
-      if (PUBLIC_ROUTES.has(name)) continue;
+      if (PUBLIC_ROUTES.has(name) || INTERNAL_JOB_ROUTES.has(name)) continue;
       const mod = await import(pathToFileURL(file).href);
       for (const m of METHODS) {
         if (typeof mod[m] !== "function") continue;
@@ -66,6 +69,30 @@ describe("every API route requires a valid session unless it is deliberately pub
     }
     expect(checked).toBeGreaterThan(40);
     expect(failures).toEqual([]);
+  });
+
+  it("internal job routes answer 404 to anything but the shared secret, and run with it", async () => {
+    const secret = "x".repeat(40);
+    process.env.INTERNAL_JOB_SECRET = secret;
+    try {
+      for (const name of INTERNAL_JOB_ROUTES) {
+        const file = files.find((f) => routeName(f) === name);
+        expect(file, name).toBeDefined();
+        const mod = await import(pathToFileURL(file!).href);
+        for (const auth of [undefined, "Bearer wrong", `Bearer ${secret}x`, `Basic ${secret}`]) {
+          const req = new NextRequest(`http://localhost/api/v1/${name}`, { method: "POST", headers: auth ? { authorization: auth } : {} });
+          expect((await mod.POST(req)).status, `${name} with ${auth ?? "no auth"}`).toBe(404);
+        }
+        const ok = new NextRequest(`http://localhost/api/v1/${name}?limit=1`, { method: "POST", headers: { authorization: `Bearer ${secret}` } });
+        expect((await mod.POST(ok)).status, name).toBe(200);
+      }
+      // No secret configured: the endpoints don't exist even for the "right" bearer.
+      delete process.env.INTERNAL_JOB_SECRET;
+      const mod = await import(pathToFileURL(files.find((f) => routeName(f) === "internal/email/dispatch")!).href);
+      expect((await mod.POST(new NextRequest("http://localhost/x", { method: "POST", headers: { authorization: `Bearer ${secret}` } }))).status).toBe(404);
+    } finally {
+      delete process.env.INTERNAL_JOB_SECRET;
+    }
   });
 
   it("public routes expose nothing sensitive to an anonymous caller", async () => {

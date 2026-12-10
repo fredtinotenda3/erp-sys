@@ -43,8 +43,8 @@ describe("getVisibleNavItems", () => {
     for (const r of ["PRODUCTION_MANAGER", "INVENTORY_MANAGER", "VIEWER"] as const) expect(labels(r)).not.toContain("Exchange rates");
   });
   it("receivables are finance-and-management only, and recording money is Owner/Finance only", () => {
-    expect(childLabels("FINANCE_MANAGER", "Receivables")).toEqual(["Invoices", "Credit notes", "Payments", "Record payment", "AR aging"]);
-    expect(childLabels("OPERATIONS_MANAGER", "Receivables")).toEqual(["Invoices", "Credit notes", "Payments", "AR aging"]); // no payment:record
+    expect(childLabels("FINANCE_MANAGER", "Receivables")).toEqual(["Invoices", "Credit notes", "Payments", "Refunds", "Record payment", "AR aging"]);
+    expect(childLabels("OPERATIONS_MANAGER", "Receivables")).toEqual(["Invoices", "Credit notes", "Payments", "Refunds", "AR aging"]); // no payment:record
     for (const r of ["PRODUCTION_MANAGER", "INVENTORY_MANAGER", "PRODUCTION_OPERATOR", "VIEWER"] as const) expect(labels(r)).not.toContain("Receivables");
   });
   it("returns plain serialisable data", () => {

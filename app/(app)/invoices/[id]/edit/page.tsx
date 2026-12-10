@@ -46,10 +46,11 @@ export default async function EditInvoicePage({ params }: { params: Promise<{ id
         currency={inv.currency}
         lines={lines}
         taxRates={await loadTaxRateOptions(ctx)}
+        pricesIncludeTax={inv.pricesIncludeTax}
         initial={{
           quantities: Object.fromEntries(own),
           discounts: Object.fromEntries(inv.lines.map((l) => [l.salesOrderLineId, l.discountPercent])),
-          taxes: Object.fromEntries(inv.lines.map((l) => [l.salesOrderLineId, l.taxRateId])),
+          taxes: Object.fromEntries(inv.lines.map((l) => [l.salesOrderLineId, l.taxes.map((t) => t.taxRateId)])),
           customerReference: inv.customerReference,
           notes: inv.notes,
         }}

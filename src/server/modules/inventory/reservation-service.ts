@@ -13,10 +13,12 @@
 // against availability under a per-(item, warehouse) advisory lock, so two people can't
 // reserve the same units at once.
 //
-// Scope: reservations are ADVISORY for other documents -- dispatching or issuing is not
-// blocked by someone else's reservation (the ledger's negative-stock rule is unchanged). They
-// stop double-promising, and availability, MRP and the stock view use them. Needs
-// reservation:manage to create/release; stock:read to see.
+// HARD reservations: dispatching or issuing to a job may use the document's OWN reservation, but
+// never stock reserved for another order line or job (assertNotTakingReservedStock, called inside
+// the moving transaction by dispatch-service and material-issue-service under the same lock as
+// createReservation). Other outgoing movements (transfers, manual adjustments, stocktake posting)
+// are not blocked -- they are deliberate corrections; the over-commitment then shows in
+// availability. Needs reservation:manage to create/release; stock:read to see.
 import { z } from "zod";
 import { Prisma } from "../../../generated/prisma/client";
 import { prisma, type Db } from "../../shared/db";
@@ -347,4 +349,42 @@ export async function listReservableSources(session: AuthenticatedSession) {
       .map((j) => ({ id: j.id, label: j.jobNumber, branchId: j.branchId, materials: j.materialRequirements.map((m) => ({ id: m.materialItem.id, label: m.materialItem.sku })) }))
       .filter((j) => j.materials.length > 0),
   };
+}
+
+/**
+ * HARD reservations (migration-free: enforced here, called by dispatch and material issue).
+ * Runs inside the moving transaction, AFTER the outgoing movement is inserted (so the balance
+ * already reflects it): what is left on hand must still cover everything reserved for OTHER
+ * order lines / jobs. The mover's own reservation is excluded -- it is what this movement uses.
+ * Takes the same advisory lock as createReservation and holds it to commit, so a reservation and a
+ * dispatch/issue can't both pass on the same units.
+ */
+export async function assertNotTakingReservedStock(
+  tx: Prisma.TransactionClient,
+  orgId: string,
+  move: { itemId: string; warehouseId: string; mine: { salesOrderLineId: string } | { jobId: string } },
+) {
+  await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${`reservation:${move.itemId}:${move.warehouseId}`}))`;
+  const rows = await tx.stockReservation.findMany({
+    where: {
+      orgId,
+      status: "active",
+      itemId: move.itemId,
+      warehouseId: move.warehouseId,
+      NOT: "salesOrderLineId" in move.mine ? { salesOrderLineId: move.mine.salesOrderLineId } : { jobId: move.mine.jobId },
+    },
+    include: INCLUDE,
+  });
+  if (rows.length === 0) return;
+  const consumed = await consumedFor(tx, rows);
+  const heldByOthers = rows.reduce((t, r) => t.add(heldOf(r, consumed.get(r.id) ?? ZERO)), ZERO);
+  if (heldByOthers.isZero()) return;
+  const bal = await tx.stockBalance.findUnique({ where: { itemId_warehouseId: { itemId: move.itemId, warehouseId: move.warehouseId } } });
+  const left = bal?.quantity ?? ZERO;
+  if (left.lessThan(heldByOthers)) {
+    const item = rows[0]!.item;
+    throw new ConflictError(
+      `${item.sku}: ${heldByOthers.toString()} ${item.uom} in this warehouse is reserved for other orders or jobs; this would leave only ${Prisma.Decimal.max(left, ZERO).toString()}. Release or reduce those reservations first.`,
+    );
+  }
 }

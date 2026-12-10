@@ -20,7 +20,15 @@ interface AttachmentRow {
   sizeBytes: number;
   description: string | null;
   createdAt: string;
+  scanStatus: "not_scanned" | "clean" | "infected" | "error";
 }
+
+const SCAN_LABEL: Record<AttachmentRow["scanStatus"], string> = {
+  clean: "Virus-scanned: clean",
+  not_scanned: "Not virus-scanned",
+  error: "Scan pending (scanner was unavailable)",
+  infected: "Blocked: virus found",
+};
 
 const ACCEPT = ".pdf,.png,.jpg,.jpeg,.webp,.docx,.xlsx,.dwg,.dxf,.step,.stp,.csv,.txt";
 const MAX = 10 * 1024 * 1024;
@@ -114,7 +122,7 @@ export function AttachmentsPanel({ entityType, entityId, canUpload }: { entityTy
                 <a href={`/api/v1/attachments/${a.id}/download`} className="inline-flex items-center gap-1 font-medium text-primary hover:underline">
                   <Download className="size-3.5" aria-hidden /> {a.fileName}
                 </a>
-                <span className="text-xs text-muted-foreground">{size(a.sizeBytes)} · {formatDateTimeLocal(a.createdAt)}</span>
+                <span className="text-xs text-muted-foreground">{size(a.sizeBytes)} · {formatDateTimeLocal(a.createdAt)} · <span className={a.scanStatus === "infected" ? "text-status-danger" : undefined}>{SCAN_LABEL[a.scanStatus]}</span></span>
                 {a.description ? <span className="basis-full text-xs text-muted-foreground">{a.description}</span> : null}
                 {canUpload ? (
                   <Button variant="ghost" size="sm" className="ml-auto" onClick={() => { setRemoving(a); setError(null); }} aria-label={`Remove ${a.fileName}`}>

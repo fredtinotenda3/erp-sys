@@ -6,6 +6,7 @@ import { z } from "zod";
 import { prisma, type Db } from "../../shared/db";
 import { ValidationError } from "../../shared/errors";
 import type { AuthenticatedSession } from "../iam/session-service";
+import { queueEmailsForNotifications } from "./email-outbox";
 
 export interface NotificationInput {
   type: string;
@@ -18,10 +19,34 @@ export interface NotificationInput {
 export async function createNotifications(db: Db, orgId: string, userIds: string[], n: NotificationInput) {
   const unique = [...new Set(userIds)];
   if (unique.length === 0) return 0;
-  const res = await db.notification.createMany({
+  const rows = await db.notification.createManyAndReturn({
     data: unique.map((userId) => ({ orgId, userId, type: n.type, title: n.title.slice(0, 200), body: n.body?.slice(0, 1000) ?? null, link: n.link ?? null })),
+    select: { id: true, userId: true, title: true, body: true, link: true },
   });
-  return res.count;
+  // Same transaction: the email exists exactly when the notification does.
+  await queueEmailsForNotifications(db, orgId, rows);
+  return rows.length;
+}
+
+/**
+ * A key status change on a document: tell the person who created it, unless they made the change
+ * themselves. Call inside the transaction that makes the change.
+ */
+export async function notifyCreator(db: Db, orgId: string, args: { creatorId: string | null; actorId: string; type: string; title: string; body?: string | null; link: string }) {
+  if (!args.creatorId || args.creatorId === args.actorId) return 0;
+  return createNotifications(db, orgId, [args.creatorId], { type: args.type, title: args.title, body: args.body ?? null, link: args.link });
+}
+
+export async function getMyNotificationPreferences(session: AuthenticatedSession) {
+  const u = await prisma.user.findFirst({ where: { orgId: session.orgId, id: session.userId }, select: { emailNotifications: true } });
+  return { emailNotifications: u?.emailNotifications ?? false };
+}
+
+export async function setMyNotificationPreferences(session: AuthenticatedSession, input: unknown) {
+  const parsed = z.object({ emailNotifications: z.boolean() }).strict().safeParse(input);
+  if (!parsed.success) throw new ValidationError("Invalid preferences", parsed.error.issues);
+  await prisma.user.updateMany({ where: { orgId: session.orgId, id: session.userId }, data: { emailNotifications: parsed.data.emailNotifications } });
+  return getMyNotificationPreferences(session);
 }
 
 export async function listMyNotifications(session: AuthenticatedSession, filter: { unreadOnly?: boolean; limit?: number } = {}) {

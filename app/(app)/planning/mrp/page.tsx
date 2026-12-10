@@ -10,6 +10,8 @@ import { PageHeader } from "../../../../components/ui/page-header";
 import { AccessDenied, EmptyState, LoadFailure } from "../../../../components/ui/states";
 import { Table, TBody, TD, TH, THead, TR } from "../../../../components/ui/table";
 import { FilterBar, FilterField } from "../../../../components/features/shared/filter-bar";
+import { MrpConvertPanel, type Suggestion } from "../../../../components/features/planning/mrp-convert";
+import { loadCurrencies, loadItems, loadSuppliers } from "../../../../lib/server/lookups";
 import { getPageContext, load, param } from "../../../../lib/server/page-context";
 
 export const metadata = { title: "Material planning · Operis" };
@@ -24,6 +26,19 @@ export default async function MrpPage({ searchParams }: { searchParams: Promise<
   const res = await load<Mrp>(() => runMrp(ctx.session, { ...(branchId ? { branchId } : {}), onlySuggestions: only }));
   if (!res.ok) return <LoadFailure status={res.status} message={res.message} what="the plan" />;
   const r = res.data;
+  const canBuy = ctx.can("purchase_order:create");
+  const canMake = ctx.can("production_job:create");
+  const [items, suppliers, currencies] = await Promise.all([
+    canBuy ? loadItems(ctx) : Promise.resolve(null),
+    canBuy ? loadSuppliers(ctx) : Promise.resolve(null),
+    loadCurrencies(),
+  ]);
+  const suggestion = (x: Mrp["rows"][number]): Suggestion => {
+    const item = items?.byId.get(x.itemId);
+    const sc = item && item.standardCost && item.standardCostCurrency ? { amount: String(item.standardCost), currency: item.standardCostCurrency } : null;
+    return { itemId: x.itemId, sku: x.sku, name: x.name, uom: x.uom, suggestedQty: x.suggestedQty, firstNeedDate: x.plannedOrders[0]?.needDate ?? null, standardCost: sc };
+  };
+  const withSuggestion = r.rows.filter((x) => x.suggestedQty !== "0");
   const csvHref = `/api/v1/mrp?format=csv${branchId ? `&branchId=${branchId}` : ""}${only ? "&onlySuggestions=true" : ""}`;
   return (
     <>
@@ -31,10 +46,20 @@ export default async function MrpPage({ searchParams }: { searchParams: Promise<
         title="Material planning"
         description="What to make and what to buy to cover open orders, open jobs and reorder levels, from today's stock and open purchase orders. Calculated now; nothing is created for you."
         actions={<a href={csvHref} className={buttonVariants({ variant: "outline" })}><Download /> Export CSV</a>}
-        meta={<><span>{r.summary.itemsToMake} to make</span><span>{r.summary.itemsToBuy} to buy</span>{branchId ? <span>Branch: {ctx.branchName(branchId)}</span> : <span>All your branches</span>}</>}
+        meta={<><span>{r.summary.itemsToMake} to make</span><span>{r.summary.itemsToBuy} to buy</span>{r.summary.lateOrders ? <span className="text-status-danger">{r.summary.lateOrders} late</span> : null}{r.summary.expedites ? <span>{r.summary.expedites} to expedite</span> : null}{branchId ? <span>Branch: {ctx.branchName(branchId)}</span> : <span>All your branches</span>}</>}
       />
       <Notice tone="info" className="mb-4">{r.notes.join(" ")}</Notice>
       {r.summary.bomCycles.length ? <Notice tone="warning" className="mb-4">These items are in a bill-of-materials loop and were not exploded: {r.summary.bomCycles.join(", ")}.</Notice> : null}
+      <MrpConvertPanel
+        buy={withSuggestion.filter((x) => x.action === "buy").map(suggestion)}
+        make={withSuggestion.filter((x) => x.action === "make").map(suggestion)}
+        branches={ctx.me.branches.map((b) => ({ id: b.id, name: b.name }))}
+        defaultBranchId={branchId ?? null}
+        suppliers={(suppliers?.list ?? []).filter((s) => s.status === "active").map((s) => ({ id: s.id, name: s.name }))}
+        currencies={currencies.map((c) => c.code)}
+        canBuy={canBuy}
+        canMake={canMake}
+      />
       <FilterBar resetHref="/planning/mrp">
         <FilterField id="show" label="Show">
           <Select id="show" name="show" defaultValue={only ? "suggestions" : "all"}>
@@ -52,7 +77,7 @@ export default async function MrpPage({ searchParams }: { searchParams: Promise<
               <tr>
                 <TH>Item</TH><TH>Action</TH>
                 <TH className="text-right">Demand</TH><TH className="text-right">On hand</TH><TH className="text-right">Incoming</TH>
-                <TH className="text-right">Projected</TH><TH className="text-right">Reorder level</TH><TH className="text-right">Suggested</TH><TH>For</TH>
+                <TH className="text-right">Projected</TH><TH className="text-right">Reorder level</TH><TH className="text-right">Suggested</TH><TH>When</TH><TH>For</TH>
               </tr>
             </THead>
             <TBody>
@@ -66,6 +91,18 @@ export default async function MrpPage({ searchParams }: { searchParams: Promise<
                   <TD className={Number(x.projected) < 0 ? "text-right text-status-danger" : "text-right"}>{x.projected}</TD>
                   <TD className="text-right">{x.reorderThreshold ?? "—"}</TD>
                   <TD className="text-right font-semibold">{x.suggestedQty === "0" ? "—" : `${x.suggestedQty} ${x.uom}`}{x.reason === "below_reorder_threshold" ? <span className="block text-xs font-normal text-muted-foreground">to reorder level</span> : null}</TD>
+                  <TD className="text-xs">
+                    {x.plannedOrders.map((p, i) => (
+                      <span key={i} className="block">
+                        {p.quantity} by {p.needDate} · release {p.releaseDate}{p.late ? <strong className="ml-1 text-status-danger">late</strong> : null}
+                      </span>
+                    ))}
+                    {x.exceptions.map((e, i) => (
+                      <span key={`e${i}`} className="block text-status-warning">Expedite {e.reference ?? e.kind} ({e.quantity}) from {e.scheduledDate ?? "undated"} to {e.neededBy}</span>
+                    ))}
+                    {x.flags.leadTimeUnknown ? <span className="block text-muted-foreground">No lead time set</span> : null}
+                    {x.flags.undatedDocuments || x.flags.pastDueDocuments ? <span className="block text-muted-foreground">Some dates missing or past: counted as today</span> : null}
+                  </TD>
                   <TD className="text-xs text-muted-foreground">{[...x.references.salesOrders, ...x.references.jobs].slice(0, 4).join(", ")}</TD>
                 </TR>
               ))}

@@ -345,3 +345,9 @@ export const ReservationStatusBadge = makeBadge({
   active: { variant: "status-info", icon: Lock, label: "Active" },
   released: { variant: "status-neutral", icon: CircleDashed, label: "Released" },
 });
+
+export const RefundStatusBadge = makeBadge({
+  draft: { variant: "status-neutral", icon: CircleDashed, label: "Draft" },
+  recorded: { variant: "status-success", icon: CircleCheck, label: "Recorded" },
+  void: { variant: "status-danger", icon: Ban, label: "Void" },
+});

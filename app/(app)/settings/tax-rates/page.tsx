@@ -1,5 +1,5 @@
-import { listTaxRates } from "../../../../src/server/modules/tax/tax-rate-service";
-import { NewTaxRateForm, TaxRateRowActions } from "../../../../components/features/settings/tax-overhead-forms";
+import { getTaxSettings, listTaxRates } from "../../../../src/server/modules/tax/tax-rate-service";
+import { NewTaxRateForm, TaxDefaultsForm, TaxRateRowActions } from "../../../../components/features/settings/tax-overhead-forms";
 import { Card } from "../../../../components/ui/card";
 import { PageHeader } from "../../../../components/ui/page-header";
 import { AccessDenied, EmptyState, LoadFailure } from "../../../../components/ui/states";
@@ -13,12 +13,13 @@ type Rate = Awaited<ReturnType<typeof listTaxRates>>[number];
 export default async function TaxRatesPage() {
   const ctx = await getPageContext();
   if (!ctx.can("tax_rate:manage")) return <AccessDenied what="tax rates" />;
-  const res = await load<Rate[]>(() => listTaxRates(ctx.session));
+  const [res, settings] = await Promise.all([load<Rate[]>(() => listTaxRates(ctx.session)), getTaxSettings(ctx.session)]);
   if (!res.ok) return <LoadFailure status={res.status} message={res.message} what="tax rates" />;
   return (
     <>
-      <PageHeader title="Tax rates" description="Rates your invoices can use. The default applies to new invoice lines unless someone picks another. A document keeps the code and % it was raised with, so changing rates never rewrites issued invoices." />
+      <PageHeader title="Tax rates" description="Rates your invoices can use. The default applies to new invoice lines unless someone picks another. A line can carry several taxes. A document keeps the codes and % it was raised with, so changing rates never rewrites issued invoices." />
       <div className="max-w-4xl space-y-4">
+        <TaxDefaultsForm pricesIncludeTaxDefault={settings.pricesIncludeTaxDefault} />
         <NewTaxRateForm />
         {res.data.length === 0 ? (
           <EmptyState title="No tax rates">Without rates, invoices carry no tax.</EmptyState>

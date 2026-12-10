@@ -72,7 +72,7 @@ export default async function CreditNotePage({ params }: { params: Promise<{ id:
       <Card className="mb-5 p-4 text-sm"><h2 className="mb-1 font-semibold">Reason</h2><p className="whitespace-pre-wrap">{cn.reason}</p></Card>
       <Card>
         <Table>
-          <THead><tr><TH>Invoice line</TH><TH className="text-right">Quantity</TH><TH className="text-right">Unit price</TH><TH className="text-right">Net</TH><TH className="text-right">Tax</TH><TH className="text-right">Total</TH></tr></THead>
+          <THead><tr><TH>Invoice line</TH><TH className="text-right">Quantity</TH><TH className="text-right">Unit price</TH><TH className="text-right">Net</TH><TH className="text-right">Tax</TH><TH className="text-right">Total</TH><TH>Stock</TH></tr></THead>
           <TBody>
             {cn.lines.map((l) => (
               <TR key={l.id}>
@@ -80,8 +80,13 @@ export default async function CreditNotePage({ params }: { params: Promise<{ id:
                 <TD className="text-right"><Quantity value={l.quantity} uom={l.uom} /></TD>
                 <TD className="text-right"><Money amount={l.unitPrice} currency={cn.currency} /></TD>
                 <TD className="text-right"><Money amount={l.netAmount} currency={cn.currency} /></TD>
-                <TD className="text-right">{l.taxCode ? <>{l.taxCode} {l.taxPercent}% · <Money amount={l.taxAmount} currency={cn.currency} /></> : <span className="text-muted-foreground">No tax</span>}</TD>
+                <TD className="text-right">{l.taxes.length === 0 ? <span className="text-muted-foreground">No tax</span> : l.taxes.map((t) => <span key={t.seq} className="block">{t.taxCode} {t.taxPercent}% · <Money amount={t.taxAmount} currency={cn.currency} /></span>)}</TD>
                 <TD className="text-right"><Money amount={l.lineTotal} currency={cn.currency} /></TD>
+                <TD className="text-xs">
+                  {!l.returnToStock ? <span className="text-muted-foreground">Financial only</span> : l.returned.length === 0 ? "Returns to stock when issued" : l.returned.map((x, k) => (
+                    <span key={k} className={x.reversed ? "block text-muted-foreground line-through" : "block"}>{x.quantity} {l.uom} back at {x.unitCost} {x.currency}</span>
+                  ))}
+                </TD>
               </TR>
             ))}
           </TBody>

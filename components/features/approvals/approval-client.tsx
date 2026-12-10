@@ -72,3 +72,26 @@ export function ApprovalPolicyForm({ entityType, label, initial, currencies }: {
     </Card>
   );
 }
+
+/** The signed-in user's own email preference. In-app notifications always arrive. */
+export function EmailPreferenceForm({ emailNotifications, email }: { emailNotifications: boolean; email: string }) {
+  const router = useRouter();
+  const sub = useSubmission();
+  const [on, setOn] = useState(emailNotifications);
+  async function save(next: boolean) {
+    setOn(next);
+    const r = await sub.run(() => apiRequest("/api/v1/account/notification-preferences", { method: "PUT", body: { emailNotifications: next } }));
+    if (r?.ok) router.refresh();
+    else setOn(!next);
+  }
+  return (
+    <Card className="max-w-xl p-4">
+      <FormError message={sub.error} />
+      <label className="flex items-center gap-2 text-sm font-medium">
+        <input type="checkbox" className="size-4" checked={on} disabled={sub.pending} onChange={(e) => void save(e.target.checked)} />
+        Also email my notifications to {email}
+      </label>
+      <p className="mt-1 text-xs text-muted-foreground">Approval requests and decisions, and changes to documents you created (confirmed, completed, issued, posted, voided). Turning this off doesn&apos;t affect the bell.</p>
+    </Card>
+  );
+}

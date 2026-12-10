@@ -1,11 +1,12 @@
 import { Fragment } from "react";
 import Link from "next/link";
-import { FileMinus, HandCoins, Pencil } from "lucide-react";
+import { ArrowRightLeft, FileMinus, HandCoins, Pencil, Undo2 } from "lucide-react";
 
 import { getInvoice } from "../../../../src/server/modules/receivables/invoice-service";
 import { IssueInvoiceAction, VoidInvoiceAction } from "../../../../components/features/receivables/receivables-actions";
 import { PrintButton } from "../../../../components/features/shared/print-button";
 import { AttachmentsPanel } from "../../../../components/features/attachments/attachments-panel";
+import { PostAction } from "../../../../components/features/shared/post-action";
 import { buttonVariants } from "../../../../components/ui/button";
 import { Card } from "../../../../components/ui/card";
 import { Notice } from "../../../../components/ui/notice";
@@ -49,6 +50,8 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
           {isDraft && ctx.can("invoice:create") ? <Link href={`/invoices/${inv.id}/edit`} className={buttonVariants({ variant: "outline" })}><Pencil /> Edit draft</Link> : null}
           {isDraft && ctx.can("invoice:issue") ? <IssueInvoiceAction invoiceId={inv.id} total={inv.total} currency={inv.currency} /> : null}
           {canTakePayment ? <Link href={`/payments/new?customerId=${inv.customer.id}`} className={buttonVariants()}><HandCoins /> Record payment</Link> : null}
+          {isIssued && inv.creditBalance !== null && Number(inv.creditBalance) > 0 && ctx.can("credit:apply") ? <Link href={`/credit-applications/new?sourceInvoiceId=${inv.id}`} className={buttonVariants({ variant: "outline" })}><ArrowRightLeft /> Apply credit</Link> : null}
+          {isIssued && inv.creditBalance !== null && Number(inv.creditBalance) > 0 && ctx.can("refund:record") ? <Link href={`/refunds/new?invoiceId=${inv.id}`} className={buttonVariants({ variant: "outline" })}><Undo2 /> Refund</Link> : null}
           {isIssued && ctx.can("credit_note:create") ? <Link href={`/credit-notes/new?invoiceId=${inv.id}`} className={buttonVariants({ variant: "outline" })}><FileMinus /> Credit</Link> : null}
           {(isDraft || isIssued) && ctx.can("invoice:void") ? <VoidInvoiceAction invoiceId={inv.id} issued={isIssued} /> : null}
           {isIssued ? <PrintButton /> : null}
@@ -77,13 +80,18 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
                 <TD className="text-right"><Money amount={l.unitPrice} currency={inv.currency} /></TD>
                 <TD className="text-right">{Number(l.discountPercent) > 0 ? <>{l.discountPercent}%<span className="block text-xs text-muted-foreground">−<Money amount={l.discountAmount} currency={inv.currency} /></span></> : <span className="text-muted-foreground">—</span>}</TD>
                 <TD className="text-right"><Money amount={l.netAmount} currency={inv.currency} /></TD>
-                <TD className="text-right">{l.taxCode ? <>{l.taxCode} {l.taxPercent}%<span className="block text-xs"><Money amount={l.taxAmount} currency={inv.currency} /></span></> : <span className="text-muted-foreground">No tax</span>}</TD>
+                <TD className="text-right">
+                  {l.taxes.length === 0 ? <span className="text-muted-foreground">No tax</span> : l.taxes.map((t) => (
+                    <span key={t.seq} className="block">{t.taxCode} {t.taxPercent}% <span className="text-xs"><Money amount={t.taxAmount} currency={inv.currency} /></span></span>
+                  ))}
+                </TD>
                 <TD className="text-right"><Money amount={l.lineTotal} currency={inv.currency} /></TD>
               </TR>
             ))}
           </TBody>
         </Table>
         <dl className="grid justify-end gap-x-6 gap-y-1 border-t border-border px-4 py-3 text-sm sm:grid-cols-[auto_auto]">
+          {inv.pricesIncludeTax ? <dd className="text-right text-xs text-muted-foreground sm:col-span-2">Prices include tax; tax is shown worked out of them.</dd> : null}
           <dt className="text-right text-muted-foreground">Subtotal</dt><dd className="text-right"><Money amount={inv.subtotal} currency={inv.currency} /></dd>
           {Number(inv.discountTotal) > 0 ? <><dt className="text-right text-muted-foreground">Discounts</dt><dd className="text-right">−<Money amount={inv.discountTotal} currency={inv.currency} /></dd></> : null}
           <dt className="text-right text-muted-foreground">Net</dt><dd className="text-right"><Money amount={inv.netTotal} currency={inv.currency} /></dd>
@@ -93,6 +101,9 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
           <dt className="text-right text-muted-foreground">Total</dt><dd className="text-right font-semibold"><Money amount={inv.total} currency={inv.currency} /></dd>
           {inv.credited !== null && Number(inv.credited) > 0 ? <><dt className="text-right text-muted-foreground">Credited</dt><dd className="text-right">−<Money amount={inv.credited} currency={inv.currency} /></dd></> : null}
           {inv.paid !== null ? <><dt className="text-right text-muted-foreground">Paid</dt><dd className="text-right"><Money amount={inv.paid} currency={inv.currency} /></dd></> : null}
+          {inv.creditAppliedIn !== null && Number(inv.creditAppliedIn) > 0 ? <><dt className="text-right text-muted-foreground">Credit applied from other invoices</dt><dd className="text-right">−<Money amount={inv.creditAppliedIn} currency={inv.currency} /></dd></> : null}
+          {inv.creditAppliedOut !== null && Number(inv.creditAppliedOut) > 0 ? <><dt className="text-right text-muted-foreground">Credit moved to other invoices</dt><dd className="text-right"><Money amount={inv.creditAppliedOut} currency={inv.currency} /></dd></> : null}
+          {inv.refunded !== null && Number(inv.refunded) > 0 ? <><dt className="text-right text-muted-foreground">Refunded</dt><dd className="text-right"><Money amount={inv.refunded} currency={inv.currency} /></dd></> : null}
           {inv.outstanding !== null ? <><dt className="text-right text-muted-foreground">Outstanding</dt><dd className="text-right font-semibold"><Money amount={inv.outstanding} currency={inv.currency} /></dd></> : null}
           {inv.creditBalance !== null && Number(inv.creditBalance) > 0 ? <><dt className="text-right text-muted-foreground">Customer in credit</dt><dd className="text-right font-semibold"><Money amount={inv.creditBalance} currency={inv.currency} /></dd></> : null}
         </dl>
@@ -111,6 +122,35 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
                     <TD className="no-underline">{c.status === "draft" ? "Draft — not counted yet" : c.status === "issued" ? "Issued" : "Void"}</TD>
                     <TD>{c.issueDate ? formatDate(c.issueDate) : "—"}</TD>
                     <TD className="text-right"><Money amount={c.total} currency={inv.currency} /></TD>
+                  </TR>
+                ))}
+              </TBody>
+            </Table>
+          </Card>
+        </section>
+      ) : null}
+
+      {inv.creditMovements.length > 0 || inv.refunds.length > 0 ? (
+        <section aria-labelledby="credit-moves-h" className="mb-5" data-print-hide>
+          <h2 id="credit-moves-h" className="mb-2 text-sm font-semibold">Customer credit</h2>
+          <Card>
+            <Table>
+              <THead><tr><TH>Date</TH><TH>What</TH><TH className="text-right">Amount</TH><TH><span className="sr-only">Actions</span></TH></tr></THead>
+              <TBody>
+                {inv.creditMovements.map((m) => (
+                  <TR key={m.id}>
+                    <TD>{formatDate(m.date)}</TD>
+                    <TD>{m.direction === "in" ? "Credit applied from " : "Credit moved to "}<Link href={`/invoices/${m.otherInvoice.id}`} className="text-primary hover:underline">{m.otherInvoice.invoiceNumber}</Link></TD>
+                    <TD className="text-right"><Money amount={m.amount} currency={inv.currency} /></TD>
+                    <TD className="text-right">{ctx.can("credit:apply") ? <PostAction path={`/api/v1/credit-applications/${m.id}/reverse`} label="Reverse" variant="outline" title="Reverse this credit application?" description="The credit goes back to where it came from, and the other invoice owes this amount again." reason={{ field: "reason", label: "Reason", minLength: 5 }} confirmLabel="Reverse" /> : null}</TD>
+                  </TR>
+                ))}
+                {inv.refunds.map((f) => (
+                  <TR key={f.id}>
+                    <TD>{f.refundedOn ? formatDate(f.refundedOn) : "—"}</TD>
+                    <TD>Refund <Link href={`/refunds/${f.id}`} className="text-primary hover:underline">{f.refundNumber}</Link></TD>
+                    <TD className="text-right"><Money amount={f.amount} currency={inv.currency} /></TD>
+                    <TD />
                   </TR>
                 ))}
               </TBody>

@@ -62,7 +62,10 @@ export type PostableMovementType =
   | "stock_transfer_out"
   | "stock_transfer_in"
   | "sale_delivery"
-  | "regrind_generation";
+  | "regrind_generation"
+  // Goods back from a customer on an issued credit note (credit-note-returns.ts): positive, at the
+  // unit cost they were dispatched at, into the batch they left from.
+  | "customer_return";
 
 export interface PostMovementArgs {
   warehouse: { id: string; branchId: string };
@@ -88,7 +91,7 @@ export interface PostMovementArgs {
   // id, same business-document-level granularity as "purchase_order" --
   // the specific dispatch/batch-allocation detail lives in
   // DispatchLine/DispatchBatchAllocation, joinable from there.
-  referenceType: "manual" | "production_job" | "purchase_order" | "sales_order";
+  referenceType: "manual" | "production_job" | "purchase_order" | "sales_order" | "credit_note";
   referenceId: string | null;
   reason: string | null;
   clientRequestId: string;

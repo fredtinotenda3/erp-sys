@@ -32,7 +32,7 @@ export default async function EditCreditNotePage({ params }: { params: Promise<{
         currency={cn.currency}
         lines={lines}
         creditNoteId={cn.id}
-        initial={{ reason: cn.reason, rows: Object.fromEntries(cn.lines.map((l) => [l.invoiceLineId, { quantity: l.quantity, unitPrice: l.unitPrice }])) }}
+        initial={{ reason: cn.reason, rows: Object.fromEntries(cn.lines.map((l) => [l.invoiceLineId, { quantity: l.quantity, unitPrice: l.unitPrice, returnToStock: l.returnToStock }])) }}
       />
     </>
   );

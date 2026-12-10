@@ -19,7 +19,7 @@ export default async function NotificationsPage() {
   const { unread, rows } = res.data;
   return (
     <>
-      <PageHeader title="Notifications" description="Things that need you, or that changed on something you asked for." actions={<MarkAllReadButton disabled={unread === 0} />} />
+      <PageHeader title="Notifications" description="Things that need you, or that changed on something you asked for." actions={<><Link href="/account/notifications" className="text-sm text-primary hover:underline">Email settings</Link><MarkAllReadButton disabled={unread === 0} /></>} />
       {rows.length === 0 ? (
         <EmptyState title="Nothing yet">Approval requests and decisions appear here.</EmptyState>
       ) : (

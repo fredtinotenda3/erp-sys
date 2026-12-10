@@ -76,4 +76,32 @@ describe("stock reservations", () => {
     await expect(createReservation(other.owner, { clientRequestId: randomUUID(), warehouseId: other.warehouse.id, jobId: job.id, itemId: other.materialId, quantity: 1 })).rejects.toBeInstanceOf(NotFoundError);
     expect((await listReservations(other.owner)).total).toBe(0);
   });
+
+  it("is hard: dispatch and material issue can't take stock reserved for something else", async () => {
+    const w = await world("rsv-hard");
+    await stock(w, 10);
+    const a = await confirmedOrder(w, [{ qty: 6, price: 10 }]);
+    const b = await confirmedOrder(w, [{ qty: 6, price: 10 }]);
+    await createReservation(w.owner, { clientRequestId: randomUUID(), warehouseId: w.warehouse.id, salesOrderLineId: a.lines[0].id, quantity: 6 });
+
+    await expect(ship(w, b, [5])).rejects.toThrow(/reserved for other orders or jobs; this would leave only 5/);
+    expect(await avail(w.owner, w.productId, w.warehouse.id)).toMatchObject({ onHand: "10", held: "6" }); // nothing moved
+    await ship(w, b, [4]); // the 4 free units are fine
+    await ship(w, a, [6]); // A uses its own reservation
+    expect(await avail(w.owner, w.productId, w.warehouse.id)).toMatchObject({ onHand: "0", held: "0" });
+
+    // Materials: job 1 holds 9,990 of the 10,000 kg; job 2 may take only the free 10.
+    const j1: any = await createJob(w.owner, { branchId: w.org.branchId, productItemId: w.productId, plannedQty: 1 });
+    const j2: any = await createJob(w.owner, { branchId: w.org.branchId, productItemId: w.productId, plannedQty: 1 });
+    for (const j of [j1, j2]) await transitionJob(w.owner, j.id, { status: "released" });
+    const onHandKg = (await avail(w.owner, w.materialId, w.warehouse.id))!.onHand;
+    const hold = Number(onHandKg) - 10;
+    const r1 = await createReservation(w.owner, { clientRequestId: randomUUID(), warehouseId: w.warehouse.id, jobId: j1.id, itemId: w.materialId, quantity: hold });
+    const issue = (job: any, q: number) => issueMaterialToJob(w.owner, job.id, { clientRequestId: randomUUID(), materialItemId: w.materialId, warehouseId: w.warehouse.id, quantity: q });
+    await expect(issue(j2, 11)).rejects.toThrow(/reserved for other orders or jobs/);
+    await issue(j2, 10);
+    await issue(j1, 5); // its own reservation
+    await releaseReservation(w.owner, r1.reservation.id, { reason: "job 1 postponed" });
+    await issue(j2, 1); // freed
+  });
 });

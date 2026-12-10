@@ -64,6 +64,7 @@ import { findJobInScope } from "../production/job-service";
 import { acceptsWork, type JobStatus } from "../production/job-state";
 import { findWarehouseInScope } from "./warehouse-service";
 import { checkReplay, findByClientRequestId, postMovement, readBalance, toMovementView } from "./stock-core";
+import { assertNotTakingReservedStock } from "./reservation-service";
 import { getRemainingForLots, isAvailable, lockLots } from "./lot-availability";
 
 const D = (v: unknown) => new Prisma.Decimal(String(v));
@@ -150,6 +151,8 @@ export async function issueMaterialToJob(session: AuthenticatedSession, jobId: s
   const result = await postMovement(session, {
     ...args,
     afterInsert: async (tx, movement) => {
+      // Hard reservations: a job may use its own reservation, never stock reserved for others.
+      await assertNotTakingReservedStock(tx, session.orgId, { itemId: d.materialItemId, warehouseId: warehouse.id, mine: { jobId: job.id } });
       if (wasReleased) {
         const moved = await tx.productionJob.updateMany({
           where: { id: job.id, orgId: session.orgId, status: "released" },

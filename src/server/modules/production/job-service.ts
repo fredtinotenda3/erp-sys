@@ -19,6 +19,7 @@
 // status change, the per-currency actual cost (derived from the immutable
 // stock ledger and labour records) is written to job_cost_actual /
 // job_cost_actual_line, which the database then refuses to ever modify.
+import { notifyCreator } from "../approvals/notification-service";
 import { z } from "zod";
 import { Prisma } from "../../../generated/prisma/client";
 import { prisma } from "../../shared/db";
@@ -77,7 +78,8 @@ const JOB_INCLUDE = {
 
 type UnpricedReason = "no_standard_cost" | "uom_mismatch";
 
-export async function createJob(session: AuthenticatedSession, input: unknown) {
+/** `afterCreate` runs inside the creating transaction (e.g. MRP records its trail atomically). */
+export async function createJob(session: AuthenticatedSession, input: unknown, hooks: { afterCreate?: (tx: Prisma.TransactionClient, id: string) => Promise<void> } = {}) {
   assertCapability(session.role, "production_job:create");
   const parsed = createJobSchema.safeParse(input);
   if (!parsed.success) throw new ValidationError("Invalid production job payload", parsed.error.issues);
@@ -273,6 +275,7 @@ export async function createJob(session: AuthenticatedSession, input: unknown) {
           unpricedMaterialCount: unpriced.length,
         },
       });
+      if (hooks.afterCreate) await hooks.afterCreate(tx, job.id);
       return job.id;
     });
   } catch (err) {
@@ -391,6 +394,10 @@ async function applyTransition(
     if (result.count !== 1) throw new ConflictError("The job was changed by someone else — reload and retry");
 
     if (target === "completed") {
+      await notifyCreator(tx, session.orgId, {
+        creatorId: job.createdById, actorId: session.userId, type: "job_completed",
+        title: `Job ${job.jobNumber} was completed`, link: `/production/jobs/${job.id}`,
+      });
       const { actual, completeness } = await createCompletionSnapshot(tx, session.orgId, {
         id: job.id,
         branchId: job.branchId,

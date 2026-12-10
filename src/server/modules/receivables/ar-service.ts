@@ -50,10 +50,17 @@ interface OpenInvoiceRow {
   total: Prisma.Decimal;
   credited: Prisma.Decimal;
   paid: Prisma.Decimal;
+  /** Credit moved onto this invoice from another one, net of credit moved off it. */
+  applied_net: Prisma.Decimal;
+  /** Refunds paid out of this invoice's credit balance. */
+  refunded: Prisma.Decimal;
 }
 
-/** total - credited - paid: positive = owed; negative = the customer is in credit on this invoice. */
-const balanceOf = (r: OpenInvoiceRow) => r.total.sub(r.credited).sub(r.paid);
+/**
+ * total - credited - paid - (applied in - applied out) + refunded, as SQL invoice_balance():
+ * positive = owed; negative = the customer is in credit on this invoice.
+ */
+const balanceOf = (r: OpenInvoiceRow) => r.total.sub(r.credited).sub(r.paid).sub(r.applied_net).add(r.refunded);
 
 interface UnappliedRow {
   id: string;
@@ -64,6 +71,7 @@ interface UnappliedRow {
   currency: string;
   received_on: Date;
   amount: Prisma.Decimal;
+  /** Allocated to invoices plus refunded out of it (both use the cash up). */
   allocated: Prisma.Decimal;
 }
 
@@ -84,7 +92,13 @@ async function loadOpenInvoices(orgId: string, asOf: Date, branchIds: string[] |
            (SELECT COALESCE(sum(a.amount), 0)
               FROM payment_allocation a JOIN customer_payment p ON p.id = a.payment_id
              WHERE a.invoice_id = i.id AND p.status = 'recorded'
-               AND p.received_on <= ${asOfStr}::date AND a.created_at::date <= ${asOfStr}::date) AS paid
+               AND p.received_on <= ${asOfStr}::date AND a.created_at::date <= ${asOfStr}::date) AS paid,
+           (SELECT COALESCE(sum(CASE WHEN x.target_invoice_id = i.id THEN x.amount ELSE -x.amount END), 0)
+              FROM credit_application x
+             WHERE (x.target_invoice_id = i.id OR x.source_invoice_id = i.id) AND x.status = 'active'
+               AND x.applied_on <= ${asOfStr}::date) AS applied_net,
+           (SELECT COALESCE(sum(f.amount), 0) FROM customer_refund f
+             WHERE f.source_invoice_id = i.id AND f.status = 'recorded' AND f.refunded_on <= ${asOfStr}::date) AS refunded
       FROM invoice i JOIN customer c ON c.id = i.customer_id
      WHERE i.org_id = ${orgId}::uuid
        AND i.status = 'issued'
@@ -93,7 +107,9 @@ async function loadOpenInvoices(orgId: string, asOf: Date, branchIds: string[] |
        AND (${customerId === undefined} OR i.customer_id = ${customerId ?? null}::uuid)
      ORDER BY i.due_date, i.invoice_number`;
   // Keep every invoice that is not exactly settled: owed (positive) feeds the buckets, in credit (negative) is customer credit.
-  return rows.map((r) => ({ ...r, currency: r.currency.trim(), total: D(r.total), credited: D(r.credited), paid: D(r.paid) })).filter((r) => !balanceOf(r).isZero());
+  return rows
+    .map((r) => ({ ...r, currency: r.currency.trim(), total: D(r.total), credited: D(r.credited), paid: D(r.paid), applied_net: D(r.applied_net), refunded: D(r.refunded) }))
+    .filter((r) => !balanceOf(r).isZero());
 }
 
 async function loadUnapplied(orgId: string, asOf: Date, branchIds: string[] | null, customerId?: string): Promise<UnappliedRow[]> {
@@ -101,7 +117,9 @@ async function loadUnapplied(orgId: string, asOf: Date, branchIds: string[] | nu
   const rows = await prisma.$queryRaw<UnappliedRow[]>`
     SELECT p.id, p.payment_number, p.customer_id, c.name AS customer_name, p.branch_id, p.currency, p.received_on, p.amount,
            (SELECT COALESCE(sum(a.amount), 0) FROM payment_allocation a
-             WHERE a.payment_id = p.id AND a.created_at::date <= ${asOfStr}::date) AS allocated
+             WHERE a.payment_id = p.id AND a.created_at::date <= ${asOfStr}::date)
+         + (SELECT COALESCE(sum(f.amount), 0) FROM customer_refund f
+             WHERE f.source_payment_id = p.id AND f.status = 'recorded' AND f.refunded_on <= ${asOfStr}::date) AS allocated
       FROM customer_payment p JOIN customer c ON c.id = p.customer_id
      WHERE p.org_id = ${orgId}::uuid
        AND p.status = 'recorded'
@@ -248,9 +266,12 @@ export async function getCustomerAccount(session: AuthenticatedSession, customer
           total: i.total.toString(),
           credited: i.credited.toString(),
           paid: i.paid.toString(),
+          creditApplied: i.applied_net.toString(),
           outstanding: balanceOf(i).toString(),
           daysOverdue: daysOverdue(i.due_date, asOf),
         })),
+        // Invoices the customer is in credit on: a source for applying credit or a refund.
+        invoicesInCredit: all.filter((i) => balanceOf(i).lessThan(0)).map((i) => ({ id: i.id, invoiceNumber: i.invoice_number, branchId: i.branch_id, creditBalance: balanceOf(i).neg().toString() })),
         unappliedPayments: pay.map((p) => ({
           id: p.id,
           paymentNumber: p.payment_number,

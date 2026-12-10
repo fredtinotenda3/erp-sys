@@ -13,14 +13,18 @@
 //     sandbox CSP, and a sanitized file name.
 //   * Bytes and metadata never change; removal is a soft delete with a reason (DB-enforced).
 //
-// Storage sits behind AttachmentStorage (Postgres bytea by default) so object storage can be
-// swapped in without touching callers or routes.
-import { createHash } from "node:crypto";
+// Storage: per file, the database (attachment_blob) or S3-compatible object storage (object-store.ts,
+// ATTACHMENT_STORAGE=s3). Every upload can be virus-scanned first (virus-scanner.ts, ClamAV clamd):
+// infected files are refused and never stored; with ATTACHMENT_SCAN_REQUIRED=true uploads fail
+// closed when the scanner is down and only clean files are served. Downloads re-check the SHA-256.
+import { createHash, randomUUID } from "node:crypto";
 import { z } from "zod";
 import { Prisma } from "../../../generated/prisma/client";
 import { prisma } from "../../shared/db";
 import { assertCapability, type Capability } from "../../shared/authz";
-import { NotFoundError, ValidationError } from "../../shared/errors";
+import { ConflictError, NotFoundError, ServiceUnavailableError, ValidationError } from "../../shared/errors";
+import { currentObjectStore, objectKey } from "./object-store";
+import { currentScanner, scanRequired } from "./virus-scanner";
 import { recordAudit } from "../iam/audit-service";
 import type { AuthenticatedSession } from "../iam/session-service";
 
@@ -30,26 +34,17 @@ export const ATTACHMENT_ENTITY_TYPES = ["invoice", "credit_note", "sales_order",
 export type AttachmentEntityType = (typeof ATTACHMENT_ENTITY_TYPES)[number];
 
 // ---------------------------------------------------------------------------------------------
-// Storage
+// Storage: bytes live in the database (attachment_blob) or in S3-compatible object storage
+// (object-store.ts), per row; new uploads use what the deployment configures.
 // ---------------------------------------------------------------------------------------------
-export interface AttachmentStorage {
-  put(tx: Prisma.TransactionClient, orgId: string, attachmentId: string, bytes: Uint8Array): Promise<void>;
-  get(orgId: string, attachmentId: string): Promise<Uint8Array | null>;
-}
-
-const postgresStorage: AttachmentStorage = {
-  async put(tx, orgId, attachmentId, bytes) {
-    await tx.attachmentBlob.create({ data: { attachmentId, orgId, data: Buffer.from(bytes) } });
-  },
-  async get(orgId, attachmentId) {
-    const b = await prisma.attachmentBlob.findFirst({ where: { orgId, attachmentId } });
-    return b ? new Uint8Array(b.data) : null;
-  },
-};
-let storage: AttachmentStorage = postgresStorage;
-/** For a deployment that stores bytes elsewhere (object storage). */
-export function setAttachmentStorage(s: AttachmentStorage) {
-  storage = s;
+async function readBytes(orgId: string, row: { id: string; storageBackend: string; storageKey: string | null }) {
+  if (row.storageBackend === "s3") {
+    const store = await currentObjectStore();
+    if (!store) throw new ServiceUnavailableError("This file is in object storage, which isn't configured on this server");
+    return store.get(row.storageKey!);
+  }
+  const b = await prisma.attachmentBlob.findFirst({ where: { orgId, attachmentId: row.id } });
+  return b ? new Uint8Array(b.data) : null;
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -119,9 +114,18 @@ async function resolveParent(session: AuthenticatedSession, entityType: string, 
   return parent;
 }
 
-const SELECT = { id: true, entityType: true, entityId: true, fileName: true, contentType: true, sizeBytes: true, sha256: true, description: true, uploadedById: true, createdAt: true } as const;
+const SELECT = {
+  id: true, entityType: true, entityId: true, fileName: true, contentType: true, sizeBytes: true, sha256: true, description: true, uploadedById: true, createdAt: true,
+  storageBackend: true, storageKey: true, scanStatus: true, scannedAt: true,
+} as const;
 type MetaRow = Prisma.AttachmentGetPayload<{ select: typeof SELECT }>;
-const toView = (r: MetaRow) => ({ ...r });
+// The object key and backend are internal; the scan verdict is shown on the file.
+const toView = (row: MetaRow) => {
+  const r: Partial<MetaRow> = { ...row };
+  delete r.storageKey;
+  delete r.storageBackend;
+  return { ...(r as Omit<MetaRow, "storageKey" | "storageBackend">), scanStatus: row.scanStatus as "not_scanned" | "clean" | "infected" | "error" };
+};
 export type AttachmentView = ReturnType<typeof toView>;
 
 export async function listAttachments(session: AuthenticatedSession, entityType: string, entityId: string) {
@@ -146,12 +150,33 @@ export async function uploadAttachment(
   if (description && description.length > 500) throw new ValidationError("Description can be at most 500 characters");
   const sha256 = createHash("sha256").update(input.bytes).digest("hex");
 
+  // 1. Scan before anything is stored. Infected: refused, never stored, and recorded.
+  const scan = await scanUpload(input.bytes);
+  if (scan.status === "infected") {
+    await recordAudit(prisma, {
+      orgId: session.orgId, branchId: parent.branchId, actorUserId: session.userId, entityType: "attachment", entityId: randomUUID(), action: "create",
+      afterValue: { rejected: "infected", parent: `${input.entityType}:${input.entityId}`, fileName, sha256, signature: scan.signature, engine: scan.engine },
+    });
+    throw new ValidationError("The file was rejected by the virus scanner");
+  }
+
+  // 2. Object storage: the object is written first (outside the DB transaction); if the DB write
+  //    then fails, the object is deleted again. Database storage: the blob is written in the transaction.
+  const id = randomUUID();
+  const store = await currentObjectStore();
+  const key = store ? objectKey(session.orgId, id) : null;
+  if (store) await store.put(key!, input.bytes, { contentType: kind.contentType, sha256 });
+
   const row = await prisma.$transaction(async (tx) => {
     const a = await tx.attachment.create({
-      data: { orgId: session.orgId, entityType: input.entityType, entityId: input.entityId, fileName, contentType: kind.contentType, sizeBytes: input.bytes.byteLength, sha256, description, uploadedById: session.userId },
+      data: {
+        id, orgId: session.orgId, entityType: input.entityType, entityId: input.entityId, fileName, contentType: kind.contentType, sizeBytes: input.bytes.byteLength,
+        sha256, description, uploadedById: session.userId, storageBackend: store ? "s3" : "postgres", storageKey: key,
+        scanStatus: scan.status, scanEngine: scan.engine, scannedAt: scan.status === "not_scanned" ? null : new Date(),
+      },
       select: SELECT,
     });
-    await storage.put(tx, session.orgId, a.id, input.bytes);
+    if (!store) await tx.attachmentBlob.create({ data: { attachmentId: a.id, orgId: session.orgId, data: Buffer.from(input.bytes) } });
     await recordAudit(tx, {
       orgId: session.orgId,
       branchId: parent.branchId,
@@ -159,9 +184,12 @@ export async function uploadAttachment(
       entityType: "attachment",
       entityId: a.id,
       action: "create",
-      afterValue: { parent: `${input.entityType}:${input.entityId}`, fileName, contentType: kind.contentType, sizeBytes: input.bytes.byteLength, sha256 },
+      afterValue: { parent: `${input.entityType}:${input.entityId}`, fileName, contentType: kind.contentType, sizeBytes: input.bytes.byteLength, sha256, storage: store ? "s3" : "postgres", scan: scan.status },
     });
     return a;
+  }).catch(async (err) => {
+    if (store) await store.delete(key!).catch(() => undefined); // best effort: don't leave an orphan object
+    throw err;
   });
   return toView(row);
 }
@@ -176,8 +204,12 @@ export async function downloadAttachment(session: AuthenticatedSession, id: stri
   const a = await findLive(session, id);
   if (!a) throw new NotFoundError("File");
   await resolveParent(session, a.entityType, a.entityId, "read");
-  const bytes = await storage.get(session.orgId, a.id);
+  if (a.scanStatus === "infected") throw new ConflictError("This file was found to contain a virus and can't be downloaded");
+  if (scanRequired() && a.scanStatus !== "clean") throw new ConflictError("This file hasn't been virus-scanned yet; try again shortly");
+  const bytes = await readBytes(session.orgId, a);
   if (!bytes) throw new NotFoundError("File");
+  // Integrity: what comes back must be what was uploaded.
+  if (createHash("sha256").update(bytes).digest("hex") !== a.sha256) throw new ConflictError("The stored file doesn't match its checksum; it was not served");
   return { meta: toView(a), bytes };
 }
 
@@ -199,4 +231,103 @@ export async function removeAttachment(session: AuthenticatedSession, id: string
 export function contentDisposition(fileName: string) {
   const fallback = fileName.replace(/[^\x20-\x7e]/g, "_").replace(/["\\]/g, "_");
   return `attachment; filename="${fallback}"; filename*=UTF-8''${encodeURIComponent(fileName)}`;
+}
+
+// ---------------------------------------------------------------------------------------------
+// Scanning
+// ---------------------------------------------------------------------------------------------
+type ScanOutcome =
+  | { status: "clean"; engine: string }
+  | { status: "infected"; engine: string; signature: string }
+  | { status: "not_scanned"; engine: null }
+  | { status: "error"; engine: string };
+
+async function scanUpload(bytes: Uint8Array): Promise<ScanOutcome> {
+  const scanner = currentScanner();
+  if (!scanner) {
+    if (scanRequired()) throw new ServiceUnavailableError("Uploads are paused: virus scanning is required but no scanner is configured");
+    return { status: "not_scanned", engine: null };
+  }
+  try {
+    const v = await scanner.scan(bytes);
+    return v.verdict === "clean" ? { status: "clean", engine: v.engine } : { status: "infected", engine: v.engine, signature: v.signature };
+  } catch {
+    // Fail closed when required; otherwise keep the file, marked for a later rescan.
+    if (scanRequired()) throw new ServiceUnavailableError("The virus scanner is unavailable; try the upload again shortly");
+    return { status: "error", engine: scanner.engine };
+  }
+}
+
+/**
+ * Background jobs (internal endpoints / scripts, not user actions): scan files stored while the
+ * scanner was down or absent; and move database-stored files into object storage.
+ */
+export async function rescanAttachments(opts: { limit?: number; /** Narrow to one organization (tests, targeted runs). */ orgId?: string } = {}) {
+  const scanner = currentScanner();
+  if (!scanner) return { configured: false as const, scanned: 0, clean: 0, infected: 0, errors: 0 };
+  const rows = await prisma.attachment.findMany({
+    where: { scanStatus: { in: ["not_scanned", "error"] }, ...(opts.orgId ? { orgId: opts.orgId } : {}) },
+    select: { id: true, orgId: true, storageBackend: true, storageKey: true, sha256: true },
+    orderBy: { createdAt: "asc" },
+    take: Math.min(Math.max(Math.trunc(opts.limit ?? 50), 1), 500),
+  });
+  let clean = 0;
+  let infected = 0;
+  let errors = 0;
+  for (const r of rows) {
+    const bytes = await readBytes(r.orgId, r).catch(() => null);
+    if (!bytes) {
+      errors += 1;
+      continue;
+    }
+    try {
+      const v = await scanner.scan(bytes);
+      await prisma.attachment.updateMany({
+        where: { id: r.id, scanStatus: { in: ["not_scanned", "error"] } },
+        data: { scanStatus: v.verdict, scanEngine: v.engine, scanSignature: v.verdict === "infected" ? v.signature : null, scannedAt: new Date() },
+      });
+      if (v.verdict === "clean") clean += 1;
+      else {
+        infected += 1;
+        await recordAudit(prisma, { orgId: r.orgId, actorUserId: null, entityType: "attachment", entityId: r.id, action: "update", afterValue: { scan: "infected", signature: v.signature, engine: v.engine } });
+      }
+    } catch {
+      await prisma.attachment.updateMany({ where: { id: r.id, scanStatus: "not_scanned" }, data: { scanStatus: "error", scanEngine: scanner.engine, scannedAt: new Date() } });
+      errors += 1;
+    }
+  }
+  return { configured: true as const, scanned: rows.length, clean, infected, errors };
+}
+
+export async function moveAttachmentsToObjectStorage(opts: { limit?: number; /** Narrow to one organization (tests, targeted runs). */ orgId?: string } = {}) {
+  const store = await currentObjectStore();
+  if (!store) return { configured: false as const, moved: 0, failed: 0 };
+  const rows = await prisma.attachment.findMany({
+    where: { storageBackend: "postgres", ...(opts.orgId ? { orgId: opts.orgId } : {}) },
+    select: { id: true, orgId: true, sha256: true, contentType: true },
+    orderBy: { createdAt: "asc" },
+    take: Math.min(Math.max(Math.trunc(opts.limit ?? 50), 1), 500),
+  });
+  let moved = 0;
+  let failed = 0;
+  for (const r of rows) {
+    try {
+      const blob = await prisma.attachmentBlob.findFirst({ where: { attachmentId: r.id } });
+      if (!blob) throw new Error("missing blob");
+      const key = objectKey(r.orgId, r.id);
+      await store.put(key, new Uint8Array(blob.data), { contentType: r.contentType, sha256: r.sha256 });
+      // Verify the copy before the original is deleted.
+      const back = await store.get(key);
+      if (!back || createHash("sha256").update(back).digest("hex") !== r.sha256) throw new Error("copy verification failed");
+      await prisma.$transaction(async (tx) => {
+        const res = await tx.attachment.updateMany({ where: { id: r.id, storageBackend: "postgres" }, data: { storageBackend: "s3", storageKey: key } });
+        if (res.count !== 1) return;
+        await tx.attachmentBlob.delete({ where: { attachmentId: r.id } });
+      });
+      moved += 1;
+    } catch {
+      failed += 1;
+    }
+  }
+  return { configured: true as const, target: store.describe, moved, failed };
 }

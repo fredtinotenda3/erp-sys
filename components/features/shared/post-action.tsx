@@ -42,7 +42,7 @@ export function PostAction({
   reason?: { field: "reason" | "note"; label: string; minLength: number; hint?: string };
   extraBody?: Record<string, unknown>;
   /** The document this action belongs to, for the "request approval" fallback. */
-  approval?: { entityType: "purchase_order" | "credit_note" | "stocktake"; entityId: string };
+  approval?: { entityType: "purchase_order" | "credit_note" | "stocktake" | "customer_refund"; entityId: string };
   redirectTo?: string;
 }) {
   const router = useRouter();

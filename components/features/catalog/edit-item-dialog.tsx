@@ -25,6 +25,7 @@ export function EditItemDialog({ item, currencies, canSeeCost }: { item: Item; c
   const [name, setName] = useState(item.name);
   const [description, setDescription] = useState(item.description ?? "");
   const [reorder, setReorder] = useState(item.reorderThreshold ?? "");
+  const [leadTime, setLeadTime] = useState(item.leadTimeDays === null || item.leadTimeDays === undefined ? "" : String(item.leadTimeDays));
   const [isActive, setIsActive] = useState(item.isActive);
   const [understood, setUnderstood] = useState(false);
   const [cost, setCost] = useState(item.standardCost ?? "");
@@ -55,6 +56,15 @@ export function EditItemDialog({ item, currencies, canSeeCost }: { item: Item; c
 
     if (description.trim() !== (item.description ?? "")) body.description = description.trim();
 
+    const leadBefore = item.leadTimeDays === null || item.leadTimeDays === undefined ? "" : String(item.leadTimeDays);
+    if (leadTime.trim() !== leadBefore) {
+      if (leadTime.trim() === "") body.leadTimeDays = null;
+      else {
+        const n = Number(leadTime);
+        if (Number.isInteger(n) && n >= 0 && n <= 3650) body.leadTimeDays = n;
+        else problems.leadTimeDays = "Whole days, 0 to 3650.";
+      }
+    }
     if (reorder.trim() !== (item.reorderThreshold ?? "")) {
       if (reorder.trim() === "") body.reorderThreshold = null;
       else {
@@ -99,7 +109,7 @@ export function EditItemDialog({ item, currencies, canSeeCost }: { item: Item; c
       return;
     }
     const result = await sub.run(() => apiRequest<Item>(`/api/v1/items/${item.id}`, { method: "PATCH", body }), {
-      visibleFields: ["name", "reorderThreshold", "standardCost", "standardCostCurrency", "sellingPrice", "sellingPriceCurrency"],
+      visibleFields: ["name", "reorderThreshold", "leadTimeDays", "standardCost", "standardCostCurrency", "sellingPrice", "sellingPriceCurrency"],
     });
     if (result?.ok) {
       setOpen(false);
@@ -139,6 +149,9 @@ export function EditItemDialog({ item, currencies, canSeeCost }: { item: Item; c
           </Field>
           <Field id="e-reorder" label="Reorder level" error={errors.reorderThreshold} hint="Clear the field to remove the reorder level.">
             <Input id="e-reorder" inputMode="decimal" value={reorder} onChange={(e) => setReorder(e.target.value)} aria-invalid={Boolean(errors.reorderThreshold) || undefined} aria-describedby={describedBy("e-reorder", { error: errors.reorderThreshold, hint: "x" })} />
+          </Field>
+          <Field id="e-lead" label="Lead time (days)" error={errors.leadTimeDays} hint="Used by material planning. Clear for unknown.">
+            <Input id="e-lead" inputMode="numeric" value={leadTime} onChange={(e) => setLeadTime(e.target.value)} aria-invalid={Boolean(errors.leadTimeDays) || undefined} />
           </Field>
           {canSeeCost ? (
             <div className="grid gap-4 sm:grid-cols-2">

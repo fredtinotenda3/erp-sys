@@ -117,6 +117,45 @@ Confirm `.env` is in `.gitignore` (Next.js's default `create-next-app` output al
 
 Also copy `prisma.config.ts` (included in this delivery) to your project root — Prisma 7 requires this file; it's how the CLI finds `MIGRATION_DATABASE_URL` and the schema/migrations paths (the `prisma` key in `package.json` that older Prisma versions used is gone in 7).
 
+
+### 4a. Optional services (all off unless configured; nothing is faked when they are off)
+
+```
+# Links in emails (absolute URLs). Without it, emails carry app-relative links.
+APP_BASE_URL="https://erp.example.com"
+
+# Email notifications (approvals + key status changes). Without SMTP, emails queue and wait.
+SMTP_URL="smtps://user:password@smtp.example.com:465"
+EMAIL_FROM="Operis <no-reply@example.com>"
+
+# Shared secret for scheduler-only endpoints (email dispatch, attachment rescans/moves); >= 32 chars.
+# Without it those endpoints answer 404.
+INTERNAL_JOB_SECRET="<output of: node -e "console.log(require('crypto').randomBytes(32).toString('hex'))">"
+
+# Attachments in S3-compatible object storage (AWS S3, MinIO, R2...). Without it, files stay in Postgres.
+ATTACHMENT_STORAGE="s3"
+S3_BUCKET="operis-attachments"          # private bucket: files are only ever served through the app
+S3_REGION="us-east-1"
+S3_ENDPOINT=""                          # set for MinIO/R2, e.g. http://localhost:9000
+S3_FORCE_PATH_STYLE="false"             # "true" for MinIO
+S3_ACCESS_KEY_ID=""                     # or leave empty to use the AWS default credential chain
+S3_SECRET_ACCESS_KEY=""
+S3_SSE="AES256"                         # optional: AES256 | aws:kms
+
+# Virus scanning of uploads (ClamAV clamd). Without it, files are stored as "not scanned".
+CLAMD_HOST="127.0.0.1"
+CLAMD_PORT="3310"
+ATTACHMENT_SCAN_REQUIRED="false"        # "true": refuse uploads while the scanner is down; serve only clean files
+```
+
+Scheduled jobs (any cron, e.g. every minute for email, hourly for the others):
+
+```bash
+curl -fsS -X POST -H "Authorization: Bearer $INTERNAL_JOB_SECRET" "$APP_BASE_URL/api/v1/internal/email/dispatch?limit=100"
+curl -fsS -X POST -H "Authorization: Bearer $INTERNAL_JOB_SECRET" "$APP_BASE_URL/api/v1/internal/attachments/rescan?limit=100"
+# One-off, after turning on S3: move existing database-stored files (copied, verified, then removed from Postgres)
+curl -fsS -X POST -H "Authorization: Bearer $INTERNAL_JOB_SECRET" "$APP_BASE_URL/api/v1/internal/attachments/move-to-object-storage?limit=100"
+```
 ---
 
 ## 5. Apply the schema

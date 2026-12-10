@@ -50,6 +50,50 @@ export function computeLine(
   return { gross, discount, net, tax, total: net.add(tax) };
 }
 
+export interface TaxedLineAmounts extends LineAmounts {
+  /** One amount per tax, in the order given (sums to `tax`). */
+  taxes: Prisma.Decimal[];
+}
+
+/**
+ * Line arithmetic with any number of taxes, tax-exclusive or tax-inclusive. Identical to SQL
+ * assert_line_amounts_v2 + assert_line_taxes (migration 20261211090000), which verify it:
+ *   EXCLUSIVE  gross = round(q x p); discount = round(gross x d%); net = gross - discount;
+ *              tax_i = round(net x t_i%); total = net + sum(tax_i)
+ *   INCLUSIVE  gross = round(q x p); discount = round(gross x d%); total = gross - discount;
+ *              net = round(total x 100 / (100 + sum t_i)); tax = total - net;
+ *              tax_i = round(net x t_i%) except the last, which takes the remainder.
+ */
+export function computeTaxedLine(
+  quantity: DecimalInput,
+  unitPrice: DecimalInput,
+  discountPercent: DecimalInput,
+  taxPercents: DecimalInput[],
+  currencyDecimals: number,
+  inclusive: boolean,
+): TaxedLineAmounts {
+  const r = (v: Prisma.Decimal) => v.toDecimalPlaces(currencyDecimals, Prisma.Decimal.ROUND_HALF_UP);
+  const pcts = taxPercents.map(D);
+  const gross = r(D(quantity).mul(D(unitPrice)));
+  const discount = r(gross.mul(D(discountPercent)).div(100));
+  if (!inclusive) {
+    const net = gross.sub(discount);
+    const taxes = pcts.map((t) => r(net.mul(t).div(100)));
+    const tax = taxes.reduce((a, b) => a.add(b), ZERO);
+    return { gross, discount, net, taxes, tax, total: net.add(tax) };
+  }
+  const total = gross.sub(discount);
+  const sumPct = pcts.reduce((a, b) => a.add(b), ZERO);
+  const net = r(total.mul(100).div(sumPct.add(100)));
+  const tax = total.sub(net);
+  const taxes = pcts.map((t) => r(net.mul(t).div(100)));
+  if (taxes.length > 0) {
+    const others = taxes.slice(0, -1).reduce((a, b) => a.add(b), ZERO);
+    taxes[taxes.length - 1] = tax.sub(others);
+  }
+  return { gross, discount, net, taxes, tax, total };
+}
+
 /** True if `amount` has no more decimal places than the currency allows (e.g. no 10.005 USD). */
 export function fitsCurrency(amount: DecimalInput, currencyDecimals: number): boolean {
   const d = D(amount);

@@ -81,6 +81,50 @@ export async function resolveTaxRate(db: Db, orgId: string, taxRateId: string | 
   return rate;
 }
 
+/**
+ * Resolves the taxes for a new document line. `taxRateIds` wins when given ([] or null = no tax);
+ * otherwise the single `taxRateId` rule above applies. Order is kept (it is the line's tax order:
+ * in tax-inclusive mode the last tax takes the rounding remainder). Duplicates are refused.
+ */
+export async function resolveTaxRates(db: Db, orgId: string, taxRateId: string | null | undefined, taxRateIds: string[] | null | undefined) {
+  if (taxRateIds === undefined) {
+    const one = await resolveTaxRate(db, orgId, taxRateId);
+    return one ? [one] : [];
+  }
+  if (taxRateIds === null || taxRateIds.length === 0) return [];
+  if (new Set(taxRateIds).size !== taxRateIds.length) throw new ValidationError("A tax can be charged only once per line");
+  const out = [];
+  for (const id of taxRateIds) out.push((await resolveTaxRate(db, orgId, id))!);
+  return out;
+}
+
+/** Organization tax settings (read by anyone who can raise invoices). */
+export async function getTaxSettings(session: AuthenticatedSession) {
+  assertCanRead(session);
+  const org = await prisma.organization.findUnique({ where: { id: session.orgId }, select: { pricesIncludeTaxDefault: true } });
+  return { pricesIncludeTaxDefault: org?.pricesIncludeTaxDefault ?? false };
+}
+
+export async function setTaxSettings(session: AuthenticatedSession, input: unknown) {
+  assertCapability(session.role, "tax_rate:manage");
+  const parsed = z.object({ pricesIncludeTaxDefault: z.boolean() }).strict().safeParse(input);
+  if (!parsed.success) throw new ValidationError("Invalid tax settings", parsed.error.issues);
+  await prisma.$transaction(async (tx) => {
+    const before = await tx.organization.findUnique({ where: { id: session.orgId }, select: { pricesIncludeTaxDefault: true } });
+    await tx.organization.update({ where: { id: session.orgId }, data: { pricesIncludeTaxDefault: parsed.data.pricesIncludeTaxDefault } });
+    await recordAudit(tx, {
+      orgId: session.orgId,
+      actorUserId: session.userId,
+      entityType: "organization",
+      entityId: session.orgId,
+      action: "update",
+      beforeValue: before,
+      afterValue: parsed.data,
+    });
+  });
+  return getTaxSettings(session);
+}
+
 export async function createTaxRate(session: AuthenticatedSession, input: unknown) {
   assertCapability(session.role, "tax_rate:manage");
   const parsed = createSchema.safeParse(input);

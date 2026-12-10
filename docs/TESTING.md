@@ -58,6 +58,20 @@ npm test
 `npm run test:db:reset` drops and rebuilds the test database (do it now and then; test organizations accumulate).
 `npm run test:db:down` deletes the container and its data.
 
+## Optional: real S3 in the attachment tests
+
+The object-storage code path always runs against an in-memory store with the same contract. To also run it
+against a real S3-compatible server, start one (e.g. MinIO) and set `S3_TEST_ENDPOINT` (plus
+`S3_TEST_ACCESS_KEY_ID` / `S3_TEST_SECRET_ACCESS_KEY` if not `test`/`test`):
+
+```powershell
+docker run -d --name minio-test -p 9000:9000 -e MINIO_ROOT_USER=test -e MINIO_ROOT_PASSWORD=testtesttest minio/minio server /data
+$env:S3_TEST_ENDPOINT="http://localhost:9000"; $env:S3_TEST_SECRET_ACCESS_KEY="testtesttest"; npm test
+```
+
+Email tests talk real SMTP to a tiny in-process server, and the virus-scanning tests speak the real ClamAV
+`clamd` INSTREAM protocol to an in-process server: neither needs anything installed.
+
 ## Guard rails
 
 - The suite reads **only `.env.test`**, never `.env`. If `.env.test` is missing it stops with instructions.

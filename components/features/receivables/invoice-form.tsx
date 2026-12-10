@@ -24,8 +24,10 @@ interface Row {
   quantity: string;
   /** Percent off the line, "" = none. */
   discount: string;
-  /** "" = the organization's default rate, "none" = no tax, else a tax rate id. */
+  /** "" = the organization's default rate, "none" = no tax, "multi" = taxIds, else one tax rate id. */
   tax: string;
+  /** Several taxes, in order (tax "multi"). */
+  taxIds: string[];
 }
 
 export interface TaxRateOption {
@@ -54,6 +56,7 @@ export function InvoiceForm({
   lines,
   initial,
   taxRates,
+  pricesIncludeTax,
 }: {
   mode: "create" | "edit";
   salesOrderId: string;
@@ -63,11 +66,13 @@ export function InvoiceForm({
   lines: InvoiceableLine[];
   /** Active rates the user can pick; empty = the organization has no tax rates. */
   taxRates: TaxRateOption[];
+  /** Create: the organization's default (editable here). Edit: the draft's own, fixed. */
+  pricesIncludeTax: boolean;
   initial?: {
     quantities: Record<string, string>;
     discounts?: Record<string, string>;
-    /** taxRateId per order line: null = no tax. */
-    taxes?: Record<string, string | null>;
+    /** The tax rate ids on each order line's draft line ([] = no tax). */
+    taxes?: Record<string, string[]>;
     customerReference: string | null;
     notes: string | null;
   };
@@ -81,7 +86,8 @@ export function InvoiceForm({
         const q = initial ? initial.quantities[l.salesOrderLineId] : Number(l.billableQty) > 0 ? l.billableQty : undefined;
         const d = initial?.discounts?.[l.salesOrderLineId];
         const t = initial?.taxes ? initial.taxes[l.salesOrderLineId] : undefined;
-        return [l.salesOrderLineId, { included: q !== undefined, quantity: q ?? "", discount: d && Number(d) !== 0 ? d : "", tax: t === undefined ? "" : t === null ? "none" : t }];
+        const tax = t === undefined ? "" : t.length === 0 ? "none" : t.length === 1 ? t[0]! : "multi";
+        return [l.salesOrderLineId, { included: q !== undefined, quantity: q ?? "", discount: d && Number(d) !== 0 ? d : "", tax, taxIds: t ?? [] }];
       }),
     ),
   );
@@ -92,17 +98,25 @@ export function InvoiceForm({
   const setRow = (id: string, patch: Partial<Row>) => setRows((r) => ({ ...r, [id]: { ...r[id]!, ...patch } }));
 
   const defaultRate = taxRates.find((t) => t.isDefault && t.isActive) ?? null;
-  const rateOf = (r: Row) => (r.tax === "none" ? 0 : Number((r.tax ? taxRates.find((t) => t.id === r.tax) : defaultRate)?.ratePercent ?? 0));
+  const [inclusive, setInclusive] = useState(pricesIncludeTax);
+  const pct = (id: string) => Number(taxRates.find((t) => t.id === id)?.ratePercent ?? 0);
+  const percentsOf = (r: Row): number[] =>
+    r.tax === "none" ? [] : r.tax === "multi" ? r.taxIds.map(pct) : r.tax ? [pct(r.tax)] : defaultRate ? [Number(defaultRate.ratePercent)] : [];
   const round2 = (n: number) => Math.round(n * 100) / 100;
+  // Same order of rounding as the server (ar-math.computeTaxedLine); an estimate only.
   const estimate = lines.reduce(
     (t, l) => {
       const r = rows[l.salesOrderLineId]!;
       const q = Number(r.quantity);
       if (!r.included || !Number.isFinite(q) || q <= 0) return t;
       const gross = round2(q * Number(l.unitPrice));
-      const net = gross - round2((gross * (Number(r.discount) || 0)) / 100);
-      const tax = round2((net * rateOf(r)) / 100);
-      return { net: t.net + net, tax: t.tax + tax };
+      const after = gross - round2((gross * (Number(r.discount) || 0)) / 100);
+      const pcts = percentsOf(r);
+      if (inclusive) {
+        const net = round2((after * 100) / (100 + pcts.reduce((a, b) => a + b, 0)));
+        return { net: t.net + net, tax: t.tax + (after - net) };
+      }
+      return { net: t.net + after, tax: t.tax + pcts.reduce((a, p) => a + round2((after * p) / 100), 0) };
     },
     { net: 0, tax: 0 },
   );
@@ -110,7 +124,7 @@ export function InvoiceForm({
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const problems: Record<string, string> = {};
-    const payloadLines: { salesOrderLineId: string; quantity: number; discountPercent?: number; taxRateId?: string | null }[] = [];
+    const payloadLines: { salesOrderLineId: string; quantity: number; discountPercent?: number; taxRateId?: string | null; taxRateIds?: string[] }[] = [];
     for (const l of lines) {
       const r = rows[l.salesOrderLineId]!;
       if (!r.included) continue;
@@ -136,8 +150,9 @@ export function InvoiceForm({
         salesOrderLineId: l.salesOrderLineId,
         quantity: parsed.value,
         ...(discountPercent ? { discountPercent } : {}),
-        ...(r.tax === "none" ? { taxRateId: null } : r.tax ? { taxRateId: r.tax } : {}),
+        ...(r.tax === "none" ? { taxRateId: null } : r.tax === "multi" ? { taxRateIds: r.taxIds } : r.tax ? { taxRateId: r.tax } : {}),
       });
+      if (r.tax === "multi" && r.taxIds.length === 0) problems[`${l.salesOrderLineId}.tax`] = "Choose at least one tax, or pick “No tax”.";
     }
     if (payloadLines.length === 0 && Object.keys(problems).length === 0) problems.form = "Include at least one line.";
     setLocal(problems);
@@ -146,6 +161,7 @@ export function InvoiceForm({
     if (mode === "create") {
       const payload = {
         salesOrderId,
+        pricesIncludeTax: inclusive,
         lines: payloadLines,
         customerReference: customerReference.trim() || undefined,
         notes: notes.trim() || undefined,
@@ -178,6 +194,18 @@ export function InvoiceForm({
     <form onSubmit={onSubmit} noValidate className="max-w-5xl space-y-5">
       <FormError message={sub.error} />
       {local.form ? <Notice tone="danger">{local.form}</Notice> : null}
+
+      <div className="flex flex-wrap items-center gap-3 text-sm">
+        {mode === "create" ? (
+          <label className="flex items-center gap-2">
+            <input type="checkbox" className="size-4" checked={inclusive} onChange={(e) => setInclusive(e.target.checked)} />
+            Prices include tax
+          </label>
+        ) : (
+          <span className="text-muted-foreground">Prices {inclusive ? "include" : "exclude"} tax on this invoice (fixed when it was created).</span>
+        )}
+        <span className="text-xs text-muted-foreground">{inclusive ? "Tax is worked out of each line's price." : "Tax is added on top of each line's price."}</span>
+      </div>
 
       <Card>
         <Table>
@@ -249,7 +277,25 @@ export function InvoiceForm({
                       <option value="">{defaultRate ? `Default (${defaultRate.code} ${defaultRate.ratePercent}%)` : "Default (no tax)"}</option>
                       <option value="none">No tax</option>
                       {taxRates.filter((t) => t.isActive).map((t) => <option key={t.id} value={t.id}>{t.code} — {t.ratePercent}%</option>)}
+                      {taxRates.filter((t) => t.isActive).length > 1 ? <option value="multi">Several taxes…</option> : null}
                     </Select>
+                    {r.tax === "multi" ? (
+                      <fieldset className="mt-1.5 space-y-1 text-xs">
+                        <legend className="sr-only">Taxes on this line, in order</legend>
+                        {taxRates.filter((t) => t.isActive).map((t) => (
+                          <label key={t.id} className="flex items-center gap-1.5">
+                            <input
+                              type="checkbox"
+                              className="size-3.5"
+                              checked={r.taxIds.includes(t.id)}
+                              onChange={(e) => setRow(l.salesOrderLineId, { taxIds: e.target.checked ? [...r.taxIds, t.id] : r.taxIds.filter((x) => x !== t.id) })}
+                            />
+                            {t.code} {t.ratePercent}%
+                          </label>
+                        ))}
+                        {errors[`${l.salesOrderLineId}.tax`] ? <span role="alert" className="block text-status-danger">{errors[`${l.salesOrderLineId}.tax`]}</span> : null}
+                      </fieldset>
+                    ) : null}
                   </TD>
                 </TR>
               );

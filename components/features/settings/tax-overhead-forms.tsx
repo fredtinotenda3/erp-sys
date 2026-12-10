@@ -114,3 +114,26 @@ export function NewOverheadRateForm({ branches, canOrgWide, currencies }: { bran
     </form>
   );
 }
+
+/** The organization's default for new invoices; each invoice can still choose, and keeps its choice. */
+export function TaxDefaultsForm({ pricesIncludeTaxDefault }: { pricesIncludeTaxDefault: boolean }) {
+  const router = useRouter();
+  const sub = useSubmission();
+  const [inclusive, setInclusive] = useState(pricesIncludeTaxDefault);
+  async function save(next: boolean) {
+    setInclusive(next);
+    const r = await sub.run(() => apiRequest("/api/v1/tax-settings", { method: "PUT", body: { pricesIncludeTaxDefault: next } }));
+    if (r?.ok) router.refresh();
+    else setInclusive(!next);
+  }
+  return (
+    <Card className="p-4">
+      <FormError message={sub.error} />
+      <label className="flex items-center gap-2 text-sm font-medium">
+        <input type="checkbox" className="size-4" checked={inclusive} disabled={sub.pending} onChange={(e) => void save(e.target.checked)} />
+        Prices include tax on new invoices by default
+      </label>
+      <p className="mt-1 text-xs text-muted-foreground">Each invoice can still choose when it is created, and keeps that choice. Existing invoices never change.</p>
+    </Card>
+  );
+}

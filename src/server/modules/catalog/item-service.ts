@@ -68,6 +68,8 @@ const baseItemFields = {
   // Stock level below which the item shows as "Low" (UX spec §6.4). Optional:
   // with no threshold an item never shows Low -- no default is invented.
   reorderThreshold: z.number().finite().nonnegative().max(1_000_000_000).optional(),
+  // Days from releasing an order to having the goods (MRP). Optional: unknown is never 0.
+  leadTimeDays: z.number().int("Whole days").min(0).max(3650).optional(),
 };
 
 // itemType and sku are create-only — see updateItemSchema's header comment
@@ -122,6 +124,7 @@ export async function createItem(session: AuthenticatedSession, input: unknown) 
         standardCost: data.standardCost ?? null,
         standardCostCurrency: data.standardCostCurrency ?? null,
         reorderThreshold: data.reorderThreshold ?? null,
+        leadTimeDays: data.leadTimeDays ?? null,
       },
     });
     await recordAudit(prisma, {
@@ -190,6 +193,7 @@ const updateItemSchema = z
   .object({
     ...baseItemFields,
     reorderThreshold: z.number().finite().nonnegative().max(1_000_000_000).nullable(), // null clears it
+    leadTimeDays: z.number().int("Whole days").min(0).max(3650).nullable(), // null clears it
     isSellable: z.boolean(), // no default — see baseItemFields' header comment
     isActive: z.boolean(),
   })

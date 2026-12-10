@@ -21,6 +21,17 @@ export interface InvoiceLineView {
   taxPercent: string;
   taxAmount: string;
   lineTotal: string;
+  priceIncludesTax: boolean;
+  /** One row per tax charged on the line, in order. */
+  taxes: LineTaxView[];
+}
+
+export interface LineTaxView {
+  seq: number;
+  taxRateId: string;
+  taxCode: string;
+  taxPercent: string;
+  taxAmount: string;
 }
 
 export interface TaxSummaryRow {
@@ -43,6 +54,8 @@ export interface InvoiceView {
   customerReference: string | null;
   notes: string | null;
   lines: InvoiceLineView[];
+  /** Prices on this invoice include tax (fixed when it was created). */
+  pricesIncludeTax: boolean;
   subtotal: string;
   discountTotal: string;
   netTotal: string;
@@ -54,6 +67,12 @@ export interface InvoiceView {
   /** Owed TO the customer after credits exceed what was left; null unless issued. */
   creditBalance: string | null;
   creditNotes: { id: string; creditNoteNumber: string | null; status: "draft" | "issued" | "void"; issueDate: string | null; total: string }[];
+  /** Credit moved onto / off this invoice, and refunds paid out of it; null unless issued. */
+  creditAppliedIn: string | null;
+  creditAppliedOut: string | null;
+  refunded: string | null;
+  creditMovements: { id: string; direction: "in" | "out"; amount: string; date: string; otherInvoice: { id: string; invoiceNumber: string | null } }[];
+  refunds: { id: string; refundNumber: string | null; amount: string; refundedOn: string | null }[];
   /** null unless issued. */
   paid: string | null;
   outstanding: string | null;
@@ -107,7 +126,11 @@ export interface PaymentView {
   reference: string | null;
   notes: string | null;
   allocated: string;
+  /** Refunded out of this payment (recorded refunds). */
+  refunded: string;
+  /** amount - allocated - refunded. */
   unallocated: string;
+  refunds: { id: string; refundNumber: string | null; amount: string; refundedOn: string | null }[];
   /** Only present for callers holding invoice:read. */
   allocations?: { id: string; invoiceId: string; invoiceNumber: string | null; amount: string; createdAt: string; counts: boolean }[];
   createdAt: string;
@@ -146,7 +169,8 @@ export interface CustomerAccount {
     overdue: string;
     unapplied: string;
     netBalance: string;
-    openInvoices: { id: string; invoiceNumber: string; branchId: string; issueDate: string; dueDate: string; total: string; paid: string; outstanding: string; daysOverdue: number }[];
+    openInvoices: { id: string; invoiceNumber: string; branchId: string; issueDate: string; dueDate: string; total: string; paid: string; creditApplied: string; outstanding: string; daysOverdue: number }[];
+    invoicesInCredit: { id: string; invoiceNumber: string; branchId: string; creditBalance: string }[];
     unappliedPayments: { id: string; paymentNumber: string; branchId: string; receivedOn: string; amount: string; unallocated: string }[];
   }[];
 }
@@ -164,4 +188,23 @@ export const PAYMENT_METHOD_LABELS: Record<string, string> = {
 export function isoDateFromToday(days = 0): string {
   const now = new Date();
   return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + days)).toISOString().slice(0, 10);
+}
+
+export interface RefundView {
+  id: string;
+  refundNumber: string | null;
+  status: "draft" | "recorded" | "void";
+  branchId: string;
+  customer: { id: string; name: string };
+  currency: string;
+  amount: string;
+  method: string;
+  source: { type: "payment" | "invoice"; id: string; number: string | null };
+  refundedOn: string | null;
+  reference: string | null;
+  notes: string | null;
+  createdAt: string;
+  recordedAt: string | null;
+  voidedAt: string | null;
+  voidReason: string | null;
 }

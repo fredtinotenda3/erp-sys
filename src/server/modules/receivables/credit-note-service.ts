@@ -5,7 +5,7 @@
 //   - a quantity at a LOWER unit price (price correction: e.g. 100 units over-charged by 0.50
 //     -> credit 100 x 0.50).
 // The invoice line's own discount % and frozen tax code/% always apply, and the amounts use
-// the same frozen arithmetic as invoices (ar-math.computeLine; the DB verifies it). Per invoice
+// the same frozen arithmetic as invoices (ar-math.computeTaxedLine; the DB verifies it). Per invoice
 // line, credited totals on non-void credit notes never exceed that line's total (service under
 // the invoice row lock + DB trigger) -- drafts count, so two drafts can't both claim it.
 //
@@ -15,6 +15,7 @@
 // (shown on the invoice and in AR as money owed to them; refunds are out of scope).
 // Financial only: a credit note never moves stock. Reading needs invoice:read; drafting
 // credit_note:create; issuing/voiding credit_note:issue / credit_note:void.
+import { notifyCreator } from "../approvals/notification-service";
 import { z } from "zod";
 import { Prisma } from "../../../generated/prisma/client";
 import { prisma, type Db } from "../../shared/db";
@@ -23,9 +24,11 @@ import { ConflictError, NotFoundError, ValidationError } from "../../shared/erro
 import { recordAudit } from "../iam/audit-service";
 import type { AuthenticatedSession } from "../iam/session-service";
 import { assertApproved } from "../approvals/approval-service";
-import { computeLine, isoDate, parseIsoDate, todayUtc, ZERO } from "./ar-math";
-import { branchWhere, documentTotals, findInvoiceInScope } from "./invoice-service";
+import { computeTaxedLine, isoDate, parseIsoDate, todayUtc, ZERO } from "./ar-math";
+import { branchWhere, documentTotals, findInvoiceInScope, taxView, withoutTaxRows } from "./invoice-service";
 import { mapReceivablesDbError } from "./receivables-errors";
+import { postCreditNoteReturns, returnableAllocations, returnableQty, reverseCreditNoteReturns } from "./credit-note-returns";
+import { mapStockTriggerError } from "../inventory/stock-errors";
 
 export const CREDIT_NOTE_STATUS_VALUES = ["draft", "issued", "void"] as const;
 export type CreditNoteStatus = (typeof CREDIT_NOTE_STATUS_VALUES)[number];
@@ -39,6 +42,8 @@ const lineSchema = z
     quantity: z.number().finite().positive("Quantity must be greater than zero").max(1_000_000_000).refine(hasAtMost4dp, "At most 4 decimal places"),
     // Omitted = the invoiced unit price. Lower = a price correction. Never higher.
     unitPrice: z.number().finite().nonnegative().max(9_999_999_999).refine(hasAtMost4dp, "At most 4 decimal places").optional(),
+    // The goods physically came back: on issue they re-enter stock (credit-note-returns.ts).
+    returnToStock: z.boolean().optional(),
   })
   .strict();
 
@@ -61,7 +66,7 @@ const voidSchema = z.object({ reason: reasonSchema }).strict();
 const INCLUDE = {
   customer: { select: { id: true, name: true } },
   invoice: { select: { id: true, invoiceNumber: true, status: true } },
-  lines: { orderBy: { lineNo: "asc" }, include: { invoiceLine: { select: { lineNo: true, item: { select: { sku: true } } } } } },
+  lines: { orderBy: { lineNo: "asc" }, include: { invoiceLine: { select: { lineNo: true, salesOrderLineId: true, item: { select: { sku: true } } } }, taxes: { orderBy: { seq: "asc" } }, returns: { select: { quantity: true, warehouseId: true, unitCost: true, currency: true, reversedAt: true } } } },
 } satisfies Prisma.CreditNoteInclude;
 type Row = Prisma.CreditNoteGetPayload<{ include: typeof INCLUDE }>;
 
@@ -99,6 +104,11 @@ function toView(row: Row) {
       taxPercent: l.taxPercent.toString(),
       taxAmount: l.taxAmount.toString(),
       lineTotal: l.lineTotal.toString(),
+      priceIncludesTax: l.priceIncludesTax,
+      taxes: l.taxes.map(taxView),
+      returnToStock: l.returnToStock,
+      // What actually came back (issued credit notes only); reversed portions are shown as such.
+      returned: l.returns.map((x) => ({ quantity: x.quantity.toString(), warehouseId: x.warehouseId, unitCost: x.unitCost.toString(), currency: x.currency.trim(), reversed: x.reversedAt !== null })),
     })),
     ...documentTotals(row.lines),
     total: row.lines.reduce((t, l) => t.add(l.lineTotal), ZERO).toString(),
@@ -162,6 +172,7 @@ export async function getCreditableLines(session: AuthenticatedSession, invoiceI
   const inv = await findInvoiceInScope(session, invoiceId);
   if (!inv) throw new NotFoundError("Invoice");
   const credited = await creditedByLine(prisma, inv.id);
+  const returnable = await returnableAllocations(prisma, session.orgId, inv.lines.map((l) => l.salesOrderLineId));
   return {
     invoice: { id: inv.id, invoiceNumber: inv.invoiceNumber, status: inv.status, currency: inv.currency.trim(), customer: inv.customer },
     creditable: inv.status === "issued",
@@ -181,6 +192,9 @@ export async function getCreditableLines(session: AuthenticatedSession, invoiceI
         lineTotal: l.lineTotal.toString(),
         creditedTotal: c.toString(),
         remainingCreditable: Prisma.Decimal.max(l.lineTotal.sub(c), ZERO).toString(),
+        priceIncludesTax: l.priceIncludesTax,
+        // How much of what was dispatched for this order line can still come back into stock.
+        returnableQty: returnableQty(returnable.get(l.salesOrderLineId)).toString(),
       };
     }),
   };
@@ -196,6 +210,8 @@ async function buildLines(tx: Prisma.TransactionClient, inv: InvoiceWithLines, r
   const decimals = cur?.decimals ?? 2;
   const credited = await creditedByLine(tx, inv.id, excludeCreditNoteId);
   const byId = new Map(inv.lines.map((l) => [l.id, l]));
+  const wantsReturn = requested.filter((r) => r.returnToStock).map((r) => byId.get(r.invoiceLineId)?.salesOrderLineId).filter((x): x is string => Boolean(x));
+  const returnable = wantsReturn.length ? await returnableAllocations(tx, inv.orgId, wantsReturn) : new Map();
   const out = requested.map((r) => {
     const il = byId.get(r.invoiceLineId);
     if (!il) throw new ValidationError("invoiceLineId does not belong to this invoice");
@@ -203,15 +219,21 @@ async function buildLines(tx: Prisma.TransactionClient, inv: InvoiceWithLines, r
     const price = r.unitPrice === undefined ? il.unitPrice : D(r.unitPrice);
     if (qty.greaterThan(il.quantity)) throw new ValidationError(`Line ${il.lineNo}: can't credit more than the invoiced ${il.quantity.toString()} ${il.uom}`);
     if (price.greaterThan(il.unitPrice)) throw new ValidationError(`Line ${il.lineNo}: a credit can't be priced above the invoiced ${il.unitPrice.toString()}`);
-    const a = computeLine(qty, price, il.discountPercent, il.taxPercent, decimals);
+    if (r.returnToStock) {
+      // Goods coming back are credited at what they were invoiced at; a price correction returns nothing.
+      if (!price.equals(il.unitPrice)) throw new ValidationError(`Line ${il.lineNo}: returned goods are credited at the invoiced price; use a separate line for a price correction`);
+      const can = returnableQty(returnable.get(il.salesOrderLineId));
+      if (qty.greaterThan(can)) throw new ConflictError(`Line ${il.lineNo}: only ${can.toString()} ${il.uom} of what was dispatched for this order line can still come back into stock`);
+    }
+    const a = computeTaxedLine(qty, price, il.discountPercent, il.taxes.map((t) => t.taxPercent), decimals, il.priceIncludesTax);
     const remaining = il.lineTotal.sub(credited.get(il.id) ?? ZERO);
     if (a.total.greaterThan(remaining)) {
       throw new ConflictError(`Line ${il.lineNo}: only ${Prisma.Decimal.max(remaining, ZERO).toString()} ${currency} of this line can still be credited`);
     }
-    return { il, qty, price, a };
+    return { il, qty, price, a, returnToStock: r.returnToStock === true };
   });
   out.sort((x, y) => x.il.lineNo - y.il.lineNo);
-  return out.map(({ il, qty, price, a }, i) => ({
+  return out.map(({ il, qty, price, a, returnToStock }, i) => ({
     orgId: inv.orgId,
     lineNo: i + 1,
     invoiceLineId: il.id,
@@ -228,7 +250,17 @@ async function buildLines(tx: Prisma.TransactionClient, inv: InvoiceWithLines, r
     taxAmount: a.tax,
     lineTotal: a.total,
     currency,
+    priceIncludesTax: il.priceIncludesTax,
+    returnToStock,
+    taxRows: il.taxes.map((t, k) => ({ orgId: inv.orgId, seq: t.seq, taxRateId: t.taxRateId, taxCode: t.taxCode, taxPercent: t.taxPercent, taxAmount: a.taxes[k]! })),
   }));
+}
+
+async function writeCreditLines(tx: Prisma.TransactionClient, creditNoteId: string, lines: Awaited<ReturnType<typeof buildLines>>) {
+  const created = await tx.creditNoteLine.createManyAndReturn({ data: lines.map((l) => ({ ...withoutTaxRows(l), creditNoteId })), select: { id: true, lineNo: true } });
+  const idByNo = new Map(created.map((c) => [c.lineNo, c.id]));
+  const rows = lines.flatMap((l) => l.taxRows.map((t) => ({ ...t, creditNoteLineId: idByNo.get(l.lineNo)! })));
+  if (rows.length) await tx.creditNoteLineTax.createMany({ data: rows });
 }
 
 export async function createCreditNoteDraft(session: AuthenticatedSession, input: unknown): Promise<{ creditNote: CreditNoteView; replayed: boolean }> {
@@ -266,7 +298,7 @@ export async function createCreditNoteDraft(session: AuthenticatedSession, input
           createdById: session.userId,
         },
       });
-      await tx.creditNoteLine.createMany({ data: lines.map((l) => ({ ...l, creditNoteId: cn.id })) });
+      await writeCreditLines(tx, cn.id, lines);
       await recordAudit(tx, {
         orgId: session.orgId,
         branchId: inv.branchId,
@@ -285,7 +317,7 @@ export async function createCreditNoteDraft(session: AuthenticatedSession, input
       const winner = await replay();
       if (winner) return winner;
     }
-    throw mapReceivablesDbError(err);
+    throw mapReceivablesDbError(mapStockTriggerError(err));
   }
 }
 
@@ -306,7 +338,7 @@ export async function updateCreditNoteDraft(session: AuthenticatedSession, id: s
       if (d.lines) {
         await tx.creditNoteLine.deleteMany({ where: { creditNoteId: existing.id } });
         const lines = await buildLines(tx, inv, d.lines, existing.id);
-        await tx.creditNoteLine.createMany({ data: lines.map((l) => ({ ...l, creditNoteId: existing.id })) });
+        await writeCreditLines(tx, existing.id, lines);
       }
       if (d.reason !== undefined) await tx.creditNote.update({ where: { id: existing.id }, data: { reason: d.reason } });
       await recordAudit(tx, {
@@ -321,7 +353,7 @@ export async function updateCreditNoteDraft(session: AuthenticatedSession, id: s
       });
     });
   } catch (err) {
-    throw mapReceivablesDbError(err);
+    throw mapReceivablesDbError(mapStockTriggerError(err));
   }
   return getCreditNote(session, existing.id);
 }
@@ -353,6 +385,11 @@ export async function issueCreditNote(session: AuthenticatedSession, id: string,
         data: { status: "issued", creditNoteNumber, issueDate, issuedAt: new Date(), issuedById: session.userId },
       });
       if (res.count !== 1) throw new ConflictError("This credit note is no longer a draft");
+      const returned = await postCreditNoteReturns(tx, session, {
+        id: existing.id,
+        creditNoteNumber,
+        lines: existing.lines.map((l) => ({ id: l.id, lineNo: l.lineNo, quantity: l.quantity, returnToStock: l.returnToStock, salesOrderLineId: l.invoiceLine.salesOrderLineId, sku: l.invoiceLine.item.sku })),
+      });
       await recordAudit(tx, {
         orgId: session.orgId,
         branchId: existing.branchId,
@@ -361,11 +398,15 @@ export async function issueCreditNote(session: AuthenticatedSession, id: string,
         entityId: existing.id,
         action: "transition",
         beforeValue: { status: "draft" },
-        afterValue: { status: "issued", creditNoteNumber, issueDate: isoDate(issueDate), total: total.toString(), invoiceNumber: existing.invoice.invoiceNumber },
+        afterValue: { status: "issued", creditNoteNumber, issueDate: isoDate(issueDate), total: total.toString(), invoiceNumber: existing.invoice.invoiceNumber, stockReturnMovements: returned },
+      });
+      await notifyCreator(tx, session.orgId, {
+        creatorId: existing.createdById, actorId: session.userId, type: "credit_note_issued",
+        title: `Credit note ${creditNoteNumber} was issued`, body: `Against ${existing.invoice.invoiceNumber} for ${existing.customer.name}.`, link: `/credit-notes/${existing.id}`,
       });
     });
   } catch (err) {
-    throw mapReceivablesDbError(err);
+    throw mapReceivablesDbError(mapStockTriggerError(err));
   }
   return getCreditNote(session, existing.id);
 }
@@ -384,6 +425,7 @@ export async function voidCreditNote(session: AuthenticatedSession, id: string, 
         data: { status: "void", voidedAt: new Date(), voidedById: session.userId, voidReason: parsed.data.reason },
       });
       if (res.count !== 1) throw new ConflictError("This credit note was changed by someone else -- reload and retry");
+      const reversed = existing.status === "issued" ? await reverseCreditNoteReturns(tx, session, { id: existing.id, creditNoteNumber: existing.creditNoteNumber }) : 0;
       await recordAudit(tx, {
         orgId: session.orgId,
         branchId: existing.branchId,
@@ -392,12 +434,12 @@ export async function voidCreditNote(session: AuthenticatedSession, id: string, 
         entityId: existing.id,
         action: "transition",
         beforeValue: { status: existing.status, creditNoteNumber: existing.creditNoteNumber },
-        afterValue: { status: "void" },
+        afterValue: { status: "void", stockReturnsReversed: reversed },
         reason: parsed.data.reason,
       });
     });
   } catch (err) {
-    throw mapReceivablesDbError(err);
+    throw mapReceivablesDbError(mapStockTriggerError(err));
   }
   return getCreditNote(session, existing.id);
 }

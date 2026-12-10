@@ -16,6 +16,7 @@
 // Segregation: counting needs stocktake:count; posting the variances (which revalues
 // inventory) needs stocktake:post -- different role sets (authz.ts). Reading reuses stock:read.
 // Like manual adjustments, posting does not touch material-lot quantities (documented limit).
+import { notifyCreator } from "../approvals/notification-service";
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
 import { Prisma } from "../../../generated/prisma/client";
@@ -344,6 +345,10 @@ export async function postStocktake(session: AuthenticatedSession, id: string) {
         action: "transition",
         beforeValue: { status: "counting" },
         afterValue: { status: "posted", adjustmentsPosted: posted },
+      });
+      await notifyCreator(tx, session.orgId, {
+        creatorId: st.createdById, actorId: session.userId, type: "stocktake_posted",
+        title: `Stocktake ${st.stocktakeNumber} was posted`, body: `${posted} stock adjustment${posted === 1 ? "" : "s"} recorded.`, link: `/inventory/stocktakes/${st.id}`,
       });
     });
   } catch (err) {

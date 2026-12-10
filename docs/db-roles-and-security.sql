@@ -200,6 +200,30 @@ GRANT UPDATE (status, decided_by, decided_at, decision_note) ON approval_request
 -- 20261210150000_overhead_rates
 GRANT SELECT, INSERT ON overhead_rate TO mops_runtime;
 
+-- Multi-tax / tax-inclusive, credit-note returns, refunds and credit applications, MRP conversions,
+-- email outbox, attachment storage and scanning (migrations 20261211090000..20261211140000, which
+-- grant these themselves, guarded). Repeated so re-running Stage 3 repairs them.
+-- 20261211090000_inclusive_and_multi_tax
+GRANT SELECT, INSERT, DELETE ON invoice_line_tax TO mops_runtime;
+GRANT SELECT, INSERT, DELETE ON credit_note_line_tax TO mops_runtime;
+GRANT UPDATE (prices_include_tax_default, updated_at) ON organization TO mops_runtime;
+-- 20261211100000_credit_note_returns
+GRANT SELECT, INSERT ON credit_note_return TO mops_runtime;
+GRANT UPDATE (reversal_movement_id, reversal_fg_batch_movement_id, reversed_at) ON credit_note_return TO mops_runtime;
+-- 20261211110000_refunds_and_credit_applications
+GRANT SELECT, INSERT ON credit_application TO mops_runtime;
+GRANT UPDATE (status, reversed_at, reversed_by, reverse_reason) ON credit_application TO mops_runtime;
+GRANT SELECT, INSERT ON customer_refund TO mops_runtime;
+GRANT UPDATE (status, refund_number, amount, method, refunded_on, reference, notes, recorded_at, recorded_by, voided_at, voided_by, void_reason, updated_at) ON customer_refund TO mops_runtime;
+-- 20261211120000_mrp_lead_times_and_conversions
+GRANT SELECT, INSERT ON mrp_conversion TO mops_runtime;
+-- 20261211130000_email_notifications
+GRANT SELECT, INSERT ON email_outbox TO mops_runtime;
+GRANT UPDATE (status, attempts, next_attempt_at, claimed_at, sent_at, last_error) ON email_outbox TO mops_runtime;
+-- 20261211140000_attachment_object_storage_and_scanning
+GRANT UPDATE (storage_backend, storage_key, scan_status, scan_engine, scan_signature, scanned_at) ON attachment TO mops_runtime;
+GRANT DELETE ON attachment_blob TO mops_runtime;
+
 -- ----------------------------------------------------------------------------
 -- The append-only immutability triggers (prevent_mutation() and its four
 -- attachments on stock_movement, audit_log, exchange_rate, job_cost_actual)

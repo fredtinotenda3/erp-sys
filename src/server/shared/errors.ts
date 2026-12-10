@@ -96,3 +96,9 @@ export class ApprovalRequiredError extends AppError {
     super(message);
   }
 }
+
+/** A dependency the request needs (e.g. the virus scanner, when scanning is required) is unavailable. */
+export class ServiceUnavailableError extends AppError {
+  readonly httpStatus = 503;
+  readonly code = "SERVICE_UNAVAILABLE";
+}

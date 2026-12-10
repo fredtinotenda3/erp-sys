@@ -97,3 +97,10 @@ export async function loadTaxRateOptions(ctx: PageContext) {
   const r = await load<Awaited<ReturnType<typeof listTaxRates>>>(async () => listTaxRates(ctx.session, { activeOnly: true }));
   return r.ok ? r.data.map((t) => ({ id: t.id, code: t.code, name: t.name, ratePercent: t.ratePercent, isDefault: t.isDefault, isActive: t.isActive })) : [];
 }
+
+/** The organization's default for "prices include tax" on new invoices (false when unreadable). */
+export async function loadPricesIncludeTaxDefault(ctx: PageContext) {
+  const { getTaxSettings } = await import("../../src/server/modules/tax/tax-rate-service");
+  const r = await load<Awaited<ReturnType<typeof getTaxSettings>>>(() => getTaxSettings(ctx.session));
+  return r.ok ? r.data.pricesIncludeTaxDefault : false;
+}

@@ -68,6 +68,8 @@ const INCLUDE = {
     orderBy: [{ createdAt: "asc" }, { id: "asc" }],
     include: { invoice: { select: { id: true, invoiceNumber: true, status: true } } },
   },
+  // Refunds paid out of this payment's unallocated cash (migration 20261211110000).
+  refunds: { where: { status: "recorded" }, select: { id: true, refundNumber: true, amount: true, refundedOn: true } },
 } satisfies Prisma.CustomerPaymentInclude;
 
 type PaymentRow = Prisma.CustomerPaymentGetPayload<{ include: typeof INCLUDE }>;
@@ -79,6 +81,7 @@ async function findPaymentInScope(session: AuthenticatedSession, id: string, db:
 
 function toView(session: AuthenticatedSession, row: PaymentRow) {
   const allocated = row.allocations.reduce((t, a) => t.add(a.amount), ZERO);
+  const refunded = row.refunds.reduce((t, f) => t.add(f.amount), ZERO);
   const isRecorded = row.status === "recorded";
   return {
     id: row.id,
@@ -94,7 +97,10 @@ function toView(session: AuthenticatedSession, row: PaymentRow) {
     notes: row.notes,
     // A void payment allocates nothing any more and has nothing left to allocate.
     allocated: isRecorded ? allocated.toString() : "0",
-    unallocated: isRecorded ? row.amount.sub(allocated).toString() : "0",
+    refunded: isRecorded ? refunded.toString() : "0",
+    // Same definition as SQL payment_unallocated(): amount - allocations - refunds paid out of it.
+    unallocated: isRecorded ? row.amount.sub(allocated).sub(refunded).toString() : "0",
+    refunds: row.refunds.map((f) => ({ id: f.id, refundNumber: f.refundNumber, amount: f.amount.toString(), refundedOn: f.refundedOn ? isoDate(f.refundedOn) : null })),
     ...(hasCapability(session.role, "invoice:read")
       ? {
           allocations: row.allocations.map((a) => ({
@@ -150,7 +156,7 @@ export async function listPayments(session: AuthenticatedSession, filter: ListPa
     const rows = await prisma.$queryRaw<{ id: string }[]>`
       SELECT p.id FROM customer_payment p
        WHERE p.org_id = ${session.orgId}::uuid AND p.status = 'recorded'
-         AND p.amount > (SELECT COALESCE(sum(a.amount), 0) FROM payment_allocation a WHERE a.payment_id = p.id)`;
+         AND payment_unallocated(p.id) > 0`;
     unallocatedIds = rows.map((r) => r.id);
   }
 
@@ -195,7 +201,8 @@ async function writeAllocations(
   await tx.$queryRaw`SELECT id FROM invoice WHERE org_id = ${session.orgId}::uuid AND id = ANY(${ids}::uuid[]) ORDER BY id FOR UPDATE`;
 
   const already = await tx.paymentAllocation.aggregate({ where: { orgId: session.orgId, paymentId: payment.id }, _sum: { amount: true } });
-  let remainingOnPayment = payment.amount.sub(D(already._sum.amount ?? 0));
+  const refundedOut = await tx.customerRefund.aggregate({ where: { orgId: session.orgId, sourcePaymentId: payment.id, status: "recorded" }, _sum: { amount: true } });
+  let remainingOnPayment = payment.amount.sub(D(already._sum.amount ?? 0)).sub(D(refundedOut._sum.amount ?? 0));
   const written: { invoiceId: string; invoiceNumber: string | null; amount: string }[] = [];
 
   for (const r of requests) {
@@ -377,6 +384,7 @@ export async function voidPayment(session: AuthenticatedSession, id: string, inp
   const payment = await findPaymentInScope(session, id);
   if (!payment) throw new NotFoundError("Payment");
   if (payment.status === "void") return getPayment(session, payment.id); // idempotent
+  if (payment.refunds.length > 0) throw new ConflictError("This payment has refunds paid out of it; void those refunds before voiding the payment");
 
   try {
     await prisma.$transaction(async (tx) => {

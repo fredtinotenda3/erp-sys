@@ -23,6 +23,7 @@
 //    duplicated here rather than imported because the two checks run in
 //    different validation contexts and importing across modules for one
 //    boolean comparison would be the wrong kind of coupling).
+import { notifyCreator } from "../approvals/notification-service";
 import { z } from "zod";
 import { Prisma } from "../../../generated/prisma/client";
 import { prisma } from "../../shared/db";
@@ -172,7 +173,12 @@ async function validateRefs(session: AuthenticatedSession, refs: { supplierId?: 
   }
 }
 
-export async function createPurchaseOrder(session: AuthenticatedSession, input: unknown) {
+/** `afterCreate` runs inside the creating transaction (e.g. MRP records its trail atomically). */
+export interface CreateHooks {
+  afterCreate?: (tx: Prisma.TransactionClient, id: string) => Promise<void>;
+}
+
+export async function createPurchaseOrder(session: AuthenticatedSession, input: unknown, hooks: CreateHooks = {}) {
   assertCapability(session.role, "purchase_order:create");
   const parsed = createSchema.safeParse(input);
   if (!parsed.success) throw new ValidationError("Invalid purchase order", parsed.error.issues);
@@ -229,6 +235,7 @@ export async function createPurchaseOrder(session: AuthenticatedSession, input: 
       action: "create",
       afterValue: { poNumber, supplierId: d.supplierId, currency: d.currency, lineCount: d.lines.length },
     });
+    if (hooks.afterCreate) await hooks.afterCreate(tx, po.id);
     return po.id;
   });
   return getPurchaseOrder(session, id);
@@ -350,6 +357,10 @@ export async function confirmPurchaseOrder(session: AuthenticatedSession, id: st
       action: "transition",
       beforeValue: { status: "draft" },
       afterValue: { status: "confirmed" },
+    });
+    await notifyCreator(tx, session.orgId, {
+      creatorId: existing.createdById, actorId: session.userId, type: "purchase_order_confirmed",
+      title: `Purchase order ${existing.poNumber} was confirmed`, link: `/purchasing/orders/${existing.id}`,
     });
   });
   return getPurchaseOrder(session, id);
